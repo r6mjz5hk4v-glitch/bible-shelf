@@ -1,0 +1,144 @@
+// Bible Shelf widget for Scriptable: last story finished, next story, and a ring cut into the books of the section.
+const API = "https://api.github.com/repos/r6mjz5hk4v-glitch/bible-shelf-log/contents/progress.json";
+const SECTIONS = [["Law", "#FF8A66", [50, 40, 27, 36, 34]], ["History", "#6CC1F5", [24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10]], ["Wisdom", "#FFCB57", [42, 150, 31, 12, 8]], ["Major Prophets", "#BDA5FF", [66, 52, 5, 48, 12]], ["Minor Prophets", "#57D6BD", [14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4]], ["Gospels", "#FF9AB8", [28, 16, 24, 21, 28]], ["Paul's Letters", "#9CDB74", [16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1]], ["Final Books", "#A3B6FF", [13, 5, 5, 3, 5, 1, 1, 1, 22]]];
+const NIGHTS = 5, INK = new Color("#FFFFFF"), GRAY = new Color("#CFE0E8"), SUN = new Color("#FFD9A0");
+const GROUND = Color.dynamic(new Color("#14405A"), new Color("#0C2433"));
+const sum = a => a.reduce((x, y) => x + y, 0), sysFont = (s, w) => w === "bold" ? Font.boldSystemFont(s) : w === "semibold" ? Font.semiboldSystemFont(s) : Font.systemFont(s);
+const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+
+// Widget sizes in points by screen height: small, medium width, large height.
+const SIZES = { 956: [170, 364, 382], 932: [170, 364, 382], 926: [170, 364, 382], 896: [169, 360, 379], 874: [162, 342, 358], 852: [158, 338, 354], 844: [158, 338, 354], 812: [155, 329, 345], 736: [157, 348, 351], 667: [148, 321, 324], 568: [141, 292, 311] };
+function sizes() {
+  const s = Device.screenSize(), h = Math.round(Math.max(s.width, s.height)), w = Math.min(s.width, s.height);
+  return SIZES[h] || (Device.isPad() ? [155, 329, 345] : [Math.round(w * 0.4), Math.round(w * 0.85), Math.round(w * 0.89)]);
+}
+
+function openLink(link) {
+  const m = /join=([\w-]+)/.exec(link || "");
+  if (!m) throw new Error("No family link in the script");
+  const s = m[1].replace(/-/g, "+").replace(/_/g, "/");
+  return JSON.parse(Data.fromBase64String(s + "=".repeat((4 - s.length % 4) % 4)).toRawString());
+}
+// The newest reading, or the last copy kept on the phone.
+async function load(link) {
+  const fm = FileManager.local(), file = fm.joinPath(fm.libraryDirectory(), "bible-shelf-reading.json");
+  let kept = null, error = "";
+  try { if (fm.fileExists(file)) kept = JSON.parse(fm.readString(file)); } catch (e) {}
+  try {
+    const r = new Request(API); r.timeoutInterval = 10;
+    r.headers = { Authorization: "Bearer " + openLink(link).t, Accept: "application/vnd.github.raw+json", "Cache-Control": "no-cache" };
+    const text = await r.loadString(), code = r.response.statusCode;
+    if (code !== 200) throw new Error(code === 401 ? "New link needed" : "GitHub said " + code);
+    kept = { at: Date.now(), summary: JSON.parse(text).summary || {} };
+    fm.writeString(file, JSON.stringify(kept));
+  } catch (e) { error = String(e.message || e); }
+  if (!kept) throw new Error(error || "No reading yet");
+  return { ...kept, stale: Date.now() - kept.at > 6 * 3600000, error };
+}
+function facts(o) {
+  const d = o.summary || {}, now = new Date(), sunday = addDays(now, -now.getDay());
+  const days = {}; for (const x of d.days || []) { const [k, n] = String(x).split(" "); days[k] = +n || 0; }
+  let k = 0; const read = d.books || [];
+  return {
+    done: d.done || "Nothing yet", next: d.next || "Creation", section: Math.min(7, d.section || 0), stale: o.stale, days, now,
+    nights: Array.from({ length: 7 }, (_, i) => iso(addDays(sunday, i))).filter(x => days[x]).length,
+    streak: (d.streakWeek || "") >= iso(addDays(sunday, -7)) ? d.streak || 0 : 0,
+    sections: SECTIONS.map(([name, hex, books]) => { const p = books.map(() => Math.min(100, read[k++] || 0) / 100); return { name, hex, books, p, done: p.filter(x => x === 1).length }; }),
+  };
+}
+
+function canvas(w, h) { const c = new DrawContext(); c.size = new Size(w, h); c.opaque = false; c.respectScreenScale = true; return c; }
+function slice(c, mid, r0, r1, a, b, color) {
+  const n = Math.max(2, Math.ceil((b - a) * 90)), pt = (r, t) => new Point(mid + r * Math.sin(t * 2 * Math.PI), mid - r * Math.cos(t * 2 * Math.PI)), p = new Path();
+  p.move(pt(r1, a)); for (let i = 1; i <= n; i++) p.addLine(pt(r1, a + (b - a) * i / n));
+  for (let i = n; i >= 0; i--) p.addLine(pt(r0, a + (b - a) * i / n)); p.closeSubpath();
+  c.addPath(p); c.setFillColor(color); c.fillPath();
+}
+// One slice per book, pale until it is read, then filled by the share that is read.
+function ring(s, size, w, lines) {
+  const c = canvas(size, size), n = s.books.length, gap = Math.min(0.03, 0.3 / n), free = 1 - gap * n, all = sum(s.books);
+  let at = gap / 2;
+  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w, size / 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w, size / 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); at += len + gap; });
+  c.setTextAlignedCenter();
+  const tall = sum(lines.map(l => l.size * 1.22)); let y = (size - tall) / 2;
+  for (const l of lines) { c.setFont(sysFont(l.size, l.weight)); c.setTextColor(l.color); c.drawTextInRect(l.text, new Rect(w, y, size - 2 * w, l.size * 1.3)); y += l.size * 1.22; }
+  return c.getImage();
+}
+function center(s, size) {
+  const names = s.name.includes(" ") ? s.name.split(" ") : [s.name];
+  return [...names.map(text => ({ text, size, weight: "semibold", color: INK })), { text: s.done + " of " + s.books.length, size, color: GRAY }];
+}
+// Blocks in a row, one per book: 1 section as a line, or all 8 as the strip of the whole Bible.
+function blocks(parts, w, h, gap, wide) {
+  const c = canvas(w, h), all = sum(parts.map(s => sum(s.books))), free = w - gap * sum(parts.map(s => s.books.length - 1)) - wide * (parts.length - 1);
+  let x = 0;
+  for (const s of parts) s.books.forEach((k, i) => {
+    const a = k / all * free; c.setFillColor(new Color(s.hex, 0.3)); c.fillRect(new Rect(x, 0, a, h));
+    if (s.p[i]) { c.setFillColor(new Color(s.hex)); c.fillRect(new Rect(x, 0, Math.max(1, a * s.p[i]), h)); }
+    x += a + (i < s.books.length - 1 ? gap : wide);
+  });
+  return c.getImage();
+}
+
+const text = (at, s, size, weight, color, lines = 1) => { const t = at.addText(String(s)); t.font = sysFont(size, weight); t.textColor = color; t.lineLimit = lines; t.minimumScaleFactor = 0.8; return t; };
+const image = (at, img, w, h) => { const i = at.addImage(img); i.imageSize = new Size(w, h); i.resizable = true; return i; };
+function stories(at, v, big, w) {
+  const col = at.addStack(); col.layoutVertically(); col.size = new Size(w, 0);
+  text(col, v.stale ? "Not synced" : "Just finished", 13, v.stale ? "semibold" : "", v.stale ? SUN : GRAY);
+  text(col, v.done, 15, "semibold", INK); col.addSpacer(5);
+  text(col, "Up next", 13, "", GRAY); text(col, v.next, big, "bold", SUN, 2);
+}
+function head(at, v, size, big, w) {
+  const row = at.addStack(); row.topAlignContent(); stories(row, v, big, w - size - 12); row.addSpacer(12);
+  const s = v.sections[v.section]; image(row, ring(s, size, Math.round(size * 0.14), center(s, 13)), size, size);
+}
+function dots(at, v) {
+  const row = at.addStack(); row.centerAlignContent();
+  const c = canvas(75, 11); for (let i = 0; i < NIGHTS; i++) { c.setFillColor(i < v.nights ? SUN : new Color("#FFFFFF", 0.22)); c.fillEllipse(new Rect(i * 16, 0, 11, 11)); }
+  image(row, c.getImage(), 75, 11); row.addSpacer(6); text(row, v.nights + (v.nights === 1 ? " night" : " nights") + " this week", 13, "", GRAY); row.addSpacer();
+  if (v.streak) text(row, v.streak + "-week streak", 13, "", GRAY);
+}
+function sectionLines(at, v, w, space) {
+  v.sections.forEach((s, i) => { const row = at.addStack(); row.centerAlignContent(); const n = row.addStack(); n.size = new Size(116, 18); n.centerAlignContent(); text(n, s.name, 15, "", INK); n.addSpacer(); row.addSpacer(8); image(row, blocks([s], w - 124, 10, 1.5, 0), w - 124, 10); if (i < 7) at.addSpacer(space); });
+}
+
+function build(v, family) {
+  const w = new ListWidget(), [small, wide] = sizes(), s = v.sections[v.section];
+  w.backgroundColor = GROUND; w.url = URLScheme.forRunningScript();
+  const soon = new Date(Date.now() + 15 * 60000), midnight = addDays(v.now, 1); w.refreshAfterDate = soon < midnight ? soon : midnight;
+  if (family === "accessoryInline") { text(w, v.next, 13, "", INK); return w; }
+  if (family === "accessoryRectangular") { text(w, "Bible, up next", 13, "", INK); text(w, v.next, 16, "semibold", INK, 2); return w; }
+  if (family === "accessoryCircular") {
+    w.addAccessoryWidgetBackground = true; const c = canvas(58, 58);
+    slice(c, 29, 23, 28, 0, 0.9999, new Color("#FFFFFF", 0.3)); if (v.nights) slice(c, 29, 23, 28, 0, Math.min(0.9999, v.nights / NIGHTS), INK);
+    c.setTextAlignedCenter(); c.setFont(sysFont(22, "semibold")); c.setTextColor(INK); c.drawTextInRect(String(v.nights), new Rect(0, 15, 58, 28));
+    const i = w.addImage(c.getImage()); i.centerAlignImage(); return w;
+  }
+  w.setPadding(18, 18, 18, 18);
+  if (family === "small") {
+    const W = small - 36, row = w.addStack(); row.centerAlignContent();
+    image(row, ring(s, 54, 9, [{ text: s.done + "/" + s.books.length, size: 13, weight: "semibold", color: INK }]), 54, 54); row.addSpacer(8);
+    const col = row.addStack(); col.layoutVertically(); col.size = new Size(W - 62, 0); text(col, s.name, 13, "semibold", INK, s.name.includes(" ") ? 2 : 1); text(col, "books", 13, "", GRAY);
+    w.addSpacer(); text(w, v.stale ? "Not synced" : "Up next", 13, v.stale ? "semibold" : "", v.stale ? SUN : GRAY); text(w, v.next, 17, "bold", SUN, 2);
+    return w;
+  }
+  const W = wide - 36;
+  if (family === "large" || family === "extraLarge") { head(w, v, 104, 20, W); w.addSpacer(); sectionLines(w, v, W, 4); w.addSpacer(); dots(w, v); return w; }
+  head(w, v, 98, 17, W); w.addSpacer(); image(w, blocks(v.sections, W, 9, 1, 3), W, 9);
+  return w;
+}
+function trouble(message) {
+  const w = new ListWidget(); w.backgroundColor = GROUND; w.url = URLScheme.forRunningScript(); w.refreshAfterDate = new Date(Date.now() + 15 * 60000);
+  text(w, "Bible Shelf", 15, "semibold", INK); w.addSpacer(4); text(w, message, 13, "", SUN, 4); return w;
+}
+
+module.exports.run = async link => {
+  if (config.runsInWidget || config.runsInAccessoryWidget) {
+    let w; try { w = build(facts(await load(link)), config.widgetFamily || "medium"); } catch (e) { w = trouble(String(e.message || e)); }
+    Script.setWidget(w); return;
+  }
+  // A tap on the widget opens the whole app here, already signed in.
+  const view = new WebView(); await view.loadURL(link + "&w=1"); await view.present(true);
+};
+module.exports.test = { build, facts, openLink, load };

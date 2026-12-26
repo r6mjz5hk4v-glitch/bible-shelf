@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Bible Shelf</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bible Shelf">
+<meta name="theme-color" content="#14405a"><meta name="robots" content="noindex"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
+<style>
+:root{color-scheme:dark;--bg:#14405a;--deep:#0f3448;--ink:#fff;--soft:#cfe0e8;--dim:#9dbecd;--line:#35687f;--on:#12303f;--sun:#ffd9a0;--seg:#2a6484}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip;padding-bottom:180px}
+h1,h2,h3,p{margin:0}h1,h2{font-size:22px;line-height:1.2;font-weight:600;letter-spacing:-.01em}h3{font-size:17px;line-height:1.3;font-weight:600}b{font-weight:600}
+.in{max-width:640px;margin:auto;padding-inline:20px}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;text-align:inherit}button:disabled{cursor:default}
+:focus-visible{outline:2px solid #9fd8ee;outline-offset:2px;border-radius:4px}[hidden]{display:none!important}
+.note{color:var(--soft);font-size:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:14px}.num{font-variant-numeric:tabular-nums}
+.lk{color:var(--sun);min-height:44px;font-size:15px;flex:none}
+.li{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:50px;padding:10px 0;border-top:1px solid var(--line)}.li>:first-child{flex:1}
+.go{display:block;width:100%;min-height:50px;border-radius:12px;background:var(--sun);color:var(--on);font-size:17px;font-weight:600;text-align:center}.go.q{background:none;border:1px solid #4c829d;color:var(--ink)}.go:disabled{background:#2a5a73;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.view .edit{display:none!important}.view nav{grid-template-columns:1fr 1fr}.view #foot #act{display:none}
+.gated>.scene,.gated>main,.gated>#foot{display:none}.gated{padding:0}#gate{max-width:520px;margin:auto;padding:36px 24px 60px}#gate h1{font-size:26px}#gate p{margin-top:12px;color:var(--soft)}#gate ol{margin:18px 0 0;padding-left:22px;line-height:1.55}#gate li{margin-top:10px}#gate textarea{min-height:92px;margin-top:20px;font-size:16px}#gate .go{margin-top:14px;text-decoration:none;line-height:50px}#gate .lk{display:block;margin-top:14px}#gate .bad{color:#ffb39a}
+</style></head><body>
+
+<style>
+.scene{position:relative;background:var(--bg);overflow:hidden}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene>#art{inset:auto 0 -1px;height:clamp(150px,42.5vw,280px);-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
+.scene .in{position:relative;padding-top:20px;padding-bottom:clamp(162px,45vw,290px);text-shadow:0 0 3px var(--bg),0 0 5px var(--bg),0 0 7px var(--bg);display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.scene .in>div{flex:1}.cap{color:var(--soft);font-size:14px}.scene h2{font-size:18px}.scene h1{font-size:25px;color:var(--sun);text-wrap:balance}.scene h2+.cap{margin-top:14px}
+#now{flex:none;width:118px;color:inherit;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}#now svg{width:118px;height:118px;display:block;margin-bottom:6px}
+.fm,.gl,.sm,.wv,.rn,.bb,.rk{transform-box:fill-box}
+.fm{transform-origin:50% 100%;animation:fm 2.2s ease-in-out infinite alternate}@keyframes fm{0%{transform:scale(1)}50%{transform:scale(.96,1.04)}100%{transform:scale(1.03,.97)}}
+.gl{animation:gl 5s ease-in-out infinite alternate}@keyframes gl{from{opacity:.82}to{opacity:1}}
+.sm{animation:sm 6s ease-in-out infinite alternate}@keyframes sm{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
+.wv{animation:wv 7s linear infinite}.w2{animation-duration:11s;animation-direction:reverse}@keyframes wv{to{transform:translateX(40px)}}
+.rn{animation:rn 1.3s linear infinite}@keyframes rn{from{transform:translate(8px,-26px);opacity:0}30%{opacity:1}to{transform:translate(-8px,26px);opacity:0}}
+.bb,.rk{transform-origin:50% 80%;animation:bb 6s ease-in-out infinite alternate}@keyframes bb{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+</style>
+<header class="scene" id="scene">
+<svg id="art" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 400 170"></svg>
+<svg id="sky" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>
+<div class="in"><div><p class="cap">Just finished</p><h2 id="done"></h2><p class="cap">Up next</p><h1 id="next"></h1><p class="cap" id="where" style="margin-top:4px"></p></div><a id="now"></a></div>
+</header>
+
+<style>
+main{padding-top:18px}#warn{border:1px solid var(--sun);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:15px}
+.wk{display:flex;gap:6px}.wk i{width:9px;height:9px;border-radius:50%;background:#47758b}.wk i.y{background:var(--sun)}
+#facts .li:first-child{border-top:0}
+.head{position:sticky;top:0;z-index:4;background:var(--bg);margin:-18px -20px 0;padding:6px 20px 12px;border-bottom:1px solid var(--line)}
+.head .row{min-height:46px}.head .row>*{flex:1}.head .row>.lk{flex:1}.head .row>:nth-child(2){flex:none}.head .row>:last-child{text-align:right}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-radius:10px;padding:3px;margin:4px 0 10px}.seg button{min-height:38px;border-radius:8px;text-align:center;font-size:15px;color:var(--soft)}.seg [aria-pressed=true]{background:var(--seg);color:#fff;font-weight:600}
+.sel{position:relative;display:flex;align-items:center}.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 40px 0 14px;font-size:17px;font-weight:600;text-overflow:ellipsis}.sel select option,.sel select optgroup{background:var(--deep)}.sel svg{position:absolute;right:14px;width:14px;pointer-events:none}
+#left{text-align:center;margin-top:8px}
+.reading{overflow:hidden;padding-bottom:0}.reading .head{border-bottom:0;padding-bottom:0}
+#wrap{position:relative;margin:0 -20px}#wrap::before{content:"";position:absolute;inset:50% 20px auto;height:68px;margin-top:-34px;border-block:1px solid #4c829d;pointer-events:none}
+#wheel{position:relative;height:100%;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:900px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}#wheel::-webkit-scrollbar{display:none}#wheel:focus-visible{outline-offset:-3px}
+#wheel button{display:block;width:100%;height:64px;padding:0 12px;scroll-snap-align:center;text-align:center;font-size:18px;line-height:1.25;opacity:0;white-space:nowrap}#wheel small{display:block;font-size:12px;color:var(--soft)}#wheel .was{color:#b4cfdb}#wheel [aria-pressed=true]{color:var(--sun);font-weight:600}#wheel [aria-pressed=true] small{color:var(--sun)}#wheel .ck{display:inline-block;width:13px;height:13px;margin-right:4px;vertical-align:-2px;color:inherit}
+.ck{flex:none;width:22px;height:22px;display:block}
+</style>
+<main class="in"><p id="warn" hidden role="alert"></p>
+<section id="v-tonight"><div id="facts"></div></section>
+
+<section id="v-read" hidden><div class="head"><div class="row"><button class="lk" id="cancel">Cancel</button><h3 id="rh">What did you read?</h3><button class="lk" id="jump">Up next</button></div>
+<div class="seg" id="mode"><button data-m="s">Stories</button><button data-m="c">Chapters</button></div>
+<div class="sel"><select id="book" aria-label="Book"></select><svg viewBox="0 0 14 9" fill="none" stroke="#cfe0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></div><p class="note num" id="left" aria-live="polite"></p></div>
+<div id="wrap"><div id="wheel" tabindex="0" role="group" aria-label="Flick to a story, tap to pick it"></div></div></section>
+
+<style>
+.f{display:block;margin-top:22px}.f span{display:block;font-weight:600;margin-bottom:8px}textarea,input{width:100%;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--deep);padding:12px 14px}textarea{min-height:124px;resize:vertical;display:block}::placeholder{color:var(--dim);opacity:1}
+#date{width:auto;min-height:44px;padding:6px 12px;font-size:16px}
+</style>
+<section id="v-write" hidden><div class="head" style="padding-bottom:6px"><div class="row"><button class="lk" id="back">Back</button><h3>Journal and prayer</h3><span></span></div></div>
+<div style="padding-top:18px" id="sum"></div><div id="had"></div>
+<label class="row" style="border-top:1px solid var(--line);margin-top:14px;padding-top:12px"><span>Night</span><input id="date" type="date"></label>
+<label class="f" style="margin-top:14px"><span>Journal</span><textarea id="notes" placeholder="What stood out, what the kids said"></textarea></label>
+<label class="f"><span>Prayer</span><textarea id="prayer" placeholder="The prayer you prayed"></textarea></label></section>
+
+<style>
+.tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.tot b{display:block;font-size:20px;line-height:1.2}.tot span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
+.strip{display:block;width:100%;height:14px;margin-top:18px}
+.rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 14px;margin-top:28px}.rg{display:grid;justify-items:center;gap:8px;text-align:center;line-height:1.3}.rg svg{width:108px;height:108px}
+.big{width:min(200px,56vw);display:block;margin:20px auto 22px}.seal{flex:none;width:26px;height:26px;display:block}
+.bar{display:block;height:4px;border-radius:2px;background:#376177;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+</style>
+<section id="v-progress" hidden></section>
+
+<style>
+#find{margin-top:14px}#fl{margin-top:10px;grid-template-columns:repeat(3,1fr)}
+.night{border-top:1px solid var(--line);padding:10px 0 18px}.night p{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px}.night .note{margin-top:0}
+</style>
+<section id="v-family" hidden></section>
+
+<section id="v-journal" hidden><div class="row"><h1>Journal</h1><button class="lk" id="copy">Copy all</button></div>
+<input id="find" type="search" placeholder="Search journal and prayers" aria-label="Search the journal"><div class="seg" id="fl"></div><div id="jlist" style="margin-top:16px"></div></section>
+</main>
+
+<style>
+#foot{position:fixed;inset:auto 0 0;z-index:5}#act{background:var(--bg);border-top:1px solid var(--line);padding:12px 0}#act .row{min-height:20px;margin-top:8px}#act .lk{min-height:32px}
+nav{background:#0c2433;display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:max(6px,env(safe-area-inset-bottom))}nav a{color:#a9c3cf;text-decoration:none;text-align:center;font-size:15px;padding:15px 4px 13px}nav a[aria-current=page]{color:var(--sun);font-weight:600}
+#toast{width:min(440px,calc(100% - 32px));margin:0 auto 10px;background:#0c2433;border:1px solid var(--line);border-radius:12px;padding:4px 16px;min-height:52px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:15px}
+</style>
+<div id="foot"><div id="toast" role="status" hidden><span></span><button class="lk" hidden></button></div>
+<div id="act"><div class="in"><button class="go" id="go" disabled>Opening</button><div class="row" id="stat"><span class="note" id="saved" aria-live="polite"></span><button class="lk" id="again" hidden>Update widget</button></div></div></div>
+<nav id="nav"><a href="#tonight">Tonight</a><a href="#progress">Progress</a><a href="#journal" class="edit">Journal</a></nav></div>
+
+<section id="gate" hidden></section>
+<script>
+// Saves to a private GitHub repo in place of a server. progress.json holds the reading; journal/ holds the
+// journal and prayers, scrambled with a code that only "Can log" links carry.
+(()=>{
+const OWNER='r6mjz5hk4v-glitch',REPO='bible-shelf-log',API=window.__API||'https://api.github.com',ROOT=API+'/repos/'+OWNER+'/'+REPO;
+const te=new TextEncoder(),td=new TextDecoder();
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un64=s=>Uint8Array.from(atob(s.replace(/\s/g,'').replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const url64=u=>b64(u).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const ls={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{}}};
+const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+let me=null,aes=null;
+const pack=o=>url64(te.encode(JSON.stringify(o)));
+function unpack(s){const m=/join=([\w-]+)/.exec(s||'');if(!m)return null;try{const o=JSON.parse(td.decode(un64(m[1])));return typeof o.t==='string'&&o.t?{t:o.t,...(o.k?{k:String(o.k)}:{})}:null}catch{return null}}
+const err=(code,message)=>Object.assign(new Error(message||code),{code});
+async function api(path,o={}){
+  const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),15000);let r;
+  try{r=await fetch(path.startsWith('http')?path:ROOT+path,{cache:'no-store',...o,signal:stop.signal,headers:{Authorization:'Bearer '+(o.token||me.t),Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw err('offline')}finally{clearTimeout(tm)}
+  if(r.ok)return r.json();if(r.status===404)return null;
+  throw err(r.status===401?'key':r.status===409||r.status===422?'conflict':r.status===403||r.status===429?'limit':'server',String(r.status))}
+const file=async p=>{const f=await api('/contents/'+p);if(!f)return{sha:null,data:null};let c=f.content;if(!c&&f.size)c=(await api('/git/blobs/'+f.sha)).content;return{sha:f.sha,data:c?JSON.parse(td.decode(un64(c))):null}};
+const put=async(p,data,sha,message)=>{const r=await api('/contents/'+p,{method:'PUT',body:JSON.stringify({message,content:b64(te.encode(JSON.stringify(data))),...(sha?{sha}:{})})});if(!r)throw err('readonly');return r.content.sha};
+const lock=async(d,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(d)},aes,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
+const open=async(d,x)=>{const u=un64(x);try{return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:te.encode(d)},aes,u.subarray(12))))}catch{throw err('locked')}};
+
+// What GitHub last gave us, kept on the phone so the app opens at once and works offline.
+let P={sha:null,nights:{},summary:null},J={},base={},listeners=[],first=true;
+// What a night looked like when an unsaved change to it began, so the other person's changes since then are kept.
+let held={};try{held=JSON.parse(ls.get('shelf-held')||'{}')}catch{}
+const hold=()=>ls.set('shelf-held',Object.keys(held).length?JSON.stringify(held):null);
+const month=d=>d.slice(0,7),keep=()=>ls.set('shelf-copy',JSON.stringify({P,J}));
+async function night(d){const n=P.nights[d],x=J[month(d)]?.nights?.[d];if(!n&&!x)return null;const t=x&&aes?await open(d,x):{};return{ch:n?.ch||{},seq:n?.seq||[],notes:t.notes||'',prayer:t.prayer||''}}
+async function emit(){const o={};for(const d of new Set([...Object.keys(P.nights),...Object.values(J).flatMap(m=>Object.keys(m.nights||{}))]))o[d]=await night(d);
+  const un=FAM.dirty?.()||new Set();for(const d of un)if(!(d in held))held[d]=base[d]||null;for(const d in held)if(!un.has(d)&&!first)delete held[d];hold();base=o;
+  const docs=Object.entries(o).map(([id,b])=>({id,exists:true,data:()=>structuredClone(b)}));listeners.forEach(f=>f({docs,metadata:{fromCache:false}}))}
+async function pull(){
+  const was=JSON.stringify([P.nights,P.summary,J]),p=await file('progress.json');P={sha:p.sha,nights:p.data?.nights||{},summary:p.data?.summary||null};
+  if(aes){const list=(await api('/contents/journal'))||[],n={};for(const f of list){const m=f.name.replace('.json','');if(!/^\d{4}-\d\d$/.test(m))continue;if(J[m]?.sha===f.sha)n[m]=J[m];else{const g=await file('journal/'+f.name);n[m]={sha:g.sha,nights:g.data?.nights||{}}}}J=n}
+  keep();if(first||was!==JSON.stringify([P.nights,P.summary,J])){await emit();first=false}}
+
+// Two people can log the same night: keep what each one changed.
+const pick3=(b,m,r)=>same(m,b)?r:m;
+function merge(b,m,r){
+  b||={};m||={};r||={};const ch={},seq=[];
+  for(const id of new Set([...Object.keys(m.ch||{}),...Object.keys(r.ch||{})])){const has=(o,c)=>!!o.ch?.[id]?.includes(c),l=[...new Set([...(m.ch?.[id]||[]),...(r.ch?.[id]||[])])].filter(c=>pick3(has(b,c),has(m,c),has(r,c))).sort((x,y)=>x-y);if(l.length)ch[id]=l}
+  for(const k of [...(r.seq||[]).filter(k=>!(m.seq||[]).includes(k)),...(m.seq||[])])if(ch[k.split('.')[0]]&&pick3(!!b.seq?.includes(k),!!m.seq?.includes(k),!!r.seq?.includes(k)))seq.push(k);
+  const words=k=>{const x=b[k]||'',y=m[k]||'',z=r[k]||'';return y===x?z:z===x||z===y?y:z+(y.startsWith(z)?y.slice(z.length):'\n\n'+y)};
+  return{ch,seq,notes:words('notes'),prayer:words('prayer')}}
+async function again(fn){for(let i=0;;i++)try{return await fn()}catch(e){if(e.code!=='conflict'||i>4)throw e;await new Promise(r=>setTimeout(r,300*(i+1)))}}
+// One thing at a time: a read never lands in the middle of a save.
+let line=Promise.resolve();const inline=fn=>{const p=line.then(fn);line=p.catch(()=>{});return p};
+const setNight=(d,mine)=>inline(async()=>{
+  if(!me.k)throw err('readonly');const from=structuredClone(d in held?held[d]:base[d]||null);
+  await again(async()=>{const m=month(d),f=await file('journal/'+m+'.json'),all=f.data?.nights||{},p=await file('progress.json'),nights=p.data?.nights||{};
+    const t=all[d]?await open(d,all[d]):{},r={...(nights[d]||{}),notes:t.notes||'',prayer:t.prayer||''},out=merge(from,mine,r);
+    if(out.notes!==r.notes||out.prayer!==r.prayer){if(out.notes||out.prayer)all[d]=await lock(d,{notes:out.notes,prayer:out.prayer});else delete all[d];J[m]={sha:await put('journal/'+m+'.json',{v:1,nights:all},f.sha,'Journal '+d),nights:all}}else if(f.sha)J[m]={sha:f.sha,nights:all};
+    const n=Object.keys(out.ch).length?{ch:out.ch,seq:out.seq}:null,rest=p.data||{};
+    if(!same(n,nights[d])){if(n)nights[d]=n;else delete nights[d];P={sha:await put('progress.json',{...rest,v:1,nights},p.sha,'Reading '+d),nights,summary:rest.summary||null}}else P={sha:p.sha,nights,summary:rest.summary||null}});
+  held[d]=structuredClone(mine);hold();const now=await night(d);if(now)base[d]=now;else delete base[d];keep();setTimeout(()=>inline(emit),60)});
+const setSummary=o=>inline(async()=>{if(!me.k)return;await again(async()=>{const p=await file('progress.json');if(same(p.data?.summary,o)){P.summary=o;return}const d={v:1,nights:{},...p.data,summary:o};P={sha:await put('progress.json',d,p.sha,'Widget'),nights:d.nights,summary:o}});keep()});
+const snap=(id,b)=>({id,exists:!!b,data:()=>structuredClone(b)});
+const db={doc:p=>({get:async()=>snap(p,p==='summary/widget'?P.summary:null),set:o=>p==='summary/widget'?setSummary(o):setNight(p.slice(7),o),delete:()=>setNight(p.slice(7),null)}),
+  collection:()=>({onSnapshot(f){listeners.push(f);(async()=>{
+    try{const c=JSON.parse(ls.get('shelf-copy')||'null');if(c?.P){P=c.P;J=c.J||{};await emit()}}catch{P={sha:null,nights:{},summary:null};J={}}
+    const go=()=>inline(pull).then(()=>FAM.said?.(''),e=>FAM.said?.(FAM.why(e)));go();
+    document.addEventListener('visibilitychange',()=>document.hidden||go());setInterval(()=>document.hidden||go(),120000);addEventListener('online',go)})()}})};
+
+let ok;const joined=new Promise(r=>ok=r);
+async function enter(o){me=o;aes=o.k?await crypto.subtle.importKey('raw',un64(o.k),'AES-GCM',false,['encrypt','decrypt']):null;
+  const old=FAM.saved();if(old&&old.k!==o.k)ls.set('shelf-copy',null);ls.set('shelf-key',JSON.stringify(o));FAM.edit=!!o.k;FAM.on=true;ok()}
+const mark=async k=>url64(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('bible-shelf '+k)))).slice(0,16);
+const FAM=window.FAM={edit:false,on:false,said:null,unpack,enter,
+  why:e=>({offline:'No connection. This is the last copy saved on this phone.',key:'GitHub no longer accepts the key. Ask for a new link.',locked:'The journal could not be unlocked with this link. Use the newest "Can log" link.',limit:'GitHub asked this page to slow down. It tries again by itself.',readonly:'This link can view but not save.'})[e?.code]||'GitHub did not answer. This page tries again by itself.',
+  saved(){try{const o=JSON.parse(ls.get('shelf-key')||'null');return o?.t?o:null}catch{return null}},
+  link:edit=>location.origin+location.pathname.replace(/[^/]*$/,'')+'#join='+pack(edit?{t:me.t,k:me.k}:{t:me.t}),
+  leave(){for(const k of['shelf-key','shelf-copy','shelf-draft','shelf-unsaved','shelf-held'])ls.set(k,null);history.replaceState(null,'',location.pathname);location.reload()},
+  keyPage:'https://github.com/settings/personal-access-tokens/new?name=Bible%20shelf&description=Family%20reading%20log&target_name='+OWNER+'&expires_in=none&contents=write',
+  // First-time setup: test the key, then make the unlock code for the journal.
+  async setup(t){
+    t=t.replace(/\s/g,'');if(!/^(github_pat_|ghp_)\w{20,}$/.test(t))throw err('shape','That does not look like a GitHub key. It starts with github_pat_.');
+    let r;try{r=await api(ROOT,{token:t})}catch(e){throw e.code==='key'?err('bad','GitHub did not accept that key. Copy all of it and try again.'):e}
+    if(!r)throw err('repo','The key works, but it cannot see the reading log. Make a new one and pick bible-shelf-log under Repository access.');
+    if(!r.private)throw err('public','The reading log is not private. Make bible-shelf-log private on GitHub first.');
+    me={t};const c=await file('check.json');if(c.sha)throw err('done','This log is already set up. Paste your saved "Can log" link instead, so the journal can be unlocked.');
+    const k=url64(crypto.getRandomValues(new Uint8Array(32)));
+    try{await put('check.json',{v:1,mark:await mark(k)},null,'Set up')}catch(e){throw e.code==='limit'||e.code==='readonly'?err('write','The key can read but not save. Make a new one with Contents set to Read and write.'):e}
+    await enter({t,k})}};
+window.claude={use:async n=>n==='db'?(await joined,db):null};
+})();
+</script>
+<script>
+{
+const START='2027-01-01',WEEKLY=12,NIGHTS=5;
+const SECT=[['Law','#ff8a66'],['History','#6cc1f5'],['Wisdom','#ffcb57'],['Major Prophets','#bda5ff'],['Minor Prophets','#57d6bd'],['Gospels and Acts','#ff9ab8'],["Paul's Letters",'#9cdb74'],['Final Books','#a3b6ff']];
+// Plain-English help beside a book's name, only where it helps.
+const HELP={GEN:'In the Beginning',LEV:"Priests' Instructions",NUM:'In the Wilderness',DEU:'The Farewell Speech',PSA:'Praises',ECC:'The Teacher'};
+// id | name | chapters | short label | section | badge
+const B=`GEN|Genesis|50|Gen|0|In the Beginning
+EXO|Exodus|40|Exod|0|Sea Crosser
+LEV|Leviticus|27|Lev|0|Survived Leviticus
+NUM|Numbers|36|Num|0|Wilderness Walker
+DEU|Deuteronomy|34|Deut|0|Choose Life
+JOS|Joshua|24|Josh|1|Walls Came Down
+JDG|Judges|21|Judg|1|Gideon's Three Hundred
+RUT|Ruth|4|Ruth|1|Field Gleaner
+1SA|1 Samuel|31|1 Sam|1|Giant Slayer
+2SA|2 Samuel|24|2 Sam|1|King's Court
+1KI|1 Kings|22|1 Kgs|1|Temple Builder
+2KI|2 Kings|25|2 Kgs|1|Chariot of Fire
+1CH|1 Chronicles|29|1 Chr|1|Read Every Name
+2CH|2 Chronicles|36|2 Chr|1|Temple Keeper
+EZR|Ezra|10|Ezra|1|Homeward Bound
+NEH|Nehemiah|13|Neh|1|Wall Rebuilder
+EST|Esther|10|Esth|1|For Such a Time
+JOB|Job|42|Job|2|Held Fast
+PSA|Psalms|150|Psalms|2|Whole Songbook
+PRO|Proverbs|31|Prov|2|Wisdom Seeker
+ECC|Ecclesiastes|12|Eccl|2|Under the Sun
+SNG|Song of Solomon|8|Song|2|Vineyard Keeper
+ISA|Isaiah|66|Isaiah|3|Here Am I
+JER|Jeremiah|52|Jer|3|Potter's Clay
+LAM|Lamentations|5|Lam|3|New Every Morning
+EZK|Ezekiel|48|Ezek|3|Dry Bones
+DAN|Daniel|12|Dan|3|Lions' Den
+HOS|Hosea|14|Hos|4|Relentless Love
+JOL|Joel|3|Joel|4|Outlasted the Locusts
+AMO|Amos|9|Amos|4|Plumb Line
+OBA|Obadiah|1|Obad|4|One-Chapter Wonder
+JON|Jonah|4|Jonah|4|Three Days, One Fish
+MIC|Micah|7|Mic|4|Little Bethlehem
+NAM|Nahum|3|Nah|4|Nineveh, Part Two
+HAB|Habakkuk|3|Hab|4|Hinds' Feet
+ZEP|Zephaniah|3|Zeph|4|Sung Over
+HAG|Haggai|2|Hag|4|Get Building
+ZEC|Zechariah|14|Zech|4|Not by Might
+MAL|Malachi|4|Mal|4|Last Word for 400 Years
+MAT|Matthew|28|Matt|5|House on the Rock
+MRK|Mark|16|Mark|5|Straightway
+LUK|Luke|24|Luke|5|Good Neighbor
+JHN|John|21|John|5|God So Loved
+ACT|Acts|28|Acts|5|Shipwrecked
+ROM|Romans|16|Rom|6|No Condemnation
+1CO|1 Corinthians|16|1 Cor|6|Love Never Fails
+2CO|2 Corinthians|13|2 Cor|6|Jars of Clay
+GAL|Galatians|6|Gal|6|Fruit Picker
+EPH|Ephesians|6|Eph|6|Full Armor
+PHP|Philippians|4|Phil|6|Joy from Jail
+COL|Colossians|4|Col|6|Rooted
+1TH|1 Thessalonians|5|1 Th|6|Pray Without Ceasing
+2TH|2 Thessalonians|3|2 Th|6|Stand Firm
+1TI|1 Timothy|6|1 Tim|6|Set an Example
+2TI|2 Timothy|4|2 Tim|6|Finished the Race
+TIT|Titus|3|Titus|6|Island Mission
+PHM|Philemon|1|Phlm|6|Welcome Him Home
+HEB|Hebrews|13|Heb|7|Hall of Faith
+JAS|James|5|Jas|7|Tongue Tamer
+1PE|1 Peter|5|1 Pet|7|Living Stone
+2PE|2 Peter|3|2 Pet|7|A Thousand Years, a Day
+1JN|1 John|5|1 Jn|7|Walk in the Light
+2JN|2 John|1|2 Jn|7|Short Letter, Big Truth
+3JN|3 John|1|3 Jn|7|Good Report
+JUD|Jude|1|Jude|7|Contender
+REV|Revelation|22|Rev|7|All Things New`.split('\n').map((l,i)=>{const[id,name,n,ab,s,badge]=l.split('|');return{i,id,name,n:+n,ab,s:+s,badge}});
+const BY=Object.fromEntries(B.map(b=>[b.id,b]));
+// The story map: each line is a book, then "first chapter + title". A story runs to the chapter before the next one.
+const ST=[];
+`GEN 1 Creation;3 The Fall;4 Cain and Abel;5 From Adam to Noah;6 Noah and the Flood;9 The Rainbow Covenant;10 The Nations Spread Out;11 The Tower of Babel;12 The Call of Abram;13 Abram and Lot Part Ways;14 Abram Rescues Lot;15 God's Promise to Abram;16 Hagar and Ishmael;17 Abraham's New Name;18 Three Visitors;19 Sodom and Gomorrah;20 Abraham and Abimelech;21 Isaac Is Born;22 Abraham Offers Isaac;23 Sarah's Burial;24 A Wife for Isaac;25 Jacob and Esau;26 Isaac's Wells;27 The Stolen Blessing;28 Jacob's Ladder;29 Jacob, Leah and Rachel;30 Jacob's Family Grows;31 Jacob Leaves Laban;32 Jacob Wrestles with God;33 Jacob and Esau Make Peace;34 Dinah and Shechem;35 Back to Bethel;36 Esau's Family;37 The Coat of Many Colors;38 Judah and Tamar;39 Joseph in Potiphar's House;40 Dreams in Prison;41 Pharaoh's Dreams;42 Joseph's Brothers in Egypt;45 Joseph Reveals Himself;46 Jacob Goes to Egypt;48 Jacob Blesses His Sons;50 The Death of Joseph
+EXO 1 Slaves in Egypt;2 Baby Moses;3 The Burning Bush;5 Bricks Without Straw;6 God Promises Rescue;7 Water Turned to Blood;8 Frogs, Lice and Flies;9 Boils and Hail;10 Locusts and Darkness;11 The Last Plague;12 The First Passover;13 Leaving Egypt;14 Crossing the Red Sea;15 The Song of Moses;16 Manna from Heaven;17 Water from the Rock;18 Jethro's Advice;19 Mount Sinai;20 The Ten Commandments;21 Laws for Daily Life;24 Moses on the Mountain;25 The Ark and the Tabernacle;28 Clothes for the Priests;30 Incense, Oil and Sabbath;32 The Golden Calf;33 Moses Sees God's Glory;35 Gifts for the Tabernacle;36 Building the Tabernacle;39 The Priests' Garments;40 God's Glory Fills the Tent
+LEV 1 Offerings to God;4 Sin and Guilt Offerings;6 Rules for the Offerings;8 Aaron Becomes Priest;10 Nadab and Abihu;11 Clean and Unclean Animals;12 After a Baby Is Born;13 Laws About Skin Disease;15 Washing and Being Clean;16 The Day of Atonement;17 Life Is in the Blood;18 Laws for a Holy People;19 Love Your Neighbor;20 Called to Be Holy;21 Rules for the Priests;23 The Feasts of the Lord;24 The Lamps and the Bread;25 The Year of Jubilee;26 Blessings and Warnings;27 Vows to God
+NUM 1 Counting the People;3 The Levites' Duties;5 Keeping the Camp Pure;6 The Nazirite Vow;7 Gifts for the Altar;8 The Levites Set Apart;9 The Cloud and the Fire;10 The Silver Trumpets;11 Quail in the Wilderness;12 Miriam and Aaron Complain;13 The Twelve Spies;15 Laws for the New Land;16 Korah's Rebellion;17 Aaron's Rod Blossoms;18 Duties of the Priests;19 The Red Heifer;20 Moses Strikes the Rock;21 The Bronze Serpent;22 Balaam's Donkey;23 Balaam Blesses Israel;25 Sin at Peor;26 The Second Count;27 Joshua Is Chosen;28 Offerings and Feasts;30 Keeping Promises;31 War with Midian;32 Tribes East of the Jordan;33 The Journey So Far;34 Borders of the Land;35 Cities of Refuge;36 Zelophehad's Daughters
+DEU 1 Moses Looks Back;4 Remember and Obey;5 The Commandments Again;6 Love the Lord Your God;7 God's Chosen People;8 Do Not Forget the Lord;9 The Golden Calf Remembered;11 Blessing or Curse;12 One Place to Worship;13 No Other Gods;14 Clean Food and Tithes;15 The Year of Release;16 Three Great Feasts;17 Rules for Kings;18 A Prophet Like Moses;19 Refuge and Fair Witness;20 Rules for War;21 Laws for Family and Town;23 Laws for Everyday Life;26 Firstfruits;27 Blessings and Curses;29 The Covenant Renewed;30 Choose Life;31 Joshua Takes Over;32 Moses' Song;33 Moses Blesses the Tribes;34 The Death of Moses
+JOS 1 Be Strong and Courageous;2 Rahab and the Spies;3 Crossing the Jordan;4 Twelve Stones;5 The Lord's Commander;6 The Walls of Jericho;7 Achan's Sin;8 The Battle of Ai;9 The Gibeonite Trick;10 The Sun Stands Still;11 Victory in the North;13 Dividing the Land;14 Caleb's Mountain;15 Judah's Land;16 Land for Joseph's Sons;18 Land for the Other Tribes;20 The Cities of Refuge;21 Cities for the Levites;22 The Altar by the Jordan;23 Joshua's Last Words;24 Choose Whom You Will Serve
+JDG 1 Unfinished Battles;2 Israel Forgets God;3 Othniel and Ehud;4 Deborah and Jael;5 Deborah's Song;6 Gideon's Call;7 Gideon's Three Hundred;8 Gideon's Last Days;9 Abimelech the Bramble King;10 Israel Cries Out Again;11 Jephthah's Vow;12 Shibboleth;13 Samson Is Born;14 Samson's Riddle;15 Samson and the Foxes;16 Samson and Delilah;17 Micah's Idols;19 The Crime at Gibeah;20 War with Benjamin
+RUT 1 Ruth and Naomi;2 Ruth Meets Boaz;3 At the Threshing Floor;4 Boaz Redeems Ruth
+1SA 1 Hannah's Prayer;2 Eli's Wicked Sons;3 God Calls Samuel;4 The Ark Is Captured;5 The Ark and the Philistines;6 The Ark Comes Home;7 The Stone of Help;8 Israel Wants a King;9 Saul and the Lost Donkeys;10 Saul Becomes King;11 Saul Saves Jabesh;12 Samuel's Farewell;13 Saul's Impatience;14 Jonathan's Brave Raid;15 Saul Is Rejected;16 David Is Anointed;17 David and Goliath;18 David and Jonathan;19 Saul Hunts David;20 Jonathan's Arrows;21 David and the Holy Bread;22 The Cave of Adullam;23 David on the Run;24 David Spares Saul;25 Abigail's Wisdom;26 David Spares Saul Again;27 Living with the Philistines;28 Saul and the Witch of Endor;29 David Sent Back;30 Rescue at Ziklag;31 The Death of Saul
+2SA 1 David Mourns Saul;2 David, King of Judah;3 Abner Changes Sides;4 Ish-bosheth Is Killed;5 David Takes Jerusalem;6 David Brings the Ark;7 God's Promise to David;8 David's Victories;9 Kindness to Mephibosheth;10 War with the Ammonites;11 David and Bathsheba;12 Nathan Confronts David;13 Amnon and Tamar;14 Absalom Returns;15 Absalom's Rebellion;16 Shimei Curses David;17 Hushai Outwits Ahithophel;18 The Death of Absalom;19 David Returns as King;20 Sheba's Revolt;21 Famine and Giants;22 David's Song of Praise;23 David's Mighty Men;24 David Counts the People
+1KI 1 Solomon Becomes King;3 Solomon Asks for Wisdom;4 Solomon's Great Kingdom;5 Cedars for the Temple;6 Building the Temple;8 Glory Fills the Temple;9 God Answers Solomon;10 The Queen of Sheba;11 Solomon Turns Away;12 The Kingdom Splits;13 The Prophet and the Lion;14 Jeroboam's Downfall;15 Good King Asa;16 Israel's Wicked Kings;17 Elijah and the Widow;18 Fire on Mount Carmel;19 The Still Small Voice;20 Ahab Fights Syria;21 Naboth's Vineyard;22 Micaiah Tells the Truth
+2KI 1 Elijah and King Ahaziah;2 The Chariot of Fire;3 Moab Rebels;4 The Widow's Oil;5 Naaman Is Healed;6 The Floating Axe Head;7 Four Lepers and a Feast;8 Elisha and Hazael;9 Jehu and Jezebel;10 Jehu Tears Down Baal;11 Joash the Boy King;12 Joash Repairs the Temple;13 The Death of Elisha;14 Amaziah's Pride;15 Kings Come and Go;16 King Ahaz;17 Israel Falls to Assyria;18 Hezekiah Faces Assyria;20 Hezekiah's Illness;21 Wicked King Manasseh;22 Josiah Finds the Law;24 Babylon Comes;25 Jerusalem Falls
+1CH 1 Family Lines from Adam;4 The Tribes of Israel;6 The Family of Levi;7 More Family Lines;9 Home from Babylon;10 Saul's Last Battle;11 David's Brave Warriors;13 Uzzah Touches the Ark;14 David Beats the Philistines;15 The Ark Reaches Jerusalem;16 David's Song of Thanks;17 A House for David;18 David Wins His Battles;21 David's Census;22 Plans for the Temple;23 Jobs for the Levites;25 The Temple Musicians;26 Gatekeepers and Treasurers;27 David's Officials;28 Solomon Gets the Plans;29 Gifts for the Temple
+2CH 1 Solomon's Wisdom;2 Preparing to Build;3 Solomon Builds the Temple;5 The Ark Enters the Temple;6 Solomon's Prayer;7 Fire from Heaven;8 Solomon's Works;9 The Queen of Sheba Visits;10 Rehoboam's Foolish Answer;11 Rehoboam in Judah;12 Egypt Attacks Jerusalem;13 Abijah's Victory;14 King Asa Trusts God;15 Asa's Reforms;16 Asa's Last Years;17 Jehoshaphat's Good Start;18 Micaiah and King Ahab;19 Jehoshaphat's Judges;20 Singers Lead the Army;21 Jehoram's Evil Reign;22 Athaliah Takes the Throne;23 Joash Is Crowned;24 Joash Forgets God;25 King Amaziah;26 Uzziah's Pride;27 King Jotham;28 Ahaz Shuts the Temple;29 Hezekiah Opens the Temple;30 Hezekiah's Passover;31 Gifts for God's House;32 God Defeats Sennacherib;33 Manasseh Repents;34 Josiah Hears God's Law;35 Josiah's Passover;36 Exile and a Way Home
+EZR 1 Cyrus Sends Them Home;2 The People Who Returned;3 Rebuilding the Altar;4 Enemies Stop the Work;5 The Work Starts Again;6 The Temple Is Finished;7 Ezra Goes to Jerusalem;8 Ezra's Journey;9 Ezra's Prayer;10 The People Repent
+NEH 1 Nehemiah's Prayer;2 Nehemiah Checks the Walls;3 Rebuilding the Wall;4 Builders with Swords;5 Nehemiah Helps the Poor;6 The Wall Is Finished;7 The List of Families;8 Ezra Reads the Law;9 The People Confess;10 The People's Promise;11 Moving into Jerusalem;12 Dedicating the Wall;13 Nehemiah's Reforms
+EST 1 Queen Vashti Refuses;2 Esther Becomes Queen;3 Haman's Plot;4 For Such a Time as This;5 Esther's Banquet;6 Mordecai Is Honored;7 Haman's End;8 The King's New Order;9 The Feast of Purim;10 Mordecai's Greatness
+JOB 1 Job Loses Everything;2 Job's Friends Arrive;3 Job's Lament;4 Eliphaz Speaks;6 Job Answers Eliphaz;8 Bildad Speaks;9 Job Answers Bildad;11 Zophar Speaks;12 Job Answers His Friends;15 Eliphaz Speaks Again;16 Job's Witness in Heaven;18 Bildad Speaks Again;19 My Redeemer Lives;20 Zophar Speaks Again;21 Why the Wicked Prosper;22 Eliphaz Accuses Job;23 Job Looks for God;25 Bildad's Last Words;26 Job Praises God's Power;28 Where Is Wisdom Found?;29 Job Remembers Better Days;30 Job's Misery;31 Job's Final Defense;32 Elihu Speaks;34 Elihu Defends God;36 God in the Storm;38 God Answers Job;40 Behemoth;41 Leviathan;42 Job Is Restored
+PSA 1 The Tree by the Water;2 The Lord's Anointed King;3 Safe in the Morning;4 Peace at Bedtime;5 A Morning Prayer;6 Mercy in Tears;7 God the Righteous Judge;8 How Majestic Is Your Name;9 Thanks for God's Justice;10 Why Do You Stand Far Off?;11 The Lord Is My Refuge;12 Pure Words of the Lord;13 How Long, O Lord?;14 The Fool Says No God;15 Who May Dwell with God?;16 The Path of Life;17 The Apple of Your Eye;18 The Lord Is My Rock;19 The Heavens Declare;20 Trust in the Lord's Name;21 The King's Joy;22 My God, My God;23 The Lord Is My Shepherd;24 The King of Glory;25 Show Me Your Ways;26 A Blameless Walk;27 My Light and Salvation;28 My Strength and Shield;29 The Voice of the Lord;30 Joy in the Morning;31 Into Your Hands;32 The Joy of Forgiveness;33 A New Song;34 Taste and See;35 Fight for Me, Lord;36 The Fountain of Life;37 Do Not Fret;38 A Prayer in Pain;39 Life Is a Breath;40 Out of the Miry Pit;41 Care for the Poor;42 As the Deer;43 Send Your Light;44 Wake Up, Lord;45 A Royal Wedding Song;46 Be Still and Know;47 King of All the Earth;48 The City of Our God;49 Riches Cannot Save;50 A Sacrifice of Thanks;51 A Clean Heart;52 The Olive Tree;53 No One Does Good;54 God Is My Helper;55 Cast Your Burden;56 When I Am Afraid;57 In the Shadow of His Wings;58 God Judges the Wicked;59 God Is My Fortress;60 Help Against the Enemy;61 The Rock Higher Than I;62 My Soul Rests in God;63 Thirsting for God;64 Secret Plots;65 God Waters the Earth;66 Shout for Joy;67 Let the Nations Praise;68 Let God Arise;69 Save Me from the Waters;70 Hurry to Help Me;71 Trust in Old Age;72 The Just King;73 God Is My Portion;74 The Ruined Temple;75 God Lifts and Lowers;76 God Breaks the Weapons;77 Remembering God's Wonders;78 Tell the Children;79 Jerusalem in Ruins;80 Restore Us, O God;81 Open Your Mouth Wide;82 Defend the Weak;83 Do Not Keep Silent;84 Better Is One Day;85 Revive Us Again;86 Teach Me Your Way;87 The City of Zion;88 A Cry in the Dark;89 The Faithful Covenant;90 Number Our Days;91 Shelter of the Most High;92 Good to Give Thanks;93 The Lord Reigns;94 God of Justice;95 Come, Let Us Worship;96 Sing to the Lord;97 Let the Earth Rejoice;98 He Has Done Wonders;99 Holy Is the Lord;100 Make a Joyful Noise;101 A Clean House;102 The Lonely Sparrow;103 Bless the Lord, My Soul;104 God Cares for Creation;105 God Keeps His Promises;106 Israel Forgets, God Saves;107 Give Thanks to the Lord;108 My Heart Is Steadfast;109 A Cry Against Accusers;110 Sit at My Right Hand;111 Great Are His Works;112 The Righteous Stand Firm;113 God Lifts the Poor;114 The Sea Fled;115 Not to Us, O Lord;116 He Heard My Voice;117 The Shortest Psalm;118 The Rejected Cornerstone;119 A Lamp to My Feet;120 Deliver Me from Lies;121 Where My Help Comes From;122 Pray for Jerusalem;123 Eyes Lifted Up;124 If God Were Not with Us;125 Like Mount Zion;126 Tears to Joy;127 Unless the Lord Builds;128 A Blessed Family;129 They Have Not Won;130 Out of the Depths;131 A Quiet Soul;132 A Home for the Ark;133 Brothers in Unity;134 Praise in the Night;135 Idols Cannot Speak;136 His Mercy Endures Forever;137 By the Rivers of Babylon;138 Thanks with All My Heart;139 Wonderfully Made;140 Rescue Me from Evil;141 Guard My Mouth;142 A Prayer from the Cave;143 Teach Me to Do Your Will;144 God Trains My Hands;145 Great Is the Lord;146 Praise God All My Life;147 He Counts the Stars;148 Let Everything Praise Him;149 Praise with Dancing;150 Praise with Every Breath
+PRO 1 The Start of Wisdom;2 Search for Wisdom;3 Trust in the Lord;4 Guard Your Heart;5 Be Faithful in Marriage;6 Go to the Ant;7 Avoid Temptation;8 Wisdom Calls Out;9 Two Invitations;10 Solomon's Sayings Begin;11 Honest Scales;12 Words That Heal;13 Walk with the Wise;14 The Way That Seems Right;15 A Soft Answer;16 Pride Before a Fall;17 A Friend at All Times;18 The Strong Tower;19 Kind to the Poor;20 Honest Weights;21 The Lord Weighs Hearts;22 Train Up a Child;23 Careful What You Crave;24 The Lazy Man's Field;25 Apples of Gold;26 Fools and Sluggards;27 Iron Sharpens Iron;28 Bold as a Lion;29 Discipline and Wisdom;30 Four Small Wise Creatures;31 The Virtuous Woman
+ECC 1 Nothing New Under the Sun;2 Pleasure Doesn't Satisfy;3 A Time for Everything;4 Two Are Better Than One;5 Keep Your Vows;6 Never Enough;7 Wisdom in Hard Days;8 Trust God with Mysteries;9 Enjoy Your Days;10 Little Foolish Things;11 Bread on the Waters;12 Remember Your Creator
+SNG 1 The Bride and Her Beloved;3 Searching in the Night;4 The Beauty of the Bride;5 The Beloved Knocks;7 Love Strong as Death
+ISA 1 White as Snow;2 Swords into Plowshares;3 Judgment on Jerusalem;5 The Vineyard Song;6 Here Am I, Send Me;7 Immanuel;9 Unto Us a Child Is Born;10 Assyria, God's Rod;11 The Wolf and the Lamb;12 Wells of Salvation;13 Babylon Will Fall;15 Warning to Moab;17 Damascus and Cush;19 Egypt's Future;21 The Watchman;22 The Valley of Vision;23 Warning to Tyre;24 The Earth Is Judged;25 Death Swallowed Up;26 Perfect Peace;27 God's Vineyard Restored;28 The Cornerstone;29 Lips Near, Hearts Far;30 Don't Trust Egypt;32 A Righteous King;33 The Lord Is Our King;34 Judgment on the Nations;35 The Desert Blooms;36 Hezekiah Trusts God;38 Fifteen More Years;39 Visitors from Babylon;40 Wings Like Eagles;41 Fear Not, I Am with You;42 The Lord's Servant;43 Through the Waters;44 The Foolishness of Idols;45 God Calls Cyrus;46 Idols Must Be Carried;47 Babylon Humbled;48 The Furnace of Affliction;49 A Light to the Nations;50 The Obedient Servant;51 Awake, Awake;52 How Beautiful the Feet;53 The Suffering Servant;54 God's Lasting Love;55 Come, All Who Thirst;56 A House of Prayer;57 Peace for the Humble;58 True Fasting;59 Sin Separates;60 Arise, Shine;61 Good News for the Poor;62 Zion's New Name;63 The Winepress;64 We Are the Clay;65 New Heavens Promised;66 Comfort for Jerusalem
+JER 1 Jeremiah's Call;2 Leaving Living Water;3 Come Back to Me;4 Disaster from the North;5 Not One Honest Man;6 The Old Paths;7 The Temple Sermon;8 No Balm in Gilead;9 Jeremiah Weeps;10 Idols and the Living God;11 The Broken Covenant;12 Jeremiah Questions God;13 The Ruined Belt;14 The Great Drought;15 Jeremiah's Complaint;16 No Wife for Jeremiah;17 The Tree by the Stream;18 The Potter's House;19 The Broken Jar;20 Fire in My Bones;21 No Escape from Babylon;22 Warning to Judah's Kings;23 The Righteous Branch;24 Good Figs, Bad Figs;25 Seventy Years in Babylon;26 Jeremiah on Trial;27 The Yoke of Babylon;28 Hananiah's False Prophecy;29 A Letter to the Exiles;30 Israel Will Be Restored;31 The New Covenant;32 Jeremiah Buys a Field;33 Call to Me;34 Freed Slaves Taken Back;35 The Faithful Rechabites;36 The King Burns the Scroll;37 Jeremiah in Prison;38 Jeremiah in the Cistern;39 Jerusalem Is Captured;40 Gedaliah the Governor;41 Gedaliah Is Murdered;42 Don't Go to Egypt;43 Jeremiah Taken to Egypt;44 Judah's Idols in Egypt;45 A Word for Baruch;46 Warning to Egypt;47 Warning to the Philistines;48 Moab's Pride Falls;49 Warnings to the Nations;50 Babylon's Judgment;52 Jerusalem's Last Days
+LAM 1 The Lonely City;2 God's Anger;3 New Every Morning;4 Gold Grown Dim;5 Restore Us, Lord
+EZK 1 The Wheels and the Throne;2 Ezekiel Eats the Scroll;4 Acting Out the Siege;6 The End Has Come;8 Idols in the Temple;9 The Mark on the Forehead;10 God's Glory Departs;12 Packing for Exile;13 False Prophets;14 Idols in the Heart;15 The Useless Vine;16 Unfaithful Jerusalem;17 Two Eagles and a Vine;18 Turn and Live;19 A Song for the Princes;20 Israel's Rebellion;21 The Sword of the Lord;22 Standing in the Gap;23 Two Unfaithful Sisters;24 The Boiling Pot;25 Warnings to the Neighbors;26 The Fall of Tyre;29 Warnings to Egypt;31 The Fallen Cedar;32 Pharaoh's Funeral Song;33 Ezekiel the Watchman;34 The Shepherd Promised;35 Warning to Edom;36 A New Heart;37 The Valley of Dry Bones;38 Gog and Magog;40 The New Temple;43 God's Glory Returns;44 Priests in the New Temple;45 Land and Offerings;47 The River from the Temple;48 The Lord Is There
+DAN 1 Daniel's Food Test;2 The King's Dream;3 The Fiery Furnace;4 Nebuchadnezzar Humbled;5 The Writing on the Wall;6 Daniel in the Lions' Den;7 Four Beasts;8 The Ram and the Goat;9 Daniel's Prayer;10 The Heavenly Messenger;11 Kings North and South;12 The Time of the End
+HOS 1 Hosea and Gomer;2 Israel's Unfaithfulness;3 Hosea Buys Her Back;4 God's Case Against Israel;6 Come, Let Us Return;7 Half-Baked Israel;8 Reaping the Whirlwind;9 Days of Punishment;10 Break Up Fallow Ground;11 God's Love for Israel;12 Jacob's Example;13 The Lord's Anger;14 Israel Comes Home
+JOL 1 The Locust Army;2 The Spirit Poured Out;3 The Valley of Decision
+AMO 1 The Lion Roars;2 Israel's Sins;3 Can Two Walk Together?;4 You Did Not Return;5 Let Justice Roll Down;6 Too Comfortable in Zion;7 The Plumb Line;8 The Basket of Fruit;9 David's Tent Restored
+OBA 1 Edom's Pride
+JON 1 Jonah and the Great Fish;2 Jonah's Prayer;3 Nineveh Repents;4 Jonah and the Vine
+MIC 1 Judgment Is Coming;2 Greedy Men Warned;3 Corrupt Leaders;4 Peace on God's Mountain;5 A Ruler from Bethlehem;6 Do Justly, Love Mercy;7 God Delights in Mercy
+NAM 1 God's Anger at Nineveh;2 Nineveh Is Attacked;3 Nineveh Falls
+HAB 1 Habakkuk Asks Why;2 The Just Live by Faith;3 Habakkuk's Song of Faith
+ZEP 1 The Day of the Lord;2 Seek the Lord;3 God Sings over You
+HAG 1 Consider Your Ways;2 A Greater Glory
+ZEC 1 Horses in the Night;2 The Measuring Line;3 Clean Clothes for Joshua;4 Lampstand and Olive Trees;5 The Flying Scroll;6 Four Chariots;7 Justice, Not Just Fasting;8 Jerusalem Restored;9 The King on a Donkey;10 God Gathers His People;11 Thirty Pieces of Silver;12 The One They Pierced;13 The Shepherd Is Struck;14 The Lord Will Be King
+MAL 1 Blemished Sacrifices;2 Broken Promises;3 Bring the Whole Tithe;4 The Sun of Righteousness
+MAT 1 The Birth of Jesus;2 The Wise Men;3 Jesus Is Baptized;4 Tempted in the Desert;5 The Sermon on the Mount;8 Jesus Calms the Storm;9 Jesus Calls Matthew;10 The Twelve Sent Out;11 Come to Me and Rest;12 Lord of the Sabbath;13 Parables of the Kingdom;14 Jesus Walks on Water;15 The Canaanite Woman;16 Peter's Confession;17 The Transfiguration;18 The Lost Sheep;19 The Rich Young Man;20 Workers in the Vineyard;21 The Triumphal Entry;22 The Wedding Banquet;23 Woe to the Pharisees;24 Signs of the End;25 The Virgins and the Talents;26 The Last Supper;27 The Crucifixion;28 The Resurrection
+MRK 1 Jesus Begins His Work;2 Through the Roof;3 Jesus Chooses the Twelve;4 The Sower and the Storm;5 Jairus's Daughter;6 Feeding Five Thousand;7 What Defiles the Heart;8 Who Do You Say I Am?;9 Help My Unbelief;10 Let the Children Come;11 Jesus Clears the Temple;12 The Greatest Commandment;13 Keep Watch;14 Gethsemane;15 Jesus Dies on the Cross;16 The Empty Tomb
+LUK 1 Gabriel's Good News;2 Born in Bethlehem;3 John the Baptist;4 Rejected at Nazareth;5 The Great Catch of Fish;6 Love Your Enemies;7 The Centurion's Faith;8 The Sower's Seed;9 Take Up Your Cross;10 The Good Samaritan;11 The Lord's Prayer;12 The Rich Fool;13 The Narrow Door;14 The Great Banquet;15 The Prodigal Son;16 The Rich Man and Lazarus;17 Ten Lepers;18 The Persistent Widow;19 Zacchaeus;20 The Wicked Tenants;21 The Widow's Two Coins;22 Peter Denies Jesus;23 The Thief on the Cross;24 The Road to Emmaus
+JHN 1 The Word Became Flesh;2 Water into Wine;3 Jesus and Nicodemus;4 The Woman at the Well;5 Healing at the Pool;6 The Bread of Life;7 Rivers of Living Water;8 The Light of the World;9 The Man Born Blind;10 The Good Shepherd;11 Lazarus Is Raised;12 Mary Anoints Jesus;13 Jesus Washes Their Feet;14 The Way, Truth and Life;15 The Vine and Branches;16 The Helper Is Coming;17 Jesus Prays for Us;18 Jesus Is Arrested;19 It Is Finished;20 Doubting Thomas;21 Breakfast on the Beach
+ACT 1 Jesus Goes Up to Heaven;2 Pentecost;3 The Lame Man Walks;4 Peter and John on Trial;5 Ananias and Sapphira;6 Seven Helpers Chosen;7 The Stoning of Stephen;8 Philip and the Ethiopian;9 The Damascus Road;10 Peter and Cornelius;11 First Called Christians;12 Peter Freed from Prison;13 Paul's First Journey;14 Paul Stoned at Lystra;15 The Jerusalem Council;16 The Philippian Jailer;17 Paul on Mars Hill;18 Paul in Corinth;19 The Riot in Ephesus;20 Eutychus Falls Asleep;21 Paul Is Arrested;22 Paul Tells His Story;23 The Plot to Kill Paul;24 Paul Before Felix;25 Paul Appeals to Caesar;26 Paul Before Agrippa;27 The Shipwreck;28 Paul Reaches Rome
+ROM 1 Not Ashamed of the Gospel;2 God Judges Fairly;3 All Have Sinned;4 Abraham's Faith;5 Peace with God;6 Dead to Sin;7 The Struggle with Sin;8 No Condemnation;9 God's Mercy and Israel;10 Confess and Believe;11 The Olive Branches;12 A Living Sacrifice;13 Love Fulfills the Law;14 Don't Judge Each Other;15 Welcome One Another;16 Paul's Friends in Rome
+1CO 1 The Message of the Cross;2 Wisdom from the Spirit;3 God Gives the Growth;4 Servants of Christ;5 Sin in the Church;6 Your Body Is a Temple;7 Marriage and Singleness;8 Food Offered to Idols;9 Run to Win;10 A Way Out of Temptation;11 The Lord's Supper;12 One Body, Many Parts;13 The Love Chapter;14 Order in Worship;15 Christ Is Risen;16 Paul's Travel Plans
+2CO 1 The God of All Comfort;2 Forgive and Restore;3 Letters on the Heart;4 Treasure in Jars of Clay;5 A New Creation;6 Paul's Hardships;7 Sorrow That Heals;8 Generous Giving;9 A Cheerful Giver;10 Paul Defends His Work;11 False Apostles;12 The Thorn in the Flesh;13 Examine Yourselves
+GAL 1 No Other Gospel;2 Crucified with Christ;3 Children of Abraham;4 Sons, Not Slaves;5 The Fruit of the Spirit;6 Bear Each Other's Burdens
+EPH 1 Chosen in Christ;2 Saved by Grace;3 How Wide Is Christ's Love;4 One Body, New Life;5 Walk in Love;6 The Armor of God
+PHP 1 To Live Is Christ;2 Shining Like Stars;3 Pressing Toward the Goal;4 Rejoice Always
+COL 1 Christ Above All;2 Rooted in Christ;3 Put On the New Self;4 Pray and Be Wise
+1TH 1 A Faith Worth Copying;2 Paul's Gentle Care;3 Timothy's Good Report;4 The Lord Will Return;5 Pray Without Ceasing
+2TH 1 God Is Just;2 The Man of Lawlessness;3 Don't Be Idle
+1TI 1 Grace for a Great Sinner;2 Pray for Everyone;3 Church Leaders;4 An Example While Young;5 Honor the Widows;6 Fight the Good Fight
+2TI 1 Fan the Flame;2 A Good Soldier;3 All Scripture Is from God;4 Finishing the Race
+TIT 1 Leaders for Crete;2 Teach What Is Good;3 Saved by His Mercy
+PHM 1 Onesimus Goes Home
+HEB 1 Greater Than the Angels;2 Jesus Our Brother;3 Greater Than Moses;4 God's Rest;5 Our Great High Priest;6 An Anchor for the Soul;7 Melchizedek;8 A Better Covenant;9 The Blood of Christ;10 Once for All;11 The Hall of Faith;12 Running the Race;13 Jesus Never Changes
+JAS 1 Doers of the Word;2 Faith That Works;3 Taming the Tongue;4 Humble Before God;5 The Prayer of Faith
+1PE 1 A Living Hope;2 Living Stones;3 Ready with an Answer;4 Suffering as a Christian;5 Cast Your Cares on Him
+2PE 1 Growing in Faith;2 False Teachers;3 A Thousand Years, a Day
+1JN 1 Walking in the Light;2 Don't Love the World;3 Children of God;4 God Is Love;5 Sure of Eternal Life
+2JN 1 Walk in Truth and Love
+3JN 1 Gaius Welcomes Strangers
+JUD 1 Contend for the Faith
+REV 1 John Sees Jesus;2 Letters to Seven Churches;4 The Throne in Heaven;5 Worthy Is the Lamb;6 The Seals Are Opened;7 The Great Multitude;8 The Seven Trumpets;10 The Little Scroll;11 The Two Witnesses;12 The Woman and the Dragon;13 The Two Beasts;14 The Harvest of the Earth;15 The Seven Bowls;17 Babylon the Great;19 The White Horse Rider;20 The Final Judgment;21 New Heaven and New Earth;22 Come, Lord Jesus`.split('\n').forEach(l=>{const b=BY[l.slice(0,3)],p=l.slice(4).split(';').map(x=>{const k=x.indexOf(' ');return[+x.slice(0,k),x.slice(k+1)]});b.st=p.map(([a,t],k)=>{const z=(p[k+1]?.[0]??b.n+1)-1,s={i:ST.length,b,a,z,t,key:b.id+'.'+a,cs:Array.from({length:z-a+1},(_,j)=>a+j)};ST.push(s);return s})});
+const KEY=Object.fromEntries(ST.map(s=>[s.key,s])),TOTAL=B.reduce((a,b)=>a+b.n,0);
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=s=>new Date(s+'T12:00'),iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)},gap=(a,b)=>Math.round((D(b)-D(a))/864e5),today=()=>iso(new Date()),sun=s=>add(s,-D(s).getDay());
+const fmt=(s,o)=>D(s).toLocaleDateString('en-US',o),long={weekday:'long',month:'long',day:'numeric'};
+const count=n=>Object.values(n?.ch||{}).reduce((a,c)=>a+c.length,0),pl=(n,w)=>n+' '+w+(n===1?'':'s');
+const place=s=>s.b.name+' '+(s.a===s.z?s.a:s.a+'–'+s.z),full=b=>esc(b.name)+(HELP[b.id]?` <em>(${esc(HELP[b.id])})</em>`:'');
+
+let nights={},day=today(),follow=true,ready=false,db=null,lastSum='',only='all';
+const blank=()=>({ch:{},notes:'',prayer:'',seq:[]});
+const empty=n=>!count(n)&&!n.notes.trim()&&!n.prayer.trim();
+// Older nights kept kid quotes apart and had no order: quotes join the journal text, order falls back to the Bible's.
+const clean=o=>{
+  const ch=Object.fromEntries(Object.entries(o?.ch||{}).filter(([k,v])=>BY[k]&&Array.isArray(v)).map(([k,v])=>[k,[...new Set(v.map(Number))].filter(x=>x>=1&&x<=BY[k].n).sort((a,b)=>a-b)]));
+  const said=(Array.isArray(o?.quotes)?o.quotes:[]).filter(q=>q?.text).map(q=>(q.who?q.who+': ':'')+'"'+q.text+'"');
+  const has=s=>s.cs.some(c=>ch[s.b.id]?.includes(c)),seq=(Array.isArray(o?.seq)?o.seq:[]).filter(k=>KEY[k]&&has(KEY[k]));
+  return{ch,notes:[String(o?.notes??''),...said].filter(Boolean).join('\n'),prayer:String(o?.prayer??''),seq:[...ST.filter(s=>has(s)&&!seq.includes(s.key)).map(s=>s.key),...seq]};
+};
+function stats(now=today()){
+  const read={},keys=Object.keys(nights).sort(),fin=[];let total=0;
+  for(const d of keys)for(const b of B)for(const c of nights[d].ch[b.id]||[]){const r=read[b.id]??={};if(!r[c]){r[c]=d;total++;if(Object.keys(r).length===b.n)fin.push({b,d})}}
+  const got=b=>Object.keys(read[b.id]||{}).length,left=s=>s.cs.filter(c=>!read[s.b.id]?.[c]);
+  const wk={};for(const d of keys)if(count(nights[d])){const w=wk[sun(d)]??={n:0,ch:0};w.n++;w.ch+=count(nights[d])}
+  const hit=w=>(wk[w]?.n||0)>=NIGHTS,tw=sun(now);
+  let streak=0,w=hit(tw)?tw:add(tw,-7),through=hit(w)?w:'';while(hit(w)){streak++;w=add(w,-7)}
+  const due=now>=START?Math.min(TOTAL,Math.floor(gap(START,now)*WEEKLY/7)):0;
+  const order=keys.slice().reverse().flatMap(d=>nights[d].seq.slice().reverse().map(k=>KEY[k])),last=order[0],done=order.find(s=>!left(s).length);
+  // Next: the story last opened if it is half read, else the first unread one after it, going round once.
+  let ahead=[];if(last&&left(last).length)ahead.push(last);
+  for(let k=1;k<=ST.length&&ahead.length<5;k++){const s=ST[((last?last.i:-1)+k)%ST.length];if(left(s).length&&!ahead.includes(s))ahead.push(s)}
+  return{read,total,got,left,fin,streak,through,week:wk[tw]||{n:0,ch:0},started:now>=START,diff:total-due,end:add(now>=START?now:START,Math.ceil((TOTAL-total)*7/WEEKLY)),done,ahead,stories:ST.filter(s=>!left(s).length).length,sect:SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+got(b),0))};
+}
+const SUM=SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+b.n,0));
+let S=stats();
+
+// Saving: one write at a time, unsaved changes kept on the phone until the store confirms them
+const dirty=new Set();let busy=false,timer,acted=false;
+const draft=()=>{try{const o={};for(const d of dirty)o[d]=nights[d]||null;dirty.size?localStorage.setItem('shelf-unsaved',JSON.stringify(o)):localStorage.removeItem('shelf-unsaved')}catch{}};
+function touch(d){dirty.add(d);draft();say('Saving…');clearTimeout(timer);timer=setTimeout(flush,0)}
+const say=(t,retry)=>{$('saved').textContent=t;$('again').hidden=!retry;paintBar()};
+function warn(t){$('warn').hidden=!t;$('warn').textContent=t||''}
+async function flush(){
+  if(busy||!db||!ready)return;busy=true;clearTimeout(timer);
+  try{
+    while(dirty.size){const d=[...dirty][0],n=nights[d],body=JSON.stringify(n||null),ref=db.doc('nights/'+d);
+      n&&!empty(n)?await ref.set(JSON.parse(body)):await ref.delete();
+      if(JSON.stringify(nights[d]||null)===body)dirty.delete(d);draft()}
+    say('');warn('');if(await summary()&&acted){acted=false;sync()}
+  }catch(e){say('Not saved yet');warn(e?.code==='offline'?'No connection. Your change is kept on this phone and will save when you are back online.':e?.code==='locked'||e?.code==='key'?FAM.why(e)+' Your change is kept on this phone.':'Could not save just now. Your change is kept on this phone and will retry.');timer=setTimeout(flush,8000)}
+  busy=false;
+}
+// Titles and numbers only, for the Home Screen widget. No journal, no prayers.
+async function summary(){
+  if(!FAM.edit)return false;
+  const s=stats(),days=Object.keys(nights).filter(d=>count(nights[d])).sort().slice(-14);
+  const o={done:s.done?s.done.t:'Nothing yet',next:s.ahead[0]?s.ahead[0].t:'Every story is read',streak:s.streak,streakWeek:s.through||'2000-01-02',section:s.ahead[0]?s.ahead[0].b.s:7,sections:s.sect,books:B.map(b=>{const g=s.got(b);return g===b.n?100:g?Math.max(1,Math.floor(g*100/b.n)):0}),days:days.map(d=>d+' '+count(nights[d]))};
+  const j=JSON.stringify(o);if(j===lastSum)return false;await db.doc('summary/widget').set(o);lastSum=j;return true;
+}
+function sync(){say('Saved');setTimeout(()=>$('saved').textContent==='Saved'&&say(''),4000)}
+const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
+const SEAL='<svg class="seal" viewBox="0 0 26 26" role="img" aria-label="Badge earned"><circle cx="13" cy="13" r="12" fill="#ffd9a0"/><circle cx="13" cy="13" r="9.500" fill="none" stroke="#a9773a"/><path d="m8.500 13.300 3 3 6-6.500" fill="none" stroke="#12303f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// One star per story, always in the same place; a finished story lights its star.
+const spot=i=>{const f=(a,b)=>{const x=Math.sin(i*a+b)*43758.5453;return x-Math.floor(x)};return[f(12.9898,1)*100,f(78.233,2)*60]};
+function paintSky(){
+  const W=$('scene').clientWidth||390,H=$('scene').clientHeight||420,dot=(i,r)=>{const[x,y]=spot(i),a=x*W/100,b=y*H/100;return`M${(a-r).toFixed(1)} ${b.toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`};
+  let off='',on='';for(const s of ST)S.left(s).length?s.i%4===0&&(off+=dot(s.i,.8)):on+=dot(s.i,1.7);
+  $('sky').setAttribute('viewBox',`0 0 ${W} ${H}`);$('sky').innerHTML=`<path d="${off}" fill="#fff" opacity=".3"/><path d="${on}" fill="#ffe3b3" opacity=".6"/>`;
+}
+// The picture behind Tonight. Each scene is drawn on a 400 x 170 board from a few shared pieces: places and things only, no people.
+const{SCENES,sceneOf,paintScene}=(()=>{
+const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
+const n1=v=>+(+v).toFixed(1),P=(d,f,m='')=>`<path d="${d}" fill="${f}" ${m}/>`,L=(d,c,w=3,m='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
+const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,O=(x,y,r,f,m='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`,V=(x,y,a,b,f,m='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
+const at=(x,y,s,o,flip)=>`<g transform="translate(${x} ${y}) scale(${flip?-s:s} ${s})">${o}</g>`,cl=(c,o)=>`<g class="${c}">${o}</g>`,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const SAND='#c89a68',DS='#8f5e3c',CR='#f3dcc0',GD='#ffd06b',SU='#ffd9a0',GR='#3b7d5c',DG='#24563f',WD='#8a5633',DW='#5b3424',ST_='#a5978a',DT='#74695f',WA='#2e86a8',DA='#1c5f7d',RD='#c94f35',INKD='#12303f',BRZ='#d08a3e';
+const G=(y,c)=>P(`M0 ${y}Q100 ${y-14} 200 ${y}T400 ${y-4}V170H0Z`,c),land=(a=SAND,b=DS,y=122)=>G(y,b)+P(`M0 ${y+24}Q115 ${y+4} 230 ${y+19}T400 ${y+15}V170H0Z`,a);
+const sea=(y,a=WA,b=DA)=>cl('wv',P(`M-40 ${y}`+rep(12,i=>`q20 -8 40 0`)+'V175H-40Z',a))+cl('wv w2',P(`M-60 ${y+20}`+rep(13,i=>`q20 -8 40 0`)+'V175H-60Z',b));
+const fire=(x,y,s=1)=>at(x,y,s,cl('fm',P('M0-46C16-28 20-18 16-6 12 4-12 4-16-6-19-18-6-24 0-46Z','#f0703c')+P('M1-26C9-16 10-8 7-2 3 3-6 3-8-2-10-9-2-14 1-26Z',GD)));
+const smoke=(x,y,s=1,c='#dfe7ea')=>at(x,y,s,cl('sm',L('M0 0C-14-18 14-32 0-52S12-84 0-104',c,7,'opacity=".45"')));
+const tent=(x,y,s=1,c=CR,d='#c49a72')=>at(x,y,s,P('M-44 0 0-46 44 0Z',c)+P('M0-46 44 0H14Z',d)+P('M-10 0 0-28 10 0Z',DW)+L('M0-46-4-53M0-46 4-53',c,2));
+const tree=(x,y,s=1,c=GR,d=DG)=>at(x,y,s,P('M-6 0Q-2-30-8-50H8Q3-30 7 0Z',WD)+O(-20,-58,20,d)+O(20,-58,20,d)+O(0,-72,25,c)+O(-14,-62,14,c));
+const palm=(x,y,s=1)=>at(x,y,s,L('M0 0Q6-34 0-66',WD,6)+rep(6,i=>`<g transform="translate(0 -66) rotate(${-80+i*32})">${P('M0 0Q10-30 0-36-10-26 0 0Z',i%2?GR:DG)}</g>`));
+const sheep=(x,y,s=1,f)=>at(x,y,s,R(-9,-7,3,8,INKD)+R(6,-7,3,8,INKD)+O(-8,-14,8,'#eef3f2')+O(0,-17,9,'#eef3f2')+O(8,-13,8,'#eef3f2')+V(18,-17,5.5,4.5,INKD),f);
+const cloud=(x,y,s,c)=>at(x,y,s,P('M-40 10a14 14 0 0 1 2-27A24 24 0 0 1 6-26 18 18 0 0 1 36-14 13 13 0 0 1 38 10Z',c));
+const hillT=(c,p='M0 170 90 60 130 34 170 54 290 170Z')=>P(p,c),palmy=palm(40,140,.8)+palm(362,136,.9);
+const pyr=(x,y,s)=>at(x,y,s,P('M-70 0 0-86 70 0Z','#d9b27c')+P('M0-86 70 0H18Z','#a97c4e'));
+const wheat=(x,y,s,c,k=1)=>at(x,y,s,L('M0 0Q3-30 0-52',c,2.5)+rep(4*k,i=>V(-5,-52+i*8,3.2*k,6,c,`transform="rotate(25 -5 ${-52+i*8})"`)+V(5,-52+i*8,3.2*k,6,c,`transform="rotate(-25 5 ${-52+i*8})"`))+V(0,-62,3.2*k,6,c));
+const jar=(x,y,s=1,c='#b9653f')=>at(x,y,s,P('M-7-42H7L6-34Q20-24 16-8 13 0 8 0H-8Q-13 0-16-8-20-24-6-34Z',c)+L('M-7-38Q-20-34-13-24M7-38Q20-34 13-24',c,3));
+const wall=(y,h,c)=>P(`M0 ${y}`+rep(17,()=>`v-9h12v9h12`)+`V${y+h}H0Z`,c);
+const pillar=(x,y,h,c=CR)=>R(x-9,y-h,18,h,c)+R(x-14,y-h-7,28,8,c)+R(x-14,y-5,28,6,c);
+const scrollS=(x,y,s=1)=>at(x,y,s,R(-50,-62,100,56,'#f6e6cb')+rep(4,i=>L(`M-36 ${-50+i*11}H${i===3?10:36}`,'#a98a64',2.5))+R(-60,-70,14,72,WD,6)+R(46,-70,14,72,WD,6)+rep(2,i=>O(-53+i*106,-74,5,GD)+O(-53+i*106,6,5,GD)));
+const tab=(x,y,s=1)=>at(x,y,s,[-31,31].map(d=>P(`M${d-28} 0V-58A28 28 0 0 1 ${d+28}-58V0Z`,d<0?'#cfc6ba':'#b9aea1')+rep(5,i=>L(`M${d-15} ${-60+i*12}H${d+15}`,'#776c61',3))).join(''));
+const taberna=(y=140)=>R(128,y-62,150,62,'#7b2f3e')+R(120,y-70,166,12,'#a8485a')+rep(5,i=>R(128+i*36,y-62,6,62,GD))+R(134,y-56,30,56,'#4a5fa8')+R(170,y-56,30,56,'#7a4a9a')+[24,68,108,292,336,376].map(x=>R(x,y-24,4,30,'#d9dfe2')).join('')+P(`M24 ${y-22}H112V${y+4}H24ZM292 ${y-22}H380V${y+4}H292Z`,'#eef0ea','opacity=".9"');
+const curtains=P('M0 0H70Q60 80 34 170H0ZM400 0H330Q340 80 366 170H400Z','#7a4a4f')+P('M0 0H40Q36 80 16 170H0ZM400 0H360Q364 80 384 170H400Z','#5d3540');
+const bigAltar=(x,y,s=1)=>at(x,y,s,R(-50,-44,100,44,BRZ)+R(-56,-52,112,11,'#a9672a')+P('M-56-52-58-64-46-52ZM56-52 58-64 46-52Z','#a9672a')+rep(5,i=>L(`M${-40+i*20}-34V-8`,'#a9672a',3)));
+const heap=(x,y,s=1)=>at(x,y,s,V(-26,-9,20,11,DT)+V(22,-8,22,11,ST_)+V(0,-22,20,11,ST_)+V(-10,-36,14,9,DT)+V(8,-37,11,8,ST_));
+const twigs=L('M168 116 232 104M168 104 232 116M176 100H224',WD,7);
+const SCENES={
+creation:()=>cl('gl',O(200,112,92,SU,'opacity=".14"')+O(200,112,66,SU,'opacity=".25"')+O(200,112,42,SU))+sea(112)+L('M168 126H232M178 138H222M188 150H212',SU,4,'opacity=".8"'),
+fall:()=>land(GR,DG)+P('M184 150Q194 110 180 78H222Q210 112 220 150Z',WD)+O(156,66,34,DG)+O(246,66,34,DG)+O(200,44,42,GR)+O(172,66,26,GR)+O(230,70,24,GR)+[[160,60],[190,34],[218,58],[244,74],[178,84],[232,38]].map(p=>O(p[0],p[1],6.500,RD)).join('')+L('M180 140Q226 134 218 122T184 108Q180 94 212 92 236 92 244 100','#a8c94a',8)+O(247,100,6.500,'#a8c94a')+L('M253 101 262 104',RD,2),
+altars:()=>land(GR,DG)+[110,290].map(x=>heap(x,150,1.15)).join('')+smoke(110,98,.9)+fire(110,106,.7)+L('M262 98Q300 88 336 100','#dfe7ea',6,'opacity=".35"')+wheat(278,108,.5,GD)+wheat(290,108,.55,GD)+wheat(302,108,.5,GD)+sheep(56,152,.9),
+tree:()=>land(GR,DG,132)+L('M200 152V26M200 108Q130 108 120 78M200 108Q270 108 280 78M120 78Q84 76 78 46M120 78Q152 76 156 46M280 78Q316 76 322 46M280 78Q248 76 244 46',WD,7)+[[200,122,11],[120,78,11],[280,78,11],[78,44,10],[156,44,10],[200,24,11],[244,44,10],[322,44,10]].map((p,i)=>O(...p,i%3?GR:GD)+O(p[0],p[1],p[2]-4,i%3?'#8fd0a6':CR)).join(''),
+ark:()=>rep(16,i=>cl('rn',L(`M${20+i*25} ${(i*37)%60}l-6 18`,'#9fc6d8',2,'opacity=".55"')))+sea(118,WA,'#1c5f7d')+cl('bb',P('M112 92H290L270 134H132Z',WD)+P('M112 92H290L286 104H116Z',DW)+R(150,64,104,28,'#c98d5c')+P('M140 66 202 40 264 66Z',DW)+R(192,72,18,14,SU))+cl('wv w2',P('M-60 128'+rep(13,()=>'q20 -8 40 0')+'V175H-60Z',DA)),
+rainbow:()=>[['#e0604c',96],['#f0a04b',87],['#ffd06b',78],['#5fae7c',69],['#4d9fd0',60],['#8a78cf',51]].map(a=>L(`M${200-a[1]*1.5} 136A${a[1]*1.5} ${a[1]*1.2} 0 0 1 ${200+a[1]*1.5} 136`,a[0],13)).join('')+land(GR,DG,136)+P('M120 146 196 92 280 146Z',DT)+at(200,72,.42,P('M-88 0H88L70 42H-70Z',WD)+R(-50,-28,104,28,'#c98d5c')+P('M-60-26 2-52 64-26Z',DW)),
+babel:()=>land()+[[92,28],[78,27],[64,26],[49,24]].map((a,i)=>{const y=150-[0,28,55,81][i];return P(`M${200-a[0]} ${y}L${200-a[0]+10} ${y-a[1]}H${200+a[0]-10}L${200+a[0]} ${y}Z`,i%2?'#c98d5c':'#dba671')+rep(Math.round(a[0]/13),k=>P(`M${200-a[0]+20+k*26} ${y}v-10a5 5 0 0 1 10 0v10Z`,DW))}).join('')+P('M162 45 168 26H196L200 36 212 28 230 45Z','#dba671')+L('M238 45V14H204M212 14V26',WD,4)+R(206,26,12,9,'#c98d5c'),
+call:()=>land(SAND,DS,124)+P('M182 170Q230 150 190 138T214 118H222Q206 130 214 138 250 150 236 170Z',CR,'opacity=".8"')+tent(86,140,.9)+tent(146,132,.6)+palm(338,146,1)+at(290,148,.9,camel()),
+part:()=>P('M0 118Q90 96 190 128V170H0Z',GR)+P('M400 84 350 96 300 74 240 112 180 126V170H400Z',DS)+P('M190 126Q300 112 400 134V170H180Z',SAND)+L('M-4 142Q60 128 110 150T190 166',WA,10)+palm(36,132,.7)+palm(84,128,.6)+tent(136,136,.5)+tent(306,150,.75)+tent(360,146,.55),
+war:()=>land()+tent(66,136,.7,'#b9574a','#8a3c35')+rep(5,i=>L(`M${150+i*32} 150V${52+(i%2)*10}`,WD,4)+P(`M${150+i*32} ${34+(i%2)*10}l7 20h-14Z`,'#d9dfe2'))+[166,214,262].map((x,i)=>O(x,130,24,[RD,WA,RD][i])+O(x,130,24,'none','stroke="#ffd06b" stroke-width="4"')+O(x,130,7,GD)).join(''),
+stars:()=>rep(34,i=>O(n1(rnd(i,1)*400),n1(4+rnd(i,2)*106),1.8+i%3,SU,i%3?'':'class="gl"'))+land('#6e5a52','#4b4450',128)+at(160,150,1,P('M-22-32H22L16 0H-16Z','#b9653f'))+fire(160,120,.8)+smoke(160,86,.55)+L('M236 152 246 104',WD,8)+fire(248,106,.75),
+well:()=>land()+palm(66,144,1.05)+palm(350,140,.8)+L('M168 120V58H252V120',WD,6)+L('M210 58V92','#e6cfae',2.500)+P('M200 92H220L217 108H203Z',WD)+P('M156 116H264V150Q210 164 156 150Z',ST_)+V(210,116,54,12,DT)+V(210,117,42,8,DA)+rep(4,i=>L(`M${172+i*24} ${132+(i%2)*8}h16`,DT,3))+jar(300,154,.85)+jar(122,154,.7,'#d08a5e'),
+tents:()=>land()+tent(110,148,1.2)+tent(214,140,.95,'#d9a470','#a9744a')+tent(300,146,1.05)+fire(166,156,.6)+sheep(256,160,.7)+sheep(48,158,.7),
+oak:()=>land(GR,DG)+tree(120,148,1.35)+tent(284,146,1.25)+R(166,130,66,7,WD)+R(172,137,5,18,WD)+R(222,137,5,18,WD)+V(186,127,12,5,'#e3b878')+jar(212,131,.42),
+sodom:()=>rep(9,i=>cl('rn',L(`M${30+i*44} ${(i*29)%50}l-10 24`,'#ff9d4d',4)))+land('#6b3a2e','#4a2a28',128)+[[50,46],[92,66],[140,50],[184,78],[232,56],[276,70],[322,48]].map((b,i)=>R(b[0],140-b[1],38,b[1]+10,i%2?'#3a2a30':'#4a3438')+rep(2,k=>R(b[0]+7+k*15,150-b[1],8,10,'#ff9d4d'))).join('')+[70,160,250,340].map((x,i)=>fire(x,[96,86,78,98][i],.95)).join('')+smoke(210,60,.6,'#8d8584'),
+hall:()=>R(0,20,400,14,'#c98d5c')+rep(12,i=>R(8+i*34,23,18,8,i%2?WA:RD))+[50,130,270,350].map(x=>P(`M${x-15} 150L${x-11} 58H${x+11}L${x+15} 150Z`,CR)+P(`M${x-22} 34H${x+22}L${x+11} 58H${x-11}Z`,WA)+R(x-13,72,26,6,RD)+R(x-14,86,28,5,GD)).join('')+R(172,72,56,60,GD,5)+R(180,80,40,46,RD,3)+R(162,116,76,12,GD)+R(164,128,10,24,WD)+R(226,128,10,24,WD)+G(154,'#a9744a'),
+cradle:()=>curtains+land('#8a5a44','#6b4438',134)+cl('gl',O(300,62,40,SU,'opacity=".2"'))+L('M300 0V46',GD,2)+P('M284 60H316Q312 74 300 74T284 60Z',GD)+at(300,60,.35,fire(0,0,1))+cl('rk',P('M130 100H250Q246 142 190 142T130 100Z',WD)+rep(4,i=>L(`M${140+i*4} ${110+i*8}H${240-i*4}`,'#b57a4c',3))+P('M138 102Q190 74 242 102Z','#eef3f2')+P('M196 82Q236 84 242 102H196Z','#7fb2d6'))+L('M136 150Q190 162 244 150',DW,6),
+ram:()=>hillT(DS,'M0 170 110 70 180 44 250 78 400 150V170Z')+land(SAND,'#a9744a',140)+heap(130,146,1.200)+R(98,92,64,8,WD,3)+R(104,85,52,7,DW,3)+O(290,132,30,DG)+O(322,134,26,GR)+O(262,140,22,GR)+at(292,116,1.1,V(0,0,13,16,'#eee4d4')+L('M-9-10C-34-24-36 8-18 4M9-10C34-24 36 8 18 4','#a98a64',7)+O(-5,-2,2,INKD)+O(5,-2,2,INKD)+V(0,9,5,4,'#d9b8a0'))+L('M250 134 336 130M262 146 326 142',DG,5),
+cave:()=>P('M0 170V96Q80 30 190 46T400 110V170Z',DT)+P('M0 170V126Q90 80 200 92T400 134V170Z',ST_)+P('M160 146V112a30 32 0 0 1 60 0V146Z','#1d2a33')+O(246,126,24,'#8d8176')+O(246,126,17,'#9d9084')+land(GR,DG,146)+tree(66,150,.95)+tree(338,152,1.05)+rep(6,i=>O(110+i*34,158,2.500,i%2?SU:'#eef3f2')),
+stew:()=>land('#a9744a','#7a4e38',130)+smoke(170,96,.55)+P('M112 100H228Q224 146 170 146T112 100Z','#b9653f')+V(170,100,58,12,'#8f4a2e')+V(170,100,49,8.500,RD)+rep(5,i=>O(142+i*14,99+(i%2)*3,3,'#e88a5c'))+L('M282 38Q340 92 282 148',WD,7)+L('M282 38V148','#e6cfae',2)+L('M250 92H338','#e6cfae',4)+P('M338 84 354 92 338 100Z','#d9dfe2')+V(66,140,24,11,'#e3b878')+L('M54 136l6 8M66 134l6 9',WD,2.500),
+ladder:()=>cl('gl',P('M150 0H290L250 140H170Z',SU,'opacity=".2"')+P('M178 0H262L236 140H184Z',SU,'opacity=".28"'))+rep(11,i=>{const w=64-i*4;return R(210-w/2+i*.5,130-i*12.500,w,8,i%2?CR:SU,1)})+land('#5c6470','#434f5e',136)+V(128,146,30,12,ST_)+V(122,141,20,7,'#c3b7a9')+rep(6,i=>O(40+i*62,20+(i%3)*22,2.500,SU)),
+flock:()=>P('M0 120Q90 74 200 108T400 92V170H0Z',DG)+land(GR,'#2f6b4e',138)+[[70,132,1],[118,150,1.2],[176,134,1],[232,154,1.25],[284,136,1],[330,152,1.150]].map((p,i)=>sheep(...p,i%2)).join('')+tent(330,110,.55)+L('M36 158V104Q36 90 48 92T50 106',WD,4),
+cairn:()=>land()+hillT('#a9744a','M220 130 300 84 400 116V140Z')+P('M168 148 176 58Q200 40 222 58L232 148Z',ST_)+P('M204 46Q218 48 222 58L232 148H206Z',DT)+heap(150,156,.9)+heap(252,158,.8)+P('M182 58Q200 48 216 58L212 78 206 64 200 84 192 66Z',GD),
+ford:()=>O(318,30,20,CR)+land('#4f6a66','#35505a',112)+tent(70,118,.55)+tent(112,114,.45)+P('M0 134Q100 118 200 134T400 126V156Q300 146 200 160T0 158Z',WA)+L('M30 142H92M150 144H214M270 140H350',CR,2.500,'opacity=".6"')+[176,206,238].map((x,i)=>V(x,[140,148,142][i],13,5,DT)).join('')+L('M300 32H336',CR,0),
+city:()=>land()+[[96,44],[136,60],[250,54],[290,40]].map((b,i)=>R(b[0],112-b[1]+14,34,b[1],i%2?'#dba671':CR)+R(b[0]+12,112-b[1]+26,8,12,DW)).join('')+at(0,0,1,P('M60 148V96'+rep(12,()=>'v-9h12v9h12')+'V148Z','#c08e60'))+R(172,70,66,80,'#d3a271')+P('M172 72v-10h12v8h9v-8h12v8h9v-8h12v8h12v2Z','#d3a271')+P('M186 150V112a19 19 0 0 1 38 0V150Z',DW)+L('M205 96V150',WD,3)+rep(3,i=>L(`M${76+i*30} 118h14M${256+i*30} 124h14`,'#a9744a',3)),
+coat:()=>land()+L('M112 30V150M288 30V150',WD,6)+L('M112 38Q200 50 288 38','#e6cfae',2.500)+(()=>{const c=[RD,GD,GR,WA,'#8a78cf','#f0a04b'];return P('M166 46 128 66 140 90 158 80V136H242V80L260 90 272 66 234 46Z',RD)+rep(6,i=>R(158+i*14,48,14,88,c[i]))+P('M166 46 128 66 140 90 158 80V46ZM234 46 272 66 260 90 242 80V46Z','#d9604a')+L('M133 75 158 60M267 75 242 60',GD,6)+P('M186 45Q200 62 214 45Z',DW)})()+V(338,150,40,12,DT)+V(338,150,30,8,'#1d2a33'),
+prison:()=>R(0,0,400,170,'#3d4650')+rep(5,j=>rep(8,i=>R(-20+i*58+(j%2)*28,4+j*34,54,30,(i+j)%2?'#465260':'#4c5966',3)))+P('M144 118V64a56 50 0 0 1 112 0V118Z','#14405A')+O(222,52,13,CR)+rep(5,i=>O(160+i*17,50+(i%2)*28,1.800,SU))+rep(4,i=>R(162+i*22,20,6,98,'#20303c'))+R(138,116,124,10,'#6b7886')+L('M52 0V50M348 0V50','#20303c',4)+O(52,58,9,'none','stroke="#20303c" stroke-width="5"')+O(348,58,9,'none','stroke="#20303c" stroke-width="5"'),
+ears:()=>land(SAND,DS,134)+rep(7,i=>wheat(38+i*22,150,1.25,GD))+rep(7,i=>at(226+i*22,150,1,L('M0 0Q3-30-8-46','#a98a64',2)+V(-10,-48,2.500,8,'#8f7a5c','transform="rotate(-40 -10 -48)"')))+at(0,0,1,L('M204 158V70',DS,0)),
+sacks:()=>land()+pyr(320,128,.6)+[[92,1],[152,1.15],[262,1]].map(a=>at(a[0],152,a[1],P('M-26 0Q-34-36-10-46L-16-58H16L10-46Q34-36 26 0Z','#d9b98c')+L('M-11-47H11',WD,4))).join('')+at(208,152,1,P('M-16-46H16Q16-22 3-20V-6H12V0H-12V-6H-3V-20Q-16-22-16-46Z','#e4ebee')+V(0,-46,16,4,'#b3c2c9'))+rep(8,i=>O(112+i*14,158+(i%2)*3,2.500,GD)),
+pyramids:()=>pyr(130,128,1.05)+pyr(252,128,.8)+pyr(330,128,.5)+land(SAND,'#b5834f',128)+P('M0 150Q100 142 200 152T400 146V170H0Z',WA)+palm(48,152,.85)+palm(366,148,.8),
+bricks:()=>pyr(320,124,.6)+land()+rep(4,r=>rep(6-r,i=>R(66+r*14+i*29,134-r*17+4,27,14,(i+r)%2?'#b9653f':'#c97a4c',2)))+P('M250 128H316L308 152H258Z',WD)+V(283,128,33,7,'#7a4e38')+rep(7,i=>L(`M${330+i*7} 156l${-6+i*2} -26`,GD,2.500)),
+basket:()=>sea(112)+cl('bb',P('M148 108H252Q246 140 200 140T148 108Z','#b57a4c')+rep(3,i=>L(`M${156+i*5} ${116+i*8}H${244-i*5}`,WD,2.500))+P('M150 108Q160 76 206 80 216 92 208 108Z','#c98d5c')+P('M206 108Q214 92 250 108Z','#eef3f2'))+[28,46,66,90,300,322,344,370].map((x,i)=>L(`M${x} 165Q${x+4} 110 ${x+(i%2?8:-4)} ${50+(i%3)*14}`,i%2?GR:'#5b9a6c',4)+V(x+(i%2?8:-4),46+(i%3)*14,4,12,WD)).join(''),
+bush:()=>hillT(DT,'M0 170 60 96 150 60 260 92 400 70V170Z')+land('#a9744a','#7a4e38',134)+cl('gl',O(200,92,72,'#ff9d4d','opacity=".22"'))+fire(170,132,1.5)+fire(232,132,1.45)+fire(200,126,2.100)+L('M200 150V96M200 130 172 98M200 124 230 92M200 112 186 80M200 108 214 76',DW,5)+[[172,98],[230,92],[186,80],[214,76],[200,96],[158,112],[244,110]].map(p=>V(p[0],p[1],9,6,GR)).join(''),
+blood:()=>pyr(300,116,.6)+land(SAND,'#b5834f',116)+cl('wv',P('M-40 128'+rep(12,()=>'q20 -8 40 0')+'V175H-40Z','#a8322b'))+cl('wv w2',P('M-60 148'+rep(13,()=>'q20 -8 40 0')+'V175H-60Z','#7d2224'))+palm(54,126,.9)+jar(140,122,.8)+P('M154 100Q172 108 170 130H160Q162 112 150 104Z','#a8322b'),
+frogs:()=>pyr(86,116,.5)+land(SAND,'#b5834f',118)+sea(146)+[[120,146,1.1],[210,140,1.5],[300,148,1.15],[58,156,.8],[356,158,.8]].map((p,i)=>cl('',at(...p,V(-15,-6,10,7,'#4f9a4a')+V(15,-6,10,7,'#4f9a4a')+V(0,-12,16,12,'#6fbb58')+O(-8,-23,6,'#6fbb58')+O(8,-23,6,'#6fbb58')+O(-8,-24,3,INKD)+O(8,-24,3,INKD)+L('M-7-11Q0-6 7-11','#2f6b3a',2)))).join(''),
+hail:()=>cloud(110,48,1.2,'#5a6b78')+cloud(290,48,1.3,'#4d5d6a')+P('M206 44 184 88H202L188 126 228 76H208L222 44Z',GD)+land('#7a6a58','#5c5148',132)+pyr(330,134,.5)+rep(18,i=>cl('rn',O(16+i*22,58+(i*31)%64,3.500+i%3,'#eef6f8')))+rep(9,i=>wheat(40+i*15,154,.55,'#8f8a5c')),
+locusts:()=>land('#a58a5c','#7a6848',132)+rep(9,i=>L(`M${40+i*40} 158V${128-(i%3)*8}`,'#6b6a42',3))+rep(20,i=>cl('',at(n1(14+rnd(i,3)*372),n1(24+rnd(i,4)*92),.7+(i%3)*.25,V(0,0,11,3.500,'#c5b048')+P('M-2-2 14-12 8-1Z','#e6dfa8')+L('M-6 2-2 9M2 2 8 8','#8a7a2e',1.500)))),
+door:()=>R(0,0,400,170,'#a9744a')+rep(6,j=>rep(8,i=>R(-24+i*58+(j%2)*28,2+j*29,54,26,(i+j)%3?'#b88254':'#c08e60',3)))+R(146,20,108,14,WD)+R(146,20,14,134,WD)+R(240,20,14,134,WD)+R(160,34,80,120,'#3a2a30')+R(166,40,68,114,'#5b3424')+L('M200 40V154','#3a2a30',2)+O(192,100,3.500,GD)+L('M152 24V60M153 74V84M247 24V66M246 78V88M160 27H214M224 26H238','#b3291f',9)+P('M62 58H98V86H62Z',SU,'class="gl"')+P('M302 58H338V86H302Z',SU,'class="gl"')+R(0,152,400,20,DS),
+pillar:()=>cl('gl',P('M176 0H232L224 132H186Z','#ff9d4d','opacity=".35"'))+cl('fm',P('M186 0H222Q212 34 222 66T214 132H194Q184 100 192 66T186 0Z','#ffb45c')+P('M196 0H212Q206 40 212 70T208 128H200Q194 96 200 66T196 0Z',SU))+land('#8a6a58','#5e4c50',130)+[[60,150,.8],[110,144,.6],[290,144,.65],[342,152,.85],[24,140,.5]].map(p=>tent(...p)).join(''),
+sea:()=>P('M124 170 178 66H222L276 170Z','#e0b77e')+[0,1].map(k=>`<g ${k?'transform="translate(400 0) scale(-1 1)"':''}>${P('M0 14Q70-4 122 24 176 50 160 92 150 130 122 170H0Z','#2e8fb0')+P('M0 52Q60 40 104 66 132 92 104 130 96 150 92 170H0Z',DA)+L('M10 24Q70 8 116 32 158 56 146 90','#c9e6ee',5)+at(52,112,1,V(0,0,13,6,'#7fc4d8')+P('M10 0 22-7V7Z','#7fc4d8'))}</g>`).join('')+L('M190 90l4 0M206 110l5 0M178 132l6 0M214 146l6 0','#a9744a',4),
+timbrel:()=>sea(108)+P('M0 138Q120 118 240 136T400 128V170H0Z',SAND)+at(200,98,1,O(0,0,42,CR)+O(0,0,42,'none','stroke="#8a5633" stroke-width="9"')+rep(8,i=>{const a=i*Math.PI/4;return O(n1(Math.cos(a)*42),n1(Math.sin(a)*42),6,GD)})+L('M-14 6Q0 18 14 6',WD,0))+L('M196 56Q150 30 130 56M206 56Q250 28 272 58',RD,4)+at(88,146,.55,wheel())+at(320,150,.45,wheel()),
+manna:()=>P('M0 116Q90 84 190 112T400 100V170H0Z',DS)+land(SAND,'#b5834f',134)+tent(64,130,.6)+tent(344,126,.6)+rep(44,i=>V(n1(rnd(i,1)*400),n1(137+rnd(i,2)*24),4.500,2.800,'#fdf6e6'))+at(200,154,1.05,P('M-34-34H34Q32 0 0 0T-34-34Z','#b57a4c')+V(0,-34,34,8,WD)+rep(9,i=>O(-24+i*6,-36-(i%3)*5,5,'#fdf6e6'))+L('M-33-34Q0-84 33-34',WD,4)),
+rock:()=>land()+P('M116 152 128 72 172 34 232 44 276 92 288 152Z',DT)+P('M172 34 232 44 276 92 288 152H222L196 82Z',ST_)+L('M204 74 214 90','#3d4650',5)+cl('wt',P('M206 84Q224 90 222 118T236 152H196Q210 120 200 90Z','#5fb7d4')+L('M212 92Q216 120 218 150','#d9f0f6',3))+P('M120 156Q200 140 330 154L400 162V170H60Z',WA)+L('M322 152 338 62',WD,6)+palm(56,146,.8),
+camp:()=>hillT('#8f5e3c','M0 130 80 86 170 116 270 78 400 118V140H0Z')+land(SAND,'#b5834f',122)+[[40,130,.5],[92,130,.5],[144,130,.5],[256,130,.5],[308,130,.5],[360,130,.5],[56,156,.85],[134,158,.85],[270,158,.85],[346,156,.85]].map((p,i)=>tent(...p,i%3?CR:'#e2b98c')).join('')+L('M201 158V52',WD,4)+P('M203 54H244L234 66 244 78H203Z',[RD,WA,GR][0]),
+sinai:()=>P('M20 170 120 74 168 52 214 28 262 58 300 90 390 170Z','#8a4b35')+P('M214 28 262 58 300 90 390 170H236L222 90Z','#6b3628')+cloud(172,56,1.250,'#6e8390')+cloud(248,54,1.300,'#5a6f7d')+cl('gl',P('M214 48 190 90H208L196 124 236 78H216L230 48Z',GD))+land('#a9744a','#7a4a38',148)+[[60,160,.45],[104,162,.45],[300,162,.45],[344,160,.45]].map(p=>tent(...p)).join(''),
+tablets:()=>hillT(DT,'M0 170 80 90 180 60 300 86 400 170Z')+cl('gl',O(200,86,82,SU,'opacity=".16"'))+tab(200,150,1.200)+land('#8a6a58','#6b5248',150),
+scales:()=>land('#a9744a','#7a4e38',138)+L('M200 146V40M136 52H264',GD,6)+P('M168 152H232L222 140H178Z',GD)+O(200,36,8,GD)+[136,264].map((x,i)=>L(`M${x} 52L${x-28} 104M${x} 52L${x+28} 104`,CR,2)+P(`M${x-34} 104H${x+34}Q${x+28} 124 ${x} 124T${x-34} 104Z`,BRZ)+(i?rep(4,k=>O(x-15+k*10,98,7,GD)):V(x,96,18,10,ST_))).join(''),
+chest:()=>curtains+cl('gl',O(200,70,74,SU,'opacity=".22"'))+land('#6b4438','#54363a',146)+R(134,90,132,52,GD,3)+R(134,90,132,8,'#fff0c4')+rep(5,i=>L(`M${152+i*24} 106V132`,'#c98d2e',3))+L('M96 128H304','#c98d2e',7)+R(130,82,140,9,'#fff0c4',2)+[0,1].map(k=>`<g ${k?'transform="translate(400 0) scale(-1 1)"':''}>${P('M146 82Q144 60 154 56 162 60 160 82Z',GD)+P('M154 64Q160 30 198 30 196 44 184 50 190 56 176 62 170 70 156 70Z','#ffe3a0')}</g>`).join(''),
+breast:()=>land('#6b4438','#54363a',150)+L('M152 40Q200 4 248 40',GD,5)+R(142,34,116,116,'#3f57a6',8)+R(148,40,104,104,GD,6)+R(154,46,92,92,'#6a3f8c',4)+rep(12,i=>R(160+(i%3)*29,51+Math.floor(i/3)*22,21,17,['#d2473a','#f0a04b','#35a06c','#3aa3a8','#3a62c4','#e4ebee','#8a5fd0','#c6694a','#b06fd8','#e6c94c','#2e8f7a','#7fae4a'][i],4))+L('M142 150V160M258 150V160',GD,4),
+incense:()=>curtains+land('#6b4438','#54363a',146)+smoke(200,64,.95,SU)+R(168,82,64,66,GD,2)+R(160,74,80,11,'#fff0c4',2)+P('M160 74 158 62 170 74ZM240 74 242 62 230 74Z','#fff0c4')+rep(3,i=>L(`M${184+i*16} 96V136`,'#c98d2e',3))+fire(200,76,.55)+jar(284,152,.8,'#e9f0ee')+jar(116,152,.7,BRZ),
+calf:()=>hillT(DT,'M170 170 270 60 330 46 400 90V170Z')+land()+R(120,124,130,28,ST_)+R(112,118,146,10,'#c3b7a9')+cl('gl',O(186,78,56,GD,'opacity=".2"'))+at(186,118,1.1,P('M-40-52Q0-60 30-52 40-46 36-26H26V0H16V-24H-22V0H-32V-26Q-44-34-40-52Z',GD)+P('M26-54 34-72Q50-74 58-60L56-50Q44-46 36-40Z','#ffe08c')+L('M40-70Q36-82 44-84M50-70Q56-82 62-78','#fff0c4',4)+L('M-40-50Q-54-40-48-24','#ffe08c',3)+O(48,-62,2.300,DW))+fire(66,152,.9)+fire(306,152,.9),
+cleft:()=>P('M0 170V30Q60 6 120 26L172 80 160 170Z',DT)+P('M400 170V24Q340 0 286 24L232 78 246 170Z',DT)+P('M0 170V70Q60 50 110 72L160 170ZM400 170V66Q346 48 294 72L246 170Z',ST_)+cl('gl',P('M120 26 172 80 160 170H246L232 78 286 24 262 0H146Z',SU,'opacity=".32"')+P('M176 0H232L218 170H188Z',SU,'opacity=".55"'))+land('#a9744a','#7a4e38',150),
+gifts:()=>land()+tent(66,138,.8)+R(140,104,96,44,WD,3)+P('M136 104Q140 78 188 78T240 104Z','#b57a4c')+R(180,98,16,16,GD,2)+rep(9,i=>O(150+i*10,100-(i%3)*4,6,GD))+[[266,RD],[288,WA],[310,'#8a78cf']].map(a=>R(a[0]-10,102,20,48,a[1],9)+V(a[0],104,10,5,CR)).join('')+jar(344,152,.8,GD)+O(258,156,7,'none','stroke="#ffd06b" stroke-width="4"')+O(122,156,7,'none','stroke="#e4ebee" stroke-width="4"'),
+taber:()=>hillT(DS,'M0 126 90 74 190 110 300 66 400 112V140H0Z')+land()+taberna(144),
+glory:()=>cl('gl',O(204,66,86,SU,'opacity=".2"'))+cloud(204,56,1.600,'#ffe9c4')+cloud(160,64,1,SU)+cloud(248,66,1,SU)+land('#8a6a58','#6b5248')+taberna(146),
+altar:()=>land()+tent(58,134,.6)+tent(346,134,.6)+bigAltar(200,152,1.150)+fire(176,94,.9)+fire(224,94,.9)+fire(200,96,1.200)+smoke(200,46,.5),
+animals:()=>land(GR,DG,120)+sheep(76,146,1.4)+at(170,150,1.100,P('M-28-34Q0-40 22-34L34-54 44-52 48-40 34-34 28-22V0H20V-20H-16V0H-24V-20Z','#c98d5c')+L('M36-54Q28-68 20-64',CR,4)+P('M44-40l2 12 4-12Z',CR))+at(270,138,1,V(0,-16,18,11,'#eef3f2')+O(17,-26,7,'#eef3f2')+P('M23-27 31-25 23-22Z','#f0a04b')+P('M-14-18-36-24-28-10Z','#cfdcde')+L('M-2-6V4M5-6V4','#f0a04b',2)+O(19,-28,1.500,INKD))+sea(154)+at(346,152,.9,V(0,0,20,9,'#8fd0e0')+P('M-16 0-32-9V9Z','#8fd0e0')+O(11,-2,2,INKD)),
+laver:()=>land()+taberTop()+P('M128 82H272Q264 122 214 126V140H240V150H160V140H186V126Q136 122 128 82Z',BRZ)+V(200,82,72,13,'#a9672a')+V(200,82,62,9,'#5fb7d4')+cl('gl',L('M168 82H196M210 84H236','#d9f0f6',2.500))+jar(312,152,.9)+R(74,112,38,40,'#eef3f2',3)+L('M74 122H112','#7fb2d6',4),
+goat:()=>P('M0 112 70 70 140 104 230 60 320 100 400 76V170H0Z',DS)+land(SAND,'#b5834f',128)+at(210,150,1.450,P('M-30-34Q0-40 22-34L32-54 43-52 48-40 34-33 28-20V0H21V-20H-17V0H-25V-20Z','#efe6d8')+L('M34-54Q24-70 14-64',WD,4)+P('M43-40l2 13 5-13Z','#efe6d8')+L('M33-55 42-55',RD,4)+O(40,-47,1.700,INKD)+P('M-30-34-38-42-28-38Z','#efe6d8'))+rep(5,i=>V(150-i*24,154+(i%2)*5,4,2,DS))+rep(3,i=>L(`M${330+i*18} 152l-5-14M${330+i*18} 152l6-12`,'#8a8a52',2.500)),
+field:()=>P('M0 116Q100 84 210 108T400 90V170H0Z',DG)+O(330,40,20,SU)+land('#d9a93f','#b9862e',128)+rep(24,i=>wheat(10+i*17,160+(i%3)*4,.72+(i%2)*.1,i%2?GD:'#f0c45a'))+at(150,132,.8,P('M-20 0-8-24-20-48H20L8-24 20 0Z',GD)+L('M-10-24H10',WD,5))+at(262,130,.8,P('M-20 0-8-24-20-48H20L8-24 20 0Z',GD)+L('M-10-24H10',WD,5)),
+booth:()=>land(GR,DG)+L('M116 150V58M284 150V58',WD,7)+R(104,48,192,12,GR,5)+rep(13,i=>P(`M${106+i*15} 48q-4-20 4-24 10 6 6 24Z`,i%2?GR:'#5b9a6c')+P(`M${108+i*15} 58q-2 14 4 18 6-6 4-18Z`,i%2?DG:GR))+R(144,118,112,8,WD)+R(152,126,6,26,WD)+R(242,126,6,26,WD)+V(176,114,16,7,'#e3b878')+jar(208,118,.6)+O(232,113,5,RD)+O(240,113,5,'#8a5fd0')+O(236,106,5,RD)+cl('gl',O(200,80,10,SU))+L('M200 60V72',GD,2),
+lamp:()=>curtains+land('#6b4438','#54363a',148)+cl('gl',O(200,54,88,SU,'opacity=".15"'))+L('M200 142V46M176 46Q176 74 200 78 224 74 224 46M152 46Q152 96 200 102 248 96 248 46M128 46Q128 118 200 126 272 118 272 46',GD,6.500)+P('M172 150H228L214 138H186Z',GD)+rep(7,i=>P(`M${120+i*24} 40H${136+i*24}L${132+i*24} 48H${124+i*24}Z`,'#fff0c4')+fire(128+i*24,39,.36))+R(306,122,56,6,GD)+R(312,128,4,24,GD)+R(352,128,4,24,GD)+rep(3,i=>V(334,118-i*7,20-i*2,4,'#e3b878')),
+horn:()=>land(GR,DG,126)+cl('gl',L('M302 34Q318 50 314 72M322 22Q346 48 338 84M342 12Q372 48 362 94',SU,5))+P('M76 128Q70 116 82 112 160 116 196 82 220 56 254 36L286 78Q246 92 222 112 160 152 76 128Z','#d9b98c')+P('M76 128Q160 142 222 104 246 86 278 68L286 78Q246 92 222 112 160 152 76 128Z','#a98a64')+at(270,57,1,`<ellipse rx="27" ry="13" transform="rotate(53)" fill="${DW}"/>`)+L('M116 114 118 134M150 108 158 130','#8a6a48',3),
+grapes:()=>land(GR,DG,136)+L('M50 40H350',WD,8)+L('M200 42V56',GR,5)+[5,5,4,3,2,1].map((n,r)=>rep(n,i=>O(200+(i-(n-1)/2)*19,66+r*15,11,(i+r)%2?'#7a4aa8':'#8f5fc0')+O(196+(i-(n-1)/2)*19,62+r*15,2.500,'#c9a8e6'))).join('')+P('M200 48Q176 28 156 46 164 62 184 60 194 58 200 48ZM200 48Q226 26 246 46 238 64 216 60Z','#5b9a6c')+[96,120].map((x,i)=>L(`M${x} 44V60`,GR,3)+O(x,74,14,RD)+P(`M${x-6} 88l3 8 3-5 3 5 3-8Z`,RD)).join('')+[284,306].map(x=>L(`M${x} 44V58`,GR,3)+P(`M${x} 56Q${x+16} 74 ${x+9} 86 ${x} 94 ${x-9} 86 ${x-16} 74 ${x} 56Z`,'#6a4a78')).join(''),
+trumpets:()=>land()+[[60,146,.5],[340,146,.5],[24,154,.6],[376,154,.6]].map(p=>tent(...p)).join('')+[0,1].map(k=>`<g ${k?'transform="translate(400 0) scale(-1 1)"':''}>${P('M122 142 118 136 262 40 272 54Z','#dfe8ec')+P('M252 40Q274 32 284 10L306 44Q286 48 272 60Z','#f4f8f9')+`<ellipse cx="295" cy="27" rx="19" ry="7" transform="rotate(57 295 27)" fill="#9fb2bb"/>`+L('M160 112 166 120M206 82 212 90','#9fb2bb',4)}</g>`).join(''),
+quail:()=>P('M0 118Q90 92 200 112T400 104V170H0Z',DS)+land()+tent(60,140,.7)+tent(344,138,.7)+[[90,40],[150,22],[214,46],[276,24],[326,52]].map((p,i)=>cl('',at(...p,.9,V(0,0,13,6,'#a9744a')+P('M-4-2-10-18 8-3ZM0 2-8 14 8 3Z','#7a4e38')+O(12,-3,4.500,'#a9744a')))).join('')+[[140,150],[196,156],[254,150]].map((p,i)=>at(...p,1.200,V(0,-9,15,10,'#a9744a')+O(13,-19,6,'#a9744a')+L('M13-25Q18-32 21-28',DW,2)+P('M18-19 25-17 18-15Z',GD)+L('M-3 0V4M4 0V4',DW,2)+rep(3,k=>V(-6+k*5,-9,2,3.500,CR)),i%2)).join(''),
+split:()=>land('#8f5e3c','#6b4438',104)+P('M150 104 176 112 164 126 190 140 178 170H262L246 146 262 128 236 112 254 100Z','#1a1416')+P('M184 170 200 140 192 128 208 116 224 128 216 146 236 170Z','#5c1f17')+cl('gl',P('M196 170 206 146 212 170Z','#ff9d4d'))+at(112,120,.8,`<g transform="rotate(-20)">${tent(0,0,1)}</g>`)+at(300,118,.9,`<g transform="rotate(24)">${tent(0,0,1)}</g>`)+rep(6,i=>P(`M${140+i*26} ${84-(i%3)*18}l8 3-3 8-8-3Z`,ST_)),
+rod:()=>land('#6b4438','#54363a',146)+curtains+L('M196 152Q204 90 198 18',WD,9)+[[198,54,-1],[200,78,1],[199,102,-1],[198,32,1],[199,122,1]].map((p,i)=>L(`M${p[0]} ${p[1]}q${p[2]*18}-4 ${p[2]*30}-18`,WD,4)+at(p[0]+p[2]*32,p[1]-20,i%2?1:1.150,rep(5,k=>`<ellipse cy="-8" rx="5.500" ry="8" fill="#fbdfe6" transform="rotate(${k*72})"/>`)+O(0,0,4,'#e2809a'))+V(p[0]+p[2]*14,p[1]+2,9,4,'#5b9a6c')).join('')+V(236,144,7,4,'#d9b98c')+V(170,148,7,4,'#d9b98c')+cl('gl',O(200,80,70,SU,'opacity=".12"')),
+serpent:()=>P('M0 116 90 84 190 110 300 78 400 104V170H0Z',DS)+land()+L('M200 156V20M158 46H242',WD,8)+L('M178 132Q232 126 224 112T182 96Q170 82 216 76T226 54Q216 40 184 38',BRZ,9)+V(178,38,11,7,'#e8a552')+O(175,36,1.800,DW)+L('M167 39 158 42',RD,2)+tent(70,146,.65)+tent(330,144,.65),
+donkey:()=>land(SAND,'#b5834f',130)+[0,1].map(k=>P(k?'M280 112H400V150H280Z':'M0 112H110V150H0Z',ST_)+rep(4,i=>L(`M${(k?290:10)+i*26} ${124+(i%2)*12}h14`,DT,3))+[0,1,2].map(i=>O((k?300:20)+i*36,100,17,i%2?GR:DG)+O((k?296:18)+i*36,104,4,'#7a4aa8')).join('')).join('')+at(186,152,1.500,P('M-34-40Q0-46 20-42L36-66 46-64 58-46 52-40 40-44 30-26V0H22V-22H-20V0H-28V-24Q-36-28-34-40Z','#a39a94')+P('M34-62 28-82 38-68ZM42-64 44-84 48-66Z','#8d847e')+O(46,-55,1.800,INKD)+V(56,-43,4,4,'#e4dcd4')+L('M-34-38-42-18','#8d847e',3)+P('M-14-46H12V-28Q0-22-14-28Z',RD))+cl('gl',P('M300 20 306 14 312 20V76H300Z','#fff0c4')+R(290,74,32,6,GD)+R(303,80,6,16,GD)),
+overlook:()=>P('M0 96Q80 70 160 92T320 80T400 90V170H0Z','#4f7f7c')+P('M0 112Q120 96 240 110T400 104V170H0Z',GR)+L('M214 96Q190 106 214 114T236 136',WA,8)+palm(262,122,.35)+palm(280,126,.4)+[300,312,326].map((x,i)=>R(x,96-i%2*5,10,14,CR)).join('')+P('M0 78 50 66 108 84 150 124 176 170H0Z',DS)+P('M0 78 50 66 108 84 90 104 0 112Z','#c08e60')+L('M72 78V26Q72 18 80 20',WD,5),
+scroll:()=>land('#a9744a','#7a4e38',138)+scrollS(200,144,1.35)+jar(326,154,.95)+at(74,150,1,P('M-20-8Q0 4 24-8L30-14 20-16H-18Z','#b9653f')+at(28,-14,.35,fire(0,0,1))),
+home:()=>R(80,52,240,104,'#d3a271')+R(70,42,260,14,'#b88254')+R(104,78,46,34,SU)+R(250,78,46,34,SU)+L('M127 78V112M273 78V112',WD,4)+P('M172 156V96H228V156Z',DW)+R(164,88,72,9,WD)+R(164,88,9,68,WD)+R(227,88,9,68,WD)+`<rect x="228" y="104" width="7" height="18" rx="2" transform="rotate(12 231 113)" fill="${GD}"/>`+cl('gl',O(127,95,34,SU,'opacity=".2"')+O(273,95,34,SU,'opacity=".2"'))+G(156,DS)+palm(42,154,.95)+jar(338,158,.8),
+mounts:()=>P('M-10 170 60 70 104 48 150 76 214 170Z',GR)+P('M104 48 150 76 214 170H128Z',DG)+P('M186 170 250 76 296 50 344 74 410 170Z',ST_)+P('M296 50 344 74 410 170H316Z',DT)+tree(66,120,.4)+tree(110,106,.4)+tree(130,140,.5)+heap(296,58,.5)+[258,320].map(x=>L(`M${x} 126V108M${x} 116l-8-8M${x} 114l8-9`,DW,3)).join('')+land(SAND,'#b5834f',152)+[[180,160,.4],[214,162,.45]].map(p=>tent(...p)).join(''),
+idol:()=>land()+R(152,112,96,40,ST_)+R(144,106,112,9,'#c3b7a9')+P('M178 106V70L190 78 200 66 212 80 222 72V106Z',DT)+at(104,150,1,`<g transform="rotate(-70)">${P('M-16 0V-34L-6-26 4-38 16-28V0Z',DT)+O(0,-52,15,DT)}</g>`)+[[272,152],[290,156],[258,158],[306,150]].map((p,i)=>P(`M${p[0]} ${p[1]}l6-10 10 4 2 8Z`,i%2?DT:ST_)).join('')+L('M206 112 198 128 210 138',DT,3)+smoke(200,64,.4),
+crown:()=>land('#6b4438','#54363a',146)+curtains+at(142,146,.85,scrollS(0,0,1))+R(212,116,92,32,'#7a2f45',12)+P('M218 112 210 58 236 82 258 46 280 82 306 58 298 112Z',GD)+R(218,104,80,12,'#fff0c4')+[210,258,306].map((x,i)=>O(x,[56,44,56][i],6,RD)).join('')+O(258,94,6,WA)+O(236,98,4,RD)+O(280,98,4,RD),
+fruit:()=>land(GR,DG,132)+[[120,'#7a4aa8'],[142,RD],[164,GD],[186,'#8f5fc0'],[208,RD],[230,'#a8c94a'],[252,'#7a4aa8'],[274,GD]].map((a,i)=>O(a[0],98-(i%2)*8-((i>1&&i<6)?8:0),15,a[1])).join('')+wheat(150,96,.75,GD)+wheat(250,96,.75,GD)+wheat(162,92,.8,'#f0c45a')+P('M104 100H296Q288 154 200 154T104 100Z','#b57a4c')+R(98,94,204,13,WD,6)+rep(3,i=>L(`M${116+i*7} ${118+i*11}H${284-i*7}`,WD,3)),
+paths:()=>P('M0 108Q100 84 200 110V170H0Z',GR)+P('M400 90 340 104 290 88 200 110V170H400Z','#6b5248')+P('M182 170Q176 140 110 124L70 108H84L130 118Q204 136 200 146 204 134 262 122L318 104H330L292 124Q226 142 222 170Z',CR)+tree(66,114,.7)+tree(118,108,.5)+O(80,34,20,SU)+cloud(322,48,1.100,'#5a6b78')+L('M334 112V72M334 92l-14-14M334 86l14-16M296 112V88M296 100l-9-9',DW,5)+R(196,96,6,34,WD)+P('M202 98H234L244 105 234 112H202ZM196 98H166L156 105 166 112H196Z','#c98d5c'),
+// Settings for the later books, until their own scenes are drawn.
+jerusalem:()=>P('M0 120Q100 76 210 94T400 100V170H0Z',DS)+R(160,54,88,54,CR)+R(152,46,104,10,GD)+[168,190,212,234].map(x=>R(x-3,58,7,50,'#d9b98c')).join('')+R(196,72,16,36,DW)+[[84,30],[116,42],[278,38],[312,28]].map((b,i)=>R(b[0],120-b[1],26,b[1],i%2?'#dba671':CR)+R(b[0]+9,128-b[1],7,9,DW)).join('')+wall(118,56,'#c08e60')+P('M184 170V138a20 20 0 0 1 40 0V170Z',DW),
+pasture:()=>P('M0 116Q90 76 200 106T400 88V170H0Z',DG)+land(GR,'#2f6b4e',136)+[[70,140,1],[126,154,1.200],[330,150,1.100]].map((p,i)=>sheep(...p,i%2)).join('')+at(230,152,1,P('M-34 0-26-78Q-20-92-6-82 14-72 36-88L42-80Q44-30 14 0Z',WD)+P('M-22-10-17-70Q-8-70 6-64 22-62 33-72 32-32 8-10Z','#14405A')+rep(5,i=>L(`M${-14+i*9} ${-66+i%2}V-10`,GD,1.800))),
+babylon:()=>[0,1,2].map(i=>R(60+i*34,96-i*24,280-i*68,26,['#c08e60','#d3a271','#dba671'][i])+rep(9-i*2,k=>O(74+i*34+k*32,95-i*24,9,k%2?GR:DG))).join('')+R(168,24,64,26,'#3f73b8')+P('M184 50V38a16 14 0 0 1 32 0V50Z',GD)+land(SAND,DS,124)+P('M0 146Q100 136 200 148T400 142V170H0Z',WA)+palm(34,146,.9)+palm(368,144,.9),
+vineyard:()=>P('M0 112Q100 74 210 98T400 80V170H0Z',DS)+land(GR,DG,128)+R(286,62,44,70,ST_)+R(280,54,56,11,'#c3b7a9')+R(302,84,12,18,DW)+rep(3,r=>rep(5,i=>L(`M${40+i*46+r*12} ${138+r*13}v-22`,WD,3)+O(40+i*46+r*12,114+r*13,12,(i+r)%2?GR:'#5b9a6c')+O(46+i*46+r*12,120+r*13,4,'#8f5fc0'))),
+galilee:()=>P('M0 104Q90 62 190 92T400 78V130H0Z','#3f6f78')+sea(110)+cl('bb',L('M196 26V122',WD,5)+P('M201 30Q258 66 250 112H201Z',CR)+P('M191 44Q160 76 160 112H191Z','#e2c39c')+P('M128 118H274L252 146H150Z',WD)+P('M128 118H274L270 126H132Z',DW))+cl('wv w2',P('M-60 144'+rep(13,()=>'q20 -8 40 0')+'V175H-60Z',DA)),
+roman:()=>P('M0 116Q100 88 210 108T400 96V170H0Z',DG)+land(GR,'#2f6b4e',130)+P('M150 170 194 104H206L262 170Z',ST_)+rep(5,i=>L(`M${176-i*5} ${122+i*11}H${220+i*9}`,DT,2.500))+pillar(82,146,92)+pillar(122,136,70)+pillar(318,146,92)+pillar(280,136,70)+R(64,42,72,9,CR)+tree(362,138,.7),
+island:()=>cl('gl',O(200,96,70,SU,'opacity=".18"')+O(200,96,40,SU,'opacity=".5"'))+sea(112)+P('M214 122 246 82 290 66 330 84 372 124Z',DT)+P('M290 66 330 84 372 124H300Z',ST_)+P('M268 122V108a11 12 0 0 1 22 0V122Z','#1d2a33')+rep(7,i=>at(34+i*25,126,.55,P('M-14 0H14L8-6H3V-34H12V-42H-12V-34H-3V-6H-8Z',GD)+at(0,-42,.45,fire(0,0,1))))+R(0,126,204,10,DW)
+};
+function camel(){return P('M-40-44Q-30-46-22-60-14-72-6-58 2-46 10-58 18-72 26-56L34-44Q44-46 44-72L42-84Q50-94 64-84L64-78 54-76Q56-44 38-30L34 0H27L25-28H-26L-28 0H-35L-34-30Q-44-34-40-44Z','#d9a766')+O(52,-84,1.600,DW)}
+function wheel(){return O(0,0,30,'none',`stroke="${WD}" stroke-width="7"`)+L('M-28 0H28M0-28V28M-20-20 20 20M-20 20 20-20',WD,4)}
+function taberTop(){return R(262,72,110,52,'#7b2f3e')+R(256,64,122,11,'#a8485a')+rep(4,i=>R(262+i*35,74,5,50,GD))}
+// Light in the lower sky: dawn, noon, dusk, night, storm, dust.
+const LIGHT={d:'#c9806a',n:'#4b93ad',u:'#a4566a',k:'#1d3f60',s:'#33434f',q:'#a8845c'};
+// Every Torah story in order, as scene.light; later books take their section's setting.
+const SHOW=`GEN creation.k fall.u altars.n tree.d ark.s rainbow.n tree.n babel.q call.k part.n war.u stars.k well.q tents.k oak.n sodom.s hall.u cradle.k ram.d cave.n well.u stew.n well.d stew.u ladder.k flock.n flock.u cairn.q ford.k tents.d city.u cairn.d tree.u coat.q city.n hall.n prison.k ears.n sacks.q hall.d pyramids.d pyramids.u cave.u
+EXO bricks.q basket.d bush.k bricks.n pyramids.k blood.u frogs.n hail.s locusts.q pyramids.k door.k pillar.k sea.s timbrel.d manna.d rock.q camp.n sinai.s tablets.n scales.n sinai.u chest.k breast.n incense.u calf.q cleft.k gifts.n taber.d breast.u glory.k
+LEV altar.n altar.u altar.d breast.n incense.s animals.n cradle.d camp.q laver.n goat.q altar.k camp.d field.n tablets.u breast.d booth.u lamp.k horn.n field.s scales.u
+NUM camp.n taber.n camp.u grapes.d gifts.u laver.d pillar.k trumpets.d quail.u camp.q grapes.n field.n split.s rod.d altar.n altar.u rock.n serpent.q donkey.d overlook.u camp.s camp.d overlook.d booth.n scales.n war.q flock.d call.n overlook.n city.u field.u
+DEU overlook.q scroll.k tablets.s home.u camp.d manna.n calf.u mounts.s taber.u idol.q animals.d horn.u booth.k crown.n scroll.d city.d war.n city.k field.d fruit.n mounts.n scroll.u paths.d overlook.u rock.u camp.k overlook.k`.split('\n').reduce((o,l)=>{const[b,...x]=l.split(' ');o[b]=x;return o},{});
+const REST=['',"jerusalem",'pasture','babylon','vineyard','galilee','roman','island'];
+const NAMES=s=>s.b.id==='1CH'&&s.z<=8;
+const sceneOf=s=>!s?['creation','k']:(SHOW[s.b.id]?.[s.b.st.indexOf(s)]||(NAMES(s)?'tree':REST[s.b.s])+'.'+'dnuk'[s.i%4]).split('.');
+let shown='';
+function paintScene(){
+  const[k,l]=sceneOf(S.done),id=k+l;if(id===shown)return;shown=id;
+  $('scene').style.background=`linear-gradient(var(--bg) 48%,${LIGHT[l]} 112%)`;$('scene').dataset.scene=k;
+  $('art').innerHTML=SCENES[k]()+P('M0 163Q100 154 200 163T400 160V171H0Z','var(--bg)');
+}
+return{SCENES,sceneOf,paintScene}})();
+// A ring for one section: one slice per book, as long as its share of chapters, filled by what is read.
+function ring(k,size,w,mid=''){
+  const bs=B.filter(b=>b.s===k),c=SECT[k][1],R=(size-w)/2,C=2*Math.PI*R,gap=Math.min(w*.32,C*.35/bs.length),free=C-gap*bs.length;let at=gap/2,o='';
+  for(const b of bs){const L=b.n/SUM[k]*free,g=S.got(b)/b.n,arc=(l,op)=>`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${w}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;o+=arc(L,.24);if(g)o+=arc(Math.max(1.5,L*g),1);at+=L+gap}
+  return`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${o}${mid}</svg>`;
+}
+const mid=(size,a,b,z)=>`<text x="50%" y="${size/2+z*.12}" text-anchor="middle" font-size="${z}" font-weight="600" fill="currentColor">${a}</text><text x="50%" y="${size/2+z*.95}" text-anchor="middle" font-size="${Math.max(12,z*.56)}" fill="var(--soft)">${b}</text>`;
+// The whole Bible in order, one block per book.
+function strip(){let x=0,o='';const W=1000,g=1.6,sg=5,free=W-g*58-sg*7;B.forEach((b,i)=>{const L=b.n/TOTAL*free,c=SECT[b.s][1],p=S.got(b)/b.n;o+=`<rect x="${x.toFixed(1)}" width="${L.toFixed(1)}" height="18" fill="${c}" fill-opacity=".26"/>`+(p?`<rect x="${x.toFixed(1)}" width="${Math.max(1.5,L*p).toFixed(1)}" height="18" fill="${c}"/>`:'');x+=L+(B[i+1]?.s===b.s?g:sg)});return`<svg class="strip" viewBox="0 0 ${W} 18" preserveAspectRatio="none" role="img" aria-label="The 66 books in order, filled as they are read">${o}</svg>`}
+const short=d=>fmt(d,{month:'short',day:'numeric'}),nightName=()=>day===today()?'Tonight':short(day);
+// "3–5, 8" from a list of chapters
+const span=a=>{const o=[];for(const c of a){const l=o.at(-1);l&&c===l[1]+1?l[1]=c:o.push([c,c])}return o.map(([x,y])=>x===y?x:x+'–'+y).join(', ')};
+const titles=l=>l.length>4?l.slice(0,3).join(', ')+' and '+(l.length-3)+' more':l.join(', ');
+
+function paintTop(){
+  $('done').textContent=S.done?S.done.t:'Nothing yet';const n=S.ahead[0],k=n?n.b.s:7,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;
+  $('next').textContent=n?n.t:'The whole Bible is read';$('where').textContent=n?place(n):'';
+  $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,15,mid(118,d+' of '+bs.length,'books',19))+SECT[k][0];paintSky();paintScene();
+  const w=S.week.n,t=nights[today()],ds=gap(today(),START),row=(a,b)=>`<div class="li"><span>${a}</span><span class="note num">${b}</span></div>`;
+  const pace=!S.started?['Plan starts',ds===1?'Tomorrow':'January 1, in '+ds+' days']:['Pace',S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'On schedule'];
+  $('facts').innerHTML=(t&&!empty(t)?`<button class="li" id="edit" ${FAM.edit?'':'disabled'}><span>Tonight<span class="note" style="display:block">${esc(t.seq.length?titles(t.seq.map(k=>KEY[k].t)):'Journal only')}</span></span><span class="lk edit" style="min-height:0">Edit</span></button>`:'')
+    +`<div class="li"><span>This week</span><span class="wk" aria-hidden="true">${Array.from({length:Math.max(NIGHTS,w)},(_,i)=>`<i class="${i<w?'y':''}"></i>`).join('')}</span><span class="note num">${w} of 5 nights</span></div>`
+    +row('Streak',pl(S.streak,'week'))+row(...pace);
+}
+let bookId='',mode='s';try{mode=localStorage.getItem('shelf-mode')==='c'?'c':'s'}catch{}
+const nextBook=()=>S.ahead[0]?.b.id||'GEN';
+// The wheel: every story, or every chapter, in Bible order. The one at the front is large; the rest tilt away.
+const ROW=64,CHS=ST.flatMap(s=>s.cs.map(c=>({s,c})));let built='',seen=[],cur=0,near=[];
+const items=()=>mode==='c'?CHS:ST.map(s=>({s})),wheel=$('wheel');let list=[];
+const isRead=x=>x.c?!!S.read[x.s.b.id]?.[x.c]:!S.left(x.s).length,isPick=x=>x.c?!!pick.get(x.s.key)?.includes(x.c):picked(x.s);
+$('book').innerHTML=SECT.map((x,k)=>`<optgroup label="${x[0]}">${B.filter(y=>y.s===k).map(y=>`<option value="${y.id}">${full(y).replace(/<\/?em>/g,'')}</option>`).join('')}</optgroup>`).join('');
+function paintRead(){
+  if(built!==mode){built=mode;list=items();seen=[];near=[];wheel.innerHTML='<div></div>'+list.map((x,i)=>`<button tabindex="-1" data-i="${i}"><span>${x.c?esc(x.s.b.name)+' '+x.c:esc(x.s.t)}</span><small></small></button>`).join('')+'<div></div>'}
+  for(const x of $('mode').children)x.setAttribute('aria-pressed',x.dataset.m===mode);
+  list.forEach((x,i)=>{const was=isRead(x),on=!was&&isPick(x),l=x.c||was?0:S.left(x.s).length,some=!on&&!x.c&&!was&&pick.has(x.s.key),d=was?S.read[x.s.b.id][x.c||x.s.z]:'',k=[was,on,l,some,d].join();if(seen[i]===k)return;seen[i]=k;
+    const e=wheel.children[i+1];e.className=was?'was':'';was?e.removeAttribute('aria-pressed'):e.setAttribute('aria-pressed',on);
+    e.lastChild.innerHTML=(was||on?CK:'')+(some?'Part picked, ':l&&l<x.s.cs.length?'Part read, ':'')+esc(x.c?x.s.t:place(x.s))+(was?', read '+short(d):'')});
+  size();
+}
+function size(){
+  if(!FAM.edit){$('cancel').textContent='Back';$('rh').textContent='Stories'}
+  if(tab()!=='read')return;const h=Math.max(200,innerHeight-document.querySelector('#v-read .head').getBoundingClientRect().bottom-(FAM.edit?$('act'):$('nav')).offsetHeight);
+  if($('wrap').offsetHeight!==Math.round(h)||!wheel.firstChild.style.height){const at=cur;$('wrap').style.height=Math.round(h)+'px';wheel.firstChild.style.height=wheel.lastChild.style.height=(Math.round(h)-ROW)/2+'px';wheel.scrollTop=at*ROW}
+  spin(true);
+}
+function spin(force){
+  const c=wheel.scrollTop/ROW,a=Math.max(0,Math.floor(c)-6),z=Math.min(list.length-1,Math.ceil(c)+6);
+  for(const i of near)if(i<a||i>z)wheel.children[i+1].style.cssText='';near=[];
+  for(let i=a;i<=z;i++){const d=i-c,k=Math.min(Math.abs(d),6),e=wheel.children[i+1];near.push(i);e.style.transform=`rotateX(${(-d*8).toFixed(1)}deg) scale(${(k<1?1.3-k*.24:1.06-(k-1)*.07).toFixed(3)})`;e.style.opacity=(k<1?1-k*.28:Math.max(.2,.8-(k-1)*.13)).toFixed(2)}
+  const n=Math.max(0,Math.min(list.length-1,Math.round(c)));if(n===cur&&!force)return;cur=n;const b=list[n].s.b;
+  if(bookId!==b.id||force){bookId=b.id;$('book').value=b.id;const g=mode==='c'?S.got(b):b.st.filter(s=>!S.left(s).length).length,t=mode==='c'?b.n:b.st.length;$('left').textContent=`${g} read, ${t-g} left in ${b.name}`}
+  $('jump').style.visibility=Math.abs(n-upNext())>4?'visible':'hidden';
+}
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+const roll=(i,soft)=>{if(!soft)cur=i;wheel.scrollTo({top:i*ROW,behavior:soft&&!still()?'smooth':'instant'});if(!soft)spin(true)};
+const upNext=()=>{const n=S.ahead[0];return n?Math.max(0,list.findIndex(x=>x.s===n&&!isRead(x))):0};
+const spotIn=id=>{const a=list.findIndex(x=>x.s.b.id===id),u=list.findIndex(x=>x.s.b.id===id&&!isRead(x));return u<0?a:u};
+// Open at the last pick, else the book asked for, else what is up next.
+function toNext(id){const l=list.findLastIndex(x=>!isRead(x)&&isPick(x));roll(l>=0&&(!id||list[l].s.b.id===id)?l:id?spotIn(id):upNext())}
+wheel.addEventListener('scroll',()=>requestAnimationFrame(()=>spin()),{passive:true});
+const spots=ps=>{const by={};for(const[s,cs]of ps)(by[s.b.id]??=[]).push(...cs);return B.filter(b=>by[b.id]).map(b=>b.name+' '+span(by[b.id].sort((x,y)=>x-y))).join('; ')};
+const picks=()=>[...pick].map(([k,cs])=>[KEY[k],cs]).sort((a,b)=>a[0].i-b[0].i);
+function paintWrite(fields){
+  const ps=picks(),n=nights[day]||blank(),had=n.seq.map(k=>KEY[k]);
+  $('sum').innerHTML=ps.length?`<h2>${esc(titles(ps.map(([s])=>s.t)))}</h2><p class="note" style="margin-top:4px">${esc(spots(ps))}</p>`:had.length?'':`<h2>No reading picked</h2><p class="note" style="margin-top:4px">This saves your journal and prayer only.</p>`;
+  $('had').innerHTML=had.length?`<p class="note" style="margin:${ps.length?18:0}px 0 6px">Already logged this night</p>`+had.map(s=>`<div class="li"><span>${esc(s.t)}<span class="note" style="display:block">${esc(s.b.name+' '+span(s.cs.filter(c=>n.ch[s.b.id]?.includes(c))))}</span></span><button class="lk" data-x="${s.key}" aria-label="Remove ${esc(s.t)}">Remove</button></div>`).join(''):'';
+  if($('date').value!==day)$('date').value=day;
+  for(const f of['notes','prayer']){if((fields||document.activeElement!==$(f))&&$(f).value!==val(f))$(f).value=val(f);$(f).disabled=!ready}
+}
+function paintProgress(){
+  const[kind,id]=where();
+  if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
+    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}`
+      +bs.map(b=>{const g=S.got(b);return`<button class="li" data-go="read-${b.id.toLowerCase()}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('');
+    return}
+  $('v-progress').innerHTML=`<div class="row"><h1>Progress</h1><button class="lk" data-go="family">${FAM.edit?'Family and widget':'Widget'}</button></div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak, 5 nights each']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<p class="note" style="margin-top:12px">${S.total===TOTAL?'Every chapter read.':'At 12 chapters a week, you finish '+fmt(S.end,{month:'long',day:'numeric',year:'numeric'})+'.'}</p>`
+    +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]} chapters</span></span></button>`}).join('')}</div>`;
+}
+const what=n=>n.seq.map(k=>KEY[k].t).join(', ');
+function paintJournal(){
+  $('fl').innerHTML=[['all','All'],['notes','Journal'],['prayer','Prayers']].map(f=>`<button data-f="${f[0]}" aria-pressed="${only===f[0]}">${f[1]}</button>`).join('');
+  const q=$('find').value.trim().toLowerCase(),show=k=>only==='all'||only===k;
+  const list=Object.keys(nights).sort().reverse().filter(d=>{const n=nights[d];if(empty(n)||only!=='all'&&!n[only])return false;return!q||[what(n),n.notes,n.prayer].join('\n').toLowerCase().includes(q)});
+  $('copy').disabled=!Object.keys(nights).length;
+  $('jlist').innerHTML=list.map(d=>{const n=nights[d];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${show('notes')&&n.notes?`<p>${esc(n.notes)}</p>`:''}${show('prayer')&&n.prayer?`<p><span class="note">Prayer</span>\n${esc(n.prayer)}</p>`:''}</article>`}).join('')||`<p class="note">${q||only!=='all'?'Nothing matches.':'Your nights appear here, newest first.'}</p>`;
+}
+const where=()=>{const h=location.hash.slice(1),m=/^(section|book|read)-(\w+)$/.exec(h);if(m&&(m[1]==='section'?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
+const tab=()=>{const k=where()[0];return k==='section'?'progress':k};
+const navOf=v=>v==='family'?'progress':v;
+function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily()}
+let from='tonight';
+function route(){
+  const[k,id]=where(),v=tab();document.body.classList.toggle('reading',v==='read');const ask=k==='read'&&id?id.toUpperCase():'';
+  for(const x of['tonight','read','write','progress','journal','family'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
+  if(v!=='read'&&v!=='write'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read')toNext(ask)}
+let tt;function toast(t,label,fn){const[x,b]=$('toast').children;x.textContent=t;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('toast').hidden=true;fn?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+
+// Nothing counts as read until Log it. Until then picks and words are a draft that stays on this phone.
+let pick=new Map(),text={};
+const val=f=>text[day]?.[f]??nights[day]?.[f]??'';
+const wrote=()=>['notes','prayer'].some(f=>val(f).trim()!==(nights[day]?.[f]??'').trim());
+const keep=()=>{try{pick.size||Object.keys(text).length?localStorage.setItem('shelf-draft',JSON.stringify({day,pick:[...pick],text})):localStorage.removeItem('shelf-draft')}catch{}};
+const picked=s=>{const l=S.left(s);return l.length>0&&l.every(c=>pick.get(s.key)?.includes(c))};
+function choose(s,cs){cs.length?pick.set(s.key,cs):pick.delete(s.key)}
+function prune(){for(const[k,cs]of[...pick]){const l=KEY[k]?S.left(KEY[k]):[],a=cs.filter(c=>l.includes(c));a.length?pick.set(k,a):pick.delete(k)}}
+// Every saved change goes through here, so each has an Undo that puts the night back as it was.
+function commit(d,change,msg,back){
+  const old=structuredClone(nights[d]||null),had=new Set(S.fin.map(f=>f.b.id));change(nights[d]??=blank());acted=true;touch(d);paint(true);
+  const f=S.fin.filter(f=>!had.has(f.b.id));
+  toast(f.length?f.map(x=>x.b.name).join(', ')+' finished. Badge earned.':msg,'Undo',()=>{nights[d]=old||blank();back?.();acted=true;touch(d);paint(true)});
+}
+function logIt(){
+  if(!ready||!pick.size&&!wrote())return;const d=day,ps=picks(),was=[pick,text],notes=val('notes'),prayer=val('prayer');
+  pick=new Map();text={...text};delete text[d];
+  commit(d,n=>{for(const[s,cs]of ps){const id=s.b.id;n.ch[id]=[...new Set([...(n.ch[id]||[]),...cs])].sort((a,b)=>a-b);n.seq=[...n.seq.filter(k=>k!==s.key),s.key]}n.notes=notes;n.prayer=prayer},d===today()?'Logged':'Logged for '+short(d),()=>{[pick,text]=was;day=d;follow=d===today();keep()});
+  day=today();follow=true;bookId='';keep();document.activeElement?.blur();location.hash='tonight';
+}
+function paintBar(){
+  const v=tab(),n=pick.size,flow=v==='read'||v==='write',g=$('go');$('nav').hidden=flow&&FAM.edit;$('act').hidden=v==='progress'||v==='journal'||v==='family';$('stat').hidden=flow||!$('saved').textContent;
+  g.classList.toggle('q',v==='read'&&!n);g.disabled=!ready||v==='write'&&!n&&!wrote();const c=[...pick.values()].reduce((a,x)=>a+x.length,0);
+  g.textContent=!ready?'Opening':v==='write'?(day===today()?'Log it':'Log it for '+short(day)):v==='read'?(n?'Next: '+(mode==='c'?pl(c,'chapter'):n===1?'1 story':n+' stories'):'Skip to journal'):n||wrote()?'Continue your log'+(day===today()?'':' for '+short(day)):'Log reading';
+}
+function take(s,cs=s.cs){commit(day,n=>{const id=s.b.id,a=(n.ch[id]||[]).filter(c=>!cs.includes(c));if(a.length)n.ch[id]=a;else delete n.ch[id];if(!s.cs.some(c=>a.includes(c)))n.seq=n.seq.filter(k=>k!==s.key)},s.t+' removed')}
+function setDay(d){if(!d||d>today())d=today();const w=wrote()&&text[day];if(d!==day&&w&&!text[d]&&!nights[d]?.notes&&!nights[d]?.prayer){text[d]=w;delete text[day]}day=d;follow=d===today();keep();paint(true)}
+const openNight=d=>{setDay(d);location.hash='write'};
+const already=(t,d,off)=>d===day?toast(t+' is logged for this night.','Remove',off):toast(`${t} was read ${fmt(d,long)}.`,'Open',()=>openNight(d));
+
+$('date').max=today();
+$('go').onclick=()=>{const v=tab();if(v==='write')return logIt();if(v==='read')return void(location.hash='write');if(!pick.size&&!wrote())bookId='';location.hash=wrote()&&!pick.size?'write':'read'};
+$('cancel').onclick=()=>{const was=[pick,{...text},day],any=pick.size||wrote();pick=new Map();delete text[day];day=today();follow=true;keep();location.hash=from;if(any)toast('Draft cleared','Undo',()=>{[pick,text,day]=was;follow=day===today();keep();paint(true)})};
+$('back').onclick=()=>location.hash='read'+(bookId?'-'+bookId.toLowerCase():'');
+$('mode').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m||m===mode)return;const x=list[cur];mode=m;try{localStorage.setItem('shelf-mode',m)}catch{}cur=0;paint();roll(Math.max(0,list.findIndex(y=>y.s===x.s&&(!y.c||!isRead(y)||isRead(x)))))};
+$('book').onchange=e=>roll(spotIn(e.target.value));
+$('jump').onclick=()=>roll(upNext());
+function tap(i){const{s,c}=list[i];if(!ready)return;roll(i,true);if(!FAM.edit)return;
+  if(isRead(list[i]))return c?already(s.b.name+' '+c,S.read[s.b.id][c],()=>take(s,[c])):already(s.t,S.read[s.b.id][s.z],()=>take(s));
+  if(c){const p=pick.get(s.key)||[];choose(s,p.includes(c)?p.filter(y=>y!==c):[...p,c].sort((y,z)=>y-z))}else choose(s,picked(s)?[]:S.left(s));
+  keep();paint()}
+wheel.onclick=e=>{const x=e.target.closest('[data-i]');if(x)tap(+x.dataset.i)};
+wheel.onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1,PageDown:5,PageUp:-5}[e.key];if(d){e.preventDefault();roll(Math.max(0,Math.min(list.length-1,cur+d)),true)}else if((e.key==='Enter'||e.key===' ')&&e.target===wheel){e.preventDefault();tap(cur)}};
+addEventListener('resize',size);
+$('had').onclick=e=>{const x=e.target.closest('[data-x]');if(x)take(KEY[x.dataset.x])};
+$('facts').onclick=e=>{if(e.target.closest('#edit'))openNight(today())};
+$('again').onclick=()=>{$('again').hidden=true;sync()};
+$('date').onchange=e=>setDay(e.target.value);
+for(const f of['notes','prayer'])$(f).oninput=()=>{(text[day]??={notes:val('notes'),prayer:val('prayer')})[f]=$(f).value;if(!wrote())delete text[day];keep();paintBar()};
+$('v-progress').onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};
+$('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
+$('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
+$('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
+addEventListener('hashchange',route);const skyWatch=new ResizeObserver(()=>tab()==='tonight'&&paintSky());skyWatch.observe($('scene'));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return void flush();$('date').max=today();if(follow&&day!==today()&&!pick.size&&!wrote())setDay(today());else paint()});addEventListener('pagehide',()=>flush());
+try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&x<=today();
+  if(ok(o.day)){day=o.day;follow=true;pick=new Map((o.pick||[]).filter(x=>KEY[x[0]]&&Array.isArray(x[1])));for(const d in o.text||{})if(ok(d))text[d]={notes:String(o.text[d].notes??''),prayer:String(o.text[d].prayer??'')}}}catch{}
+route();
+
+FAM.dirty=()=>dirty;FAM.said=t=>{if(!dirty.size)warn(t)};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dirty.size)flush()});addEventListener('online',()=>flush());
+(async()=>{
+  db=await window.claude.use('db');document.body.classList.remove('gated');$('gate').hidden=true;document.body.classList.toggle('view',!FAM.edit);route();
+  db.collection('nights').onSnapshot(s=>{
+    const got={};for(const d of s.docs)if(/^\d{4}-\d\d-\d\d$/.test(d.id))got[d.id]=clean(d.data());
+    for(const d of dirty)if(nights[d])got[d]=nights[d];else delete got[d];
+    nights=got;
+    if(!ready){ready=true;say('');
+      if(FAM.edit)try{const o=JSON.parse(localStorage.getItem('shelf-unsaved')||'{}');for(const d in o)if(/^\d{4}-\d\d-\d\d$/.test(d)){if(o[d])nights[d]=clean(o[d]);else delete nights[d];dirty.add(d)}}catch{}
+      paint(true);if(dirty.size)flush();return}
+    paint();
+    // Keep the widget's numbers in step after someone else logs.
+    if(FAM.edit&&!dirty.size)db.doc('summary/widget').get().then(x=>{const o=x.exists?x.data():{};lastSum=JSON.stringify({done:o.done,next:o.next,streak:o.streak,streakWeek:o.streakWeek,section:o.section,sections:o.sections,books:o.books,days:o.days});return flush()}).catch(()=>{});
+  });
+})();
+
+// Getting in: a family link, or the one-time setup.
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent),HOME=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,IN=/[&#]w=1/.test(location.hash);
+function gate(html){document.body.classList.add('gated');$('gate').hidden=false;$('gate').innerHTML=html;scrollTo(0,0)}
+const join=async o=>{await FAM.enter(o);history.replaceState(null,'','#tonight')};
+const askLink=()=>{gate(`<h1>Bible Shelf</h1><p>Paste the family link you were sent.</p><textarea id="gl" placeholder="https://…#join=…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="bad" id="gb" role="alert"></p><button class="go" id="gg">Open</button><button class="lk" id="gs">First time here? Set it up</button>`);
+  $('gg').onclick=()=>{const o=FAM.unpack($('gl').value);o?join(o):$('gb').textContent='That is not a full family link. Copy the whole thing and paste it again.'};$('gs').onclick=setUp};
+function setUp(){
+  gate(`<h1>Set up Bible Shelf</h1><p>Do this once, on your own phone. Your family only needs the links you get at the end.</p>${APPLE&&!HOME?'<p class="bad">First add this page to your Home Screen (Share, then Add to Home Screen) and open it from there. Then come back to this step.</p>':''}
+<ol><li>Open GitHub's key page with the button below. The name and permission are filled in.</li><li>Under <b>Repository access</b>, choose <b>Only select repositories</b>, then <b>bible-shelf-log</b>.</li><li>Check that <b>Contents</b> says <b>Read and write</b>.</li><li>Tap <b>Generate token</b>, copy it, and paste it here.</li></ol>
+<a class="go" href="${FAM.keyPage}" target="_blank" rel="noopener">Open GitHub's key page</a><textarea id="gl" placeholder="github_pat_…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="bad" id="gb" role="alert"></p><button class="go" id="gg">Connect</button><button class="lk" id="gs">I have a family link</button>`);
+  $('gs').onclick=askLink;$('gg').onclick=async()=>{const b=$('gg');b.disabled=true;b.textContent='Checking';$('gb').textContent='';try{await FAM.setup($('gl').value);history.replaceState(null,'','#family');route()}catch(e){$('gb').textContent=e.code==='shape'||e.message.length>12?e.message:FAM.why(e);b.disabled=false;b.textContent='Connect'}}}
+(async()=>{
+  const o=FAM.unpack(location.hash);
+  if(o&&(HOME||IN||!APPLE))return join(o);
+  if(o){gate(`<h1>Add Bible Shelf to your phone</h1><ol><li>Tap the <b>Share</b> button in Safari.</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Bible Shelf</b> from your Home Screen.</li></ol><p>If it asks for a link when it opens, tap below first and paste it there.</p><button class="go" id="gc">Copy my link</button><button class="lk" id="gh">Use it here in Safari instead</button>`);
+    $('gc').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('gc').textContent='Copied'}catch{$('gc').textContent='Copy the address from the address bar'}};$('gh').onclick=()=>join(o);return}
+  const mine=FAM.saved();if(mine)return FAM.enter(mine);
+  /setup/.test(location.hash)?setUp():askLink();
+})();
+function paintFamily(){
+  const e=FAM.edit;$('v-family').innerHTML=`<button class="lk" data-go="progress">Back</button><h1>${e?'Family and widget':'Widget'}</h1>${e?`<h3 style="margin-top:22px">Can log</h3><p class="note" style="margin:4px 0 12px">Logs reading and sees the journal and prayers. Send it only to someone you trust with both, and save a copy for yourself in Notes or Passwords: it is the only way back into the journal.</p><button class="go" data-share="1">Send the Can log link</button>
+<h3 style="margin-top:28px">View only</h3><p class="note" style="margin:4px 0 12px">Sees stories, progress and badges. The journal and prayers stay locked.</p><button class="go" data-share="0">Send the View only link</button>`:''}
+<h3 style="margin-top:28px">Home Screen widget</h3><ol style="margin:6px 0 14px;padding-left:20px;color:var(--soft);font-size:15px"><li>Copy the script.</li><li>In the Scriptable app, tap +, paste it, and name it Bible Shelf.</li><li>Add a Scriptable widget to your Home Screen, hold it, tap Edit Widget, and choose Bible Shelf.</li></ol><button class="go" id="script">Copy the widget script</button>
+<div style="border-top:1px solid var(--line);margin-top:30px;padding-top:6px"><button class="lk" id="leave">Disconnect this phone</button></div>`;
+}
+const LOADER=()=>`// Bible Shelf widget. Keep this script private: it holds your family link.
+const LINK = ${JSON.stringify(FAM.link(FAM.edit))};
+const fm = FileManager.local(), file = fm.joinPath(fm.libraryDirectory(), "bible-shelf-widget.js");
+try {
+  const r = new Request(LINK.split("#")[0] + "widget.js"); r.timeoutInterval = 8;
+  const s = await r.loadString();
+  if (r.response.statusCode === 200 && s.startsWith("// Bible Shelf")) fm.writeString(file, s);
+} catch (e) {}
+await importModule(file).run(LINK);
+Script.complete();
+`;
+const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}};
+$('v-family').onclick=async e=>{
+  const g=e.target.closest('[data-go]'),h=e.target.closest('[data-share]');if(g)return void(location.hash=g.dataset.go);
+  if(h){const u=FAM.link(h.dataset.share==='1');if(navigator.share)try{await navigator.share({url:u});return}catch(x){if(x.name==='AbortError')return}toast(await copyText(u)?'Link copied':'Could not copy');return}
+  if(e.target.id==='script')toast(await copyText(LOADER())?'Script copied. Paste it into Scriptable.':'Could not copy');
+  if(e.target.id==='leave')toast('Reading stays on GitHub. Unsaved changes here are lost.','Disconnect',()=>FAM.leave())};
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+globalThis.__t={LOADER,B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
+}
+</script></body></html>
