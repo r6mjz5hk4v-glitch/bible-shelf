@@ -74,10 +74,11 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 <section id="v-text" hidden><div class="head"><div class="row"><button class="lk" id="tb">Back</button><h3 id="th"></h3><button class="lk" id="aa" aria-label="Change text size">Aa</button></div></div><article id="verses"></article></section>
 <style>
 #v-text .head{padding-bottom:6px}#th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:66vw;text-align:center}.head .row>#th{flex:0 1 auto}
-#verses{font-size:var(--fs,20px);line-height:1.62;padding-top:4px}#verses h2{font-size:1.15em;margin:26px 0 10px;scroll-margin-top:calc(70px + var(--t))}#verses .vv,#verses .pt{font-family:ui-serif,"New York",Georgia,serif}#verses .pt{font-style:italic;color:var(--soft);font-size:.86em;margin-bottom:8px}
+@font-face{font-family:"Shelf Serif";src:url(serif.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Shelf Serif";src:url(serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
+#verses{font-size:var(--fs,20px);line-height:1.62;padding-top:4px}#verses h2{font-size:1.15em;margin:26px 0 10px;scroll-margin-top:calc(70px + var(--t))}#verses .vv,#verses .pt{font-family:"Shelf Serif",Georgia,serif;font-weight:400}#verses .pt{font-style:italic;color:var(--soft);font-size:.86em;margin-bottom:8px}
 #verses sup{font:600 .6em/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sun);margin-right:.35em;vertical-align:.45em}#verses span[data-v]{border-radius:4px;transition:background .3s}#verses .now{background:#2a6484;box-shadow:0 0 0 3px #2a6484;-webkit-box-decoration-break:clone;box-decoration-break:clone}#verses .fn{color:var(--soft);font-size:.86em}
 .turn{margin-top:14px;font-size:17px;line-height:1.35}
-#play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}
+#play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}#pt{white-space:nowrap;flex:none}#pp{position:relative;overflow:hidden}#pp .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
 #play .sk{min-width:54px;min-height:48px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:15px}#play .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}#ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play .lk{min-height:32px}#seek{width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
 #ask{position:fixed;inset:0;z-index:20;background:#061722b8;display:flex;align-items:flex-end}#ask .card{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:22px 20px max(14px,var(--b));max-height:86vh;overflow:auto}#ask .note{margin-top:8px;font-size:16px}#ask .go{margin-top:12px}#ask .go:first-of-type{margin-top:18px}#ask .lk{display:block;width:100%;text-align:center;margin-top:6px}#ask input[type=password]{margin-top:14px}
 .cost{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.note+.cost{margin-top:16px}.cost b{font-size:18px;color:var(--sun)}.voices{max-height:38vh;overflow:auto;margin-top:14px}.voices input{width:22px;height:22px;flex:none;accent-color:var(--sun)}.voices .li>span{flex:1}
@@ -731,28 +732,32 @@ async function paintText(){
 const openText=r=>{location.hash=refOf(r)};
 
 // ---- Listening
-const VEDA={id:'XcXEQzuLXRU9RcfWzEJt',name:'Veda Sky'},MODEL='eleven_multilingual_v2',XI=window.__XI||'https://api.elevenlabs.io';
+const VEDA={id:'1rnYMVDXZksVr6x7pZPX',name:'Veda Sky (Horror)'},CALM={id:'XcXEQzuLXRU9RcfWzEJt',name:'Veda Sky'},MODEL='eleven_multilingual_v2',XI=window.__XI||'https://api.elevenlabs.io';
 const HOW={stability:.6,similarity_boost:.75,style:0,use_speaker_boost:true};
 let voice=null,made={},P0=null,doing='',phone=null;   // made: book -> chapter -> [voice ids]; P0: what is playing
 const au=new Audio();au.preload='auto';
 const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 const chs=r=>Array.from({length:r.z-r.a+1},(_,i)=>r.a+i),pad=n=>String(n).padStart(3,'0');
-const voiceName=id=>voice?.names?.[id]||(id===voice?.id?voice.name:id===VEDA.id?VEDA.name:'ElevenLabs');
+const voiceName=id=>voice?.names?.[id]||(id===voice?.id?voice.name:[VEDA,CALM].find(v=>v.id===id)?.name||'ElevenLabs');
 const takeOf=(b,c)=>{const l=made[b.id]?.[c]||[];return l.includes(voice?.id)?voice.id:l[0]};
 const lacking=r=>chs(r).filter(c=>!takeOf(r.b,c)),notMine=r=>chs(r).filter(c=>!(made[r.b.id]?.[c]||[]).includes(voice?.id));
 async function look(r){
-  try{voice??=await FAM.voice()||{...VEDA,names:{[VEDA.id]:VEDA.name}};
+  try{voice??=await FAM.voice()||{...VEDA,names:{}};
     const l=await FAM.list('audio/'+r.b.id),o={};for(const f of l){const m=/^(\d{3})\.(\w+)\.mp3$/.exec(f);if(m)(o[+m[1]]??=[]).push(m[2])}made[r.b.id]=o}catch{}
   paintPlay()}
 const clock=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 function paintPlay(){
   const r=refNow();if(!r||tab()!=='text')return;const on=P0||phone,l=made[r.b.id],run=P0?!au.paused:phone&&!phone.held;
-  $('pp').disabled=!!doing;$('pp').innerHTML=(doing?'':run?PAUSE:PLAY)+`<span>${doing||(run?'Pause':on?'Resume':'Play')}</span>`;
+  $('pp').disabled=!!doing;if(rec){if(!$('pp').querySelector('.over'))$('pp').innerHTML='<span></span><span class="over" aria-hidden="true"></span>';for(const e of $('pp').children)e.textContent=doing}else $('pp').innerHTML=(doing?'':run?PAUSE:PLAY)+`<span>${doing||(run?'Pause':on?'Resume':'Play')}</span>`;
   $('b15').hidden=$('f15').hidden=$('seek').hidden=$('pt').hidden=!P0;$('px').hidden=!phone;
   const by=l&&!lacking(r).length?[...new Set(chs(r).map(c=>takeOf(r.b,c)))].map(voiceName).join(' and '):'';
-  $('ps').textContent=phone?'iPhone voice':P0&&P0.r.a!==P0.r.z?`${r.b.name} ${P0.c}, ${voiceName(takeOf(r.b,P0.c))}`:!l?'':by?'Recorded by '+by+', plays free':l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
+  $('ps').textContent=rec?'Keep the app open':phone?'iPhone voice':P0&&P0.r.a!==P0.r.z?`${r.b.name} ${P0.c}, ${voiceName(takeOf(r.b,P0.c))}`:!l?'':by?'Recorded by '+by+(on?'':', plays free'):l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
   $('pv').hidden=!!on||!!doing;
 }
+// While recording, gold runs to each mark as its part is finished, and creeps toward the next one meanwhile.
+let rec=null;
+function fillTo(done,next=0,ms=0){const me=rec={};paintPlay();const go=(p,t,ease)=>{const o=$('pp').querySelector('.over');if(!o)return;o.style.transition=`clip-path ${t}ms ${ease}`;o.style.clipPath=`inset(0 ${((1-p)*100).toFixed(2)}% 0 0)`};
+  $('pp').offsetWidth;go(done,450,'ease-out');if(next>done&&!still())setTimeout(()=>{if(rec===me)go(done+(next-done)*.9,ms,'cubic-bezier(.2,.5,.5,1)')},460)}
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500v13l11-6.500z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500h3.500v13H5zM11.500 3.500H15v13h-3.500z" fill="currentColor"/></svg>';
 function stopAll(){if(P0){P0=null;au.pause();au.removeAttribute('src')}if(phone){phone=null;try{speechSynthesis.cancel()}catch{}}mark()}
 const mark=(k,go)=>{document.querySelectorAll('#verses .now').forEach(e=>e.classList.remove('now'));if(k){const e=document.querySelector(`#verses [data-v="${k}"]`);e?.classList.add('now');if(go&&e){const q=e.getBoundingClientRect();if(q.top<110||q.bottom>innerHeight-170)scrollTo({top:scrollY+q.top-150,behavior:still()?'instant':'smooth'})}}};
@@ -761,16 +766,27 @@ const STORE='bible-audio';
 async function sound(path){
   let c=null;try{c=await caches.open(STORE);const h=await c.match('/'+path);if(h)return await h.blob()}catch{}
   const b=await FAM.bytes(path);if(!b)throw Error('gone');const m=new Blob([b],{type:'audio/mpeg'});try{await c?.put('/'+path,new Response(m))}catch{}return m}
+// ElevenLabs puts a length label on every piece, and players believe the first one. Keep only the sound, and count it.
+function whole(u){const BR=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],SR=[44100,48000,32000],keep=[];let i=0,n=0,sec=0;
+  while(i+4<=u.length){
+    if(u[i]===73&&u[i+1]===68&&u[i+2]===51&&i+10<=u.length){i+=10+(u[i+6]<<21|u[i+7]<<14|u[i+8]<<7|u[i+9]);continue}
+    const br=BR[u[i+2]>>4],sr=SR[u[i+2]>>2&3];
+    if(u[i]!==255||(u[i+1]&254)!==250||!br||!sr){i++;continue}   // only MPEG-1 Layer III, which is what we ask for
+    const len=Math.floor(144000*br/sr)+(u[i+2]>>1&1);if(i+len>u.length)break;
+    const g=i+4+(u[i+1]&1?0:2)+(u[i+3]>>6===3?17:32),tag=String.fromCharCode(...u.subarray(g,g+4));
+    if(tag!=='Info'&&tag!=='Xing'){keep.push(u.subarray(i,i+len));n+=len;sec+=1152/sr}i+=len}
+  if(!keep.length)return{u,sec:0};const o=new Uint8Array(n);let at=0;for(const k of keep){o.set(k,at);at+=k.length}return{u:o,sec}}
+const total=()=>P0?.sec||(isFinite(au.duration)?au.duration:0);
 async function playAt(r,c){
   const me=P0={r,c};au.src=HUSH;au.play().catch(()=>{});doing='Loading';paintPlay();
-  try{const b=await sound(`audio/${r.b.id}/${pad(c)}.${takeOf(r.b,c)}.mp3`);if(P0!==me)return;if(me.url)URL.revokeObjectURL(me.url);au.src=me.url=URL.createObjectURL(b);
+  try{const b=await sound(`audio/${r.b.id}/${pad(c)}.${takeOf(r.b,c)}.mp3`);const w=whole(new Uint8Array(await b.arrayBuffer()));if(P0!==me)return;me.sec=w.sec;au.src=me.url=URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}));
     if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:isStory(r)?.t||refName(r),artist:`${r.b.name} ${c}, ASV`,album:'Bible Shelf',artwork:[{src:'icon.png',sizes:'180x180',type:'image/png'}]});
     if(r.a!==r.z&&c>r.a)document.querySelector(`#verses [data-ch="${c}"]`)?.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
     doing='';await au.play()}catch(e){doing='';if(P0===me&&e.name!=='NotAllowedError'){P0=null;toast('That recording could not load. Check your connection.')}}
   paintPlay()}
 au.onended=()=>{if(!P0||au.src===HUSH)return;const{r,c}=P0;if(c<r.z)playAt(r,c+1);else{stopAll();paintPlay()}};
 au.onplay=au.onpause=()=>paintPlay();
-au.ontimeupdate=()=>{if(!P0||!isFinite(au.duration)||au.duration<1)return;$('seek').max=au.duration;if(document.activeElement!==$('seek')||!au.seeking)$('seek').value=au.currentTime;$('pt').textContent=clock(au.currentTime)+' of '+clock(au.duration)};
+au.ontimeupdate=()=>{if(!P0||total()<1||au.src===HUSH)return;$('seek').max=total();if(document.activeElement!==$('seek')||!au.seeking)$('seek').value=au.currentTime;$('pt').textContent=clock(Math.min(au.currentTime,total()))+' of '+clock(total())};
 if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]])navigator.mediaSession.setActionHandler(k,f)}catch{}
 async function press(){
   const r=refNow();if(!r||doing)return;if(phone){phone.held?speechSynthesis.resume():speechSynthesis.pause();phone.held=!phone.held;return paintPlay()}
@@ -804,7 +820,7 @@ async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return to
 async function quote(r,list){
   withKey(async key=>{doing='Getting the cost';paintPlay();let text,left=null,rate=1;
     try{text=await Promise.all(list.map(c=>spoken(r.b,c)))}catch{doing='';paintPlay();return toast('The text could not load.')}
-    await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)left=Math.max(0,j.character_limit-(j.character_count||0))}).catch(()=>{}),xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>{rate=+j.sharing?.rate||1}).catch(()=>{})]);doing='';paintPlay();
+    await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)left=Math.max(0,j.character_limit-(j.character_count||0))}).catch(()=>{}),xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>{rate=+j.sharing?.rate||1}).catch(()=>xi('/v1/shared-voices?page_size=100&search='+encodeURIComponent('Veda Sky'),key).then(x=>x.json()).then(j=>{rate=+j.voices?.find(v=>v.voice_id===voice.id)?.rate||1})).catch(()=>{})]);doing='';paintPlay();
     const cost=Math.ceil(text.reduce((n,t)=>n+t.length,0)*rate),part=chs(r).length>list.length&&list.length<chs(r).length,short=left!=null&&left<cost;
     ask({h:`Record ${part?refName({b:r.b,a:list[0],z:list.at(-1)}):isStory(r)?.t||refName(r)}?`,
       p:short?`This needs about ${cash(cost)} and your plan has ${cash(left,true)} left this month. It refills when your plan renews.`:`${voiceName(voice.id)} will read it in high quality.${part?' The rest is already recorded.':''} After this it plays free for the whole family.`,
@@ -812,30 +828,30 @@ async function quote(r,list){
       b:short?[['Use the iPhone voice',()=>speak(r)]]:[['Accept and record',()=>record(r,list,text,key)],['Use the iPhone voice',()=>speak(r)]]})})}
 async function record(r,list,text,key){
   const v={...voice};let screen=null;au.src=HUSH;au.play().catch(()=>{});try{screen=await navigator.wakeLock?.request('screen')}catch{}
-  const all=text.map(t=>pieces(t)),n=all.flat().length;let k=0;
+  const all=text.map(t=>pieces(t)),n=all.flat().length,sum=all.flat().reduce((m,t)=>m+t.length,0)*1.04;let k=0,did=0;
   try{for(let i=0;i<list.length;i++){const c=list[i],bits=[];
-      for(let j=0;j<all[i].length;j++){doing=`Recording ${++k} of ${n}`;paintPlay();
+      for(let j=0;j<all[i].length;j++){doing=`Recording ${++k} of ${n}`;const more=all[i][j].length;fillTo(did/sum,(did+more)/sum,more*14);
         // A finished piece is kept on the phone, so a dropped connection never pays twice.
         const id=`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`;let bit=null,box=null;try{box=await caches.open(STORE);const h=await box.match(id);if(h)bit=await h.arrayBuffer()}catch{}
         if(!bit){const send=ctx=>xi(`/v1/text-to-speech/${v.id}?output_format=mp3_44100_64`,key,{method:'POST',body:JSON.stringify({text:all[i][j],model_id:MODEL,voice_settings:HOW,...ctx})}),ctx={...(j?{previous_text:all[i][j-1].slice(-400)}:{}),...(all[i][j+1]?{next_text:all[i][j+1].slice(0,300)}:{})};
           let x;try{x=await send(ctx)}catch(e){if(e.code!==400&&e.code!==422||!Object.keys(ctx).length)throw e;x=await send({})}bit=await x.arrayBuffer();try{await box?.put(id,new Response(bit.slice(0)))}catch{}}
-        bits.push(new Uint8Array(bit))}
-      doing='Saving';paintPlay();const full=new Uint8Array(bits.reduce((m,b)=>m+b.length,0));let at=0;for(const b of bits){full.set(b,at);at+=b.length}
+        bits.push(new Uint8Array(bit));did+=more}
+      doing='Saving';fillTo(did/sum,Math.min(1,(did/sum)+.04),4000);let full=new Uint8Array(bits.reduce((m,b)=>m+b.length,0));let at=0;for(const b of bits){full.set(b,at);at+=b.length}full=whole(full).u;
       const path=`audio/${r.b.id}/${pad(c)}.${v.id}.mp3`;await FAM.putBytes(path,full,`Recording ${r.b.name} ${c}`);((made[r.b.id]??={})[c]??=[]).push(v.id);
       try{const box=await caches.open(STORE);await box.put('/'+path,new Response(new Blob([full],{type:'audio/mpeg'})));for(let j=0;j<all[i].length;j++)await box.delete(`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`)}catch{}}
-    doing='';paintPlay();if(shownRef===refOf(r))await playAt(r,r.a);else toast(refName(r)+' is recorded.')
-  }catch(e){doing='';paintPlay();const again=['Try again',()=>quote(r,lacking(r).length?lacking(r):list)],mine=['Use the iPhone voice',()=>speak(r)],s=(e.status||'')+' '+e.message;
+    doing='Saved';fillTo(1);await new Promise(k=>setTimeout(k,700));rec=null;doing='';paintPlay();if(shownRef===refOf(r))await playAt(r,r.a);else toast(refName(r)+' is recorded.')
+  }catch(e){rec=null;doing='';paintPlay();const again=['Try again',()=>quote(r,lacking(r).length?lacking(r):list)],mine=['Use the iPhone voice',()=>speak(r)],s=(e.status||'')+' '+e.message;
     if(e.code===401&&!/quota|permission/i.test(s)){await FAM.setKey(null).catch(()=>{});return ask({h:'ElevenLabs did not accept the key',p:'It may have been replaced. Turn on listening again with the new one.',b:[again,mine]})}
     ask({h:/quota/i.test(s)?'Your ElevenLabs plan is used up':'The recording stopped',p:/quota/i.test(s)?'Finished parts are saved, so you will not pay for them again.':e.code===404||/voice/i.test(s)?`ElevenLabs would not use ${voiceName(v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another.`:(e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.'):FAM.why(e))+' Finished parts are saved, so you will not pay for them again.',b:/voice/i.test(s)||e.code===404?[['Pick another voice',pickVoice],mine]:[again,mine]})
   }finally{screen?.release?.().catch?.(()=>{})}}
 async function pickVoice(){
   const r=refNow(),later=r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length;
   if(!FAM.edit)return;withKey(async key=>{doing='Loading voices';paintPlay();let l=[];try{l=(await(await xi('/v1/voices',key)).json()).voices||[]}catch{}doing='';paintPlay();
-    const all=[VEDA,...l.map(v=>({id:v.voice_id,name:v.name}))].filter((v,i,a)=>a.findIndex(w=>w.id===v.id)===i);if(!all.some(v=>v.id===voice.id))all.unshift(voice);
+    const all=[VEDA,CALM,...l.map(v=>({id:v.voice_id,name:v.name}))].filter((v,i,a)=>a.findIndex(w=>w.id===v.id)===i);if(!all.some(v=>v.id===voice.id))all.unshift(voice);
     ask({h:'Voice for new recordings',p:'Saved recordings keep the voice they were made with.',x:`<div class="voices">${all.map(v=>`<label class="li"><span>${esc(v.name)}</span><input type="radio" name="vo" value="${esc(v.id)}" ${v.id===voice.id?'checked':''}></label>`).join('')}</div>`,
-      b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v||v.id===voice.id)return;const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name}};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
+      b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v)return;if(v.id===voice.id){if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));return}const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name}};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
     let picked0=voice.id;$('ask').onchange=e=>{if(e.target.name==='vo')picked0=e.target.value}})}
-$('pp').onclick=press;$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
+$('pp').onclick=press;$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
 $('tb').onclick=()=>{location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
 $('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
 $('date').max=today();
