@@ -28,7 +28,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .scene>svg{position:absolute;inset:0;width:100%;height:100%}
 .scene>#art{inset:auto 0 -1px;height:clamp(150px,42.5vw,280px);-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .scene .in{position:relative;padding-top:calc(20px + var(--t));padding-bottom:clamp(162px,45vw,290px);text-shadow:0 0 3px var(--bg),0 0 5px var(--bg),0 0 7px var(--bg);display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
-.scene .in>div{flex:1}.cap{color:var(--soft);font-size:14px}.scene h2{font-size:18px}.scene h1{font-size:25px;color:var(--sun);text-wrap:balance}.scene h2+.cap{margin-top:14px}
+.scene .in>div{flex:1}.cap{color:var(--soft);font-size:14px}.scene h2{font-size:18px}.scene h1{font-size:25px;color:var(--sun);text-wrap:balance}.scene h2+.cap{margin-top:14px}#where{color:var(--ink);min-height:44px;margin:-6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fb3c4}
 #now{flex:none;width:118px;color:inherit;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}#now svg{width:118px;height:118px;display:block;margin-bottom:6px}
 .fm,.gl,.sm,.wv,.rn,.bb,.rk{transform-box:fill-box}
 .fm{transform-origin:50% 100%;animation:fm 2.2s ease-in-out infinite alternate}@keyframes fm{0%{transform:scale(1)}50%{transform:scale(.96,1.04)}100%{transform:scale(1.03,.97)}}
@@ -41,7 +41,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 <header class="scene" id="scene">
 <svg id="art" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 400 170"></svg>
 <svg id="sky" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>
-<div class="in"><div><p class="cap">Just finished</p><h2 id="done"></h2><p class="cap">Up next</p><h1 id="next"></h1><p class="cap" id="where" style="margin-top:4px"></p></div><a id="now"></a></div>
+<div class="in"><div><p class="cap">Just finished</p><h2 id="done"></h2><p class="cap">Up next</p><h1 id="next"></h1><p class="cap" style="margin-top:4px"><button id="where"></button></p></div><a id="now"></a></div>
 </header>
 
 <style>
@@ -52,7 +52,7 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 .head .row{min-height:46px}.head .row>*{flex:1}.head .row>.lk{flex:1}.head .row>:nth-child(2){flex:none}.head .row>:last-child{text-align:right}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--deep);border-radius:10px;padding:3px;margin:4px 0 10px}.seg button{min-height:38px;border-radius:8px;text-align:center;font-size:15px;color:var(--soft)}.seg [aria-pressed=true]{background:var(--seg);color:#fff;font-weight:600}
 .sel{position:relative;display:flex;align-items:center}.sel select{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;background:none;border:1px solid var(--line);border-radius:10px;padding:0 40px 0 14px;font-size:17px;font-weight:600;text-overflow:ellipsis}.sel select option,.sel select optgroup{background:var(--deep)}.sel svg{position:absolute;right:14px;width:14px;pointer-events:none}
-#left{text-align:center;margin-top:8px}
+#left{text-align:center;margin-top:8px}.open{display:block;margin:4px auto 0;max-width:100%;min-height:44px;padding:0 14px;color:var(--sun);font-size:15px;font-weight:600;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .reading{overflow:hidden;padding-bottom:0}.reading .head{border-bottom:0;padding-bottom:0}
 #wrap{position:relative;margin:0 -20px}#wrap::before{content:"";position:absolute;inset:50% 20px auto;height:68px;margin-top:-34px;border-block:1px solid #4c829d;pointer-events:none}
 #wheel{position:relative;height:100%;overflow-y:scroll;overflow-x:hidden;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;perspective:900px;-webkit-mask:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(transparent,#000 22%,#000 78%,transparent)}#wheel::-webkit-scrollbar{display:none}#wheel:focus-visible{outline-offset:-3px}
@@ -64,12 +64,23 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 
 <section id="v-read" hidden><div class="head"><div class="row"><button class="lk" id="cancel">Cancel</button><h3 id="rh">What did you read?</h3><button class="lk" id="jump">Up next</button></div>
 <div class="seg" id="mode"><button data-m="s">Stories</button><button data-m="c">Chapters</button></div>
-<div class="sel"><select id="book" aria-label="Book"></select><svg viewBox="0 0 14 9" fill="none" stroke="#cfe0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></div><p class="note num" id="left" aria-live="polite"></p></div>
+<div class="sel"><select id="book" aria-label="Book"></select><svg viewBox="0 0 14 9" fill="none" stroke="#cfe0e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></div><p class="note num" id="left"></p><button class="open" id="open"></button></div>
 <div id="wrap"><div id="wheel" tabindex="0" role="group" aria-label="Flick to a story, tap to pick it"></div></div></section>
 
 <style>
 .f{display:block;margin-top:22px}.f span{display:block;font-weight:600;margin-bottom:8px}textarea,input{width:100%;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--deep);padding:12px 14px}textarea{min-height:124px;resize:vertical;display:block}::placeholder{color:var(--dim);opacity:1}
 #date{width:auto;min-height:44px;padding:6px 12px;font-size:16px}
+</style>
+<section id="v-text" hidden><div class="head"><div class="row"><button class="lk" id="tb">Back</button><h3 id="th"></h3><button class="lk" id="aa" aria-label="Change text size">Aa</button></div></div><article id="verses"></article></section>
+<style>
+#v-text .head{padding-bottom:6px}#th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:66vw;text-align:center}.head .row>#th{flex:0 1 auto}
+#verses{font-size:var(--fs,20px);line-height:1.62;padding-top:4px}#verses h2{font-size:1.15em;margin:26px 0 10px;scroll-margin-top:calc(70px + var(--t))}#verses .vv,#verses .pt{font-family:ui-serif,"New York",Georgia,serif}#verses .pt{font-style:italic;color:var(--soft);font-size:.86em;margin-bottom:8px}
+#verses sup{font:600 .6em/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sun);margin-right:.35em;vertical-align:.45em}#verses span[data-v]{border-radius:4px;transition:background .3s}#verses .now{background:#2a6484;box-shadow:0 0 0 3px #2a6484;-webkit-box-decoration-break:clone;box-decoration-break:clone}#verses .fn{color:var(--soft);font-size:.86em}
+.turn{margin-top:14px;font-size:17px;line-height:1.35}
+#play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}
+#play .sk{min-width:54px;min-height:48px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:15px}#play .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}#ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play .lk{min-height:32px}#seek{width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
+#ask{position:fixed;inset:0;z-index:20;background:#061722b8;display:flex;align-items:flex-end}#ask .card{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:22px 20px max(14px,var(--b));max-height:86vh;overflow:auto}#ask .note{margin-top:8px;font-size:16px}#ask .go{margin-top:12px}#ask .go:first-of-type{margin-top:18px}#ask .lk{display:block;width:100%;text-align:center;margin-top:6px}#ask input[type=password]{margin-top:14px}
+.cost{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.note+.cost{margin-top:16px}.cost b{font-size:18px;color:var(--sun)}.voices{max-height:38vh;overflow:auto;margin-top:14px}.voices input{width:22px;height:22px;flex:none;accent-color:var(--sun)}.voices .li>span{flex:1}
 </style>
 <section id="v-write" hidden><div class="head" style="padding-bottom:6px"><div class="row"><button class="lk" id="back">Back</button><h3>Journal and prayer</h3><span></span></div></div>
 <div style="padding-top:18px" id="sum"></div><div id="had"></div>
@@ -81,7 +92,7 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 .tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.tot b{display:block;font-size:20px;line-height:1.2}.tot span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
 .strip{display:block;width:100%;height:14px;margin-top:18px}
 .rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 14px;margin-top:28px}.rg{display:grid;justify-items:center;gap:8px;text-align:center;line-height:1.3}.rg svg{width:108px;height:108px}
-.big{width:min(200px,56vw);display:block;margin:20px auto 22px}.seal{flex:none;width:26px;height:26px;display:block}
+.big{width:min(216px,60vw);display:block;margin:16px auto 6px;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}.big circle{transition:opacity .2s,stroke-width .2s}.big.lit circle{opacity:.3}.big.lit circle.on{opacity:1;stroke-width:31px}.big circle.base.on{stroke-opacity:.5}#rs{min-height:22px;text-align:center;margin-bottom:12px}#v-progress .li{transition:background .2s}#v-progress .li.on{background:color-mix(in srgb,var(--c) 24%,transparent);box-shadow:-20px 0 0 color-mix(in srgb,var(--c) 24%,transparent),20px 0 0 color-mix(in srgb,var(--c) 24%,transparent),inset 0 0 0 0 transparent}.seal{flex:none;width:26px;height:26px;display:block}
 .bar{display:block;height:4px;border-radius:2px;background:#376177;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
 </style>
 <section id="v-progress" hidden></section>
@@ -103,9 +114,10 @@ nav{background:#0c2433;display:grid;grid-template-columns:repeat(3,1fr);padding-
 </style>
 <div id="foot"><div id="toast" role="status" hidden><span></span><button class="lk" hidden></button></div>
 <div id="act"><div class="in"><button class="go" id="go" disabled>Opening</button><div class="row" id="stat"><span class="note" id="saved" aria-live="polite"></span><button class="lk" id="again" hidden>Update widget</button></div></div></div>
+<div id="play" hidden><div class="in"><div class="row"><button class="sk" id="b15" aria-label="Back 15 seconds" hidden>−15</button><button id="pp">Play</button><button class="sk" id="f15" aria-label="Forward 15 seconds" hidden>+15</button><button class="sk" id="px" hidden>Stop</button></div><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in the recording" hidden><div class="row foot"><span id="ps" aria-live="polite"></span><span id="pt" class="num" hidden></span><button class="lk edit" id="pv">Voice</button></div></div></div>
 <nav id="nav"><a href="#tonight">Tonight</a><a href="#progress">Progress</a><a href="#journal" class="edit">Journal</a></nav></div>
 
-<section id="gate" hidden></section>
+<section id="gate" hidden></section><div id="ask" hidden></div>
 <script>
 // Saves to a private GitHub repo in place of a server. progress.json holds the reading; journal/ holds the
 // journal and prayers, scrambled with a code that only "Can log" links carry.
@@ -121,12 +133,16 @@ const pack=o=>url64(te.encode(JSON.stringify(o)));
 function unpack(s){const m=/join=([\w-]+)/.exec(s||'');if(!m)return null;try{const o=JSON.parse(td.decode(un64(m[1])));return typeof o.t==='string'&&o.t?{t:o.t,...(o.k?{k:String(o.k)}:{})}:null}catch{return null}}
 const err=(code,message)=>Object.assign(new Error(message||code),{code});
 async function api(path,o={}){
-  const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),15000);let r;
+  const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),o.wait||15000);let r;
   try{r=await fetch(path.startsWith('http')?path:ROOT+path,{cache:'no-store',...o,signal:stop.signal,headers:{Authorization:'Bearer '+(o.token||me.t),Accept:'application/vnd.github+json',...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw err('offline')}finally{clearTimeout(tm)}
   if(r.ok)return r.json();if(r.status===404)return null;
   throw err(r.status===401?'key':r.status===409||r.status===422?'conflict':r.status===403||r.status===429?'limit':'server',String(r.status))}
 const file=async p=>{const f=await api('/contents/'+p);if(!f)return{sha:null,data:null};let c=f.content;if(!c&&f.size)c=(await api('/git/blobs/'+f.sha)).content;return{sha:f.sha,data:c?JSON.parse(td.decode(un64(c))):null}};
 const put=async(p,data,sha,message)=>{const r=await api('/contents/'+p,{method:'PUT',body:JSON.stringify({message,content:b64(te.encode(JSON.stringify(data))),...(sha?{sha}:{})})});if(!r)throw err('readonly');return r.content.sha};
+// Recordings: plain files in audio/BOOK/, one per chapter and voice.
+async function bytes(p){const stop=new AbortController(),tm=setTimeout(()=>stop.abort(),90000);try{const r=await fetch(ROOT+'/contents/'+p,{cache:'no-store',signal:stop.signal,headers:{Authorization:'Bearer '+me.t,Accept:'application/vnd.github.raw+json'}});if(r.ok)return await r.blob();if(r.status===404)return null;throw err('server')}catch(e){throw e.code?e:err('offline')}finally{clearTimeout(tm)}}
+async function putBytes(p,u,message){if(!me.k)throw err('readonly');await again(async()=>{const l=(await api('/contents/'+p.replace(/\/[^/]*$/,'')))||[],old=l.find(f=>f.path===p||p.endsWith('/'+f.name));const x=await api('/contents/'+p,{method:'PUT',wait:120000,body:JSON.stringify({message,content:b64(u),...(old?{sha:old.sha}:{})})});if(!x)throw err('readonly')})}
+const small=async(p,fn,message)=>{if(!me.k)throw err('readonly');await again(async()=>{const f=await file(p);await put(p,await fn(f.data||{v:1}),f.sha,message)})};
 const lock=async(d,o)=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(d)},aes,te.encode(JSON.stringify(o)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return b64(u)};
 const open=async(d,x)=>{const u=un64(x);try{return JSON.parse(td.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(0,12),additionalData:te.encode(d)},aes,u.subarray(12))))}catch{throw err('locked')}};
 
@@ -176,7 +192,12 @@ let ok;const joined=new Promise(r=>ok=r);
 async function enter(o){me=o;aes=o.k?await crypto.subtle.importKey('raw',un64(o.k),'AES-GCM',false,['encrypt','decrypt']):null;
   const old=FAM.saved();if(old&&old.k!==o.k)ls.set('shelf-copy',null);ls.set('shelf-key',JSON.stringify(o));FAM.edit=!!o.k;FAM.on=true;ok()}
 const mark=async k=>url64(new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode('bible-shelf '+k)))).slice(0,16);
-const FAM=window.FAM={edit:false,on:false,said:null,unpack,enter,
+const FAM=window.FAM={bytes,putBytes,
+  list:async p=>((await api('/contents/'+p))||[]).map(f=>f.name),
+  voice:async()=>(await file('voice.json')).data,setVoice:v=>small('voice.json',()=>({v:1,...v}),'Voice'),
+  key:async()=>{if(!aes)return null;const d=(await file('keys.json')).data;return d?.eleven?(await open('eleven',d.eleven)).key:null},
+  setKey:k=>small('keys.json',async d=>({...d,eleven:k?await lock('eleven',{key:k}):null}),'Listening'),
+  edit:false,on:false,said:null,unpack,enter,
   why:e=>({offline:'No connection. This is the last copy saved on this phone.',key:'GitHub no longer accepts the key. Ask for a new link.',locked:'The journal could not be unlocked with this link. Use the newest "Can log" link.',limit:'GitHub asked this page to slow down. It tries again by itself.',readonly:'This link can view but not save.'})[e?.code]||'GitHub did not answer. This page tries again by itself.',
   saved(){try{const o=JSON.parse(ls.get('shelf-key')||'null');return o?.t?o:null}catch{return null}},
   link:edit=>location.origin+location.pathname.replace(/[^/]*$/,'')+'#join='+pack(edit?{t:me.t,k:me.k}:{t:me.t}),
@@ -200,7 +221,7 @@ window.claude={use:async n=>n==='db'?(await joined,db):null};
 const START='2027-01-01',WEEKLY=12,NIGHTS=5;
 const SECT=[['Law','#ff8a66'],['History','#6cc1f5'],['Wisdom','#ffcb57'],['Major Prophets','#bda5ff'],['Minor Prophets','#57d6bd'],['Gospels and Acts','#ff9ab8'],["Paul's Letters",'#9cdb74'],['Final Books','#a3b6ff']];
 // Plain-English help beside a book's name, only where it helps.
-const HELP={GEN:'In the Beginning',LEV:"Priests' Instructions",NUM:'In the Wilderness',DEU:'The Farewell Speech',PSA:'Praises',ECC:'The Teacher'};
+const HELP={GEN:'In the Beginning',EXO:'The Way Out',LEV:"Priests' Instructions",NUM:'In the Wilderness',DEU:'The Farewell Speech',PSA:'Praises',ECC:'The Teacher'};
 // id | name | chapters | short label | section | badge
 const B=`GEN|Genesis|50|Gen|0|In the Beginning
 EXO|Exodus|40|Exod|0|Sea Crosser
@@ -546,7 +567,7 @@ return{SCENES,sceneOf,paintScene}})();
 // A ring for one section: one slice per book, as long as its share of chapters, filled by what is read.
 function ring(k,size,w,mid=''){
   const bs=B.filter(b=>b.s===k),c=SECT[k][1],R=(size-w)/2,C=2*Math.PI*R,gap=Math.min(w*.32,C*.35/bs.length),free=C-gap*bs.length;let at=gap/2,o='';
-  for(const b of bs){const L=b.n/SUM[k]*free,g=S.got(b)/b.n,arc=(l,op)=>`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="${w}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;o+=arc(L,.24);if(g)o+=arc(Math.max(1.5,L*g),1);at+=L+gap}
+  for(const b of bs){const L=b.n/SUM[k]*free,g=S.got(b)/b.n,arc=(l,op)=>`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" data-b="${b.id}" class="${op<1?'base':'fill'}" stroke-opacity="${op}" stroke-width="${w}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;o+=arc(L,.24);if(g)o+=arc(Math.max(1.5,L*g),1);at+=L+gap}
   return`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${o}${mid}</svg>`;
 }
 const mid=(size,a,b,z)=>`<text x="50%" y="${size/2+z*.12}" text-anchor="middle" font-size="${z}" font-weight="600" fill="currentColor">${a}</text><text x="50%" y="${size/2+z*.95}" text-anchor="middle" font-size="${Math.max(12,z*.56)}" fill="var(--soft)">${b}</text>`;
@@ -559,7 +580,7 @@ const titles=l=>l.length>4?l.slice(0,3).join(', ')+' and '+(l.length-3)+' more':
 
 function paintTop(){
   $('done').textContent=S.done?S.done.t:'Nothing yet';const n=S.ahead[0],k=n?n.b.s:7,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;
-  $('next').textContent=n?n.t:'The whole Bible is read';$('where').textContent=n?place(n):'';
+  $('next').textContent=n?n.t:'The whole Bible is read';$('where').innerHTML=n?`Read ${esc(place(n))}`:'';$('where').onclick=()=>n&&openText(storyRef(n));
   $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,15,mid(118,d+' of '+bs.length,'books',19))+SECT[k][0];paintSky();paintScene();
   const w=S.week.n,t=nights[today()],ds=gap(today(),START),row=(a,b)=>`<div class="li"><span>${a}</span><span class="note num">${b}</span></div>`;
   const pace=!S.started?['Plan starts',ds===1?'Tomorrow':'January 1, in '+ds+' days']:['Pace',S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'On schedule'];
@@ -592,7 +613,7 @@ function spin(force){
   const c=wheel.scrollTop/ROW,a=Math.max(0,Math.floor(c)-6),z=Math.min(list.length-1,Math.ceil(c)+6);
   for(const i of near)if(i<a||i>z)wheel.children[i+1].style.cssText='';near=[];
   for(let i=a;i<=z;i++){const d=i-c,k=Math.min(Math.abs(d),6),e=wheel.children[i+1];near.push(i);e.style.transform=`rotateX(${(-d*8).toFixed(1)}deg) scale(${(k<1?1.3-k*.24:1.06-(k-1)*.07).toFixed(3)})`;e.style.opacity=(k<1?1-k*.28:Math.max(.2,.8-(k-1)*.13)).toFixed(2)}
-  const n=Math.max(0,Math.min(list.length-1,Math.round(c)));if(n===cur&&!force)return;cur=n;const b=list[n].s.b;
+  const n=Math.max(0,Math.min(list.length-1,Math.round(c)));if(n===cur&&!force)return;cur=n;const b=list[n].s.b;$('open').textContent='Read '+(list[n].c?b.name+' '+list[n].c:list[n].s.t);
   if(bookId!==b.id||force){bookId=b.id;$('book').value=b.id;const g=mode==='c'?S.got(b):b.st.filter(s=>!S.left(s).length).length,t=mode==='c'?b.n:b.st.length;$('left').textContent=`${g} read, ${t-g} left in ${b.name}`}
   $('jump').style.visibility=Math.abs(n-upNext())>4?'visible':'hidden';
 }
@@ -612,12 +633,22 @@ function paintWrite(fields){
   if($('date').value!==day)$('date').value=day;
   for(const f of['notes','prayer']){if((fields||document.activeElement!==$(f))&&$(f).value!==val(f))$(f).value=val(f);$(f).disabled=!ready}
 }
+// Tap a piece of the big ring: it and its book light up. Tap it again, or the middle, to clear.
+let lit='';
+function light(go){const g=document.querySelector('#v-progress .big');if(!g)return;const b=BY[lit],t=g.querySelectorAll('text'),k=+where()[1],bs=B.filter(x=>x.s===k);g.classList.toggle('lit',!!b);
+  g.querySelectorAll('circle').forEach(c=>c.classList.toggle('on',c.dataset.b===lit));document.querySelectorAll('#v-progress [data-row]').forEach(x=>x.classList.toggle('on',x.dataset.row===lit));
+  t[0].textContent=b?b.name:bs.filter(x=>S.got(x)===x.n).length+' of '+bs.length;t[0].setAttribute('font-size',b?Math.min(22,250/b.name.length):30);t[1].textContent=b?S.got(b)+' of '+b.n:'books';
+  $('rs').textContent=b?'':'Tap a piece of the ring to find its book.';
+  if(b&&go){const e=document.querySelector(`#v-progress [data-row="${lit}"]`),q=e.getBoundingClientRect(),low=innerHeight-$('nav').offsetHeight-12;if(q.bottom>low)scrollBy({top:Math.min(q.bottom-low,g.getBoundingClientRect().top-10-($('v-progress').offsetTop?0:0)),behavior:still()?'instant':'smooth'})}}
+function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.width/2,y=e.clientY-q.top-q.height/2,R=Math.hypot(x,y)/(q.width/2);if(R<.58)return'';
+  const k=+where()[1],bs=B.filter(b=>b.s===k),C=2*Math.PI*88,gap=Math.min(24*.32,C*.35/bs.length),free=C-gap*bs.length,p=((Math.atan2(x,-y)/(2*Math.PI)+1)%1)*C;let at=0,hit=bs[0];
+  for(const b of bs){at+=b.n/SUM[k]*free+gap;if(p<=at){hit=b;break}}return hit.id===lit?'':hit.id}
 function paintProgress(){
   const[kind,id]=where();
   if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
-    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}`
-      +bs.map(b=>{const g=S.got(b);return`<button class="li" data-go="read-${b.id.toLowerCase()}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('');
-    return}
+    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}<p class="note" id="rs"></p>`
+      +bs.map(b=>{const g=S.got(b);return`<button class="li" data-go="read-${b.id.toLowerCase()}" data-row="${b.id}" style="--c:${SECT[k][1]}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('');
+    light();return}
   $('v-progress').innerHTML=`<div class="row"><h1>Progress</h1><button class="lk" data-go="family">${FAM.edit?'Family and widget':'Widget'}</button></div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak, 5 nights each']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<p class="note" style="margin-top:12px">${S.total===TOTAL?'Every chapter read.':'At 12 chapters a week, you finish '+fmt(S.end,{month:'long',day:'numeric',year:'numeric'})+'.'}</p>`
     +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]} chapters</span></span></button>`}).join('')}</div>`;
 }
@@ -629,16 +660,18 @@ function paintJournal(){
   $('copy').disabled=!Object.keys(nights).length;
   $('jlist').innerHTML=list.map(d=>{const n=nights[d];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${show('notes')&&n.notes?`<p>${esc(n.notes)}</p>`:''}${show('prayer')&&n.prayer?`<p><span class="note">Prayer</span>\n${esc(n.prayer)}</p>`:''}</article>`}).join('')||`<p class="note">${q||only!=='all'?'Nothing matches.':'Your nights appear here, newest first.'}</p>`;
 }
-const where=()=>{const h=location.hash.slice(1),m=/^(section|book|read)-(\w+)$/.exec(h);if(m&&(m[1]==='section'?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
+const where=()=>{if(refNow())return['text'];const h=location.hash.slice(1),m=/^(section|book|read)-(\w+)$/.exec(h);if(m&&(m[1]==='section'?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
 const tab=()=>{const k=where()[0];return k==='section'?'progress':k};
 const navOf=v=>v==='family'?'progress':v;
-function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily()}
+function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText()}
 let from='tonight';
+let last='';
 function route(){
+  const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef=''}const back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;
   const[k,id]=where(),v=tab();document.body.classList.toggle('reading',v==='read');const ask=k==='read'&&id?id.toUpperCase():'';
-  for(const x of['tonight','read','write','progress','journal','family'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
-  if(v!=='read'&&v!=='write'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read')toNext(ask)}
+  for(const x of['tonight','read','write','progress','journal','family','text'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
+  if(v!=='read'&&v!=='write'&&v!=='text'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read'){const i=back?list.findIndex(x=>x.s.b.id===back[1].toUpperCase()&&(x.c?x.c>=+back[2]:x.s.z>=+back[2])):-1;i<0?toNext(ask):roll(i)}}
 let tt;function toast(t,label,fn){const[x,b]=$('toast').children;x.textContent=t;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('toast').hidden=true;fn?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
 // Nothing counts as read until Log it. Until then picks and words are a draft that stays on this phone.
@@ -662,7 +695,7 @@ function logIt(){
   day=today();follow=true;bookId='';keep();document.activeElement?.blur();location.hash='tonight';
 }
 function paintBar(){
-  const v=tab(),n=pick.size,flow=v==='read'||v==='write',g=$('go');$('nav').hidden=flow&&FAM.edit;$('act').hidden=v==='progress'||v==='journal'||v==='family';$('stat').hidden=flow||!$('saved').textContent;
+  const v=tab(),n=pick.size,flow=v==='read'||v==='write',g=$('go');$('nav').hidden=flow&&FAM.edit||v==='text';$('play').hidden=v!=='text';$('act').hidden=v==='progress'||v==='journal'||v==='family'||v==='text';$('stat').hidden=flow||!$('saved').textContent;
   g.classList.toggle('q',v==='read'&&!n);g.disabled=!ready||v==='write'&&!n&&!wrote();const c=[...pick.values()].reduce((a,x)=>a+x.length,0);
   g.textContent=!ready?'Opening':v==='write'?(day===today()?'Log it':'Log it for '+short(day)):v==='read'?(n?'Next: '+(mode==='c'?pl(c,'chapter'):n===1?'1 story':n+' stories'):'Skip to journal'):n||wrote()?'Continue your log'+(day===today()?'':' for '+short(day)):'Log reading';
 }
@@ -671,6 +704,139 @@ function setDay(d){if(!d||d>today())d=today();const w=wrote()&&text[day];if(d!==
 const openNight=d=>{setDay(d);location.hash='write'};
 const already=(t,d,off)=>d===day?toast(t+' is logged for this night.','Remove',off):toast(`${t} was read ${fmt(d,long)}.`,'Open',()=>openNight(d));
 
+// The text of a story or chapter, and listening to it. Each chapter is recorded once with ElevenLabs, kept in the
+// private log, and plays free for everyone after that. Nothing is recorded until someone accepts the quote.
+const TEXT={},textOf=async id=>TEXT[id]??=await fetch('asv/'+id+'.json').then(r=>{if(!r.ok)throw Error('text');return r.json()});
+const REF=/^text-(\w{3})\.(\d+)(?:-(\d+))?$/i;
+const refNow=()=>{const m=REF.exec(location.hash.slice(1)),b=m&&BY[m[1].toUpperCase()];if(!b)return null;const a=+m[2],z=+(m[3]||a);return a<1||z<a||z>b.n?null:{b,a,z}};
+const refOf=x=>'text-'+x.b.id+'.'+x.a+(x.z>x.a?'-'+x.z:''),storyRef=s=>({b:s.b,a:s.a,z:s.z}),isStory=r=>r.b.st.find(s=>s.a===r.a&&s.z===r.z);
+const refName=r=>(r.b.id==='PSA'&&r.a===r.z?'Psalm':r.b.name)+' '+(r.a===r.z?r.a:r.a+'–'+r.z);
+// In story view the next page is the next story, in chapter view the next chapter, on into the next book.
+function beside(r,d){const chap=!isStory(r)||mode==='c'&&r.a===r.z;let i;
+  if(!chap){i=ST.indexOf(isStory(r))+d;return ST[i]&&storyRef(ST[i])}
+  i=CHS.findIndex(x=>x.s.b===r.b&&x.c===(d>0?r.z:r.a))+d;return CHS[i]&&{b:CHS[i].s.b,a:CHS[i].c,z:CHS[i].c}}
+const SIZES=[17,20,24];let big=1;try{big=Math.min(2,Math.max(0,+(localStorage.getItem('shelf-size')??1)))}catch{}
+let shownRef='',textFrom='tonight';
+async function paintText(){
+  const r=refNow();if(!r)return;const key=refOf(r);$('v-text').style.setProperty('--fs',SIZES[big]+'px');if(shownRef===key)return;
+  shownRef=key;stopAll();const s=isStory(r);$('th').textContent=s?s.t:refName(r);$('verses').innerHTML='<p class="note">Opening</p>';paintPlay();
+  let d;try{d=await textOf(r.b.id)}catch{if(shownRef===key){shownRef='';$('verses').innerHTML='<p>The text could not load. Check your connection.</p><button class="lk" id="retry">Try again</button>'}return}
+  if(shownRef!==key)return;let h='';
+  for(let c=r.a;c<=r.z;c++){h+=`<h2 data-ch="${c}">${esc(r.b.id==='PSA'?'Psalm':r.b.name)} ${c}</h2>`+(d.t?.[c]?`<p class="pt">${esc(d.t[c])}</p>`:'')+'<p class="vv">'+d.c[c-1].map((t,i)=>{const f=d.f?.[c+':'+(i+1)];
+    return`<span data-v="${c}:${i+1}"${f?' class="fn"':''}><sup>${i+1}</sup>${f?'[The ASV puts this verse in a footnote: “'+esc(f)+'”]':esc(t)}</span>`}).join(' ')+'</p>'}
+  const p=beside(r,-1),n=beside(r,1),nm=x=>esc(isStory(x)&&!(mode==='c'&&x.a===x.z)?isStory(x).t:refName(x));
+  $('verses').innerHTML=h+`<p class="note" style="margin-top:22px">American Standard Version, 1901</p><div class="turn">${p?`<button class="li" data-ref="${refOf(p)}"><span><span class="note" style="display:block">Previous</span>${nm(p)}</span></button>`:''}${n?`<button class="li" data-ref="${refOf(n)}"><span><span class="note" style="display:block">Next</span>${nm(n)}</span></button>`:''}</div>`;
+  look(r);
+}
+const openText=r=>{location.hash=refOf(r)};
+
+// ---- Listening
+const VEDA={id:'XcXEQzuLXRU9RcfWzEJt',name:'Veda Sky'},MODEL='eleven_multilingual_v2',XI=window.__XI||'https://api.elevenlabs.io';
+const HOW={stability:.6,similarity_boost:.75,style:0,use_speaker_boost:true};
+let voice=null,made={},P0=null,doing='',phone=null;   // made: book -> chapter -> [voice ids]; P0: what is playing
+const au=new Audio();au.preload='auto';
+const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+const chs=r=>Array.from({length:r.z-r.a+1},(_,i)=>r.a+i),pad=n=>String(n).padStart(3,'0');
+const voiceName=id=>voice?.names?.[id]||(id===voice?.id?voice.name:id===VEDA.id?VEDA.name:'ElevenLabs');
+const takeOf=(b,c)=>{const l=made[b.id]?.[c]||[];return l.includes(voice?.id)?voice.id:l[0]};
+const lacking=r=>chs(r).filter(c=>!takeOf(r.b,c)),notMine=r=>chs(r).filter(c=>!(made[r.b.id]?.[c]||[]).includes(voice?.id));
+async function look(r){
+  try{voice??=await FAM.voice()||{...VEDA,names:{[VEDA.id]:VEDA.name}};
+    const l=await FAM.list('audio/'+r.b.id),o={};for(const f of l){const m=/^(\d{3})\.(\w+)\.mp3$/.exec(f);if(m)(o[+m[1]]??=[]).push(m[2])}made[r.b.id]=o}catch{}
+  paintPlay()}
+const clock=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+function paintPlay(){
+  const r=refNow();if(!r||tab()!=='text')return;const on=P0||phone,l=made[r.b.id],run=P0?!au.paused:phone&&!phone.held;
+  $('pp').disabled=!!doing;$('pp').innerHTML=(doing?'':run?PAUSE:PLAY)+`<span>${doing||(run?'Pause':on?'Resume':'Play')}</span>`;
+  $('b15').hidden=$('f15').hidden=$('seek').hidden=$('pt').hidden=!P0;$('px').hidden=!phone;
+  const by=l&&!lacking(r).length?[...new Set(chs(r).map(c=>takeOf(r.b,c)))].map(voiceName).join(' and '):'';
+  $('ps').textContent=phone?'iPhone voice':P0&&P0.r.a!==P0.r.z?`${r.b.name} ${P0.c}, ${voiceName(takeOf(r.b,P0.c))}`:!l?'':by?'Recorded by '+by+', plays free':l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
+  $('pv').hidden=!!on||!!doing;
+}
+const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500v13l11-6.500z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500h3.500v13H5zM11.500 3.500H15v13h-3.500z" fill="currentColor"/></svg>';
+function stopAll(){if(P0){P0=null;au.pause();au.removeAttribute('src')}if(phone){phone=null;try{speechSynthesis.cancel()}catch{}}mark()}
+const mark=(k,go)=>{document.querySelectorAll('#verses .now').forEach(e=>e.classList.remove('now'));if(k){const e=document.querySelector(`#verses [data-v="${k}"]`);e?.classList.add('now');if(go&&e){const q=e.getBoundingClientRect();if(q.top<110||q.bottom>innerHeight-170)scrollTo({top:scrollY+q.top-150,behavior:still()?'instant':'smooth'})}}};
+// Sounds stay on this phone after the first play.
+const STORE='bible-audio';
+async function sound(path){
+  let c=null;try{c=await caches.open(STORE);const h=await c.match('/'+path);if(h)return await h.blob()}catch{}
+  const b=await FAM.bytes(path);if(!b)throw Error('gone');const m=new Blob([b],{type:'audio/mpeg'});try{await c?.put('/'+path,new Response(m))}catch{}return m}
+async function playAt(r,c){
+  const me=P0={r,c};au.src=HUSH;au.play().catch(()=>{});doing='Loading';paintPlay();
+  try{const b=await sound(`audio/${r.b.id}/${pad(c)}.${takeOf(r.b,c)}.mp3`);if(P0!==me)return;if(me.url)URL.revokeObjectURL(me.url);au.src=me.url=URL.createObjectURL(b);
+    if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:isStory(r)?.t||refName(r),artist:`${r.b.name} ${c}, ASV`,album:'Bible Shelf',artwork:[{src:'icon.png',sizes:'180x180',type:'image/png'}]});
+    if(r.a!==r.z&&c>r.a)document.querySelector(`#verses [data-ch="${c}"]`)?.scrollIntoView({block:'start',behavior:still()?'instant':'smooth'});
+    doing='';await au.play()}catch(e){doing='';if(P0===me&&e.name!=='NotAllowedError'){P0=null;toast('That recording could not load. Check your connection.')}}
+  paintPlay()}
+au.onended=()=>{if(!P0||au.src===HUSH)return;const{r,c}=P0;if(c<r.z)playAt(r,c+1);else{stopAll();paintPlay()}};
+au.onplay=au.onpause=()=>paintPlay();
+au.ontimeupdate=()=>{if(!P0||!isFinite(au.duration)||au.duration<1)return;$('seek').max=au.duration;if(document.activeElement!==$('seek')||!au.seeking)$('seek').value=au.currentTime;$('pt').textContent=clock(au.currentTime)+' of '+clock(au.duration)};
+if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]])navigator.mediaSession.setActionHandler(k,f)}catch{}
+async function press(){
+  const r=refNow();if(!r||doing)return;if(phone){phone.held?speechSynthesis.resume():speechSynthesis.pause();phone.held=!phone.held;return paintPlay()}
+  if(P0){au.paused?au.play():au.pause();return}
+  if(!made[r.b.id]||!voice){doing='Loading';paintPlay();await look(r);doing='';paintPlay();if(!made[r.b.id])return ask({h:'No connection to the recordings',p:'You can still listen with the iPhone voice.',b:[['Use the iPhone voice',()=>speak(r)]]})}
+  if(!lacking(r).length)return playAt(r,r.a);
+  if(!FAM.edit)return ask({h:'Not recorded yet',p:'Someone who can log has to record this one first. You can listen with the iPhone voice now.',b:[['Use the iPhone voice',()=>speak(r)]]});
+  quote(r,lacking(r))}
+// The iPhone's own voice, a verse at a time.
+function speak(r){
+  if(!('speechSynthesis'in window))return toast('This phone has no built-in voice here.');stopAll();const me=phone={held:false},q=[...document.querySelectorAll('#verses h2,#verses span[data-v]:not(.fn)')];let i=0;
+  const go=()=>{if(phone!==me)return;const e=q[i++];if(!e){stopAll();return paintPlay()}const u=new SpeechSynthesisUtterance(e.dataset.v?e.textContent.replace(/^\d+/,''):e.textContent.replace(/ (\d+)$/,r.b.id==='PSA'?' $1':', chapter $1'));u.lang='en-US';u.rate=.95;u.onend=go;u.onerror=go;if(e.dataset.v)mark(e.dataset.v,true);speechSynthesis.speak(u)};
+  speechSynthesis.cancel();go();paintPlay()}
+
+// The sheet that asks before anything is spent.
+function ask({h,p,b,x='',cancel='Cancel'}){$('ask').innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;
+  $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&e.target!==$('ask'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;$('ask').hidden=true;f(v)}else $('ask').hidden=true};$('ask').querySelector('.go')?.focus({preventScroll:true})}
+const num=n=>Math.round(n).toLocaleString('en-US');
+async function xi(path,key,o={}){let r;try{r=await fetch(XI+path,{...o,headers:{'xi-api-key':key,...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw Object.assign(Error('No connection to ElevenLabs.'),{code:0})}
+  if(r.ok)return r;let d={};try{d=(await r.json()).detail||{}}catch{}throw Object.assign(Error(typeof d==='string'?d:d.message||'ElevenLabs said '+r.status),{code:r.status,status:d.status||d.code||''})}
+const spoken=async(b,c)=>{const d=await textOf(b.id);return(b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`)+'\n\n'+(d.t?.[c]?d.t[c]+'\n\n':'')+d.c[c-1].filter(Boolean).join(' ')};
+function pieces(t,n=1000){const o=[];let s=t.trim();while(s.length>n){const c=s.slice(0,n);let e=Math.max(...['. ','? ','! '].map(x=>c.lastIndexOf(x)));if(e<n/3)e=Math.max(c.lastIndexOf('; '),c.lastIndexOf(': '));if(e<n/3)e=c.lastIndexOf(' ');if(e<1)e=n-1;o.push(s.slice(0,e+1).trim());s=s.slice(e+1).trim()}if(s)o.push(s);return o}
+async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return toast(FAM.why(e))}if(k)return then(k);
+  const save=async v=>{v=(v||'').trim();if(!v)return withKey(then);doing='Checking';paintPlay();
+    try{try{await xi('/v1/voices/'+voice.id,v)}catch(e){if(e.code===401&&!/permission/i.test(e.status+e.message)||e.code===0)throw e}await FAM.setKey(v)}catch(e){doing='';paintPlay();return ask({h:'That key did not work',p:e.code===401?'ElevenLabs did not accept it. Copy all of it and try again.':e.code===0?e.message:e.code==='readonly'?FAM.why(e):e.message||'Try again.',b:[['Try again',()=>withKey(then)]]})}
+    doing='';paintPlay();then(v)};
+  const paste=()=>ask({h:'Paste your ElevenLabs key',p:'It is locked the same way as the journal, and only sent to ElevenLabs.',x:'<input id="ak" type="password" placeholder="sk_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ElevenLabs key">',b:[['Save the key',save]]});
+  if(!IN)return ask({h:'Turn on listening',p:'Open Bible Shelf from the widget once and press Play there. It can use the ElevenLabs key Builder Stocks already saved on your phone. Or paste a key here.',b:[['Paste a key',paste]]});
+  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{doing='Looking for the key';paintPlay();const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';setTimeout(()=>ok(''),9000)});window.shelfWants='';doing='';paintPlay();v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
+async function quote(r,list){
+  withKey(async key=>{doing='Getting the cost';paintPlay();let text,left=null,rate=1;
+    try{text=await Promise.all(list.map(c=>spoken(r.b,c)))}catch{doing='';paintPlay();return toast('The text could not load.')}
+    await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)left=Math.max(0,j.character_limit-(j.character_count||0))}).catch(()=>{}),xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>{rate=+j.sharing?.rate||1}).catch(()=>{})]);doing='';paintPlay();
+    const cost=Math.ceil(text.reduce((n,t)=>n+t.length,0)*rate),part=chs(r).length>list.length&&list.length<chs(r).length,short=left!=null&&left<cost;
+    ask({h:`Record ${part?refName({b:r.b,a:list[0],z:list.at(-1)}):isStory(r)?.t||refName(r)}?`,
+      p:short?`This needs about ${num(cost)} credits and you have ${num(left)} left. They come back when your plan renews.`:`${voiceName(voice.id)} will read it in high quality.${part?' The rest is already recorded.':''} After this it plays free for the whole family.`,
+      x:short?'':`<div class="cost"><span>One-time cost</span><b class="num">about ${num(cost)} credits</b></div><div class="cost"><span>${left==null?'Credits left':'Left after this'}</span><span class="num">${left==null?'Your key does not show the balance':num(left-cost)}</span></div>`,
+      b:short?[['Use the iPhone voice',()=>speak(r)]]:[['Accept and record',()=>record(r,list,text,key)],['Use the iPhone voice',()=>speak(r)]]})})}
+async function record(r,list,text,key){
+  const v={...voice};let screen=null;au.src=HUSH;au.play().catch(()=>{});try{screen=await navigator.wakeLock?.request('screen')}catch{}
+  const all=text.map(t=>pieces(t)),n=all.flat().length;let k=0;
+  try{for(let i=0;i<list.length;i++){const c=list[i],bits=[];
+      for(let j=0;j<all[i].length;j++){doing=`Recording ${++k} of ${n}`;paintPlay();
+        // A finished piece is kept on the phone, so a dropped connection never pays twice.
+        const id=`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`;let bit=null,box=null;try{box=await caches.open(STORE);const h=await box.match(id);if(h)bit=await h.arrayBuffer()}catch{}
+        if(!bit){const send=ctx=>xi(`/v1/text-to-speech/${v.id}?output_format=mp3_44100_64`,key,{method:'POST',body:JSON.stringify({text:all[i][j],model_id:MODEL,voice_settings:HOW,...ctx})}),ctx={...(j?{previous_text:all[i][j-1].slice(-400)}:{}),...(all[i][j+1]?{next_text:all[i][j+1].slice(0,300)}:{})};
+          let x;try{x=await send(ctx)}catch(e){if(e.code!==400&&e.code!==422||!Object.keys(ctx).length)throw e;x=await send({})}bit=await x.arrayBuffer();try{await box?.put(id,new Response(bit.slice(0)))}catch{}}
+        bits.push(new Uint8Array(bit))}
+      doing='Saving';paintPlay();const full=new Uint8Array(bits.reduce((m,b)=>m+b.length,0));let at=0;for(const b of bits){full.set(b,at);at+=b.length}
+      const path=`audio/${r.b.id}/${pad(c)}.${v.id}.mp3`;await FAM.putBytes(path,full,`Recording ${r.b.name} ${c}`);((made[r.b.id]??={})[c]??=[]).push(v.id);
+      try{const box=await caches.open(STORE);await box.put('/'+path,new Response(new Blob([full],{type:'audio/mpeg'})));for(let j=0;j<all[i].length;j++)await box.delete(`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`)}catch{}}
+    doing='';paintPlay();if(shownRef===refOf(r))await playAt(r,r.a);else toast(refName(r)+' is recorded.')
+  }catch(e){doing='';paintPlay();const again=['Try again',()=>quote(r,lacking(r).length?lacking(r):list)],mine=['Use the iPhone voice',()=>speak(r)],s=(e.status||'')+' '+e.message;
+    if(e.code===401&&!/quota|permission/i.test(s)){await FAM.setKey(null).catch(()=>{});return ask({h:'ElevenLabs did not accept the key',p:'It may have been replaced. Turn on listening again with the new one.',b:[again,mine]})}
+    ask({h:/quota/i.test(s)?'Out of credits':'The recording stopped',p:/quota/i.test(s)?'Finished parts are saved, so you will not pay for them again.':e.code===404||/voice/i.test(s)?`ElevenLabs would not use ${voiceName(v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another.`:(e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.'):FAM.why(e))+' Finished parts are saved, so you will not pay for them again.',b:/voice/i.test(s)||e.code===404?[['Pick another voice',pickVoice],mine]:[again,mine]})
+  }finally{screen?.release?.().catch?.(()=>{})}}
+async function pickVoice(){
+  const r=refNow(),later=r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length;
+  if(!FAM.edit)return;withKey(async key=>{doing='Loading voices';paintPlay();let l=[];try{l=(await(await xi('/v1/voices',key)).json()).voices||[]}catch{}doing='';paintPlay();
+    const all=[VEDA,...l.map(v=>({id:v.voice_id,name:v.name}))].filter((v,i,a)=>a.findIndex(w=>w.id===v.id)===i);if(!all.some(v=>v.id===voice.id))all.unshift(voice);
+    ask({h:'Voice for new recordings',p:'Saved recordings keep the voice they were made with.',x:`<div class="voices">${all.map(v=>`<label class="li"><span>${esc(v.name)}</span><input type="radio" name="vo" value="${esc(v.id)}" ${v.id===voice.id?'checked':''}></label>`).join('')}</div>`,
+      b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v||v.id===voice.id)return;const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name}};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
+    let picked0=voice.id;$('ask').onchange=e=>{if(e.target.name==='vo')picked0=e.target.value}})}
+$('pp').onclick=press;$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(au.duration||0,au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
+$('tb').onclick=()=>{location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
+$('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
 $('date').max=today();
 $('go').onclick=()=>{const v=tab();if(v==='write')return logIt();if(v==='read')return void(location.hash='write');if(!pick.size&&!wrote())bookId='';location.hash=wrote()&&!pick.size?'write':'read'};
 $('cancel').onclick=()=>{const was=[pick,{...text},day],any=pick.size||wrote();pick=new Map();delete text[day];day=today();follow=true;keep();location.hash=from;if(any)toast('Draft cleared','Undo',()=>{[pick,text,day]=was;follow=day===today();keep();paint(true)})};
@@ -678,7 +844,9 @@ $('back').onclick=()=>location.hash='read'+(bookId?'-'+bookId.toLowerCase():'');
 $('mode').onclick=e=>{const m=e.target.closest('[data-m]')?.dataset.m;if(!m||m===mode)return;const x=list[cur];mode=m;try{localStorage.setItem('shelf-mode',m)}catch{}cur=0;paint();roll(Math.max(0,list.findIndex(y=>y.s===x.s&&(!y.c||!isRead(y)||isRead(x)))))};
 $('book').onchange=e=>roll(spotIn(e.target.value));
 $('jump').onclick=()=>roll(upNext());
-function tap(i){const{s,c}=list[i];if(!ready)return;roll(i,true);if(!FAM.edit)return;
+const readAt=i=>{const x=list[i];openText(x.c?{b:x.s.b,a:x.c,z:x.c}:storyRef(x.s))};
+$('open').onclick=()=>readAt(cur);
+function tap(i){const{s,c}=list[i];if(!ready)return;if(!FAM.edit&&i===cur)return readAt(i);requestAnimationFrame(()=>roll(i,true));if(!FAM.edit)return;
   if(isRead(list[i]))return c?already(s.b.name+' '+c,S.read[s.b.id][c],()=>take(s,[c])):already(s.t,S.read[s.b.id][s.z],()=>take(s));
   if(c){const p=pick.get(s.key)||[];choose(s,p.includes(c)?p.filter(y=>y!==c):[...p,c].sort((y,z)=>y-z))}else choose(s,picked(s)?[]:S.left(s));
   keep();paint()}
@@ -690,7 +858,7 @@ $('facts').onclick=e=>{if(e.target.closest('#edit'))openNight(today())};
 $('again').onclick=()=>{$('again').hidden=true;sync()};
 $('date').onchange=e=>setDay(e.target.value);
 for(const f of['notes','prayer'])$(f).oninput=()=>{(text[day]??={notes:val('notes'),prayer:val('prayer')})[f]=$(f).value;if(!wrote())delete text[day];keep();paintBar()};
-$('v-progress').onclick=e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};
+$('v-progress').onclick=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e,w);return light(true)}const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go};
 $('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
 $('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
 $('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
@@ -760,6 +928,6 @@ $('v-family').onclick=async e=>{
   if(e.target.id==='script')toast(await copyText(LOADER())?'Script copied. Paste it into Scriptable.':'Could not copy');
   if(e.target.id==='leave')toast('Reading stays on GitHub. Unsaved changes here are lost.','Disconnect',()=>FAM.leave())};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-globalThis.__t={LOADER,B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
+globalThis.__t={LOADER,au,get P0(){return P0},B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
 }
 </script></body></html>

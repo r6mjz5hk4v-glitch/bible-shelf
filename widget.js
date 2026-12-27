@@ -139,6 +139,20 @@ module.exports.run = async link => {
     Script.setWidget(w); return;
   }
   // A tap on the widget opens the whole app here, already signed in.
-  const view = new WebView(); await view.loadURL(link + "&w=1"); await view.present(true);
+  const view = new WebView(); await view.loadURL(link + "&w=1");
+  let open = true; const closed = view.present(true).then(() => { open = false; });
+  // Listening: hand over the ElevenLabs key that Builder Stocks saved, only when the app asks after a tap.
+  if (openLink(link).k) (async () => {
+    while (open) {
+      try {
+        if (await view.evaluateJavaScript("String(window.shelfWants || '')") === "key") {
+          const key = Keychain.contains("elevenlabs_api_key") ? Keychain.get("elevenlabs_api_key") : "";
+          await view.evaluateJavaScript("window.shelfWants='';window.shelfKey&&window.shelfKey(" + JSON.stringify(key) + ");0");
+        }
+      } catch (e) {}
+      await new Promise(done => Timer.schedule(700, false, done));
+    }
+  })();
+  await closed;
 };
 module.exports.test = { build, facts, openLink, load };
