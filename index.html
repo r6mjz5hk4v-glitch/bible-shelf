@@ -92,12 +92,16 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 
 <style>
 .tot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}.tot b{display:block;font-size:20px;line-height:1.2}.tot span{font-size:13px;color:var(--soft);line-height:1.3;display:block;margin-top:2px}
-.strip{display:block;width:100%;height:14px;margin-top:18px}
+.line{position:relative;margin-top:20px}.strip{display:block;width:100%;height:14px}.line i{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;border-radius:2px;background:#fff}
 .rings{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:26px 14px;margin-top:28px}.rg{display:grid;justify-items:center;gap:8px;text-align:center;line-height:1.3}.rg svg{width:108px;height:108px}
 .big{width:min(216px,60vw);display:block;margin:16px auto 6px;overflow:visible;cursor:pointer;-webkit-tap-highlight-color:transparent}.big circle{transition:opacity .2s,stroke-width .2s}.big.lit circle{opacity:.3}.big.lit circle.on{opacity:1;stroke-width:31px}.big circle.base.on{stroke-opacity:.5}#rs{min-height:22px;text-align:center;margin-bottom:12px}#v-progress .li{transition:background .2s}#v-progress .li.on{background:color-mix(in srgb,var(--c) 24%,transparent);box-shadow:-20px 0 0 color-mix(in srgb,var(--c) 24%,transparent),20px 0 0 color-mix(in srgb,var(--c) 24%,transparent),inset 0 0 0 0 transparent}.seal{flex:none;width:26px;height:26px;display:block}
 .bar{display:block;height:4px;border-radius:2px;background:#376177;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
+.about{margin-top:14px;line-height:1.5}.ol{margin-top:4px}.ol summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--sun);font-size:15px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.ol summary::-webkit-details-marker{display:none}.ol summary svg{width:14px;transition:transform .2s}.ol[open] summary svg{transform:rotate(180deg)}.ol dl{margin:0 0 14px;padding:2px 0 0 14px;border-left:2px solid var(--line)}.ol dt{font-weight:600;font-size:15px}.ol dd{margin:2px 0 12px;color:var(--soft);font-size:15px;line-height:1.45}.ol dd:last-child{margin-bottom:2px}
+#v-progress .tl{border-bottom:1px solid var(--line);margin-bottom:20px;padding:12px 0}.rope{width:104px;height:40px;flex:none;display:block}
+.sign{font-size:15px;line-height:1.45;color:var(--soft);margin:0 0 8px}.sign a,.with a{color:var(--sun);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8a7a5c}#verses .sign{font-size:max(15px,.76em)}#verses .sign+.vv,#verses .sign+.pt{margin-top:12px}.with>:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}.with a{font-size:15px;display:inline-flex;align-items:center;min-height:36px}.with.li{padding:6px 0}
+#v-timeline{position:fixed;inset:0;z-index:6;background:#0f3044;display:flex;flex-direction:column;padding:var(--t) 0 var(--b)}#v-timeline>button{align-self:flex-start;padding:0 20px}#v-timeline iframe{flex:1;width:100%;border:0;display:block;min-height:0}
 </style>
-<section id="v-progress" hidden></section>
+<section id="v-progress" hidden></section><section id="v-timeline" hidden></section>
 
 <style>
 #find{margin-top:14px}#fl{margin-top:10px;grid-template-columns:repeat(3,1fr)}
@@ -377,6 +381,246 @@ const fmt=(s,o)=>D(s).toLocaleDateString('en-US',o),long={weekday:'long',month:'
 const count=n=>Object.values(n?.ch||{}).reduce((a,c)=>a+c.length,0),pl=(n,w)=>n+' '+w+(n===1?'':'s');
 const place=s=>s.b.name+' '+(s.a===s.z?s.a:s.a+'–'+s.z),full=b=>esc(b.name)+(HELP[b.id]?` <em>(${esc(HELP[b.id])})</em>`:'');
 
+// What each section is about: style | the short version, then the outline that opens underneath.
+const ABOUT=`Narrative and law|Moses tells Israel their origin story, from creation to the edge of the promised land.
+The beginning|God makes the world, people turn from Him, and He chooses Abraham's family to bless every nation.
+Into Egypt|Famine brings the family to Joseph, and guests end up slaves.
+The way out|God sends Moses, parts the sea and gives His law at Sinai.
+God in the camp|He comes to live among them, and shows a sinful people how to live near a holy God.
+The wilderness|They refuse to enter, and wander until that generation is gone.
+The farewell|Moses retells it all to their children, sees the land, and dies.
+
+Narrative|Israel enters the land, asks for a king, splits in two, and then loses it all. Later, some come home to rebuild.
+Into the land|Joshua leads them in. They keep forgetting God, and He keeps sending judges.
+The kings|Saul, then David, then Solomon, who builds the temple.
+The split|Israel in the north, Judah in the south.
+The fall|After years of chasing other gods, the north falls to Assyria. Babylon conquers Assyria, then takes the south and burns the temple.
+The return|Persia conquers Babylon and lets them go home. Some rebuild the temple and the walls. Back in Persia, Esther saves her people.
+Why it's told twice|Kings follows both kingdoms and asks why they fell. Chronicles follows David's family and looks for hope. Only Chronicles tells you that Manasseh, Judah's worst king, repented.
+
+Poetry and proverbs|Songs, sayings and hard questions about how to live, suffer, love and trust God.
+Job|A good man loses everything and asks why.
+Psalms|Songs and prayers for every mood.
+Proverbs|Short sayings for living wisely.
+Ecclesiastes|Life is empty without God.
+Song of Solomon|A love poem.
+
+Prophecy|God warns of judgment and promises a Savior beyond it. The prophets see the future like a mountain range: the peaks look close together, but ages lie between them.
+Isaiah|Assyria threatens, and a suffering Servant is coming.
+Jeremiah|He pleads for decades, then sees Jerusalem fall.
+Lamentations|Weeping over the ruins.
+Ezekiel|God's glory leaves the temple, but dry bones will live.
+Daniel|Faithful in Babylon, while empires rise and fall.
+
+Prophecy|Twelve shorter books, the same mountain view, and one message: turn back to God, because His day is coming.
+As Assyria rises|Jonah, Amos, Hosea, Micah
+As Babylon rises|Nahum, Habakkuk, Zephaniah
+After the exile|Haggai, Zechariah, Malachi
+Harder to date|Joel, Obadiah
+
+Narrative and parables|Jesus is born, dies and rises again, and the news spreads from Jerusalem to Rome.
+Matthew|Jesus is the promised King.
+Mark|Jesus the Servant, always on the move.
+Luke|Jesus is the Savior for everyone.
+John|Jesus is the Son of God, written so you'll believe.
+Acts|The Spirit comes, and the church spreads.
+
+Letters|Paul explains what Jesus did, and how His people should live because of it.
+The good news explained|Romans, Galatians
+To a messy church|1 and 2 Corinthians
+From prison|Ephesians, Philippians, Colossians, Philemon
+On Jesus' return|1 and 2 Thessalonians
+To younger pastors|1 and 2 Timothy, Titus
+
+Letters and a vision|Letters to keep believers faithful, then Revelation, where Jesus returns and God lives with His people again, for good.
+Hebrews|Jesus is greater than all that came before.
+James|Real faith shows in what you do.
+1 and 2 Peter|Hold on through suffering.
+1, 2 and 3 John|Truth and love.
+Jude|Fight for the faith.
+Revelation|Jesus wins.`.split('\n\n').map(s=>s.split('\n').map(l=>l.split('|')));
+
+// Signposts: what goes with a chapter. "book.chapter|words with [BOOK.chapter:Name] as links". A chapter can have several.
+const SIGN=`DEU.34|Moses also wrote [PSA.90:Psalm 90]
+RUT.1|This happens during [JDG.1:Judges]
+1SA.19|David's prayer that night: [PSA.59:Psalm 59]
+1SA.21|David's psalms from Gath: [PSA.34:Psalm 34] and [PSA.56:Psalm 56]
+1SA.22|David's psalms from here: [PSA.57:Psalm 57] and [PSA.142:Psalm 142] in the cave, and [PSA.52:Psalm 52] about Doeg
+1SA.23|David's psalms from here: [PSA.54:Psalm 54], and probably [PSA.63:Psalm 63]
+1SA.24|The cave in [PSA.57:Psalm 57] may be this one
+1SA.31|Also in [1CH.10:1 Chronicles 10], which says why Saul died
+2SA.5|Also in [1CH.11:1 Chronicles 11] and [1CH.14:14]
+2SA.6|Also in [1CH.13:1 Chronicles 13] and [1CH.15-16:15–16], which adds the song they sang
+2SA.7|Also in [1CH.17:1 Chronicles 17]
+2SA.8|David's psalm from this war: [PSA.60:Psalm 60]
+2SA.8|Also in [1CH.18:1 Chronicles 18]
+2SA.10|Also in [1CH.19:1 Chronicles 19]
+2SA.11|Chronicles leaves this out ([1CH.20:1 Chronicles 20])
+2SA.12|David's prayer after this: [PSA.51:Psalm 51]
+2SA.15|David's prayer on the run: [PSA.3:Psalm 3]
+2SA.22|This song is also [PSA.18:Psalm 18]
+2SA.23|David's mighty men are also in [1CH.11:1 Chronicles 11]
+2SA.24|Also in [1CH.21-22:1 Chronicles 21–22], where this field becomes the place for the temple
+1KI.1|[1CH.28-29:1 Chronicles 28–29] adds David's plans for the temple
+1KI.3|Goes with [PRO.1:Proverbs]
+1KI.3|Also in [2CH.1:2 Chronicles 1]
+1KI.4|Solomon's writing: [PRO.1:Proverbs], [SNG.1:Song of Solomon], and Psalms [PSA.72:72] and [PSA.127:127]
+1KI.5|Also in [2CH.2:2 Chronicles 2]
+1KI.6|Also in [2CH.3:2 Chronicles 3]
+1KI.7|Also in [2CH.4:2 Chronicles 4]
+1KI.8|Also in [2CH.5-7:2 Chronicles 5–7], where fire falls from heaven
+1KI.9|Also in [2CH.7-8:2 Chronicles 7–8]
+1KI.10|Also in [2CH.9:2 Chronicles 9]
+1KI.11|Goes with [ECC.1:Ecclesiastes]
+1KI.11|Chronicles leaves this out ([2CH.9:2 Chronicles 9])
+1KI.12|Also in [2CH.10-11:2 Chronicles 10–11]
+1KI.14|Also in [2CH.12:2 Chronicles 12], where Rehoboam humbles himself
+1KI.15|Also in [2CH.13-16:2 Chronicles 13–16], which adds Abijah's battle and the huge army Asa faces
+1KI.22|Also in [2CH.17-20:2 Chronicles 17–20], where singers lead the army into battle
+2KI.8|Also in [2CH.21-22:2 Chronicles 21–22], which adds a letter from Elijah
+2KI.9|Also in [2CH.22:2 Chronicles 22], in brief
+2KI.11|Also in [2CH.22-23:2 Chronicles 22–23]
+2KI.12|Also in [2CH.24:2 Chronicles 24], where Joash turns on the son of the priest who raised him
+2KI.14|Prophets around now: [JON.1:Jonah], [AMO.1:Amos] and [HOS.1:Hosea]
+2KI.14|Also in [2CH.25:2 Chronicles 25], where Amaziah brings home Edom's idols
+2KI.15|Prophets around now: [HOS.1:Hosea], [MIC.1:Micah], and [ISA.6:Isaiah], who sees God's throne the year Uzziah dies
+2KI.15|Also in [2CH.26-27:2 Chronicles 26–27], which tells why Uzziah (Azariah here) became a leper
+2KI.16|Prophets around now: [MIC.1:Micah], and [ISA.7:Isaiah], who warns King Ahaz
+2KI.16|Also in [2CH.28:2 Chronicles 28]
+2KI.17|The prophets saw this coming: [HOS.13:Hosea 13] and [MIC.1:Micah 1]
+2KI.18|Also in [ISA.36:Isaiah 36] and [2CH.29-32:2 Chronicles 29–32], which adds a great Passover
+2KI.19|Also in [ISA.37:Isaiah 37] and [2CH.32:2 Chronicles 32]
+2KI.20|Also in [ISA.38-39:Isaiah 38–39], which adds Hezekiah's prayer
+2KI.21|Prophet around now: [NAM.1:Nahum]
+2KI.21|Also in [2CH.33:2 Chronicles 33], where Manasseh repents
+2KI.22|Prophets around now: [ZEP.1:Zephaniah], and [JER.1:Jeremiah] begins
+2KI.22|Also in [2CH.34:2 Chronicles 34]
+2KI.23|Prophet around now: [JER.26:Jeremiah]
+2KI.23|Also in [2CH.34-36:2 Chronicles 34–36]
+2KI.24|Prophets around now: [HAB.1:Habakkuk], and [DAN.1:Daniel] and [EZK.1:Ezekiel], who are taken to Babylon
+2KI.24|Also in [2CH.36:2 Chronicles 36]
+2KI.25|Weeping over this: [LAM.1:Lamentations] and [PSA.137:Psalm 137]. [OBA.1:Obadiah] warns Edom, who cheered
+2KI.25|Also in [JER.39:Jeremiah 39] and [JER.52:52], and [2CH.36:2 Chronicles 36]
+1CH.10|Also in [1SA.31:1 Samuel 31]
+1CH.11|Also in [2SA.5:2 Samuel 5] and [2SA.23:23]
+1CH.13|Also in [2SA.6:2 Samuel 6]
+1CH.14|Also in [2SA.5:2 Samuel 5]
+1CH.15|Also in [2SA.6:2 Samuel 6]
+1CH.16|The song is also in Psalms [PSA.96:96], [PSA.105:105] and [PSA.106:106]
+1CH.17|Also in [2SA.7:2 Samuel 7]
+1CH.18|David's psalm from this war: [PSA.60:Psalm 60]
+1CH.18|Also in [2SA.8:2 Samuel 8]
+1CH.19|Also in [2SA.10:2 Samuel 10]
+1CH.20|Also in [2SA.11-12:2 Samuel 11–12], which tells about Bathsheba. Chronicles leaves her out
+1CH.21|Also in [2SA.24:2 Samuel 24]
+1CH.29|Kings picks up the story at [1KI.1:1 Kings 1]
+2CH.1|Also in [1KI.3:1 Kings 3]
+2CH.2|Also in [1KI.5:1 Kings 5]
+2CH.3|Also in [1KI.6:1 Kings 6]
+2CH.4|Also in [1KI.7:1 Kings 7]
+2CH.5|Also in [1KI.8:1 Kings 8]
+2CH.6|Also in [1KI.8:1 Kings 8]
+2CH.7|Also in [1KI.8-9:1 Kings 8–9]
+2CH.8|Also in [1KI.9:1 Kings 9]
+2CH.9|Also in [1KI.10:1 Kings 10]. Only [1KI.11:1 Kings 11] tells how Solomon's heart turned away
+2CH.10|Also in [1KI.12:1 Kings 12]
+2CH.11|Also in [1KI.12:1 Kings 12]
+2CH.12|Also in [1KI.14:1 Kings 14]
+2CH.13|Also in [1KI.15:1 Kings 15], in a few lines
+2CH.14|Also in [1KI.15:1 Kings 15], in a few lines
+2CH.15|Also in [1KI.15:1 Kings 15]
+2CH.16|Also in [1KI.15:1 Kings 15]
+2CH.17|Also in [1KI.22:1 Kings 22], in a few lines
+2CH.18|Also in [1KI.22:1 Kings 22]
+2CH.20|Also in [1KI.22:1 Kings 22], in a few lines
+2CH.21|Also in [2KI.8:2 Kings 8]
+2CH.22|Also in [2KI.8-9:2 Kings 8–9]
+2CH.23|Also in [2KI.11:2 Kings 11]
+2CH.24|Also in [2KI.12:2 Kings 12]
+2CH.25|Also in [2KI.14:2 Kings 14]
+2CH.26|Prophets around now: [AMO.1:Amos], [HOS.1:Hosea], and [ISA.6:Isaiah], who sees God's throne the year Uzziah dies
+2CH.26|Also in [2KI.15:2 Kings 15]
+2CH.27|Also in [2KI.15:2 Kings 15]
+2CH.28|Prophets around now: [MIC.1:Micah], and [ISA.7:Isaiah], who warns King Ahaz
+2CH.28|Also in [2KI.16:2 Kings 16]
+2CH.29|Also in [2KI.18:2 Kings 18]
+2CH.32|Also in [2KI.18-20:2 Kings 18–20] and [ISA.36-39:Isaiah 36–39]
+2CH.33|Prophet around now: [NAM.1:Nahum]
+2CH.33|Also in [2KI.21:2 Kings 21], which never says Manasseh repented
+2CH.34|Prophets around now: [ZEP.1:Zephaniah], and [JER.1:Jeremiah] begins
+2CH.34|Also in [2KI.22-23:2 Kings 22–23]
+2CH.35|Also in [2KI.23:2 Kings 23]
+2CH.36|Prophets around now: [JER.39:Jeremiah], [HAB.1:Habakkuk], [DAN.1:Daniel] and [EZK.1:Ezekiel]
+2CH.36|Also in [2KI.23-25:2 Kings 23–25]
+EZR.1|Isaiah named Cyrus long before: [ISA.44-45:Isaiah 44–45]
+EZR.1|A song about coming home: [PSA.126:Psalm 126]
+EZR.5|Prophets around now: [HAG.1:Haggai] and [ZEC.1:Zechariah]
+EZR.6|Prophets around now: [HAG.1:Haggai] and [ZEC.1:Zechariah]
+EZR.7|Nearly 60 years pass before this chapter. [EST.1:Esther] happens during them
+NEH.13|Prophet around now: [MAL.1:Malachi]
+EST.1|This fits between [EZR.6:Ezra 6] and [EZR.7:7]
+PSA.3|From [2SA.15:2 Samuel 15], when his son Absalom drives him out
+PSA.18|Also in [2SA.22:2 Samuel 22]
+PSA.34|From [1SA.21:1 Samuel 21], when he pretends to be mad
+PSA.51|From [2SA.12:2 Samuel 12], after Nathan confronts him about Bathsheba
+PSA.52|From [1SA.22:1 Samuel 22], when Doeg tells Saul where he went
+PSA.54|From [1SA.23:1 Samuel 23], when the Ziphites give him away
+PSA.56|From [1SA.21:1 Samuel 21], when the Philistines hold him in Gath
+PSA.57|From [1SA.22:1 Samuel 22] or [1SA.24:24], hiding from Saul in a cave
+PSA.59|From [1SA.19:1 Samuel 19], when Saul's men watch his house
+PSA.60|From [2SA.8:2 Samuel 8], during a war
+PSA.63|Probably from [1SA.23:1 Samuel 23], in the wilderness
+PSA.72|Solomon wrote this. His reign begins in [1KI.3:1 Kings 3]
+PSA.90|Moses wrote this. He dies in [DEU.34:Deuteronomy 34]
+PSA.96|Part of the song in [1CH.16:1 Chronicles 16]
+PSA.105|Part of the song in [1CH.16:1 Chronicles 16]
+PSA.106|Part of the song in [1CH.16:1 Chronicles 16]
+PSA.126|Goes with [EZR.1:Ezra 1], when the exiles come home
+PSA.127|Solomon wrote this. He builds the temple in [1KI.6:1 Kings 6]
+PSA.137|Goes with [2KI.25:2 Kings 25], after Jerusalem falls
+PSA.142|From [1SA.22:1 Samuel 22] or [1SA.24:24], in the cave
+PRO.1|Solomon asks God for wisdom in [1KI.3:1 Kings 3]
+PRO.25|Hezekiah's men copied these out. His story is in [2KI.18:2 Kings 18]
+ECC.1|Goes with [1KI.11:1 Kings 11], late in Solomon's life
+SNG.1|One of Solomon's 1,005 songs ([1KI.4:1 Kings 4])
+ISA.1|Read beside [2KI.15-20:2 Kings 15–20]
+ISA.6|The year Uzziah dies: [2KI.15:2 Kings 15] and [2CH.26:2 Chronicles 26]
+ISA.7|Ahaz's story is in [2KI.16:2 Kings 16]
+ISA.36|Also in [2KI.18:2 Kings 18]
+ISA.37|Also in [2KI.19:2 Kings 19]
+ISA.38|Also in [2KI.20:2 Kings 20]
+ISA.39|Also in [2KI.20:2 Kings 20]
+ISA.44|Cyrus sends the exiles home in [EZR.1:Ezra 1]
+JER.1|Read beside [2KI.22-25:2 Kings 22–25]
+JER.26|Jehoiakim becomes king in [2KI.23:2 Kings 23]
+JER.36|Jehoiakim's story is in [2KI.24:2 Kings 24]
+JER.39|Also in [2KI.25:2 Kings 25]
+JER.52|Also in [2KI.24-25:2 Kings 24–25]
+LAM.1|Goes with [2KI.25:2 Kings 25], when Jerusalem falls
+EZK.1|Ezekiel is taken to Babylon in [2KI.24:2 Kings 24]
+EZK.24|This is the day the siege begins in [2KI.25:2 Kings 25]
+EZK.33|News of the fall in [2KI.25:2 Kings 25] reaches him here
+DAN.1|Goes with [2KI.24:2 Kings 24]
+DAN.5|Babylon falls to Persia. Next in the story: [EZR.1:Ezra 1]
+DAN.9|The scroll Daniel is reading: [JER.25:Jeremiah 25]
+HOS.1|Read beside [2KI.14-17:2 Kings 14–17]
+HOS.13|Goes with [2KI.17:2 Kings 17], when the north falls
+JOL.1|Joel gives no date, so read him any time
+AMO.1|Read beside [2KI.14:2 Kings 14]
+OBA.1|Probably read beside [2KI.25:2 Kings 25]
+JON.1|Jonah is also named in [2KI.14:2 Kings 14]
+MIC.1|Read beside [2KI.15-20:2 Kings 15–20]
+NAM.1|Read beside [2KI.21:2 Kings 21]
+HAB.1|Read beside [2KI.24:2 Kings 24]
+ZEP.1|Read beside [2KI.22:2 Kings 22]
+HAG.1|Read beside [EZR.5:Ezra 5]
+ZEC.1|Read beside [EZR.5-6:Ezra 5–6]
+MAL.1|Read beside [NEH.13:Nehemiah 13]`.split('\n').reduce((o,l)=>{const i=l.indexOf('|');(o[l.slice(0,i)]??=[]).push(l.slice(i+1));return o},{});
+const LINK=/\[(\w{3}\.\d+(?:-\d+)?):([^\]]+)\]/g;
+const signs=(id,c)=>(SIGN[id+'.'+c]||[]).map(t=>`<p class="sign">${esc(t).replace(/\[(\w{3}\.\d+(?:-\d+)?):([^\]]+)\]/g,'<a href="#text-$1">$2</a>')}</p>`).join('');
+// Every book or chapter that goes with a story, for the line on Tonight.
+const alongside=s=>{const o=new Map();for(const c of s.cs)for(const t of SIGN[s.b.id+'.'+c]||[])if(!t.startsWith('Chronicles leaves'))for(const m of t.matchAll(LINK)){const b=BY[m[1].slice(0,3)],ch=m[1].slice(4).replace('-','–');if(!o.has(m[1]))o.set(m[1],b.id==='PSA'?'Psalm '+ch:/\d/.test(m[2])?b.name+' '+ch:m[2])}return[...o]};
+
 let nights={},day=today(),follow=true,ready=false,db=null,lastSum='',only='all';
 const blank=()=>({ch:{},notes:'',prayer:'',seq:[]});
 const empty=n=>!count(n)&&!n.notes.trim()&&!n.prayer.trim();
@@ -399,7 +643,10 @@ function stats(now=today()){
   // Next: the story last opened if it is half read, else the first unread one after it, going round once.
   let ahead=[];if(last&&left(last).length)ahead.push(last);
   for(let k=1;k<=ST.length&&ahead.length<5;k++){const s=ST[((last?last.i:-1)+k)%ST.length];if(left(s).length&&!ahead.includes(s))ahead.push(s)}
-  return{read,total,got,left,fin,streak,through,week:wk[tw]||{n:0,ch:0},started:now>=START,diff:total-due,goal,end:add(now>=START?now:START,Math.ceil((TOTAL-total)*7/WEEKLY)),done,ahead,stories:ST.filter(s=>!left(s).length).length,sect:SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+got(b),0))};
+  // The finish date follows the last six weeks of reading, once two weeks of the plan have gone by.
+  const since=now>=START?gap(START,now):0,paced=since>=14;let rate=WEEKLY;
+  if(paced){const a=since>41?add(now,-41):START,upto=count(nights[now])?1:0,per=(f,days)=>{let n=0;for(const b in read)for(const c in read[b])if(read[b][c]>=f)n++;return n*7/days};rate=per(a,gap(a,now)+upto)||per(START,since+upto)||WEEKLY}
+  return{rate,paced,read,total,got,left,fin,streak,through,week:wk[tw]||{n:0,ch:0},started:now>=START,diff:total-due,goal,end:add(now>=START?now:START,Math.ceil((TOTAL-total)*7/rate)),done,ahead,stories:ST.filter(s=>!left(s).length).length,sect:SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+got(b),0))};
 }
 const SUM=SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+b.n,0));
 let S=stats();
@@ -590,8 +837,16 @@ function ring(k,size,w,mid=''){
   return`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true" style="overflow:visible">${o}${line}${mid}</svg>`;
 }
 const mid=(size,a,b,z)=>`<text x="50%" y="${size/2+z*.12}" text-anchor="middle" font-size="${z}" font-weight="600" fill="currentColor">${a}</text><text x="50%" y="${size/2+z*.95}" text-anchor="middle" font-size="${Math.max(12,z*.56)}" fill="var(--soft)">${b}</text>`;
-// The whole Bible in order, one block per book.
-function strip(){let x=0,o='';const W=1000,g=1.6,sg=5,free=W-g*58-sg*7;B.forEach((b,i)=>{const L=b.n/TOTAL*free,c=SECT[b.s][1],p=S.got(b)/b.n;o+=`<rect x="${x.toFixed(1)}" width="${L.toFixed(1)}" height="18" fill="${c}" fill-opacity=".26"/>`+(p?`<rect x="${x.toFixed(1)}" width="${Math.max(1.5,L*p).toFixed(1)}" height="18" fill="${c}"/>`:'');x+=L+(B[i+1]?.s===b.s?g:sg)});return`<svg class="strip" viewBox="0 0 ${W} 18" preserveAspectRatio="none" role="img" aria-label="The 66 books in order, filled as they are read">${o}</svg>`}
+// The whole Bible as one line: what has been read, in the order it was read, then the rest in Bible order.
+function strip(){
+  const runs=[],put=(b,n,r)=>{const l=runs.at(-1);if(n)l&&l.b===b&&l.r===r?l.n+=n:runs.push({b,n,r})};
+  for(const d of Object.keys(nights).sort())for(const k of nights[d].seq){const s=KEY[k];put(s.b,s.cs.filter(c=>S.read[s.b.id]?.[c]===d).length,1)}
+  for(const b of B)put(b,b.n-S.got(b),0);
+  // Very short books are drawn a little wider than their share, so they can be seen.
+  const W=1000,m=runs.length,g=Math.min(1.6,110/m),sg=g*3,least=Math.min(5,420/m),gaps=runs.map((x,i)=>{const n=runs[i+1];return!n||n.b===x.b?0:n.b.s===x.b.s?g:sg}),free=W-gaps.reduce((a,b)=>a+b,0),raw=runs.map(x=>Math.max(least,x.n/TOTAL*free)),k=free/raw.reduce((a,b)=>a+b,0);
+  let x=0,o='',left=S.goal,mark=-1;runs.forEach((q,i)=>{const w=raw[i]*k,c=SECT[q.b.s][1];o+=`<rect x="${x.toFixed(1)}" width="${w.toFixed(1)}" height="18" fill="${c}"${q.r?'':' fill-opacity=".26"'} data-b="${q.b.id}"/>`;if(mark<0&&left<=q.n)mark=x+w*left/q.n;left-=q.n;x+=w+gaps[i]});
+  return`<div class="line"><svg class="strip" viewBox="0 0 ${W} 18" preserveAspectRatio="none" role="img" aria-label="What you have read, in the order you read it, then what is left">${o}</svg>${S.total<TOTAL?`<i style="left:${(mark/W*100).toFixed(2)}%"></i>`:''}</div>`}
+const finish=()=>{const d=fmt(S.end,{month:'long',day:'numeric',year:'numeric'}),n=S.rate<10?+S.rate.toFixed(1):Math.round(S.rate);return S.paced?`At your pace, about ${pl(n,'chapter')} a week, you finish ${d}.`:`At 12 chapters a week, you finish ${d}. From ${fmt(add(START,14),{month:'long',day:'numeric'})} on, this follows your real pace.`};
 const short=d=>fmt(d,{month:'short',day:'numeric'}),nightName=()=>day===today()?'Tonight':short(day);
 // "3–5, 8" from a list of chapters
 const span=a=>{const o=[];for(const c of a){const l=o.at(-1);l&&c===l[1]+1?l[1]=c:o.push([c,c])}return o.map(([x,y])=>x===y?x:x+'–'+y).join(', ')};
@@ -606,6 +861,7 @@ function paintTop(){
   $('facts').innerHTML=(t&&!empty(t)?`<button class="li" id="edit" ${FAM.edit?'':'disabled'}><span>Tonight<span class="note" style="display:block">${esc(t.seq.length?titles(t.seq.map(k=>KEY[k].t)):'Journal only')}</span></span><span class="lk edit" style="min-height:0">Edit</span></button>`:'')
     +`<div class="li"><span>This week</span><span class="wk" aria-hidden="true">${Array.from({length:Math.max(NIGHTS,w)},(_,i)=>`<i class="${i<w?'y':''}"></i>`).join('')}</span><span class="note num">${w} of 5 nights</span></div>`
     +row('Streak',pl(S.streak,'week'))+row(...pace);
+  const go=n?alongside(n):[];if(go.length)$('facts').insertAdjacentHTML('afterbegin',`<div class="li with"><span>Goes with</span><span>${go.slice(0,4).map(([r,t])=>`<a href="#text-${r}">${esc(t)}</a>`).join('')}</span></div>`);
 }
 let bookId='',mode='s';try{mode=localStorage.getItem('shelf-mode')==='c'?'c':'s'}catch{}
 const nextBook=()=>S.ahead[0]?.b.id||'GEN';
@@ -662,13 +918,16 @@ function light(go){const g=document.querySelector('#v-progress .big');if(!g)retu
 function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.width/2,y=e.clientY-q.top-q.height/2,R=Math.hypot(x,y)/(q.width/2);if(R<.58)return'';
   const k=+where()[1],bs=B.filter(b=>b.s===k),C=2*Math.PI*88,gap=Math.min(24*.32,C*.35/bs.length),free=C-gap*bs.length,p=((Math.atan2(x,-y)/(2*Math.PI)+1)%1)*C;let at=0,hit=bs[0];
   for(const b of bs){at+=b.n/SUM[k]*free+gap;if(p<=at){hit=b;break}}return hit.id===lit?'':hit.id}
+let outline=false;
+const ROPE='<svg class="rope" viewBox="0 0 104 40" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M2 14C10 14 12 26 20 26S30 14 38 14 50 26 60 30 82 34 102 34" stroke="#ffe0a3"/><path d="M2 26C10 26 12 14 20 14S30 26 38 26 50 14 60 10 82 6 102 6" stroke="#7cc7f7"/><g fill="#fff" stroke="none"><circle cx="60" cy="10" r="2.600"/><circle cx="82" cy="6.600" r="2.600"/><circle cx="60" cy="30" r="2.600"/><circle cx="90" cy="33.800" r="2.600"/><path d="M74 14.500l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/></g></svg>';
+const about=k=>{const[[how,what],...rest]=ABOUT[k];return`<p class="about"><b>${esc(how)}.</b> ${esc(what)}</p><details class="ol"${outline?' open':''}><summary>Outline<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>${[1,3,4].includes(k)?`<button class="li tl" data-go="timeline"><span>Kings and prophets<span class="note" style="display:block">A timeline from Joshua to Malachi</span></span>${ROPE}</button>`:''}`};
 function paintProgress(){
   const[kind,id]=where();
   if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
-    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}<p class="note" id="rs"></p>${paceAt().k===k&&S.total<TOTAL?`<p class="note" style="text-align:center;margin:-4px 0 14px">${paceNote()}</p>`:''}`
+    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${about(k)}${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}<p class="note" id="rs"></p>${paceAt().k===k&&S.total<TOTAL?`<p class="note" style="text-align:center;margin:-4px 0 14px">${paceNote()}</p>`:''}`
       +bs.map(b=>{const g=S.got(b);return`<button class="li" data-go="read-${b.id.toLowerCase()}" data-row="${b.id}" style="--c:${SECT[k][1]}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${tapesOf(b)?`<span class="note num rec">${EAR(tapesOf(b)===b.n?2:0)}${tapesOf(b)} of ${b.n} recorded${FAM.edit&&LEN?', about '+cash(paid([b])):''}</span>`:''}${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('');
     light();return}
-  const T=B.reduce((n,b)=>n+tapesOf(b),0);$('v-progress').innerHTML=`<div class="row"><h1>Progress</h1><button class="lk" data-go="family">${FAM.edit?'Family and widget':'Widget'}</button></div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak, 5 nights each']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<p class="note" style="margin-top:12px">${S.total===TOTAL?'Every chapter read.':'At 12 chapters a week, you finish '+fmt(S.end,{month:'long',day:'numeric',year:'numeric'})+'.'}</p>${T?`<p class="note num rec" id="spent">${EAR(2)}${pl(T,'chapter')} recorded${FAM.edit&&LEN?', about '+cash(paid(B))+' spent':''}</p>`:''}`
+  const T=B.reduce((n,b)=>n+tapesOf(b),0);$('v-progress').innerHTML=`<div class="row"><h1>Progress</h1><button class="lk" data-go="family">${FAM.edit?'Family and widget':'Widget'}</button></div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak, 5 nights each']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<p class="note" style="margin-top:12px">${S.total===TOTAL?'Every chapter read.':finish()}</p>${T?`<p class="note num rec" id="spent">${EAR(2)}${pl(T,'chapter')} recorded${FAM.edit&&LEN?', about '+cash(paid(B))+' spent':''}</p>`:''}`
     +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]} chapters</span></span></button>`}).join('')}</div>${paceNote()?`<p class="note" id="pace" style="margin-top:18px">${paceNote()}</p>`:''}`;
 }
 const what=n=>n.seq.map(k=>KEY[k].t).join(', ');
@@ -679,17 +938,18 @@ function paintJournal(){
   $('copy').disabled=!Object.keys(nights).length;
   $('jlist').innerHTML=list.map(d=>{const n=nights[d];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${show('notes')&&n.notes?`<p>${esc(n.notes)}</p>`:''}${show('prayer')&&n.prayer?`<p><span class="note">Prayer</span>\n${esc(n.prayer)}</p>`:''}</article>`}).join('')||`<p class="note">${q||only!=='all'?'Nothing matches.':'Your nights appear here, newest first.'}</p>`;
 }
-const where=()=>{if(refNow())return['text'];const h=location.hash.slice(1),m=/^(section|book|read)-(\w+)$/.exec(h);if(m&&(m[1]==='section'?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
+const where=()=>{if(refNow())return['text'];const h=location.hash.slice(1),m=/^(section|book|read)-(\w+)$/.exec(h);if(m&&(m[1]==='section'?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family','timeline',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
 const tab=()=>{const k=where()[0];return k==='section'?'progress':k};
 const navOf=v=>v==='family'?'progress':v;
-function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText()}
-let from='tonight';
+function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText();if(v==='timeline')paintTimeline()}
+let from='tonight',tlFrom='section-1';
+function paintTimeline(){if(!$('v-timeline').firstChild)$('v-timeline').innerHTML='<button class="lk" id="tlb">Back</button><iframe src="timeline.html" title="Kings and prophets, a timeline from Joshua to Malachi"></iframe>'}
 let last='';
 function route(){
-  const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef=''}const back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;
+  const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef='';trail=[]}if(h==='timeline'){if(last&&last!==h)tlFrom=last}else $('v-timeline').innerHTML='';if(last!==h)outline=false;const back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;
   const[k,id]=where(),v=tab();document.body.classList.toggle('reading',v==='read');const ask=k==='read'&&id?id.toUpperCase():'';
-  for(const x of['tonight','read','write','progress','journal','family','text'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
-  if(v!=='read'&&v!=='write'&&v!=='text'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
+  for(const x of['tonight','read','write','progress','journal','family','text','timeline'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
+  if(v!=='read'&&v!=='write'&&v!=='text'&&v!=='timeline'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read'){const i=back?list.findIndex(x=>x.s.b.id===back[1].toUpperCase()&&(x.c?x.c>=+back[2]:x.s.z>=+back[2])):-1;i<0?toNext(ask):roll(i)}}
 let tt;function toast(t,label,fn){const[x,b]=$('toast').children;x.textContent=t;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('toast').hidden=true;fn?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
@@ -714,7 +974,7 @@ function logIt(){
   day=today();follow=true;bookId='';keep();document.activeElement?.blur();location.hash='tonight';
 }
 function paintBar(){
-  const v=tab(),n=pick.size,flow=v==='read'||v==='write',g=$('go');$('nav').hidden=flow&&FAM.edit||v==='text';$('play').hidden=v!=='text';$('act').hidden=v==='progress'||v==='journal'||v==='family'||v==='text';$('stat').hidden=flow||!$('saved').textContent;
+  const v=tab(),n=pick.size,flow=v==='read'||v==='write',g=$('go');$('nav').hidden=flow&&FAM.edit||v==='text'||v==='timeline';$('play').hidden=v!=='text';$('act').hidden=v==='progress'||v==='journal'||v==='family'||v==='text'||v==='timeline';$('stat').hidden=flow||!$('saved').textContent;
   g.classList.toggle('q',v==='read'&&!n);g.disabled=!ready||v==='write'&&!n&&!wrote();const c=[...pick.values()].reduce((a,x)=>a+x.length,0);
   g.textContent=!ready?'Opening':v==='write'?(day===today()?'Log it':'Log it for '+short(day)):v==='read'?(n?'Next: '+(mode==='c'?pl(c,'chapter'):n===1?'1 story':n+' stories'):'Skip to journal'):n||wrote()?'Continue your log'+(day===today()?'':' for '+short(day)):'Log reading';
 }
@@ -735,17 +995,17 @@ function beside(r,d){const chap=!isStory(r)||mode==='c'&&r.a===r.z;let i;
   if(!chap){i=ST.indexOf(isStory(r))+d;return ST[i]&&storyRef(ST[i])}
   i=CHS.findIndex(x=>x.s.b===r.b&&x.c===(d>0?r.z:r.a))+d;return CHS[i]&&{b:CHS[i].s.b,a:CHS[i].c,z:CHS[i].c}}
 const SIZES=[17,20,24];let big=1;try{big=Math.min(2,Math.max(0,+(localStorage.getItem('shelf-size')??1)))}catch{}
-let shownRef='',textFrom='tonight';
+let shownRef='',textFrom='tonight',trail=[],backTo=null;   // trail: the pages left by tapping a signpost, so Back returns to them
 async function paintText(){
   const r=refNow();if(!r)return;const key=refOf(r);$('v-text').style.setProperty('--fs',SIZES[big]+'px');if(shownRef===key)return;
   shownRef=key;stopAll();const s=isStory(r);$('th').textContent=s?s.t:refName(r);$('verses').innerHTML='<p class="note">Opening</p>';paintPlay();
   let d;try{d=await textOf(r.b.id)}catch{if(shownRef===key){shownRef='';$('verses').innerHTML='<p>The text could not load. Check your connection.</p><button class="lk" id="retry">Try again</button>'}return}
   if(shownRef!==key)return;let h='';
-  for(let c=r.a;c<=r.z;c++){h+=`<h2 data-ch="${c}">${esc(r.b.id==='PSA'?'Psalm':r.b.name)} ${c}</h2>`+(d.t?.[c]?`<p class="pt">${esc(d.t[c])}</p>`:'')+'<p class="vv">'+d.c[c-1].map((t,i)=>{const f=d.f?.[c+':'+(i+1)];
+  for(let c=r.a;c<=r.z;c++){h+=`<h2 data-ch="${c}">${esc(r.b.id==='PSA'?'Psalm':r.b.name)} ${c}</h2>`+signs(r.b.id,c)+(d.t?.[c]?`<p class="pt">${esc(d.t[c])}</p>`:'')+'<p class="vv">'+d.c[c-1].map((t,i)=>{const f=d.f?.[c+':'+(i+1)];
     return`<span data-v="${c}:${i+1}"${f?' class="fn"':''}><sup>${i+1}</sup>${f?'[The ASV puts this verse in a footnote: “'+esc(f)+'”]':esc(t)}</span>`}).join(' ')+'</p>'}
   const p=beside(r,-1),n=beside(r,1),nm=x=>esc(isStory(x)&&!(mode==='c'&&x.a===x.z)?isStory(x).t:refName(x))+`<span data-ear="${x.b.id}.${x.a}.${x.z}">${ear(x.b,x.a,x.z)}</span>`;
   $('verses').innerHTML=h+`<p class="note" style="margin-top:22px">American Standard Version, 1901</p><div class="turn">${p?`<button class="li" data-ref="${refOf(p)}"><span><span class="note" style="display:block">Previous</span>${nm(p)}</span></button>`:''}${n?`<button class="li" data-ref="${refOf(n)}"><span><span class="note" style="display:block">Next</span>${nm(n)}</span></button>`:''}</div>`;
-  look(r);
+  if(backTo!==null){scrollTo(0,backTo);backTo=null}look(r);
 }
 const openText=r=>{location.hash=refOf(r)};
 
@@ -887,8 +1147,8 @@ async function pickVoice(){
       b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v)return;if(v.id===voice.id){if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));return}const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name},...(voice.rates?{rates:voice.rates}:{})};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
     let picked0=voice.id;$('ask').onchange=e=>{if(e.target.name==='vo')picked0=e.target.value}})}
 $('pp').onclick=press;$('sp').onclick=()=>setPace(PACE[(PACE.indexOf(pace)+1)%PACE.length]);$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
-$('tb').onclick=()=>{location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
-$('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
+$('tb').onclick=()=>{const t=trail.pop();if(t)[location.hash,backTo]=t;else location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
+$('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}if(e.target.closest('.sign a'))trail.push([shownRef,scrollY]);const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
 $('date').max=today();
 $('go').onclick=()=>{const v=tab();if(v==='write')return logIt();if(v==='read')return void(location.hash='write');if(!pick.size&&!wrote())bookId='';location.hash=wrote()&&!pick.size?'write':'read'};
 $('cancel').onclick=()=>{const was=[pick,{...text},day],any=pick.size||wrote();pick=new Map();delete text[day];day=today();follow=true;keep();location.hash=from;if(any)toast('Draft cleared','Undo',()=>{[pick,text,day]=was;follow=day===today();keep();paint(true)})};
@@ -914,6 +1174,7 @@ $('v-progress').onclick=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e
 $('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
 $('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
 $('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
+$('v-progress').addEventListener('toggle',e=>{if(e.target.matches('.ol'))outline=e.target.open},true);$('v-timeline').onclick=e=>{if(e.target.id==='tlb')location.hash=tlFrom};
 addEventListener('hashchange',route);const skyWatch=new ResizeObserver(()=>tab()==='tonight'&&paintSky());skyWatch.observe($('scene'));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return void flush();$('date').max=today();if(follow&&day!==today()&&!pick.size&&!wrote())setDay(today());else paint()});addEventListener('pagehide',()=>flush());
 try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&x<=today();
@@ -921,7 +1182,12 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // What's new. Newest first. Each update that people should hear about gets the next number.
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
-const NEWS=[];
+const NEWS=[
+  {n:1,at:'2026-12-27',items:[
+    {t:'Kings and prophets',p:'Swipe through a timeline from Joshua to Malachi, and see who ruled when each prophet spoke.',go:'timeline'},
+    {t:'What each section is about',p:'A short summary at the top, with an outline to open before you dive in.',go:'section-0'},
+    {t:'What goes with what',p:'Notes above a chapter point to the psalm, prophet or other book that goes with it.',go:'text-2SA.12'},
+    {t:'Progress in your order',p:'The line at the top fills in the order you read, with a white mark for your original pace. Two weeks in, your finish date starts to follow your real pace.',go:'progress'}]}];
 const SEEN='shelf-seen',latest=NEWS[0]?.n||0;let lastSeen=latest;
 const known=!!FAM.saved();   // someone who was already in before today; a newcomer has nothing to catch up on
 try{const v=localStorage.getItem(SEEN);lastSeen=v!=null&&isFinite(+v)?+v:known?0:latest;localStorage.setItem(SEEN,lastSeen)}catch{}
@@ -938,8 +1204,8 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='4875142191c1';let newer='',asked=Date.now();
-const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&$('ask').hidden&&$('news').hidden&&!['text','read','write'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
+const BUILD='3bd379b93a62';let newer='',asked=Date.now();
+const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&$('ask').hidden&&$('news').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewer()});addEventListener('hashchange',()=>setTimeout(refresh,400));
