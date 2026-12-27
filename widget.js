@@ -1,6 +1,7 @@
 // Bible Shelf widget for Scriptable: last story finished, next story, and a ring cut into the books of the section.
 const API = "https://api.github.com/repos/r6mjz5hk4v-glitch/bible-shelf-log/contents/progress.json";
 const SECTIONS = [["Law", "#FF8A66", [50, 40, 27, 36, 34]], ["History", "#6CC1F5", [24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10]], ["Wisdom", "#FFCB57", [42, 150, 31, 12, 8]], ["Major Prophets", "#BDA5FF", [66, 52, 5, 48, 12]], ["Minor Prophets", "#57D6BD", [14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4]], ["Gospels", "#FF9AB8", [28, 16, 24, 21, 28]], ["Paul's Letters", "#9CDB74", [16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1]], ["Final Books", "#A3B6FF", [13, 5, 5, 3, 5, 1, 1, 1, 22]]];
+const START = "2027-01-01", WEEKLY = 12;
 const NIGHTS = 5, INK = new Color("#FFFFFF"), GRAY = new Color("#CFE0E8"), SUN = new Color("#FFD9A0");
 const GROUND = Color.dynamic(new Color("#14405A"), new Color("#0C2433"));
 const sum = a => a.reduce((x, y) => x + y, 0), sysFont = (s, w) => w === "bold" ? Font.boldSystemFont(s) : w === "semibold" ? Font.semiboldSystemFont(s) : Font.systemFont(s);
@@ -36,15 +37,21 @@ async function load(link) {
   if (!kept) throw new Error(error || "No reading yet");
   return { ...kept, stale: Date.now() - kept.at > 6 * 3600000, error };
 }
+// Where 12 chapters a week from the start would be today, reading in Bible order.
+function paceAt(now) {
+  const [y, m, d] = START.split("-").map(Number), days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000);
+  let g = Math.max(0, days) * WEEKLY / 7;
+  for (let k = 0; k < SECTIONS.length; k++) for (let i = 0; i < SECTIONS[k][2].length; i++) { const n = SECTIONS[k][2][i]; if (g < n || (k === 7 && i === SECTIONS[k][2].length - 1)) return { k, i, p: Math.min(1, g / n) }; g -= n; }
+}
 function facts(o) {
   const d = o.summary || {}, now = new Date(), sunday = addDays(now, -now.getDay());
   const days = {}; for (const x of d.days || []) { const [k, n] = String(x).split(" "); days[k] = +n || 0; }
-  let k = 0; const read = d.books || [];
+  let k = 0; const read = d.books || [], goal = paceAt(now), all = read.length === 66 && read.every(x => x >= 100);
   return {
     done: d.done || "Nothing yet", next: d.next || "Creation", section: Math.min(7, d.section || 0), stale: o.stale, days, now,
     nights: Array.from({ length: 7 }, (_, i) => iso(addDays(sunday, i))).filter(x => days[x]).length,
     streak: (d.streakWeek || "") >= iso(addDays(sunday, -7)) ? d.streak || 0 : 0,
-    sections: SECTIONS.map(([name, hex, books]) => { const p = books.map(() => Math.min(100, read[k++] || 0) / 100); return { name, hex, books, p, done: p.filter(x => x === 1).length }; }),
+    sections: SECTIONS.map(([name, hex, books], n) => { const p = books.map(() => Math.min(100, read[k++] || 0) / 100); return { name, hex, books, p, pace: goal.k === n && !all ? goal : null, done: p.filter(x => x === 1).length }; }),
   };
 }
 
@@ -58,8 +65,9 @@ function slice(c, mid, r0, r1, a, b, color) {
 // One slice per book, pale until it is read, then filled by the share that is read.
 function ring(s, size, w, lines) {
   const c = canvas(size, size), n = s.books.length, gap = Math.min(0.03, 0.3 / n), free = 1 - gap * n, all = sum(s.books);
-  let at = gap / 2;
-  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w, size / 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w, size / 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); at += len + gap; });
+  let at = gap / 2, line = null;
+  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w, size / 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w, size / 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); if (s.pace && s.pace.i === i) line = at + len * s.pace.p; at += len + gap; });
+  if (line !== null) for (const [half, color] of [[2.4, GROUND], [1.1, INK]]) { const e = half / (2 * Math.PI * (size / 2 - w / 2)); slice(c, size / 2, size / 2 - w - 2, size / 2, line - e, line + e, color); }
   c.setTextAlignedCenter();
   const tall = sum(lines.map(l => l.size * 1.22)); let y = (size - tall) / 2;
   for (const l of lines) { c.setFont(sysFont(l.size, l.weight)); c.setTextColor(l.color); c.drawTextInRect(l.text, new Rect(w, y, size - 2 * w, l.size * 1.3)); y += l.size * 1.22; }

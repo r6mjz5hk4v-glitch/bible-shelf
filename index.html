@@ -387,12 +387,12 @@ function stats(now=today()){
   const wk={};for(const d of keys)if(count(nights[d])){const w=wk[sun(d)]??={n:0,ch:0};w.n++;w.ch+=count(nights[d])}
   const hit=w=>(wk[w]?.n||0)>=NIGHTS,tw=sun(now);
   let streak=0,w=hit(tw)?tw:add(tw,-7),through=hit(w)?w:'';while(hit(w)){streak++;w=add(w,-7)}
-  const due=now>=START?Math.min(TOTAL,Math.floor(gap(START,now)*WEEKLY/7)):0;
+  const goal=now>=START?Math.min(TOTAL,gap(START,now)*WEEKLY/7):0,due=Math.floor(goal);
   const order=keys.slice().reverse().flatMap(d=>nights[d].seq.slice().reverse().map(k=>KEY[k])),last=order[0],done=order.find(s=>!left(s).length);
   // Next: the story last opened if it is half read, else the first unread one after it, going round once.
   let ahead=[];if(last&&left(last).length)ahead.push(last);
   for(let k=1;k<=ST.length&&ahead.length<5;k++){const s=ST[((last?last.i:-1)+k)%ST.length];if(left(s).length&&!ahead.includes(s))ahead.push(s)}
-  return{read,total,got,left,fin,streak,through,week:wk[tw]||{n:0,ch:0},started:now>=START,diff:total-due,end:add(now>=START?now:START,Math.ceil((TOTAL-total)*7/WEEKLY)),done,ahead,stories:ST.filter(s=>!left(s).length).length,sect:SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+got(b),0))};
+  return{read,total,got,left,fin,streak,through,week:wk[tw]||{n:0,ch:0},started:now>=START,diff:total-due,goal,end:add(now>=START?now:START,Math.ceil((TOTAL-total)*7/WEEKLY)),done,ahead,stories:ST.filter(s=>!left(s).length).length,sect:SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+got(b),0))};
 }
 const SUM=SECT.map((_,k)=>B.filter(b=>b.s===k).reduce((a,b)=>a+b.n,0));
 let S=stats();
@@ -571,11 +571,16 @@ function paintScene(){
   $('art').innerHTML=SCENES[k]()+P('M0 163Q100 154 200 163T400 160V171H0Z','var(--bg)');
 }
 return{SCENES,sceneOf,paintScene}})();
+// Where the plan would be today, reading in Bible order: the section, the book, how far into it, and the story.
+function paceAt(){let g=S.goal;const last=B[B.length-1];for(const b of B){if(g<b.n||b===last){const c=Math.min(b.n,Math.floor(g)+1);return{k:b.s,b,p:Math.min(1,g/b.n),s:b.st.find(s=>s.cs.includes(c))}}g-=b.n}}
+const paceNote=()=>S.total===TOTAL?'':(!S.started?`The white line is your pace. It starts moving January 1.${S.total?' You are already '+pl(S.total,'chapter')+' ahead.':''}`:`The white line is your original pace. Today it is at ${S.goal>=TOTAL?'the end of Revelation':esc(paceAt().s.t)+', in '+esc(paceAt().b.name)}. You are ${S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'right on it'}.`);
 // A ring for one section: one slice per book, as long as its share of chapters, filled by what is read.
 function ring(k,size,w,mid=''){
-  const bs=B.filter(b=>b.s===k),c=SECT[k][1],R=(size-w)/2,C=2*Math.PI*R,gap=Math.min(w*.32,C*.35/bs.length),free=C-gap*bs.length;let at=gap/2,o='';
-  for(const b of bs){const L=b.n/SUM[k]*free,g=S.got(b)/b.n,arc=(l,op)=>`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" data-b="${b.id}" class="${op<1?'base':'fill'}" stroke-opacity="${op}" stroke-width="${w}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;o+=arc(L,.24);if(g)o+=arc(Math.max(1.5,L*g),1);at+=L+gap}
-  return`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true">${o}${mid}</svg>`;
+  const bs=B.filter(b=>b.s===k),c=SECT[k][1],R=(size-w)/2,C=2*Math.PI*R,gap=Math.min(w*.32,C*.35/bs.length),free=C-gap*bs.length,pc=paceAt();let at=gap/2,o='',line='';
+  for(const b of bs){const L=b.n/SUM[k]*free,g=S.got(b)/b.n,arc=(l,op)=>`<circle cx="${size/2}" cy="${size/2}" r="${R}" fill="none" stroke="${c}" data-b="${b.id}" class="${op<1?'base':'fill'}" stroke-opacity="${op}" stroke-width="${w}" stroke-dasharray="${l.toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-at).toFixed(2)}" transform="rotate(-90 ${size/2} ${size/2})"/>`;o+=arc(L,.24);if(g)o+=arc(Math.max(1.5,L*g),1);
+    if(pc.b===b&&S.total<TOTAL){const t=(at+L*pc.p)/C*360,l=(c,sw,e)=>`<line x1="${size/2}" x2="${size/2}" y1="${-e}" y2="${w+e}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`,z=Math.max(2,w*.14);line=`<g class="pl" data-b="${b.id}" transform="rotate(${t.toFixed(2)} ${size/2} ${size/2})">${l('var(--bg)',z*2.2,z)}${l('#fff',z,z)}</g>`}
+    at+=L+gap}
+  return`<svg viewBox="0 0 ${size} ${size}" aria-hidden="true" style="overflow:visible">${o}${line}${mid}</svg>`;
 }
 const mid=(size,a,b,z)=>`<text x="50%" y="${size/2+z*.12}" text-anchor="middle" font-size="${z}" font-weight="600" fill="currentColor">${a}</text><text x="50%" y="${size/2+z*.95}" text-anchor="middle" font-size="${Math.max(12,z*.56)}" fill="var(--soft)">${b}</text>`;
 // The whole Bible in order, one block per book.
@@ -653,11 +658,11 @@ function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.wid
 function paintProgress(){
   const[kind,id]=where();
   if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
-    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}<p class="note" id="rs"></p>`
+    $('v-progress').innerHTML=`<button class="lk" data-go="progress">All sections</button><h1>${SECT[k][0]}</h1><p class="note" style="margin-top:4px">${S.sect[k]} of ${SUM[k]} chapters</p>${ring(k,200,24,mid(200,d+' of '+bs.length,'books',30)).replace('<svg ','<svg class="big" ')}<p class="note" id="rs"></p>${paceAt().k===k&&S.total<TOTAL?`<p class="note" style="text-align:center;margin:-4px 0 14px">${paceNote()}</p>`:''}`
       +bs.map(b=>{const g=S.got(b);return`<button class="li" data-go="read-${b.id.toLowerCase()}" data-row="${b.id}" style="--c:${SECT[k][1]}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${tapesOf(b)?`<span class="note num rec">${EAR(tapesOf(b)===b.n?2:0)}${tapesOf(b)} of ${b.n} recorded${FAM.edit&&LEN?', about '+cash(paid([b])):''}</span>`:''}${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('');
     light();return}
   const T=B.reduce((n,b)=>n+tapesOf(b),0);$('v-progress').innerHTML=`<div class="row"><h1>Progress</h1><button class="lk" data-go="family">${FAM.edit?'Family and widget':'Widget'}</button></div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak, 5 nights each']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<p class="note" style="margin-top:12px">${S.total===TOTAL?'Every chapter read.':'At 12 chapters a week, you finish '+fmt(S.end,{month:'long',day:'numeric',year:'numeric'})+'.'}</p>${T?`<p class="note num rec" id="spent">${EAR(2)}${pl(T,'chapter')} recorded${FAM.edit&&LEN?', about '+cash(paid(B))+' spent':''}</p>`:''}`
-    +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]} chapters</span></span></button>`}).join('')}</div>`;
+    +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]} chapters</span></span></button>`}).join('')}</div>${paceNote()?`<p class="note" id="pace" style="margin-top:18px">${paceNote()}</p>`:''}`;
 }
 const what=n=>n.seq.map(k=>KEY[k].t).join(', ');
 function paintJournal(){
