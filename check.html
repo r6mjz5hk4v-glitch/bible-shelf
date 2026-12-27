@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Check</title><pre id="o">running</pre>
+<script>
+(async()=>{const out=[],go=async(n,u,o={})=>{try{const r=await fetch('https://api.elevenlabs.io'+u,{...o,headers:{'xi-api-key':'not-a-real-key',...(o.body?{'Content-Type':'application/json'}:{})}});out.push(n+': answered '+r.status+' '+(await r.text()).slice(0,140))}catch(e){out.push(n+': BLOCKED '+e.message)}};
+await go('balance','/v1/user/subscription');await go('voice','/v1/voices/XcXEQzuLXRU9RcfWzEJt');await go('record','/v1/text-to-speech/XcXEQzuLXRU9RcfWzEJt?output_format=mp3_44100_64',{method:'POST',body:JSON.stringify({text:'Test.',model_id:'eleven_multilingual_v2'})});
+document.getElementById('o').textContent=out.join('\n')+'\ndone'})();
+</script>
