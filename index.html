@@ -291,6 +291,7 @@ JAS|James|5|Jas|7|Tongue Tamer
 3JN|3 John|1|3 Jn|7|Good Report
 JUD|Jude|1|Jude|7|Contender
 REV|Revelation|22|Rev|7|All Things New`.split('\n').map((l,i)=>{const[id,name,n,ab,s,badge]=l.split('|');return{i,id,name,n:+n,ab,s:+s,badge}});
+const IN=/[&#]w=1/.test(location.hash);
 const BY=Object.fromEntries(B.map(b=>[b.id,b]));
 // The story map: each line is a book, then "first chapter + title". A story runs to the chapter before the next one.
 const ST=[];
@@ -733,6 +734,8 @@ async function paintText(){
 const openText=r=>{location.hash=refOf(r)};
 
 // ---- Listening
+// The widget's script hears this address and stops the page from leaving.
+const knock=w=>window.__knock?window.__knock(w):void(location.href='bibleshelf://'+w);
 const VEDA={id:'1rnYMVDXZksVr6x7pZPX',name:'Veda Sky (Horror)'},CALM={id:'XcXEQzuLXRU9RcfWzEJt',name:'Veda Sky'},MODEL='eleven_multilingual_v2',XI=window.__XI||'https://api.elevenlabs.io';
 const HOW={stability:.6,similarity_boost:.75,style:0,use_speaker_boost:true};
 let voice=null,made={},P0=null,doing='',phone=null;   // made: book -> chapter -> [voice ids]; P0: what is playing
@@ -832,7 +835,7 @@ async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return to
     doing='';paintPlay();then(v)};
   const paste=()=>ask({h:'Paste your ElevenLabs key',p:'It is locked the same way as the journal, and only sent to ElevenLabs.',x:'<input id="ak" type="password" placeholder="sk_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ElevenLabs key">',b:[['Save the key',save]]});
   if(!IN)return ask({h:'Turn on listening',p:'Open Bible Shelf from the widget once and press Play there. It can use the ElevenLabs key Builder Stocks already saved on your phone. Or paste a key here.',b:[['Paste a key',paste]]});
-  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{doing='Looking for the key';paintPlay();const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';setTimeout(()=>ok(''),9000)});window.shelfWants='';doing='';paintPlay();v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
+  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{doing='Looking for the key';paintPlay();const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';knock('key');setTimeout(()=>ok(''),9000)});window.shelfWants='';doing='';paintPlay();v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
 async function quote(r,list){
   withKey(async key=>{doing='Getting the cost';paintPlay();let text,left=null,rate=1;
     try{text=await Promise.all(list.map(c=>spoken(r.b,c)))}catch{doing='';paintPlay();return toast('The text could not load.')}
@@ -920,7 +923,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&dirty.siz
 })();
 
 // Getting in: a family link, or the one-time setup.
-const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent),HOME=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches,IN=/[&#]w=1/.test(location.hash);
+const APPLE=/iPhone|iPad|iPod/.test(navigator.userAgent),HOME=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
 function gate(html){document.body.classList.add('gated');$('gate').hidden=false;$('gate').innerHTML=html;scrollTo(0,0)}
 const join=async o=>{await FAM.enter(o);history.replaceState(null,'','#tonight')};
 const askLink=()=>{gate(`<h1>Bible Shelf</h1><p>Paste the family link you were sent.</p><textarea id="gl" placeholder="https://…#join=…" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea><p class="bad" id="gb" role="alert"></p><button class="go" id="gg">Open</button><button class="lk" id="gs">First time here? Set it up</button>`);
@@ -942,6 +945,7 @@ function paintFamily(){
   const e=FAM.edit;$('v-family').innerHTML=`<button class="lk" data-go="progress">Back</button><h1>${e?'Family and widget':'Widget'}</h1>${e?`<h3 style="margin-top:22px">Can log</h3><p class="note" style="margin:4px 0 12px">Logs reading and sees the journal and prayers. Send it only to someone you trust with both, and save a copy for yourself in Notes or Passwords: it is the only way back into the journal.</p><button class="go" data-share="1">Send the Can log link</button>
 <h3 style="margin-top:28px">View only</h3><p class="note" style="margin:4px 0 12px">Sees stories, progress and badges. The journal and prayers stay locked.</p><button class="go" data-share="0">Send the View only link</button>`:''}
 <h3 style="margin-top:28px">Home Screen widget</h3><ol style="margin:6px 0 14px;padding-left:20px;color:var(--soft);font-size:15px"><li>Copy the script.</li><li>In the Scriptable app, tap +, paste it, and name it Bible Shelf.</li><li>Add a Scriptable widget to your Home Screen, hold it, tap Edit Widget, and choose Bible Shelf.</li></ol><button class="go" id="script">Copy the widget script</button>
+${IN?'<button class="lk" id="times" style="margin-top:14px">Opening times</button><div id="tlist" class="note num" aria-live="polite"></div>':''}
 <div style="border-top:1px solid var(--line);margin-top:30px;padding-top:6px"><button class="lk" id="leave">Disconnect this phone</button></div>`;
 }
 const LOADER=()=>`// Bible Shelf widget. Keep this script private: it holds your family link.
@@ -959,6 +963,7 @@ const copyText=async t=>{try{await navigator.clipboard.writeText(t);return true}
 $('v-family').onclick=async e=>{
   const g=e.target.closest('[data-go]'),h=e.target.closest('[data-share]');if(g)return void(location.hash=g.dataset.go);
   if(h){const u=FAM.link(h.dataset.share==='1');if(navigator.share)try{await navigator.share({url:u});return}catch(x){if(x.name==='AbortError')return}toast(await copyText(u)?'Link copied':'Could not copy');return}
+  if(e.target.id==='times'){window.shelfTimes=l=>{$('tlist').innerHTML='<p>How long the last openings took, newest first. Kept on this phone only.</p>'+l.slice().reverse().map(o=>{const s=Object.fromEntries(o.steps),t=k=>(s[k]/1000).toFixed(1)+' s';return`<p style="margin-top:6px">${esc(new Date(o.at).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))}: ${s.ready!=null?'open in '+t('ready'):s['gave up']!=null?'could not load':'never opened'}${s.slow!=null||s.failed!=null?', needed a retry':''}</p>`}).join('')};knock('times')}
   if(e.target.id==='script')toast(await copyText(LOADER())?'Script copied. Paste it into Scriptable.':'Could not copy');
   if(e.target.id==='leave')toast('Reading stays on GitHub. Unsaved changes here are lost.','Disconnect',()=>FAM.leave())};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

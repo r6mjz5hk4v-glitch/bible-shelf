@@ -138,21 +138,58 @@ module.exports.run = async link => {
     let w; try { w = build(facts(await load(link)), config.widgetFamily || "medium"); } catch (e) { w = trouble(String(e.message || e)); }
     Script.setWidget(w); return;
   }
-  // A tap on the widget opens the whole app here, already signed in.
-  const view = new WebView(); await view.loadURL(link + "&w=1");
-  let open = true; const closed = view.present(true).then(() => { open = false; });
-  // Listening: hand over the ElevenLabs key that Builder Stocks saved, only when the app asks after a tap.
-  if (openLink(link).k) (async () => {
-    while (open) {
-      try {
-        if (await view.evaluateJavaScript("String(window.shelfWants || '')") === "key") {
-          const key = Keychain.contains("elevenlabs_api_key") ? Keychain.get("elevenlabs_api_key") : "";
-          await view.evaluateJavaScript("window.shelfWants='';window.shelfKey&&window.shelfKey(" + JSON.stringify(key) + ");0");
-        }
-      } catch (e) {}
-      await new Promise(done => Timer.schedule(700, false, done));
-    }
-  })();
-  await closed;
+  await openApp(link);
 };
+
+// A tap on the widget opens the whole app here, already signed in. Something is on screen before anything is downloaded,
+// and nothing keeps running while the app is open: the app knocks with a bibleshelf: address when it needs this script.
+const wait = ms => new Promise(done => Timer.schedule(ms, false, done));
+const within = (job, ms) => Promise.race([job.catch(() => null), wait(ms).then(() => null)]);
+const page = inner => `<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark}html,body{height:100%;margin:0;background:#14405a;color:#fff;font:17px/1.45 -apple-system,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 32px;box-sizing:border-box;text-align:center}p{margin:0}a{background:#ffd9a0;color:#12303f;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:12px}</style>${inner}`;
+const TRIES = [12000, 20000];
+async function openApp(link) {
+  const view = new WebView(), times = openings(), began = Date.now(), site = link.split("#")[0]; let open = true, busy = false;
+  const at = step => times.add(step, Date.now() - began);
+  const load = async () => {
+    if (busy) return; busy = true;
+    try {
+      for (let n = 0; n < TRIES.length && open; n++) {
+        const limit = Date.now() + TRIES[n]; let failed = false;
+        // A retry gets an address of its own, or the phone would take it for the page it already has.
+        view.loadURL((n ? link.replace("#", "?again=" + n + "#") : link) + "&w=1").catch(() => { failed = true; });
+        while (open && !failed && Date.now() < limit) {
+          await wait(250);
+          if (await within(view.evaluateJavaScript("!!window.__t"), 2000) === true) return at("ready");
+        }
+        at(failed ? "failed" : "slow");
+      }
+      if (open) { await view.loadHTML(page("<p>Bible Shelf could not load. Check your connection.</p><a href=\"bibleshelf://again\">Try again</a>"), "about:blank"); at("gave up"); }
+    } catch (e) { at("error"); } finally { busy = false; }
+  };
+  const answer = async what => {
+    if (what === "again") { await view.loadHTML(page("<p>Opening Bible Shelf</p>"), "about:blank"); return load(); }
+    // Only the app itself gets an answer.
+    if (await view.evaluateJavaScript("location.origin+location.pathname") !== site) return;
+    if (what === "key" && openLink(link).k) {
+      const key = Keychain.contains("elevenlabs_api_key") ? Keychain.get("elevenlabs_api_key") : "";
+      await view.evaluateJavaScript("window.shelfWants='';window.shelfKey&&window.shelfKey(" + JSON.stringify(key) + ");0");
+    }
+    if (what === "times") await view.evaluateJavaScript("window.shelfTimes&&window.shelfTimes(" + JSON.stringify(times.list) + ");0");
+  };
+  view.shouldAllowRequest = r => {
+    const m = /^bibleshelf:\/\/(\w+)/i.exec(r.url || ""); if (!m) return true;
+    wait(10).then(() => answer(m[1].toLowerCase())).catch(() => {}); return false;
+  };
+  at("tapped");
+  await within(view.loadHTML(page("<p>Opening Bible Shelf</p>"), "about:blank"), 1500);
+  const closed = view.present(true); at("shown");
+  load(); await closed; open = false; at("closed");
+}
+// When each step of the last 15 openings happened, kept on this phone only.
+function openings() {
+  const fm = FileManager.local(), file = fm.joinPath(fm.libraryDirectory(), "bible-shelf-openings.json"); let list = [];
+  try { if (fm.fileExists(file)) list = JSON.parse(fm.readString(file)); } catch (e) {}
+  const now = { at: Date.now(), steps: [] }; list = [...(Array.isArray(list) ? list : []), now].slice(-15);
+  return { list, add(step, ms) { now.steps.push([step, ms]); try { fm.writeString(file, JSON.stringify(list)); } catch (e) {} } };
+}
 module.exports.test = { build, facts, openLink, load };
