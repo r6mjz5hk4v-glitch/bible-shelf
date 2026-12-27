@@ -788,7 +788,8 @@ function speak(r){
 // The sheet that asks before anything is spent.
 function ask({h,p,b,x='',cancel='Cancel'}){$('ask').innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;
   $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&e.target!==$('ask'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;$('ask').hidden=true;f(v)}else $('ask').hidden=true};$('ask').querySelector('.go')?.focus({preventScroll:true})}
-const num=n=>Math.round(n).toLocaleString('en-US');
+// Credits as dollars, at ElevenLabs' listed rate of 8 cents per 1,000 characters (December 2026). Costs round up, what is left rounds down.
+const cash=(n,down)=>{const c=Math.max(down?0:1,Math[down?'floor':'ceil'](n*.008));return c<100?c+'¢':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 async function xi(path,key,o={}){let r;try{r=await fetch(XI+path,{...o,headers:{'xi-api-key':key,...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw Object.assign(Error('No connection to ElevenLabs.'),{code:0})}
   if(r.ok)return r;let d={};try{d=(await r.json()).detail||{}}catch{}throw Object.assign(Error(typeof d==='string'?d:d.message||'ElevenLabs said '+r.status),{code:r.status,status:d.status||d.code||''})}
 const spoken=async(b,c)=>{const d=await textOf(b.id);return(b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`)+'\n\n'+(d.t?.[c]?d.t[c]+'\n\n':'')+d.c[c-1].filter(Boolean).join(' ')};
@@ -806,8 +807,8 @@ async function quote(r,list){
     await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)left=Math.max(0,j.character_limit-(j.character_count||0))}).catch(()=>{}),xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>{rate=+j.sharing?.rate||1}).catch(()=>{})]);doing='';paintPlay();
     const cost=Math.ceil(text.reduce((n,t)=>n+t.length,0)*rate),part=chs(r).length>list.length&&list.length<chs(r).length,short=left!=null&&left<cost;
     ask({h:`Record ${part?refName({b:r.b,a:list[0],z:list.at(-1)}):isStory(r)?.t||refName(r)}?`,
-      p:short?`This needs about ${num(cost)} credits and you have ${num(left)} left. They come back when your plan renews.`:`${voiceName(voice.id)} will read it in high quality.${part?' The rest is already recorded.':''} After this it plays free for the whole family.`,
-      x:short?'':`<div class="cost"><span>One-time cost</span><b class="num">about ${num(cost)} credits</b></div><div class="cost"><span>${left==null?'Credits left':'Left after this'}</span><span class="num">${left==null?'Your key does not show the balance':num(left-cost)}</span></div>`,
+      p:short?`This needs about ${cash(cost)} and your plan has ${cash(left,true)} left this month. It refills when your plan renews.`:`${voiceName(voice.id)} will read it in high quality.${part?' The rest is already recorded.':''} After this it plays free for the whole family.`,
+      x:short?'':`<div class="cost"><span>One-time cost</span><b class="num">about ${cash(cost)}</b></div><div class="cost"><span>${left==null?'Left on your plan':'Left on your plan after this'}</span><span class="num">${left==null?'Your key does not show the balance':cash(left-cost,true)}</span></div>`,
       b:short?[['Use the iPhone voice',()=>speak(r)]]:[['Accept and record',()=>record(r,list,text,key)],['Use the iPhone voice',()=>speak(r)]]})})}
 async function record(r,list,text,key){
   const v={...voice};let screen=null;au.src=HUSH;au.play().catch(()=>{});try{screen=await navigator.wakeLock?.request('screen')}catch{}
@@ -825,7 +826,7 @@ async function record(r,list,text,key){
     doing='';paintPlay();if(shownRef===refOf(r))await playAt(r,r.a);else toast(refName(r)+' is recorded.')
   }catch(e){doing='';paintPlay();const again=['Try again',()=>quote(r,lacking(r).length?lacking(r):list)],mine=['Use the iPhone voice',()=>speak(r)],s=(e.status||'')+' '+e.message;
     if(e.code===401&&!/quota|permission/i.test(s)){await FAM.setKey(null).catch(()=>{});return ask({h:'ElevenLabs did not accept the key',p:'It may have been replaced. Turn on listening again with the new one.',b:[again,mine]})}
-    ask({h:/quota/i.test(s)?'Out of credits':'The recording stopped',p:/quota/i.test(s)?'Finished parts are saved, so you will not pay for them again.':e.code===404||/voice/i.test(s)?`ElevenLabs would not use ${voiceName(v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another.`:(e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.'):FAM.why(e))+' Finished parts are saved, so you will not pay for them again.',b:/voice/i.test(s)||e.code===404?[['Pick another voice',pickVoice],mine]:[again,mine]})
+    ask({h:/quota/i.test(s)?'Your ElevenLabs plan is used up':'The recording stopped',p:/quota/i.test(s)?'Finished parts are saved, so you will not pay for them again.':e.code===404||/voice/i.test(s)?`ElevenLabs would not use ${voiceName(v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another.`:(e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.'):FAM.why(e))+' Finished parts are saved, so you will not pay for them again.',b:/voice/i.test(s)||e.code===404?[['Pick another voice',pickVoice],mine]:[again,mine]})
   }finally{screen?.release?.().catch?.(()=>{})}}
 async function pickVoice(){
   const r=refNow(),later=r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length;
