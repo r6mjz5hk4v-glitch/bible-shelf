@@ -78,7 +78,7 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 #verses{font-size:var(--fs,20px);line-height:1.62;padding-top:4px}#verses h2{font-size:1.15em;margin:26px 0 10px;scroll-margin-top:calc(70px + var(--t))}#verses .vv,#verses .pt{font-family:"Shelf Serif",Georgia,serif;font-weight:400}#verses .pt{font-style:italic;color:var(--soft);font-size:.86em;margin-bottom:8px}
 #verses sup{font:600 .6em/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sun);margin-right:.35em;vertical-align:.45em}#verses span[data-v]{border-radius:4px;transition:background .3s}#verses .now{background:#2a6484;box-shadow:0 0 0 3px #2a6484;-webkit-box-decoration-break:clone;box-decoration-break:clone}#verses .fn{color:var(--soft);font-size:.86em}
 .turn{margin-top:14px;font-size:17px;line-height:1.35}
-#play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}#pt{white-space:nowrap;flex:none}#pp{position:relative;overflow:hidden}#pp .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
+#play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}#pt{white-space:nowrap;flex:none}#sp{text-align:center;padding:0;flex:none;min-width:58px;min-height:44px!important;margin:2px 0 0 4px;border:1px solid var(--line);border-radius:12px;font-weight:600}#ps{flex:1;min-width:0}#pp{position:relative;overflow:hidden}#pp .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
 #play .sk{min-width:54px;min-height:48px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:15px}#play .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}#ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play .lk{min-height:32px}#seek{width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
 #ask{position:fixed;inset:0;z-index:20;background:#061722b8;display:flex;align-items:flex-end}#ask .card{width:100%;max-width:640px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;border-top:1px solid var(--line);padding:22px 20px max(14px,var(--b));max-height:86vh;overflow:auto}#ask .note{margin-top:8px;font-size:16px}#ask .go{margin-top:12px}#ask .go:first-of-type{margin-top:18px}#ask .lk{display:block;width:100%;text-align:center;margin-top:6px}#ask input[type=password]{margin-top:14px}
 .cost{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.note+.cost{margin-top:16px}.cost b{font-size:18px;color:var(--sun)}.voices{max-height:38vh;overflow:auto;margin-top:14px}.voices input{width:22px;height:22px;flex:none;accent-color:var(--sun)}.voices .li>span{flex:1}
@@ -115,7 +115,7 @@ nav{background:#0c2433;display:grid;grid-template-columns:repeat(3,1fr);padding-
 </style>
 <div id="foot"><div id="toast" role="status" hidden><span></span><button class="lk" hidden></button></div>
 <div id="act"><div class="in"><button class="go" id="go" disabled>Opening</button><div class="row" id="stat"><span class="note" id="saved" aria-live="polite"></span><button class="lk" id="again" hidden>Update widget</button></div></div></div>
-<div id="play" hidden><div class="in"><div class="row"><button class="sk" id="b15" aria-label="Back 15 seconds" hidden>−15</button><button id="pp">Play</button><button class="sk" id="f15" aria-label="Forward 15 seconds" hidden>+15</button><button class="sk" id="px" hidden>Stop</button></div><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in the recording" hidden><div class="row foot"><span id="ps" aria-live="polite"></span><span id="pt" class="num" hidden></span><button class="lk edit" id="pv">Voice</button></div></div></div>
+<div id="play" hidden><div class="in"><div class="row"><button class="sk" id="b15" aria-label="Back 15 seconds" hidden>−15</button><button id="pp">Play</button><button class="sk" id="f15" aria-label="Forward 15 seconds" hidden>+15</button><button class="sk" id="px" hidden>Stop</button></div><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in the recording" hidden><div class="row foot"><span id="ps" aria-live="polite"></span><span id="pt" class="num" hidden></span><button class="lk num" id="sp" hidden></button><button class="lk edit" id="pv">Voice</button></div></div></div>
 <nav id="nav"><a href="#tonight">Tonight</a><a href="#progress">Progress</a><a href="#journal" class="edit">Journal</a></nav></div>
 
 <section id="gate" hidden></section><div id="ask" hidden></div>
@@ -736,6 +736,9 @@ const VEDA={id:'1rnYMVDXZksVr6x7pZPX',name:'Veda Sky (Horror)'},CALM={id:'XcXEQz
 const HOW={stability:.6,similarity_boost:.75,style:0,use_speaker_boost:true};
 let voice=null,made={},P0=null,doing='',phone=null;   // made: book -> chapter -> [voice ids]; P0: what is playing
 const au=new Audio();au.preload='auto';
+// Speed belongs to this phone. A new recording resets the rate, so it is the default rate too.
+const PACE=[.6,.7,.8,1,1.2,1.5,2];let pace=1;try{const v=+localStorage.getItem('shelf-pace');if(PACE.includes(v))pace=v}catch{}
+const setPace=v=>{pace=v;au.preservesPitch=true;au.defaultPlaybackRate=au.playbackRate=v;$('sp').textContent=v+'×';$('sp').setAttribute('aria-label','Speed '+v+' times');try{localStorage.setItem('shelf-pace',v)}catch{}};setPace(pace);
 const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
 const chs=r=>Array.from({length:r.z-r.a+1},(_,i)=>r.a+i),pad=n=>String(n).padStart(3,'0');
 const voiceName=id=>voice?.names?.[id]||(id===voice?.id?voice.name:[VEDA,CALM].find(v=>v.id===id)?.name||'ElevenLabs');
@@ -749,9 +752,9 @@ const clock=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStar
 function paintPlay(){
   const r=refNow();if(!r||tab()!=='text')return;const on=P0||phone,l=made[r.b.id],run=P0?!au.paused:phone&&!phone.held;
   $('pp').disabled=!!doing;if(rec){if(!$('pp').querySelector('.over'))$('pp').innerHTML='<span></span><span class="over" aria-hidden="true"></span>';for(const e of $('pp').children)e.textContent=doing}else $('pp').innerHTML=(doing?'':run?PAUSE:PLAY)+`<span>${doing||(run?'Pause':on?'Resume':'Play')}</span>`;
-  $('b15').hidden=$('f15').hidden=$('seek').hidden=$('pt').hidden=!P0;$('px').hidden=!phone;
+  $('b15').hidden=$('f15').hidden=$('seek').hidden=$('pt').hidden=!P0;$('px').hidden=!phone;$('sp').hidden=!on||!!doing;
   const by=l&&!lacking(r).length?[...new Set(chs(r).map(c=>takeOf(r.b,c)))].map(voiceName).join(' and '):'';
-  $('ps').textContent=rec?'Keep the app open':phone?'iPhone voice':P0&&P0.r.a!==P0.r.z?`${r.b.name} ${P0.c}, ${voiceName(takeOf(r.b,P0.c))}`:!l?'':by?'Recorded by '+by+(on?'':', plays free'):l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
+  $('ps').textContent=rec?'Keep the app open':phone?'iPhone voice':P0&&P0.r.a!==P0.r.z?`${r.b.name} ${P0.c}, ${voiceName(takeOf(r.b,P0.c))}`:!l?'':by?on?by:'Recorded by '+by+', plays free':l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
   $('pv').hidden=!!on||!!doing;
 }
 // While recording, gold runs to each mark as its part is finished, and creeps toward the next one meanwhile.
@@ -798,7 +801,7 @@ async function press(){
 // The iPhone's own voice, a verse at a time.
 function speak(r){
   if(!('speechSynthesis'in window))return toast('This phone has no built-in voice here.');stopAll();const me=phone={held:false},q=[...document.querySelectorAll('#verses h2,#verses span[data-v]:not(.fn)')];let i=0;
-  const go=()=>{if(phone!==me)return;const e=q[i++];if(!e){stopAll();return paintPlay()}const u=new SpeechSynthesisUtterance(e.dataset.v?e.textContent.replace(/^\d+/,''):e.textContent.replace(/ (\d+)$/,r.b.id==='PSA'?' $1':', chapter $1'));u.lang='en-US';u.rate=.95;u.onend=go;u.onerror=go;if(e.dataset.v)mark(e.dataset.v,true);speechSynthesis.speak(u)};
+  const go=()=>{if(phone!==me)return;const e=q[i++];if(!e){stopAll();return paintPlay()}const u=new SpeechSynthesisUtterance(e.dataset.v?e.textContent.replace(/^\d+/,''):e.textContent.replace(/ (\d+)$/,r.b.id==='PSA'?' $1':', chapter $1'));u.lang='en-US';u.rate=.95*pace;u.onend=go;u.onerror=go;if(e.dataset.v)mark(e.dataset.v,true);speechSynthesis.speak(u)};
   speechSynthesis.cancel();go();paintPlay()}
 
 // The sheet that asks before anything is spent.
@@ -851,7 +854,7 @@ async function pickVoice(){
     ask({h:'Voice for new recordings',p:'Saved recordings keep the voice they were made with.',x:`<div class="voices">${all.map(v=>`<label class="li"><span>${esc(v.name)}</span><input type="radio" name="vo" value="${esc(v.id)}" ${v.id===voice.id?'checked':''}></label>`).join('')}</div>`,
       b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v)return;if(v.id===voice.id){if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));return}const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name}};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
     let picked0=voice.id;$('ask').onchange=e=>{if(e.target.name==='vo')picked0=e.target.value}})}
-$('pp').onclick=press;$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
+$('pp').onclick=press;$('sp').onclick=()=>setPace(PACE[(PACE.indexOf(pace)+1)%PACE.length]);$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
 $('tb').onclick=()=>{location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
 $('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
 $('date').max=today();
