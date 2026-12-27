@@ -66,8 +66,8 @@ function slice(c, mid, r0, r1, a, b, color) {
 function ring(s, size, w, lines) {
   const c = canvas(size, size), n = s.books.length, gap = Math.min(0.03, 0.3 / n), free = 1 - gap * n, all = sum(s.books);
   let at = gap / 2, line = null;
-  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w, size / 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w, size / 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); if (s.pace && s.pace.i === i) line = at + len * s.pace.p; at += len + gap; });
-  if (line !== null) for (const [half, color] of [[2.4, GROUND], [1.1, INK]]) { const e = half / (2 * Math.PI * (size / 2 - w / 2)); slice(c, size / 2, size / 2 - w - 2, size / 2, line - e, line + e, color); }
+  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); if (s.pace && s.pace.i === i) line = s.pace.p ? at + len * s.pace.p : at - gap / 2; at += len + gap; });
+  if (line !== null) { const e = 0.8 / (2 * Math.PI * (size / 2 - w / 2)); slice(c, size / 2, size / 2 - w - 4, size / 2, line - e, line + e, INK); }
   c.setTextAlignedCenter();
   const tall = sum(lines.map(l => l.size * 1.22)); let y = (size - tall) / 2;
   for (const l of lines) { c.setFont(sysFont(l.size, l.weight)); c.setTextColor(l.color); c.drawTextInRect(l.text, new Rect(w, y, size - 2 * w, l.size * 1.3)); y += l.size * 1.22; }
@@ -125,9 +125,9 @@ function build(v, family) {
   }
   w.setPadding(18, 18, 18, 18);
   if (family === "small") {
-    const W = small - 36, row = w.addStack(); row.centerAlignContent();
-    image(row, ring(s, 54, 9, [{ text: s.done + "/" + s.books.length, size: 13, weight: "semibold", color: INK }]), 54, 54); row.addSpacer(8);
-    const col = row.addStack(); col.layoutVertically(); col.size = new Size(W - 62, 0); text(col, s.name, 13, "semibold", INK, s.name.includes(" ") ? 2 : 1); text(col, "books", 13, "", GRAY);
+    const W = small - 36, R = Math.min(66, W - 60), row = w.addStack(); row.centerAlignContent();
+    image(row, ring(s, R, Math.round(R * 0.16), [{ text: s.done + "/" + s.books.length, size: R > 58 ? 15 : 13, weight: "semibold", color: INK }]), R, R); row.addSpacer(6);
+    const col = row.addStack(); col.layoutVertically(); col.size = new Size(W - R - 6, 0); text(col, s.name, /Prophets/.test(s.name) ? 12 : 13, "semibold", INK, s.name.includes(" ") ? 2 : 1); text(col, "books", 13, "", GRAY);
     w.addSpacer(); text(w, v.stale ? "Not synced" : "Up next", 13, v.stale ? "semibold" : "", v.stale ? SUN : GRAY); text(w, v.next, 17, "bold", SUN, 2);
     return w;
   }
