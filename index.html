@@ -32,6 +32,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 #now{flex:none;width:118px;color:inherit;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}#now svg{width:118px;height:118px;display:block;margin-bottom:6px}
 .fm,.gl,.sm,.wv,.rn,.bb,.rk{transform-box:fill-box}
 .fm{transform-origin:50% 100%;animation:fm 2.2s ease-in-out infinite alternate}@keyframes fm{0%{transform:scale(1)}50%{transform:scale(.96,1.04)}100%{transform:scale(1.03,.97)}}
+.tw{animation:tw 3.6s ease-in-out infinite alternate}@keyframes tw{0%,25%{opacity:1}100%{opacity:.35}}
 .gl{animation:gl 5s ease-in-out infinite alternate}@keyframes gl{from{opacity:.82}to{opacity:1}}
 .sm{animation:sm 6s ease-in-out infinite alternate}@keyframes sm{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
 .wv{animation:wv 7s linear infinite}.w2{animation-duration:11s;animation-direction:reverse}@keyframes wv{to{transform:translateX(40px)}}
@@ -422,12 +423,15 @@ async function summary(){
 function sync(){say('Saved');setTimeout(()=>$('saved').textContent==='Saved'&&say(''),4000)}
 const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const SEAL='<svg class="seal" viewBox="0 0 26 26" role="img" aria-label="Badge earned"><circle cx="13" cy="13" r="12" fill="#ffd9a0"/><circle cx="13" cy="13" r="9.500" fill="none" stroke="#a9773a"/><path d="m8.500 13.300 3 3 6-6.500" fill="none" stroke="#12303f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-// One star per story, always in the same place; a finished story lights its star.
+// One star per story, always in the same place; a finished story lights its star, and the latest night's stars twinkle.
 const spot=i=>{const f=(a,b)=>{const x=Math.sin(i*a+b)*43758.5453;return x-Math.floor(x)};return[f(12.9898,1)*100,f(78.233,2)*60]};
 function paintSky(){
   const W=$('scene').clientWidth||390,H=$('scene').clientHeight||420,dot=(i,r)=>{const[x,y]=spot(i),a=x*W/100,b=y*H/100;return`M${(a-r).toFixed(1)} ${b.toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`};
-  let off='',on='';for(const s of ST)S.left(s).length?s.i%4===0&&(off+=dot(s.i,.8)):on+=dot(s.i,1.7);
-  $('sky').setAttribute('viewBox',`0 0 ${W} ${H}`);$('sky').innerHTML=`<path d="${off}" fill="#fff" opacity=".3"/><path d="${on}" fill="#ffe3b3" opacity=".6"/>`;
+  let off='',on='',glow='',back='',last='',tw='';const lit=[];for(const s of ST){if(S.left(s).length){if(s.i%4===0)off+=dot(s.i,.8);continue}const d=s.cs.reduce((m,c)=>S.read[s.b.id][c]>m?S.read[s.b.id][c]:m,'');lit.push([s.i,d]);if(d>last)last=d}
+  // As the sky fills, older stars get smaller, and dimmer behind the words, so the titles stay easy to read.
+  const k=Math.min(1,Math.max(0,(lit.length-40)/260)),z=$('scene').getBoundingClientRect(),boxes=[$('done').parentElement,$('now')].map(e=>e.getBoundingClientRect()).filter(q=>q.width).map(q=>[q.left-z.left-8,q.right-z.left+8,q.top-z.top-8,q.bottom-z.top+8]);
+  for(const[i,d]of lit)if(d===last)tw+=`<g class="tw" style="animation-delay:${-(i*1.37%4).toFixed(2)}s;animation-duration:${3+i%4*.6}s"><path d="${dot(i,6)}" opacity=".16"/><path d="${dot(i,3.8)}" opacity=".3"/><path d="${dot(i,2.2)}"/></g>`;else{const[x,y]=spot(i),a=x*W/100,b=y*H/100;if(boxes.some(q=>a>q[0]&&a<q[1]&&b>q[2]&&b<q[3]))back+=dot(i,2-k);else{on+=dot(i,2-k*.8);if(k<1)glow+=dot(i,4)}}
+  $('sky').setAttribute('viewBox',`0 0 ${W} ${H}`);$('sky').innerHTML=`<path d="${off}" fill="#fff" opacity=".3"/><path d="${glow}" fill="#ffdf9e" opacity="${(.22*(1-k)).toFixed(2)}"/><path d="${on}" fill="#ffe9bf" opacity="${(1-k*.25).toFixed(2)}"/><path d="${back}" fill="#ffe9bf" opacity="${(1-k*.78).toFixed(2)}"/><g fill="#ffe9bf">${tw}</g>`;
 }
 // The picture behind Tonight. Each scene is drawn on a 400 x 170 board from a few shared pieces: places and things only, no people.
 const{SCENES,sceneOf,paintScene}=(()=>{
