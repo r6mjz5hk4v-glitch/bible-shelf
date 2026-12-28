@@ -1500,6 +1500,560 @@ add('tenth','LEV.27','The sheep walk under the rod, and every tenth one belongs 
   fig(o,286,430,240,.95,'#5a6a4a','reach',{flip:1,beard:'#ece4d8',hair:'#e2dacd',hood:'#c8a878',cape:'#6a4a34',wind:.3});{const[a,b]=hand(286,430,240,'reach',1);o.put(`M${a+50} ${b-14}L${a-112} ${b+20}`,'#6a4426',.965,{lw:7,s:1});o.put(`M${a+50} ${b-15}L${a-112} ${b+19}`,'#c89058',.966,{lw:2,s:1})}rocks(o,'M-10 440V434L200 438 410 432V440Z')},{rays:1.600});
 skies('LEV',{bull:'noon',ear:'mist',menu:'moonlit',doves:'rose',leper:'sand',birdfree:'noon',stream:'gold',scapegoat:'sand',dust:'gold',between:'over',corner:'gold',mourn:'gale',booths:'moonlit',cursed:'gale',jubilee:'rose',ironsky:'mist',tenth:'mist',molech:'flames'},{veil:1.500,firefall:2,allnight:.3,silent:.9,strange:1.8});LOOK.ironsky.fogA=.25;
 
+// ---- Numbers
+const TC=['#c83a2a','#3a6ab0','#e0a838','#4a8a4a','#7a3a8a','#d8703a','#2a8a8a','#b03a5a','#8a6a3a','#5a7ac8','#c8583a','#6a9a40'];
+add('census','NUM.1','Every man twenty and up is counted: 603,550, and not one Levite among them (1:44-47)','dawn',[.50,.44],'dust',o=>{const R=rng(3);
+  o.put(ridge(312,34,17,{f:x=>bump(200,120,40,1.4)(x),rough:.6}).d,'#b8786a',.12);ground(o,340,['#e0b088','#8a5c44','#241618'],.22,23);meet(o,200,350,.42,.26,{lit:1});
+  for(let r=0;r<9;r++){const y=352+r*7.500,h=12+r*4.600,n=46-r*3;for(let i=0;i<n;i++){const x=(i+.5+(r%2)*.5)*420/n-10,gap=26+r*13;if(Math.abs(x-200)<gap)continue;person(o,x,y,h,.28+r*.045,[...DK,...SK][Math.floor(R()*10)],{flip:x>200})}}
+  for(let i=0;i<12;i++){const s=i%2?1:-1,k=i>>1;banner(o,200+s*(58+k*27),362+k*9,46+k*15,.34+k*.05,TC[i],{flip:s>0})}
+  // the count itself
+  fig(o,60,428,224,.94,'#4a5a7a','stand',{beard:1,cape:'#8a3a34',staff:1});fig(o,344,428,220,.94,'#6a5a34','walk',{flip:1,beard:1,cape:'#3a5a4a'});
+  o.put('M166 430V392H246V430Z',{y:[392,430],c:['#8a5e3c','#3e281e']},.95,{s:1});fig(o,206,424,120,.93,'#d8ccb0','slump',{beard:1,hood:'#8a7a5a'});o.put('M182 390L236 386 242 396 176 400Z','#f4e8cc',.96,{s:1});for(let i=0;i<5;i++)o.tone(`M${188+i*10} 390l1 6M${190+i*10} 390l1 6`,'#3a2a1a',.8,1);moses(o,134,428,216,.955,'reach',{});rocks(o,'M-10 440V435H410V440Z')},{rays:1.5});
+
+add('covered','NUM.3','The ark travels under a blue cloth. The men who carry it must never touch it or look inside (4:5-6, 4:15, 4:20)','dusk',[.78,.52],'dust',o=>{
+  o.put(ridge(312,26,17,{rough:.6}).d,'#a8604a',.12);ground(o,352,GR.sand,.3,23);
+  crowdOn(o,x=>372,-6,406,22,44,.36,DK,5,i=>({flip:0,staff:i%4===0,veil:i%3===1?'#c8803a':0}),['walk']);
+  for(const x of[106,300])fig(o,x,410,176,.72,x<200?'#6a4a34':'#4a3a50','carry',{beard:1});
+  // poles, and the shape under the cloth
+  o.put('M36 236H372','#3a2010',.80,{lw:9,s:1});o.put('M36 235H372','#e0a840',.801,{lw:5,s:1});
+  o.put('M128 330C124 300 126 262 134 238C138 222 150 206 168 214C176 194 194 190 202 206C210 190 228 194 236 214C254 206 266 222 270 238C278 262 280 300 276 332C262 324 254 336 240 328C228 322 216 336 202 328C188 322 178 336 164 328C152 322 142 336 128 330Z',{x:[126,278],c:['#1c3a8a','#4a7ae0','#1a3070']},.88,{s:1});for(const d of['M150 236C146 268 148 300 144 328','M182 208C176 250 180 292 176 328','M220 206C226 250 222 292 228 328','M252 234C258 268 254 300 260 328'])o.tone(d,'#0c1a50',.6,4);o.tone('M134 240C170 226 234 226 270 240','#a8c4ff',.5,3);puff(o,202,260,80,'#a8c8ff',.18);
+  for(const[x,c,f]of[[66,'#7a3a2a',0],[346,'#3a5668',0]])fig(o,x,428,206,.94,c,'carry',{beard:1,cape:f?0:'#4a3a2e',wind:.4});rocks(o,'M-10 440V435L200 438 410 433V440Z')},{rays:1.5});
+
+add('putout','NUM.5','The unclean must leave the camp, because God lives in it (5:1-4)','dusk',[.84,.55],'dust',o=>{
+  o.put(ridge(318,20,17,{rough:.6}).d,'#8a4c3c',.12);ground(o,346,GR.sand,.26,23);camp(o,340,372,34,.22,.34,5,{x0:180,lit:'#ffb45e'});meet(o,330,346,.34,.24,{lit:2});for(let i=0;i<5;i++)puff(o,330,320,16+i*14,'#fff0c0',.2);
+  o.put('M-10 440V396C80 380 170 392 232 412L250 440Z',{y:[380,440],c:['#5a342a','#160e10']},.80);
+  for(const[x,h,c,p]of[[40,120,'#4a4048','walk'],[88,112,'#5a4a3a','sad']])fig(o,x,404,h,.84,c,p,{flip:1,hood:'#3a3238',staff:p==='walk'});
+  // the husband who has to go, the wife who stays, the child between
+  fig(o,136,428,232,.95,'#8a7a66','reach',{beard:1,skin:'#a88a74',hood:'#6a5c4c',wind:.4});fig(o,316,428,224,.95,'#a83a4a','reach',{flip:1,veil:'#e8b860',hair:'#1a100c',wind:.5});fig(o,348,430,112,.96,'#d8a048','hug',{flip:1,hair:'#1a100c'});
+  rocks(o,'M-10 440V435L200 438 410 433V440Z')},{rays:1.5});
+
+add('nazirite','NUM.6','No razor, no wine, no going near the dead. A Nazirite belongs to God (6:1-8)','night',[.50,.30],'stars',o=>{const R=rng(5);
+  o.put(ridge(316,20,17).d,'#26304a',.12);ground(o,358,['#4a4244','#22202a','#0a0a10'],.36,23);for(const[x,s]of[[30,.7],[92,.5],[312,.5],[372,.7]])tent(o,x,358,s,.28,{});
+  const x=200,y=428,h=252;pool(o,200,416,150,24,'#a8c4ff',.5);
+  // hair, years of it
+  {const[X,Y]=hp(x,y,h,'spread');for(let i=0;i<46;i++){const u=i/45,a=(u-.5)*2;o.put(`M${X+a*13} ${Y-12+Math.abs(a)*8}C${X+a*30} ${Y+16} ${X+a*40+Math.sin(i)*5} ${Y+80} ${X+a*(44+R()*12)+Math.sin(i*2)*9} ${Y+140+R()*50}`,['#1a100c','#2e1c14','#3e281c'][i%3],.90+R()*.01,{lw:5,s:1})}}
+  fig(o,x,y,h,.93,'#d8ccb0','spread',{beard:'#1a100c',hair:'#1a100c',sash:'#8a6a4a',wind:.1});{const[X,Y]=hp(x,y,h,'spread');for(let i=0;i<16;i++){const a=(i<8?-1:1);o.put(`M${X+a*(8+(i%8))} ${Y+2}C${X+a*(20+(i%8)*3)} ${Y+40} ${X+a*(22+(i%8)*4)} ${Y+80} ${X+a*(28+(i%8)*5)} ${Y+118+R()*24}`,['#2e1c14','#4a3222'][i%2],.94,{lw:3.500,s:1})}o.put(`M${X-3} ${Y+10}C${X-8} ${Y+34} ${X+2} ${Y+50} ${X+2} ${Y+72}C${X+14} ${Y+50} ${X+18} ${Y+30} ${X+14} ${Y+10}Z`,'#1a100c',.945,{s:1})}
+  // what he turned down
+  o.at(62,424,1.500,0,()=>{o.put('M-14 -38H14L10 -30C24 -20 22 -2 10 0H-10C-22 -2 -24 -20 -10 -30Z',{x:[-20,20],c:['#c8804a','#6a3a24']},.95,{s:1})});cluster(o,112,392,40,.95,6);o.put('M322 420L372 398','#6a4426',.95,{lw:7,s:1});o.put('M316 422L282 434C292 418 306 410 322 410Z','#e8eef4',.952,{s:1});rocks(o,'M-10 440V435H410V440Z')},{lc:[.80,.88,1],rays:.9});
+
+add('bless','NUM.6','"Jehovah bless thee, and keep thee: Jehovah make his face to shine upon thee" (6:22-27)','dawn',[.50,.40],'dust',o=>{
+  o.put(ridge(318,18,17).d,'#d0987c',.1);ground(o,358,['#e8c090','#9a6a4a','#2a1a18'],.36,23);meet(o,200,366,1.050,.30,{lit:2});for(let i=0;i<9;i++)puff(o,200,300,40+i*20,'#fff6d8',.26);pool(o,200,410,220,34,'#ffe8b0',1);
+  hip(o,200,404,214,.72,'raise',{flip:0});
+  // faces turned up, and lit
+  const F=[[40,428,150,'#a83a4a',0,'#f0d090'],[104,430,130,'#3e5a74',0,0],[152,432,88,'#d8a048',0,'x'],[252,432,84,'#5a8a5a',1,'x'],[300,430,132,'#6a4a7a',1,'#e8c070'],[362,428,152,'#6a5a3a',1,0]];for(const[x,y,h,c,f,v]of F){fig(o,x,y,h,.94,c,'beg',{flip:f,veil:v&&v!=='x'?v:0,beard:!v,hair:'#1a100c',skin:'#b8805a'});const[X,Y,s]=hp(x,y,h,'beg',f);o.put(`M${X+s*h*.02} ${Y-h*.01}h.1`,'#ffe2b0',.95,{lw:h*.07,l:.97,a:.85})}rocks(o,'M-10 440V436H410V440Z')},{rays:2,lc:[1,.93,.74]});
+
+add('carts','NUM.7','Six covered wagons and twelve oxen, loaded with silver and gold for the altar (7:1-11)','day',[.22,.32],'dust',o=>{
+  o.put(ridge(318,18,17).d,'#d8a078',.1);ground(o,348,['#d8a870','#80583c','#241816'],.24,23);meet(o,54,364,.90,.32,{lit:1});for(const[x,y,s,z]of[[384,356,30,.34],[322,362,38,.40],[244,368,50,.48]]){wagon(o,x,y,s,z,{flip:1});for(const k of[1.300,1.650])ox(o,x-s*k,y,s*.55,z-.01,'#6a4030',{flip:1})}
+  wagon(o,320,426,150,.88,{flip:1});for(const[x,z,c]of[[176,.80,['#b08058','#4a3024']],[150,.90,['#8a5438','#321c18']]]){bull2(o,x,z<.85?416:428,z<.85?96:104,z,{y:[-1.150,0],c},{flip:1})}o.put('M96 330L108 316 190 318 196 330Z','#5a3820',.91,{s:1});o.put('M192 340L262 366','#5a3820',.905,{lw:8,s:1});
+  for(const x of[262,292,324,356,384])o.put(`M${x-14} 350h28c0 13 -8 20 -11 21h-6c-3 -1 -11 -8 -11 -21Z`,{x:[x-14,x+14],c:['#8a94a0','#ffffff','#9aa4b0']},.895,{s:1});for(let i=0;i<18;i++)o.put(`M${254+i*8} ${347-(i%3)*4}h.1`,['#ffe08a','#f0b440'][i%2],.896,{lw:9,s:1});
+  fig(o,42,428,226,.95,'#7a3a6a','stand',{beard:1,cape:'#c89a4a',sash:'#ffe08a',wind:.3,flip:1,staff:1});rocks(o,'M-10 440V435H410V440Z')},{rays:1.4});
+
+add('levites','NUM.8','Shaved from head to foot and sprinkled with water, the Levites are handed over to God (8:5-14)','day',[.66,.30],'dust',o=>{const R=rng(6);
+  o.put(ridge(318,18,17).d,'#d8a078',.1);ground(o,354,['#d8a870','#80583c','#241816'],.3,23);meet(o,300,366,1.150,.34,{lit:1});crowdOn(o,x=>388,-6,150,7,96,.5,SK,4,i=>({beard:i%2,veil:i%2?0:'#c8803a'}),['reach','stand']);
+  // bald men, hands laid on them
+  for(const[x,y,h,z]of[[196,420,150,.86],[262,424,156,.88],[132,426,164,.93]]){fig(o,x,y,h,z,'#f0e8d8','kneel',{hair:'#8a5e42',skin:'#9a6a4a',sash:'#8a94a8'});}
+  for(const[x,h,c,f,v]of[[74,206,'#6a4a3a',0,0],[24,196,'#a83a4a',0,'#e8c070']])fig(o,x,426,h,.90,c,'reach',{beard:!v,veil:v,flip:f});
+  moses(o,356,428,236,.95,'reach',{flip:1,wind:.3});{const[a,b]=hand(356,428,236,'reach',1);o.put(`M${a} ${b}l-22 -16M${a-4} ${b-2}l-24 -8M${a} ${b}l-16 -22`,'#5a7a3a',.96,{lw:3.500,s:1});for(let i=0;i<90;i++){const u=R();o.put(`M${a-20-u*190} ${b-14-Math.sin(u*3.140)*26+u*70+(R()-.5)*50*u}l-2 3`,'#f0fcff',.965,{lw:1.300+R()*2.400,s:1})}}
+  o.at(318,424,1.100,0,()=>{o.put('M-22 -26H22C24 -10 14 0 0 0C-14 0 -24 -10 -22 -26Z',{x:[-22,22],c:['#8a94a0','#ffffff','#8a94a0']},.965,{s:1})});rocks(o,'M-10 440V435H410V440Z')},{rays:1.5});
+
+add('cloudfire','NUM.9','When the cloud lifts, day or night, they pull up the pegs and follow. When it stays, they stay (9:15-23)','night',[.50,.40],'embers',o=>{const R=rng(8);
+  o.put(ridge(310,26,17,{rough:.6}).d,'#262c44',.12);ground(o,334,['#4e3e3c','#241e28','#0a0910'],.2,23);
+  for(let i=0;i<190;i++){const u=R(),y=-10+u*270,w=30+u*44;puff(o,204+(R()-.5)*2*w,y,20+R()*30,['#ffc070','#e8743a','#fff0c0','#a84a30'][i%4],.22)}o.flame(204,270,54,190,1);o.flame(180,240,30,110,.8);o.flame(230,236,30,120,.8);
+  meet(o,204,350,.50,.26,{lit:0});pool(o,204,366,240,40,'#ff9a4a',1);camp(o,342,378,44,.24,.42,5,{lit:0,c:['#c07a4a','#6a4234','#2a1c22']});
+  // a family that was asleep a minute ago
+  fig(o,70,428,216,.95,'#4a5a7a','grip',{beard:1,wind:.5});o.put('M148 266C120 300 110 350 156 400L330 434H100C96 380 110 300 148 266Z','#8a5a3e',.90,{s:1});for(let i=0;i<6;i++)o.tone(`M150 270Q${120+i*20} 350 ${120+i*34} 430`,'#3a2018',.5,2.500);fig(o,300,428,204,.95,'#a83a4a','raise',{flip:1,veil:'#e8b860',hair:'#1a100c',wind:.6});fig(o,238,430,100,.955,'#d8a048','raise',{hair:'#1a100c'});ass(o,360,428,74,.94,'#5a4a44',{flip:1,load:'#8a3a34'});rocks(o,'M-10 440V435H410V440Z')},{lc:[1,.70,.36],rays:1,dark:.2});
+
+add('trumpets','NUM.10','Two trumpets of hammered silver. One long blast, and a whole nation gets up and moves (10:1-6)','dawn',[.50,.48],'dust',o=>{const R=rng(4);
+  o.put(ridge(312,30,17,{rough:.6}).d,'#b8786a',.12);ground(o,346,['#e0b088','#8a5c44','#241618'],.24,23);camp(o,344,368,30,.26,.34,6,{});for(let i=0;i<150;i++){const u=Math.pow(R(),1.200),x=200+(R()-.5)*(60+u*380);person(o,x,356+u*50,12+u*32,.34+u*.22,[...DK,...SK][i%10],{staff:i%5===0,flip:x>200,raise:i%17===0})}for(let i=0;i<6;i++)banner(o,64+i*54,384+(i%2)*8,76,.52,TC[i],{flip:i>2});
+  o.put('M-10 440V400C60 380 130 388 160 408L176 440ZM410 440V398C340 380 280 388 246 408L228 440Z',{y:[384,440],c:['#7a4c3a','#1a1012']},.80);
+  for(const f of[0,1]){const x=f?306:94,m=f?-1:1;priest(o,x,420,220,.95,'lift',{flip:f});const[X,Y]=hp(x,420,220,'lift',f);o.at(X+m*12,Y+3,1,0,()=>{o.put(flipd('M0,2.500L118,-34L124,-58L146,-24L120,-28L1,6Z',f),{x:f?[-146,0]:[0,146],c:['#ffffff','#a8b4c4','#f4faff']},.965,{s:1});o.tone(flipd('M4,2L118,-33',f),'#ffffff',.9,1.500)});for(let i=0;i<4;i++)o.put(`M${X+m*(160+i*9)} ${Y-66-i*5}q${m*(12+i*3)} ${14+i*2} ${m*(6+i)} ${34+i*8}`,'#fff4d8',.5,{lw:2.600,s:1,a:.8-i*.16})}},{rays:1.8,disc:1});
+
+add('quail','NUM.11','They cried for meat, and it blew in off the sea, three feet deep. Then the plague began (11:4-6, 11:31-33)','dusk',[.24,.48],'quail',o=>{const R=rng(9);
+  o.put(ridge(314,18,17,{rough:.6}).d,'#a8604a',.12);ground(o,344,GR.sand,.24,23);for(const[x,s]of[[330,.8],[388,.9],[280,.5]])tent(o,x,356,s,.28,{lit:0});
+  // birds underfoot
+  for(let i=0;i<170;i++){const u=i/170;quail(o,R()*420-10,364+u*70,20+u*16,.40+u*.5,i%2,0)}
+  fig(o,92,424,222,.94,'#8a4a34','raise',{beard:1,wind:.6});{const[a,b]=hand(92,424,222,'raise',0,1),[c,d]=hand(92,424,222,'raise',0,0);o.put(`M${c} ${d}Q${(a+c)/2} ${d+64} ${a} ${b}`,'#d8c8a8',.955,{lw:2,s:1});for(let i=1;i<8;i++){const u=i/8,X=c+(a-c)*u,Y=d+64*2*u*(1-u);o.put(`M${X} ${Y}L${X+(u-.5)*-30} ${d+8}`,'#d8c8a8',.954,{lw:1,s:1,a:.8})}}fig(o,170,420,150,.90,'#4a5a7a','reach',{veil:'#d8a050',hair:'#1a100c',wind:.6});
+  // the one who couldn't wait
+  fig(o,300,426,216,.95,'#5a5a3a','fright',{flip:1,beard:1,hair:'#1a100c',skin:'#7a7a4a'});{const[X,Y]=hp(300,426,216,'fright',1);quail(o,X-20,Y+7,40,.96,0,0);o.put(`M${X-9} ${Y+4}l-7 3`,'#a81218',.965,{lw:4,s:1})}for(let i=0;i<40;i++)quail(o,R()*420-10,418+R()*16,32,.965+R()*.01,i%2,0);for(let i=0;i<30;i++)puff(o,300+(R()-.5)*120,320+R()*70,26,'#6a7a3a',.10)},{rays:1.4});
+
+add('miriam','NUM.12','The cloud lifts off the tent, and Miriam is white as snow. Aaron turns and sees her (12:9-13)','storm',[.72,.26],'none',o=>{const R=rng(7);
+  o.put(ridge(312,24,17,{rough:.6}).d,'#3a4048',.12);ground(o,352,['#6a5a52','#322a30','#0d0b0f'],.28,23);meet(o,96,372,1.150,.34,{lit:0,c:['#6a3230','#2a1418']});
+  for(let i=0;i<110;i++){const u=R();puff(o,170+u*170+(R()-.5)*60,250-u*170+(R()-.5)*50,24+R()*34,['#e8f0ff','#a8b4c8','#fff4dc'][i%3],.20)}for(let i=0;i<5;i++)puff(o,288,120,30+i*20,'#fffbe8',.3);
+  pool(o,196,412,120,24,'#e8f0ff',.9);
+  fig(o,200,428,232,.94,'#e8e4e4','fright',{veil:'#ffffff',hair:'#f4f4f8',skin:'#ffffff',sash:'#c8d0dc',wind:.5});for(let i=0;i<5;i++)puff(o,200,330,30+i*20,'#ffffff',.14);{const[X,Y]=hp(200,428,232,'fright');for(let i=0;i<50;i++)o.put(`M${150+R()*120} ${300+R()*110}h.1`,'#ffffff',.945,{lw:1.500+R()*3.500,s:1})}
+  aaron(o,70,428,234,.95,'recoil',{flip:0});moses(o,340,428,226,.95,'beg',{flip:1,wind:.5});{const[X,Y]=0||[0,0]}rocks(o,'M-10 440V435H410V440Z')},{rays:1.5});
+
+add('grapes','NUM.13','Ten spies: "We are not able." The giants grow as they talk. Caleb: "Let us go up at once, for we are well able" (13:27-33)','dusk',[.16,.46],'dust',o=>{const R=rng(3);
+  o.put(ridge(316,22,17,{rough:.6}).d,'#8a5a48',.12);
+  // what the ten see: the sons of Anak, taller every time they tell it
+  for(const[x,h,p,f,c]of[[206,250,'reach',1,'#3a3442'],[290,330,'spread',0,'#2a2632'],[374,300,'grip',1,'#322c3a']]){fig(o,x,392,h,.16,c,p,{flip:f,beard:1,hair:c,skin:c,sash:c,wind:.5});const[X,Y]=hp(x,392,h,p,f);for(const k of[-.18,.42])o.put(`M${X+(f?-1:1)*k*h*.058} ${Y-2}h.1`,'#ff7a30',.17,{lw:h*.014,l:.98});for(let i=0;i<16;i++)puff(o,x+(R()-.5)*h*.36,392-R()*h*.8,h*.13,['#2a2632','#4a3a44'][i%2],.16)}
+  {const[a,b]=hand(290,392,330,'spread',0,1);o.put(`M${a} ${b+130}L${a+8} ${b-120}`,'#2a2632',.165,{lw:9,s:1});o.put(`M${a+1} ${b-116}l8 -34 9 34Z`,'#4a4452',.165,{s:1})}city(o,230,410,346,.20,6,{h:44,c:['#5a4650','#3a2c36'],lit:.3,towers:4});
+  o.put('M-10 346C80 336 160 344 240 350S360 344 410 350V440H-10Z',{y:[340,440],c:['#c88a5c','#7a4a38','#241416']},.34);
+  // the ten, all talking at once, all backing away
+  for(const[x,y,h,c,p,v]of[[262,392,132,'#5a4a5a','shield',0],[300,388,130,'#4a5058','recoil',0],[338,390,136,'#6a4a3a','raise',0],[374,392,134,'#4e4a3a','shield',0],[396,404,146,'#5a3a44','recoil',0]])fig(o,x,y,h,.50+y/4000,c,p,{flip:1,beard:1,hair:'#1a100c',wind:.4});
+  for(const[x,y,h,c,p]of[[246,420,186,'#6a5a6a','recoil'],[304,424,196,'#4a5a68','shield'],[366,426,204,'#7a4e3a','recoil']])fig(o,x,y,h,.80+y/9000,c,p,{flip:1,beard:1,hair:'#1a100c',cape:'#3a3038',wind:.7});
+  // Caleb, the other way
+  for(let i=0;i<8;i++)puff(o,96,260,50+i*24,'#ffd890',.10);pool(o,104,424,120,20,'#ffe0a0',.8);
+  fig(o,104,430,264,.95,'#d8802c','lift',{beard:1,cape:'#8a4a24',sash:'#fff0d0',hair:'#1a100c',wind:1});{const[a,b]=hand(104,430,264,'lift',0);o.put(`M${a-5} ${b-3}l-3 -14M${a} ${b-4}l1 -17M${a+5} ${b-3}l6 -14M${a-7} ${b+2}l-9 -8`,'#7a5238',.96,{lw:5,s:1})}
+  // the fruit nobody is looking at
+  o.put('M2 396L70 432','#6a4426',.965,{lw:7,s:1});cluster(o,34,398,46,.97,5);leaf5(o,30,402,26,-.5,.975);leaf5(o,46,400,22,.6,.975);rocks(o,'M-10 440V437H410V440Z')},{fogA:.35});
+
+add('stoneus','NUM.13','"Fear them not." Joshua and Caleb tear their clothes, and the crowd picks up stones (14:6-10)','fire',[.52,.40],'embers',o=>{
+  o.put(ridge(312,24,17,{rough:.6}).d,'#5a2420',.12);ground(o,350,GR.red,.28,23);meet(o,206,356,.90,.30,{lit:2});for(let i=0;i<9;i++)puff(o,206,300,30+i*20,'#fff4d0',.26);
+  crowdOn(o,x=>390,-6,150,6,110,.52,DK,5,i=>({rock:i%2,beard:i%2,torch:0,wind:.6}),['strike','fight','lift']);crowdOn(o,x=>390,262,406,6,110,.52,DK,8,i=>({flip:1,rock:i%2,beard:i%2,wind:.6}),['strike','fight','lift']);pool(o,206,414,120,24,'#ffd890',.9);
+  for(const[x,c,f,k]of[[172,'#3e6a8a',1,'#2a4a66'],[242,'#c87a34',0,'#8a4a24']]){fig(o,x,422,200,.90,c,'spread',{flip:f,beard:1,sash:'#f0e0c0',cape:k,wind:.7});const[X,Y]=hp(x,422,200,'spread',f);o.put(`M${X-7} ${Y+14}L${X+1} ${Y+74}L${X+9} ${Y+15}Z`,'#8a5e42',.905,{s:1});o.tone(`M${X-7} ${Y+14}l3 14 -3 8 5 14 -1 10 4 14M${X+9} ${Y+15}l-1 16 4 8 -6 14`,'#2a140c',.7,1.800)}
+  fig(o,48,430,236,.95,'#4a2a2a','strike',{beard:1,rock:1,cape:'#2a181c',wind:1});fig(o,362,430,234,.95,'#3a2830','strike',{flip:1,beard:1,rock:1,cape:'#241820',wind:1});stones(o,-6,406,430,20,.97,4,['#8a6a5a','#4a3630'])},{rays:1.6});
+
+add('tassels','NUM.15','A blue thread in every tassel, so that each time you look down, you remember (15:37-41)','dawn',[.26,.42],'dust',o=>{const R=rng(5);
+  o.put(ridge(316,18,17).d,'#c89080',.1);ground(o,358,['#e0b890','#8a6450','#2a1c1a'],.32,23);for(const[x,s]of[[330,.8],[388,.9],[286,.5]])tent(o,x,362,s,.3,{lit:0});
+  // far off, the man with the sticks
+  fig(o,64,378,64,.42,'#5a4a4a','carry',{beard:1});for(let i=0;i<6;i++)o.put(`M${48+i} ${308-i*2}L${88-i} ${305-i*2}`,'#5a3a22',.425,{lw:2,s:1});for(const[x,f]of[[24,0],[104,1]])fig(o,x,378,64,.42,'#3e3a4a','reach',{flip:f,beard:1});
+  // the boy, and his mother tying the last knot
+  fig(o,236,428,176,.94,'#e8dcc4','stand',{hair:'#1a100c',sash:'#a8703a'});o.put('M200 420C196 380 204 350 216 330L262 330C276 360 282 390 282 420C254 412 226 412 200 420Z',{y:[330,420],c:['#f4ead4','#c8b494']},.945,{s:1});for(let i=0;i<5;i++)o.tone(`M${220+i*9} 334Q${214+i*13} 380 ${212+i*15} 414`,'#8a7a5a',.5,2);o.tone('M200 416C226 408 254 408 282 416','#3a6ab0',.8,3.500);
+  const tas=(x,y,s)=>{o.put(`M${x} ${y}v${s*.35}`,'#f4ecdc',.965,{lw:s*.12,s:1});o.put(`M${x} ${y+s*.35}h.1`,'#f4ecdc',.966,{lw:s*.26,s:1});for(let i=0;i<9;i++)o.put(`M${x} ${y+s*.4}q${(i-4)*s*.06} ${s*.3} ${(i-4)*s*.10} ${s*.62}`,i===4||i===5?'#1a4ad8':'#f8f0e0',.967,{lw:i===4||i===5?s*.10:s*.055,s:1})};tas(281,416,20);
+  fig(o,116,428,226,.95,'#8a3a5a','glean',{veil:'#e8c070',hair:'#1a100c',wind:.2});puff(o,202,404,34,'#8ab4ff',.35);tas(202,392,38);
+  fig(o,346,428,220,.95,'#4a6a5a','sad',{flip:1,beard:1,cape:'#6a4a34'});o.put('M330 418h30','#3a6ab0',.96,{lw:3,s:1});tas(330,416,18);tas(360,416,18);rocks(o,'M-10 440V436H410V440Z')},{rays:1.4});
+
+add('korah','NUM.16','"The earth opened its mouth." Korah\'s rebels go down alive with everything they own (16:28-34)','fire',[.52,.40],'sink',o=>{const R=rng(3);
+  const cx=206,cy=326,N=54,RX=190,RY=84,J=Array.from({length:N},(_,i)=>1+(R()-.5)*.13+Math.sin(i*1.700)*.05),pt=(i,s,dy,sq,sh)=>{const a=i/N*6.283,k=s*(1+(J[(i+sh)%N]-1)*(sh?1.500:1));return[cx+Math.cos(a)*RX*k,cy+dy+Math.sin(a)*RY*k*sq]},ring=(s,dy=0,sq=1,sh=0)=>'M'+Array.from({length:N},(_,i)=>pt(i,s,dy,sq,sh).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+  o.put(ridge(214,26,17,{rough:.62}).d,'#9a6a4c',.12);o.put('M-10 222H410V440H-10Z',{y:[218,440],c:['#d8a678','#e0b080','#a87450']},.26);for(let i=0;i<70;i++){const y=228+Math.pow(R(),1.300)*190;o.tone(`M${R()*400} ${y}l${8+R()*20} ${R()*4}`,i%2?'#fff0cc':'#8a5a3c',.4,1.300)}
+  // everyone who can run
+  for(let i=0;i<80;i++){const x=R()*420-10,y=224+R()*14;person(o,x,y,11+R()*8,.24,DK[i%5],{flip:x<206,lean:(x<206?-1:1)*.28,raise:i%8===0})}for(const[x,s]of[[20,.26],[384,.28],[340,.2],[60,.2]])tent(o,x,232,s,.23,{lit:0,c:['#a87850','#6e4c3a','#38282a']});
+  // cracks tearing outward
+  for(let i=0;i<26;i++){const a=i/26*6.283+R()*.2;let x=cx+Math.cos(a)*(RX-4),y=cy+Math.sin(a)*(RY-3),d=`M${x} ${y}`;for(let k=0;k<6;k++){x+=Math.cos(a)*(8+R()*14)+(R()-.5)*16;y+=Math.sin(a)*(4+R()*8)+(R()-.5)*7;d+=`L${x} ${y}`}o.put(d,'#2a1410',.28,{lw:5-i%4*.9,s:1})}
+  // the pit: a lit lip, a wall of broken earth on the far side, then nothing
+  o.put(ring(1.040),'#fff0d0',.30,{s:1});o.put(ring(1),{y:[cy-RY,cy+20],c:['#b87a54','#6a4030','#2a1410']},.32,{s:1});
+  for(let k=0;k<120;k++){const a=3.250+R()*2.920,q=.99-R()*.05,x=cx+Math.cos(a)*RX*q,y=cy+Math.sin(a)*RY*q;o.tone(`M${x} ${y}l${(R()-.5)*9} ${12+R()*36}`,k%2?'#e8b488':'#1a0a08',.45,1.500+R()*2)}
+  const lay=[['#9a6246','#3a1e18'],['#7a4836','#24120f'],['#5a3228','#160a09'],['#3a1e1a','#0c0505']];lay.forEach((c,i)=>{const u=(i+1)/5;o.put(ring(1-u*.42,10+u*u*46,1-u*.10,i*9+5),{y:[cy-60,cy+30],c},.34+i*.006,{s:1});o.tone(ring(1-u*.42,9+u*u*46,1-u*.10,i*9+5),'#ffcf9a',.45-u*.35,1.800)});
+  o.put(ring(.54,44,.86,31),{y:[cy+4,cy+100],c:['#0a0405','#050203','#1a0705']},.38,{s:1});for(let i=0;i<6;i++)puff(o,cx+6,cy+72,16+i*16,'#ff5a1a',.13);
+  // what is falling in: houses, chests, gold, and them
+  const put=(x,y,a,f)=>o.at(x,y,1,a,f);put(70,286,.70,()=>tent(o,0,0,1,.50,{lit:'#ffc060',c:['#d88a54','#9a5a3a','#4a2820']}));put(330,276,-.66,()=>tent(o,0,0,.86,.48,{lit:'#ffc060',c:['#c87a4a','#8a4e34','#40221c']}));put(250,356,2.300,()=>tent(o,0,0,.66,.52,{lit:'#ffb050',c:['#a86440','#6a3c2a','#301814']}));
+  for(const[x,y,r]of[[126,336,.6],[292,344,-.9],[176,286,1.100]])put(x,y,r,()=>{o.put('M-14 0V-19H14V0Z',{y:[-19,0],c:['#d8964e','#7a4826']},.53,{s:1});o.tone('M-14 -10H14M0 -19V0','#2a1408',.7,1.500)});for(let i=0;i<30;i++)o.put(`M${130+R()*160} ${290+R()*90}h.1`,['#ffe08a','#f0b440'][i%2],.54,{lw:3+R()*4,s:1});
+  put(170,372,-.45,()=>fig(o,0,0,112,.57,'#c8384a','held',{beard:1,cape:'#e0b050',sash:'#ffe08a',wind:1.200}));put(256,320,.85,()=>fig(o,0,0,84,.55,'#e08a3a','raise',{flip:1,veil:'#ffe8b8',hair:'#1a100c',wind:1}));put(106,330,-1.050,()=>fig(o,0,0,74,.54,'#4a7aa8','fright',{beard:1,wind:1}));put(300,350,1.600,()=>fig(o,0,0,64,.54,'#7a8a4a','run',{beard:1,wind:1}));put(200,300,2.600,()=>fig(o,0,0,54,.53,'#a85a8a','raise',{hair:'#1a100c'}));for(const[x,y,r]of[[214,388,.3],[186,396,-.4],[240,392,2]])put(x,y,r,()=>fig(o,0,0,34,.55,'#6a2a20','held',{hair:'#1a0a0a',skin:'#5a2a20',sash:'#6a2a20'}));
+  // the near lip, and a man clawing at it
+  o.put('M410 440V356L380 352 350 362 330 384 344 404 322 440Z',{y:[352,440],c:['#e0b080','#9a6646','#3a2018']},.90,{s:1});o.tone('M410 356L380 352 350 362 330 384 344 404','#fff0d0',.9,3);fig(o,372,392,158,.94,'#5a5a7a','grip',{flip:1,beard:1,wind:1.200,cape:'#3a3a54'});
+  o.put('M-10 440V356L30 348 64 356 90 376 80 396 100 416 92 440Z',{y:[348,440],c:['#e0b080','#9a6646','#3a2018']},.92,{s:1});o.tone('M-10 356L30 348 64 356 90 376','#fff0d0',.9,3);moses(o,30,396,216,.95,'spread',{wind:1.600})},{fogA:.35});
+
+add('incense','NUM.16','Aaron runs into the plague with fire from the altar, and "stood between the dead and the living" (16:46-48)','storm',[.62,.34],'none',o=>{const R=rng(6);
+  o.put(ridge(312,20,17,{rough:.6}).d,'#3a4048',.12);ground(o,350,['#5a5048','#2a262a','#0c0a0d'],.28,23);for(const[x,s]of[[30,.7],[90,.5]])tent(o,x,354,s,.24,{lit:0,c:['#5a4e4a','#36302f','#181416']});
+  // behind him, the dead; the sickness stops at the smoke
+  for(let i=0;i<60;i++)puff(o,R()*170,300+R()*110,34,['#4a5a2a','#2a3418','#1a1c14'][i%3],.22);{const q=rng(4);for(let i=0;i<15;i++){const u=i/15;bodyOn(o,20+q()*140,372+u*56,52+u*36,.42+u*.42,['#6a4a44','#4a5060','#7a6248','#5a3e4e'][i%4])}}
+  const x=196,y=426;for(let i=0;i<90;i++){const u=R();puff(o,x+34+(R()-.5)*(30+u*90),300-u*200,20+R()*26,['#fff4dc','#e8dcd0','#ffffff'][i%3],.16)}for(let i=0;i<8;i++)puff(o,x+30,310,30+i*16,'#fff0c0',.16);
+  hip(o,x,y,246,.95,'spread',{wind:.9});{const[a,b]=hand(x,y,246,'spread',1);o.put(`M${a} ${b+4}L${a-8} ${b+44}M${a} ${b+4}L${a+14} ${b+44}`,'#e8b850',.96,{lw:1.600,s:1});censer(o,a+3,b+52,36,.965,{smoke:1.600})}
+  // the living
+  for(const[X,Y,h,c,p,v]of[[306,404,150,'#6a4a5a','kneel','#c8803a'],[356,408,156,'#4a5a6a','recoil',0],[330,428,170,'#7a4a34','shield','#8a3a4a'],[388,430,176,'#4a4a3a','beg',0],[290,430,96,'#c89a4a','hug',0]])fig(o,X,Y,h,.80+Y/3000,c,p,{flip:1,veil:v,beard:!v&&h>120,hair:'#1a100c'});rocks(o,'M-10 440V436H410V440Z')},{rays:1.8,lc:[1,.94,.80]});
+
+add('almond','NUM.17',"Twelve dead sticks in the tent overnight. In the morning Aaron's has buds, blossoms and ripe almonds (17:6-8)",'room',[.46,.40],'dust',o=>{const R=rng(4);
+  o.put('M-5 -5H405V366H-5Z',{y:[80,366],c:['#100c16','#3a2430']},.3);veilCloth(o,-5,405,92,366,.31);for(let i=0;i<5;i++)puff(o,190,270,60+i*30,'#fff0d0',.20);o.put('M-5 366H405V440H-5Z',{y:[362,430],c:['#5a4030','#0c090d']},.5);pool(o,190,404,190,34,'#ffe8c0',1);
+  for(let i=0;i<12;i++)if(i!==6){const x=88+i*17,t=(i-6)*3.500;o.put(`M${190+(i-6)*9} 420L${x+t*2.200} ${232+Math.abs(i-6)*6}`,['#5a3a24','#6a4a30','#4a2e1e'][i%3],.80+i*.001,{lw:7,s:1})}
+  o.put('M190 424C186 360 196 300 190 196','#7a5230',.90,{lw:9,s:1});for(const[a,b,X,Y]of[[190,330,140,280],[191,300,246,250],[192,270,146,226],[191,250,232,198],[190,220,170,176],[190,350,240,312]]){o.put(`M${a} ${b}Q${(a+X)/2} ${b-10} ${X} ${Y}`,'#7a5a38',.90,{lw:4,s:1});}
+  const bl=(x,y,s)=>{for(let k=0;k<5;k++){const a=k*1.257+x;o.put(`M${x+Math.cos(a)*s*.5} ${y+Math.sin(a)*s*.5}h.1`,k%2?'#ffffff':'#ffe4ea',.93,{lw:s*.72,s:1})}o.put(`M${x} ${y}h.1`,'#e86a8a',.932,{lw:s*.34,s:1});o.put(`M${x} ${y}h.1`,'#ffe08a',.933,{lw:s*.14,l:.96})};for(const[x,y,s]of[[140,280,17],[246,250,18],[146,226,16],[232,198,17],[170,176,15],[240,312,15],[190,194,18],[164,254,13],[218,226,13],[160,300,12],[216,280,13],[206,180,11],[154,204,11]])bl(x,y,s);
+  for(const[x,y,r]of[[126,292,.5],[258,264,-.5],[134,240,.6],[246,212,-.4],[228,326,-.2],[176,320,.3],[206,306,-.3]])o.at(x,y,15,r,()=>{o.put('M0 -.8C.5 -.4 .5 .5 0 .8C-.5 .5 -.5 -.4 0 -.8Z',{x:[-.4,.4],c:['#e8c088','#a86a34']},.935,{s:1});o.tone('M0 -.6V.6M-.18 -.4V.4M.18 -.4V.4','#6a3c18',.6,.07)});for(let i=0;i<20;i++)leaf5(o,150+R()*80,200+R()*130,11,(R()-.5)*3,.925,'#6a9a40');
+  moses(o,336,428,228,.95,'recoil',{flip:1,wind:.2});rocks(o,'M-10 440V437H410V440Z')},{rays:1.4,lc:[1,.90,.68],dark:.1});
+
+add('portion','NUM.18','Every tribe gets land. The priests get none. "I am thy portion and thine inheritance" (18:20)','dusk',[.80,.44],'dust',o=>{
+  o.put(ridge(316,20,17).d,'#c07858',.1);
+  // everyone else's fields
+  o.put('M-10 334H410V440H-10Z',{y:[334,440],c:['#c89a54','#6a4a2c','#1c1412']},.24);for(let i=0;i<7;i++)o.put(`M${-10+i*36} ${340}L${-80+i*48} 440H${-46+i*48}L${10+i*36} 340Z`,['#d8a84a','#7a9a44','#b8743a','#5a7a3a'][i%4],.25,{s:1});for(let i=0;i<8;i++)o.tone(`M${-10+i*36} 340L${-80+i*48} 440`,'#3a2414',.6,2.500);for(const[x,s]of[[30,34],[74,38],[120,34],[160,30]])sheaf(o,x,376,s,.36,x);
+  for(const[x,h,c,p,v]of[[36,132,'#6a4a34','carry',0],[92,128,'#8a3a4a','walk','#e8c070'],[142,120,'#4a5a6a','carry',0]]){fig(o,x,418,h,.70,c,p,{beard:!v,veil:v});if(p==='carry')sheaf(o,x+3,418-h*.98,46,.71,x)}cow(o,190,408,44,.62,'#7a4a34',{flip:1});
+  meet(o,330,392,1.250,.50,{lit:2});for(let i=0;i<9;i++)puff(o,326,320,30+i*18,'#fff4d0',.26);pool(o,300,412,130,30,'#ffe8b0',1);
+  hip(o,250,428,244,.95,'spread',{});rocks(o,'M-10 440V436H410V440Z')},{rays:1.9,lc:[1,.86,.58]});
+
+add('twice','NUM.20','God said speak to the rock. Moses hits it, twice, and loses the promised land (20:7-12)','fire',[.76,.34],'gush',o=>{const R=rng(8);
+  o.put(ridge(314,20,17,{rough:.6}).d,'#6a2c22',.12);ground(o,360,GR.red,.36,23);crowdOn(o,x=>388,236,406,9,96,.52,DK,5,i=>({flip:1,veil:i%3===1?'#c8583a':0,beard:i%3!==1}),['recoil','raise','stand','shield']);
+  o.put('M-10 440V196L30 176 74 184 104 168 132 196 128 236 146 270 136 306 152 348 144 392 160 440Z',{x:[-10,160],c:['#3a1c18','#8a4a34','#c8704a']},.62);for(let i=0;i<60;i++){const x=R()*134,y=186+R()*230;o.tone(`M${x} ${y}l${(R()-.4)*20} ${10+R()*28}`,i%2?'#f0986a':'#1a0c0c',.45,1.500+R()*2)}o.put('M130 214L112 236 122 256 100 276 116 304 96 330 110 366 104 396 156 396 146 340 150 296 140 262 146 236Z','#120608',.64);for(const d of['M130 214L118 190 126 172','M112 236L84 228 60 236','M100 276L70 284 48 276','M96 330L64 340 40 334'])o.put(d,'#1a0a0a',.64,{lw:3.500,s:1});
+  for(const d of['M120 262C170 262 196 320 214 400H110C124 350 124 300 120 262Z','M112 296C160 306 206 360 240 410H96C112 370 114 330 112 296Z'])o.put(d,{y:[262,410],c:['#ffffff','#a8d8e8','#3a7a94']},.66,{w:.9});for(let i=0;i<50;i++){const x=116+R()*30;o.tone(`M${x} ${270+R()*40}q${20+R()*30} ${30+R()*30} ${30+R()*50} ${90+R()*40}`,i%3?'#ffffff':'#2a6a80',.6,1+R()*2)}
+  water(o,'M30 410C120 396 260 396 330 412V440H10C12 426 20 416 30 410Z',[396,440],[.70,.94],['#ffd8b0','#5a94a8','#1a3a46']);
+  moses(o,262,428,248,.95,'strike',{flip:1,wind:1.400});{const[a,b]=hand(262,428,248,'strike',1,0);line(o,[a+24,b-26],[134,250],'#7a4c26',8,.955)}aaron(o,356,428,222,.94,'recoil',{flip:1})},{rays:1.4,lc:[1,.62,.32]});
+
+add('hor','NUM.20',"On top of Mount Hor, Moses puts Aaron's robes on his son. Aaron dies there (20:25-29)",'dusk',[.26,.48],'none',o=>{
+  for(let i=0;i<3;i++)o.put(ridge(330+i*8,20,17+i*9,{rough:.6}).d,['#b87058','#8a4c40','#6a3834'][i],.10+i*.06);camp(o,376,392,40,.26,.30,5,{lit:'#ffc070',s0:.08,s1:.14});
+  o.put('M-10 440V388L60 380 120 372 210 376 300 366 360 376 410 370V440Z',{y:[366,440],c:['#8a5444','#1e1214']},.70);for(let i=0;i<30;i++)o.tone(`M${R1(i)*400} ${386+R1(i+30)*44}l14 5`,i%2?'#e8a078':'#1a0e0e',.4,2);
+  // Aaron, in plain white, lying down for the last time
+  o.put('M24 402L170 400 182 418H16Z','#7a4a3c',.90,{s:1});fig(o,104,402,186,.93,'#f0e8dc','lie',{...GRAY,flip:1,sash:'#d8ccb8'});for(let i=0;i<4;i++)puff(o,104,384,30+i*16,'#ffe8c0',.16);
+  hip(o,254,424,232,.94,'weep',{flip:1,beard:'#1a1310',hair:'#1a1310'});moses(o,334,428,234,.95,'reach',{flip:1,wind:.5});{const[X,Y]=hp(254,424,232,'weep',1)}rocks(o,'M-10 440V434L200 438 410 432V440Z')},{rays:1.6});
+
+add('serpent','NUM.21','Bitten and dying, they look up at a bronze snake on a pole, and live (21:6-9)','dusk',[.50,.36],'snakes',o=>{const R=rng(7);
+  o.put(ridge(312,24,17,{rough:.6}).d,'#8a4838',.12);ground(o,350,GR.red,.28,23);for(const[x,s]of[[26,.7],[374,.8],[84,.5]])tent(o,x,354,s,.24,{lit:0});
+  for(let i=0;i<9;i++)puff(o,200,206,30+i*18,'#ffe0a0',.2);o.put('M200 424V158','#4a2e1a',.80,{lw:12,s:1});o.put('M197 424V158','#a87a48',.801,{lw:3,s:1});o.put('M160 186H240','#4a2e1a',.80,{lw:9,s:1});
+  // bronze, wound round the pole
+  {const g={x:[160,240],c:['#7a4a14','#ffe08a','#e0a038','#8a5418']};const N=[[200,300],[226,286],[176,268],[228,248],[172,226],[230,206],[174,186],[214,168]];let d='M186 322C196 318 214 312 224 296';d+='C236 276 168 282 170 262C172 242 236 252 234 230C232 208 164 220 166 198C168 176 230 190 236 166C240 146 214 136 200 144';o.put(d,'#5a3410',.84,{lw:17,s:1});o.put(d,g,.842,{lw:12,s:1});for(let i=0;i<26;i++)o.tone(`M${168+R()*68} ${160+R()*150}h3`,'#fff4c8',.5,1.500);o.put('M206 148C196 136 178 134 168 142C172 154 190 160 204 156Z',g,.846,{s:1});o.put('M184 144h.1','#c81a14',.848,{lw:4,l:.97});o.put('M168 144l-12 2 -6 -4M156 146l-5 5','#c81a14',.846,{lw:1.800,s:1})}
+  
+  const P=[[84,404,170,'#6a4a5a','beg',0,'#c8803a'],[318,404,172,'#4a5a6a','beg',1,0],[30,408,160,'#7a4a34','recoil',0,0],[374,406,156,'#5a6a4a','recoil',1,'#8a3a4a']];for(const[x,y,h,c,p,f,v]of P)fig(o,x,y,h,.90+y/20000,c,p,{flip:f,veil:v,beard:!v,hair:'#1a100c'});fig(o,268,396,104,.88,'#c89a4a','raise',{flip:1,hair:'#1a100c'})},{rays:1.7});
+
+add('donkey','NUM.22','The donkey sees the angel with his sword drawn. Balaam, riding her, sees only a stubborn donkey (22:22-31)','night',[.80,.42],'none',o=>{const R=rng(5);
+  o.put(ridge(306,30,17,{rough:.6}).d,'#26304a',.12);ground(o,350,['#5a5458','#2a2834','#0a0a10'],.28,23);
+  // vineyards, and a wall on each side of a narrow path
+  vineRow(o,4,250,330,46,.32,5,{fruit:0});{const q=rng(3);for(let r=0;r<5;r++)for(let x=-10;x<420;x+=13+q()*12)o.put(`M${x} ${366-r*9}l2 -9 ${11+q()*7} -1 2 10Z`,['#4a4654','#3a3644','#545060'][Math.floor(q()*3)],.40+r*.002,{s:1})}
+  for(let i=0;i<7;i++)puff(o,330,270,50+i*30,'#fff0c8',.16);pool(o,290,420,180,24,'#fff0c8',1);
+  angel(o,356,428,250,.90,'strike',{flip:1,blade:2,dx:.02,dy:-.40});
+  o.at(-20,0,1,0,()=>{jenny(o,128,424,134,.93,{});
+  // saddle cloth, and Balaam on it
+  o.put('M88 294C104 288 128 288 146 298C152 322 152 346 146 362C126 368 102 366 88 358C82 336 82 312 88 294Z',{y:[290,364],c:['#b8443a','#6a1e22']},.945,{s:1});for(let i=0;i<8;i++)o.put(`M${91+i*7.500} ${360+Math.sin(i)*2}v9`,'#e8b850',.946,{lw:2.400,s:1});o.tone('M88 348C106 356 128 356 147 350M87 340C106 348 128 348 148 342','#ffd890',.9,2);
+  const X=112,Y=306,H=196;fig(o,X,Y,H,.95,'#6a4690','ride',{beard:1,hood:'#d8a84a',sash:'#ffe08a',cape:'#3a2458',wind:.5});
+  // his robe over her side, his leg and sandal
+  o.put(`M${X-20} ${Y-22}C${X-24} ${Y+4} ${X-14} ${Y+30} ${X+8} ${Y+40}L${X+38} ${Y+44}C${X+44} ${Y+22} ${X+44} ${Y-4} ${X+22} ${Y-20}Z`,{x:[X-24,X+44],c:['#4a2e6a','#7a54a0','#5a3a7c']},.955,{s:1});for(const d of[`M${X-6} ${Y-16}C${X} ${Y+8} ${X+10} ${Y+26} ${X+20} ${Y+40}`,`M${X+8} ${Y-16}C${X+16} ${Y+4} ${X+24} ${Y+22} ${X+30} ${Y+40}`])o.tone(d,'#1e1030',.5,3);o.put(`M${X+20} ${Y+40}L${X+16} ${Y+66}`,'#7a5238',.954,{lw:11,s:1});o.put(`M${X+12} ${Y+69}h20`,'#4a2a16',.956,{lw:6,s:1});
+  // stick up, rope tight
+  {const[a,b]=hand(X,Y,H,'ride',0,0),[c,d]=hand(X,Y,H,'ride',0,1);line(o,[a-26,b-52],[a+14,b+28],'#8a5a30',6.500,.957);o.put(`M${a} ${b}h.1`,'#7a5238',.958,{lw:12,s:1});o.put(`M${c} ${d}Q${c+44} ${d+4} 262 268`,'#b03a2a',.956,{lw:2.600,s:1})}});rocks(o,'M-10 440V435L200 438 410 432V440Z')},{lc:[1,.94,.76],dark:.2});
+
+add('star','NUM.23','Hired to curse Israel, Balaam can only bless. "There shall come forth a star out of Jacob" (23:11, 24:17)','night',[.62,.26],'stars',o=>{
+  puff(o,248,112,60,'#ffffff',.5);puff(o,248,112,120,'#cfe0ff',.3);o.put('M248 66L252 106 292 112 252 118 248 166 244 118 204 112 244 106Z','#ffffff',.05,{l:1});
+  o.put(ridge(320,20,17,{rough:.6}).d,'#26304c',.12);ground(o,340,['#3e3c4a','#1e1e2a','#090910'],.18,23);camp(o,340,392,190,.2,.40,9,{lit:'#ffc070',s0:.07,s1:.26,c:['#6a5a5a','#3e3640','#1a1820']});meet(o,238,360,.30,.32,{lit:2});for(let i=0;i<4;i++)puff(o,238,342,16+i*12,'#fff0c0',.2);
+  o.put('M-10 440V330L40 320 96 326 142 340 160 366 188 382 196 408 224 440Z',{x:[-10,220],c:['#2a2430','#5a4c58']},.80);altar(o,30,328,44,26,.82,{c:['#7a6a6a','#38303a']});o.flame(30,300,14,40,1);smoke(o,30,260,150,14,['#4a4452','#2a2632'],.2,4,.2);
+  fig(o,128,342,196,.93,'#5a3a7a','reach',{beard:1,hood:'#c8a04a',cape:'#3a2458',sash:'#e8b850',wind:.9});
+  // the king who paid for a curse
+  o.put('M270 440C290 408 340 396 410 392V440Z','#17141e',.90);fig(o,330,430,222,.95,'#7a1e2a','grip',{flip:1,beard:1,cape:'#2a1424',sash:'#ffd060',wind:.6});{const[X,Y]=hp(330,430,222,'grip',1);o.put(`M${X-14} ${Y-8}l2 -13 6 7 5 -10 5 9 7 -6 1 12Z`,'#ffd060',.96,{s:1})}},{lc:[.86,.92,1],rays:.8});
+
+add('spear','NUM.25','Israel bows to the gods of Moab, and a plague breaks out. Phinehas takes a spear and ends it (25:1-9)','fire',[.80,.46],'embers',o=>{
+  o.put(ridge(308,26,17,{f:x=>bump(60,70,50)(x),rough:.6}).d,'#4a201e',.12);idolBig(o,58,300,70,0,.16);o.flame(34,302,8,26,.8);o.flame(84,302,8,26,.8);ground(o,350,GR.red,.26,23);
+  crowdOn(o,x=>380,-6,170,8,70,.44,DK,6,i=>({veil:i%2?'#6a2a34':0,beard:i%2===0}),['grieve','weep','worship']);for(const[x,y,w]of[[60,396,70],[140,404,76]])bodyOn(o,x,y,w,.52,'#6a4a44');
+  // the tent, and two shadows in it
+  o.put('M196 424C224 372 262 272 300 214C346 276 390 372 420 424Z',{x:[196,420],c:['#c86a3a','#8a3a2a','#3a1818']},.60,{s:1});o.put('M240 424C256 380 280 316 300 276C324 320 346 380 358 424Z','#ffc870',.62,{l:.97});for(let i=0;i<7;i++)o.tone(`M300 216L${206+i*34} 424`,'#2a1010',.5,2);fig(o,284,420,118,.66,'#5a1e1e','hug',{beard:1,hair:'#3a1010',skin:'#5a1e1e',sash:'#5a1e1e'});fig(o,322,420,112,.66,'#5a1e1e','stand',{flip:1,veil:'#6a2424',hair:'#3a1010',skin:'#5a1e1e',sash:'#5a1e1e'});
+  priest(o,126,428,240,.95,'storm',{wind:1.300,cape:'#8a3a34'});{const[a,b]=hand(126,428,240,'storm',1);line(o,[a-104,b+30],[a+96,b-30],'#7a4c26',7,.96);o.put(`M${a+92} ${b-36}L${a+132} ${b-41}L${a+97} ${b-21}Z`,'#f4f0e8',.965,{s:1})}rocks(o,'M-10 440V435H410V440Z')},{rays:1});
+
+add('remnant','NUM.26','Everyone counted at Sinai is dead now, except two. Caleb and Joshua stand among their children (26:63-65)','dawn',[.50,.46],'dust',o=>{const R=rng(5);
+  o.put(ridge(312,30,17,{rough:.6}).d,'#b07868',.12);ground(o,338,['#d8a888','#8a5c4a','#241618'],.2,23);
+  // forty years of graves
+  for(let i=0;i<190;i++){const u=Math.pow(R(),.8),x=R()*420-10,y=340+u*52,s=5+u*15;o.put(`M${x-s} ${y}C${x-s*.7} ${y-s*.9} ${x+s*.7} ${y-s*.9} ${x+s} ${y}Z`,['#a8745c','#7a5044','#c08a6a'][i%3],.22+u*.2,{s:1});if(i%2)o.put(`M${x-s*.3} ${y-s*.5}l${s*.1} ${-s*.6} ${s*.5} 0 ${s*.1} ${s*.6}Z`,'#d8c4b0',.22+u*.2+.002,{s:1})}
+  const Y=[[24,150,0],[66,158,0],[104,150,0],[296,152,1],[336,160,1],[380,150,1]];for(const[i,[x,h,f]]of Y.entries())fig(o,x,420,h,.80,['#4a5a7a','#8a4a34','#5a6a44','#7a4a6a','#3e6a6a','#a8703a'][i],'stand',{flip:f,hair:'#1a100c',staff:i%2});for(const[x,h,f,v]of[[44,120,0,'#d8a050'],[126,112,0,'#c8603a'],[272,114,1,'#e8c070'],[358,122,1,'#a83a5a']])fig(o,x,426,h,.86,'#5a4a5a','stand',{flip:f,veil:v});
+  fig(o,170,430,240,.95,'#c87a34','stand',{...OLD,cape:'#8a4a24',sash:'#f0e0c0',staff:0,wind:.4});fig(o,234,430,240,.95,'#3e6a8a','stand',{flip:1,beard:'#9a948c',hair:'#8a847c',cape:'#2a4a66',sash:'#f0e0c0',wind:.4,staff:1});rocks(o,'M-10 440V436H410V440Z')},{rays:2,disc:1});
+
+add('charge','NUM.27','Moses will not cross the river. He lays both hands on Joshua and gives the people a new leader (27:12-23)','dusk',[.52,.38],'dust',o=>{
+  o.put(ridge(314,30,17,{f:x=>bump(330,80,40)(x),rough:.6}).d,'#a8604c',.12);ground(o,352,GR.sand,.3,23);meet(o,206,362,.90,.30,{lit:1});crowdOn(o,x=>390,-6,120,5,112,.5,SK,5,i=>({beard:i%2,veil:i%2?0:'#c8803a'}),['stand','raise','stand']);crowdOn(o,x=>390,296,406,5,112,.5,SK,8,i=>({flip:1,beard:i%2,veil:i%2?0:'#8a3a4a'}),['stand','stand','raise']);
+  hip(o,336,426,206,.86,'stand',{flip:1,beard:'#1a1310',hair:'#1a1310'});pool(o,206,414,140,26,'#ffe0a0',1);for(let i=0;i<8;i++)puff(o,232,300,26+i*16,'#ffe8b8',.2);
+  fig(o,250,428,210,.93,'#3e6a8a','kneel',{flip:1,beard:'#5a5450',hair:'#4a4440',cape:'#2a4a66',sash:'#f0e0c0',wind:.2});moses(o,146,428,250,.95,'reach',{beard:'#2b2320',wind:.4});{const[X,Y]=hp(250,428,210,'kneel',1);const[a,b]=hand(146,428,250,'reach',0);o.put(`M${a-8} ${b+2}L${X-2} ${Y-10}M${a-20} ${b+4}L${X-12} ${Y-4}`,'#7a3a2e',.955,{lw:13,s:1});o.put(`M${X-4} ${Y-11}L${X+9} ${Y-12}M${X-14} ${Y-5}L${X-3} ${Y-7}`,'#7a5238',.956,{lw:9,s:1})}rocks(o,'M-10 440V436H410V440Z')},{rays:2,lc:[1,.84,.54]});
+
+add('bulls','NUM.28','A lamb every morning, a lamb every evening, and at the feast of booths, seventy bulls in seven days (28:3-4, 29:12-34)','dawn',[.76,.48],'embers',o=>{const R=rng(6);
+  o.put(ridge(314,20,17).d,'#c08872',.1);ground(o,344,['#e0b088','#8a5c44','#241618'],.24,23);meet(o,318,360,.80,.30,{lit:1});
+  const B=[];for(let i=0;i<13;i++){const u=i/12;B.push([30+Math.sin(i*2.300)*16+u*64+(1-u)*120,356+u*60,20+u*66,.34+u*.42,i])}for(const[x,y,h,z,i]of B)cow(o,x*(i<11?1:.72),y,h,z,{y:[-1.150,0],c:[['#9a5a3a','#4a2a20'],['#5a3a34','#241614'],['#c89a6a','#6a4a34']][i%3]},{});
+  bronze(o,300,420,130,62,.88,{fire:2});pool(o,300,426,150,18,'#ffb060',1);smoke(o,300,250,190,30,['#e8d0c0','#a88a84'],.22,4,.12);
+  priest(o,204,428,214,.95,'hold',{});{const[a,b]=hand(204,428,214,'hold',0);o.at(a-14,b+34,1,0,()=>sheep(o,0,0,50,.96,1))}priest(o,384,428,206,.95,'pour',{flip:1});rocks(o,'M-10 440V436H410V440Z')},{rays:1.8,disc:1});
+
+add('vow','NUM.30','If you make a vow to God, keep it. "He shall not break his word" (30:1-2)','night',[.44,.24],'stars',o=>{
+  milky(o);o.put(ridge(318,26,17,{rough:.6}).d,'#26304c',.12);ground(o,360,['#46424a','#20202a','#09090f'],.34,23);
+  tent(o,322,404,1.700,.52,{lit:'#ffc070',c:['#9a6a4a','#5a3c34','#2a1c20']});fig(o,318,404,96,.56,'#8a3a4a','stand',{flip:1,veil:'#e8c070',hair:'#1a100c'});pool(o,316,414,90,18,'#ffb860',.8);
+  o.put('M-10 440V398C60 382 140 384 200 402L230 440Z',{y:[384,440],c:['#5a5058','#121018']},.80);for(let i=0;i<5;i++)puff(o,130,250,40+i*26,'#a8c4ff',.12);
+  fig(o,118,422,252,.95,'#4a6a8a','lift',{beard:1,cape:'#2a3e5a',sash:'#d8b070',wind:.7});{const[a,b]=hand(118,422,252,'lift',0);o.put(`M${a-5} ${b-2}l-3 -13M${a} ${b-3}l0 -15M${a+5} ${b-2}l4 -13`,'#7a5238',.96,{lw:4.500,s:1});const[c,d]=hand(118,422,252,'lift',0)}
+  // the best lamb he has, on a cord, ready to go
+  sheep(o,222,424,58,.94,-1);o.put('M88 320C100 380 160 400 196 384','#c8a874',.955,{lw:2.500,s:1});rocks(o,'M-10 440V436H410V440Z')},{lc:[.80,.88,1],rays:.7});
+
+add('midian','NUM.31','Israel goes to war with Midian, and Balaam dies there by the sword (31:6-8)','fire',[.26,.50],'embers',o=>{const R=rng(4);
+  o.put(ridge(310,24,17,{rough:.6}).d,'#4a1e1a',.12);city(o,226,400,346,.2,5,{h:64,c:['#7a4030','#2e1614'],lit:.7});for(const[x,w,h]of[[250,16,70],[300,22,100],[352,18,80],[388,14,60]])o.flame(x,320,w,h,1);smoke(o,310,250,230,70,['#3a1e1c','#1a1012'],.32,5,-.3);ground(o,350,GR.red,.26,23);
+  crowdOn(o,x=>380,-6,406,16,64,.42,['#1e1214','#2a181a','#241418'],7,i=>({flip:i>7,sword:1,wind:1}),['strike','run','grip','fight']);spears(o,x=>384,-6,190,16,70,.44,5);banner(o,34,400,120,.5,TC[0]);
+  // the priest with the trumpets
+  priest(o,44,412,170,.72,'lift',{});{const[X,Y]=hp(44,412,170,'lift');o.put(`M${X+8} ${Y+3}L${X+84} ${Y-22}l6 -14 12 24 -17 -4L${X+9} ${Y+6}Z`,'#e8f0f8',.73,{s:1})}
+  fig(o,142,428,232,.95,'#4a5a7a','strike',{beard:1,sword:1,cape:'#8a2a24',wind:1.200});
+  // Balaam and his wages
+  fig(o,292,428,226,.94,'#5a3a7a','shield',{flip:1,beard:1,hood:'#c8a04a',cape:'#3a2458',sash:'#e8b850',wind:.6});o.put('M316 424C312 408 320 396 334 394L356 398C368 408 366 422 358 428Z','#8a5a34',.955,{s:1});for(let i=0;i<46;i++)o.put(`M${206+R()*150} ${408+R()*24}m-4 0a4 2.600 0 1 0 8 0a4 2.600 0 1 0 -8 0`,['#ffe08a','#f0b440','#c88a2a'][i%3],.96,{s:1});rocks(o,'M-10 440V437H410V440Z')},{rays:.9});
+
+add('cattle','NUM.32','Two tribes want to stay with their cattle. First they swear to cross over and fight beside their brothers (32:1-18)','day',[.72,.28],'dust',o=>{const R=rng(3);
+  o.put(ridge(312,30,17).d,'#8aa078',.1);ground(o,336,['#a0b45e','#5a7038','#182016'],.2,23);
+  water(o,'M250 336C290 344 270 352 310 360S350 380 410 386V404C350 396 320 384 290 372S240 352 232 340Z',[336,404],[.3,.5],['#e8f6f8','#6aa4b4','#2a5a68']);for(let i=0;i<70;i++){const u=Math.pow(R(),.8),x=R()*250-10,y=346+u*56;i%3?cow(o,x,y,8+u*22,.24+u*.3,['#8a5a3a','#5a3a30','#c8a070'][i%3],{flip:i%2}):sheep(o,x,y,6+u*16,.24+u*.3,i%2?1:-1)}for(const[x,s]of[[30,.5],[80,.4]])tent(o,x,350,s,.24,{lit:0});
+  // the men who go, and who stays
+  for(const[x,h,c,k]of[[250,176,'#7a4a34','#8a2a24'],[312,182,'#4a5a7a','#5a3a2a'],[368,180,'#5a6a44','#8a5a24']]){fig(o,x,422,h,.86,c,'walk',{beard:1,cape:k,wind:.5});const[a,b]=hand(x,422,h,'walk',1);o.put(`M${a} ${b+70}V${b-130}`,'#5a3a22',.87,{lw:4,s:1});o.put(`M${a-6} ${b-128}L${a} ${b-152}L${a+6} ${b-128}Z`,'#e8eef4',.872,{s:1});o.put(`M${a+4} ${b-26}m-19 0a19 25 0 1 0 38 0a19 25 0 1 0 -38 0`,{x:[a-15,a+23],c:['#6a3a20','#c88a4a','#7a4a28']},.88,{s:1});o.put(`M${a+4} ${b-26}h.1`,'#f0d080',.881,{lw:9,s:1})}
+  fig(o,186,428,206,.94,'#6a4a5a','reach',{beard:1,cape:'#8a2a24',flip:1,wind:.4});fig(o,88,428,206,.95,'#3a7a7a','reach',{veil:'#f0c060',hair:'#1a100c',wind:.4});fig(o,40,430,104,.955,'#c8603a','raise',{hair:'#1a100c'});fig(o,132,430,84,.955,'#e0b050','hug',{hair:'#1a100c'});rocks(o,'M-10 440V437H410V440Z')},{rays:1.3});
+
+add('camps','NUM.33','Forty years, one camp after another. Moses writes them all down (33:1-2)','night',[.50,.36],'stars',o=>{const R=rng(5);
+  o.put(ridge(296,22,17,{rough:.6}).d,'#2a3450',.12);pyramid(o,48,304,64,38,.13,['#6a7090','#3e4260']);ground(o,306,['#6a6474','#363244','#0c0c16'],.30,23,{n:20});
+  // the trail, winding from Egypt to here: 42 fires
+  const T=[];for(let i=0;i<42;i++){const u=i/41,y=310+Math.pow(u,1.400)*112,x=60+u*170+Math.sin(u*15)*(36+u*110)+u*40;T.push([x,y,u])}for(let i=1;i<42;i++)o.put(`M${T[i-1][0]} ${T[i-1][1]}L${T[i][0]} ${T[i][1]}`,'#e8a860',.42+T[i][2]*.3,{lw:1.400+T[i][2]*3,s:1,a:.55});for(const[x,y,u]of T){tent(o,x+10*u+5,y,.13+u*.24,.44+u*.3,{lit:0,c:['#a08478','#5e4c54','#282430']});puff(o,x,y-2,9+u*24,'#ffb050',.8);o.put(`M${x} ${y-1}h.1`,'#fff0c0',.45+u*.3,{lw:2.800+u*5,l:.99})}
+  // Moses, with the list on his knees
+  o.put('M-10 440V410C40 396 110 398 160 414L180 440Z',{y:[396,440],c:['#5a5058','#141018']},.90);o.put('M18 424C14 396 40 384 66 388L78 424Z','#4a4048',.92,{s:1});moses(o,64,420,226,.95,'sit',{wind:.2});{const[a,b]=hand(64,420,226,'sit',0);o.put(`M${a-34} ${b+8}C${a-10} ${b-6} ${a+24} ${b-10} ${a+44} ${b+2}L${a+60} ${b+52}C${a+40} ${b+42} ${a+4} ${b+46} ${a-18} ${b+58}Z`,{y:[b-8,b+56],c:['#fff4d8','#c8b48c']},.96,{s:1});for(let i=0;i<7;i++)o.tone(`M${a-24+i*2.400} ${b+12+i*6}q26 ${-13} 58 ${-9}`,'#4a3420',.75,1.500);o.put(`M${a+4} ${b}l20 -34`,'#f0e8d8',.965,{lw:2.500,s:1});o.put(`M${a} ${b+2}h.1`,'#7a5238',.966,{lw:11,s:1})}
+  o.at(186,424,1.200,0,()=>o.put('M-14 0C-12 -10 8 -10 12 -4L22 -8L14 2Z','#c8804a',.95,{s:1}));o.flame(210,416,7,24,1);puff(o,206,404,70,'#ffb860',.5)},{lc:[1,.80,.48],rays:.05,dark:.3});
+
+add('map','NUM.34','God draws the borders of the land before they own a foot of it: sea, mountains, river (34:1-12)','dawn',[.24,.40],'dust',o=>{const R=rng(6);
+  // the land from above: the great sea on the left, the river on the right
+  o.put('M-10 288H410V440H-10Z',{y:[288,440],c:['#d8d49a','#90a258','#4a5e34']},.42);for(let i=0;i<150;i++){const x=120+R()*290,y=300+R()*110,s=.6+(y-300)/110;o.tone(`M${x} ${y}q${6*s} ${-8*s} ${14*s} 0`,i%2?'#f4f4c0':'#3a4a28',.5,1.200*s+.5)}for(let i=0;i<60;i++){const x=130+R()*230,y=312+R()*90;o.tone(`M${x} ${y}h.1`,'#2e4a28',.6,3+R()*3)}
+  water(o,'M-10 288H172C158 304 146 306 150 320C132 332 118 340 112 366C84 380 60 400 40 440H-10Z',[288,440],[.42,.6],['#ffe8c8','#4a9ac0','#164a70']);
+  for(const[x,w,h]of[[232,64,44],[296,84,62],[366,70,40]]){o.put(`M${x-w} 296C${x-w*.4} ${296-h*.5} ${x-w*.2} ${296-h} ${x} ${296-h}C${x+w*.2} ${296-h} ${x+w*.5} ${296-h*.5} ${x+w} 296Z`,{y:[296-h,298],c:['#ffffff','#c8d0d8','#9aa878']},.38,{s:1})}
+  water(o,'M322 300C334 310 318 318 334 328S320 344 338 354L350 352C336 342 350 332 344 324S332 310 334 300Z',[300,354],[.46,.5],['#ffffff','#7ac0e0','#3a8ab0']);water(o,'M320 352C338 344 366 348 374 362C380 384 364 404 342 402C320 400 312 372 320 352Z',[348,404],[.5,.6],['#ffe8c8','#4a94b8','#1e5a78']);
+  // the line itself, in light
+  const B='M112 366C150 398 230 410 330 402C388 402 386 350 352 346C350 330 344 314 336 298C300 284 220 282 172 290C140 312 128 336 112 366Z';o.put(B,'#fff6c8',.70,{lw:5.500,l:.98});for(let i=0;i<7;i++)puff(o,120+i*38,398-Math.abs(i-3)*3,26,'#ffe8a0',.2);
+  // the two of them, on the height across the river
+  o.put('M-10 440V404C20 392 60 396 92 414L108 440Z','#3a2a28',.90);moses(o,36,420,196,.95,'reach',{wind:.7});fig(o,372,432,150,.94,'#3e6a8a','weep',{flip:1,beard:'#5a5450',hair:'#4a4440',cape:'#2a4a66',wind:.4});o.put('M310 440C330 424 370 422 410 424V440Z','#3a2a28',.93)},{rays:.05,fogA:.3});
+
+add('refuge','NUM.35','He killed a man by accident, and the family wants blood. If he reaches the gate, he lives (35:9-15)','dusk',[.68,.44],'dust',o=>{const R=rng(5);
+  o.put(ridge(314,20,17,{rough:.6}).d,'#a8604a',.12);ground(o,356,GR.sand,.32,23);
+  // the city, its gate standing open
+  o.put('M250 424V206H410V424Z',{y:[206,424],c:['#c89068','#5a3a30']},.60);for(let r=0;r<13;r++)for(let k=0;k<7;k++)o.tone(`M${252+k*24+(r%2)*12} ${212+r*16.500}h20v13h-20Z`,(r+k)%3?'#3a2018':'#f0c090',.18);for(let i=0;i<8;i++)o.put(`M${250+i*22} 208v-15h13v15Z`,'#b88060',.602,{s:1});o.put('M236 424V170H292V424Z',{x:[236,292],c:['#d8a078','#7a4c3a']},.64);for(let i=0;i<3;i++)o.put(`M${236+i*21} 172v-15h14v15Z`,'#d8a078',.642,{s:1});o.put('M302 424V292C302 254 386 254 386 292V424Z','#ffd890',.65,{l:.98});for(let i=0;i<7;i++)puff(o,344,350,26+i*16,'#ffe8b0',.2);pool(o,320,420,130,20,'#ffe0a0',1);
+  fig(o,362,422,158,.72,'#e8dcc4','reach',{flip:1,beard:'#ece4d8',hair:'#e2dacd'});fig(o,262,166,70,.66,'#5a4a4a','reach',{flip:1,beard:1});
+  fig(o,236,428,216,.94,'#6a5a7a','run',{beard:1,wind:1});for(let i=0;i<12;i++)puff(o,120+i*9,418-R()*8,16,'#e8b890',.18);
+  fig(o,66,430,236,.95,'#7a2420','run',{beard:1,cape:'#3a1416',wind:1.500,sword:1});fig(o,14,414,150,.84,'#4a2424','run',{beard:1,sword:1,wind:1.200});o.put('M150 428l14 -8 12 4 8 -10 -3 14ZM112 434l10 -6 9 5Z','#8a6a54',.955,{s:1});rocks(o,'M-10 440V436H410V440Z')},{rays:1.6});
+
+add('daughters','NUM.36',"Zelophehad had five daughters and no sons. They asked for their father's land, and God said they were right (27:1-7, 36:10-12)",'dawn',[.48,.40],'dust',o=>{
+  o.put(ridge(316,20,17).d,'#c89080',.1);ground(o,354,['#e0b890','#8a6450','#2a1c1a'],.3,23);meet(o,210,364,1.150,.32,{lit:1});crowdOn(o,x=>388,300,406,4,104,.5,DK,5,i=>({flip:1,beard:1,hood:i%2?SK[i]:0}),['stand','reach','stand']);crowdOn(o,x=>388,-6,60,2,104,.5,DK,7,i=>({beard:1}),['stand']);
+  // Mahlah, Noah, Hoglah, Milcah and Tirzah
+  const D=[[34,204,'#c83a4a','#f0c868','stand'],[76,196,'#3a6ab0','#e8dcc4','stand'],[196,190,'#5a8a4a','#f0a868','stand'],[158,204,'#7a3a8a','#e8c070','hold']];for(const[x,h,c,v,p]of D)fig(o,x,424,h,.88+(h-190)/2000,c,p,{veil:v,hair:'#1a100c',wind:.2});fig(o,120,430,236,.95,'#e08a2a','reach',{veil:'#fff0d0',hair:'#1a100c',sash:'#a83a4a',cape:'#a8503a',wind:.4});
+  hip(o,366,426,196,.88,'stand',{flip:1,beard:'#1a1310',hair:'#1a1310'});moses(o,300,430,236,.95,'sad',{flip:1,wind:.2});o.put('M270 424L262 330','#4a2e1a',.955,{lw:5,s:1});rocks(o,'M-10 440V436H410V440Z')},{rays:1.5});
+skies('NUM',{census:'mist',covered:'sand',putout:'over',nazirite:'moonlit',bless:'rose',carts:'noon',levites:'noon',cloudfire:'moonlit',trumpets:'blue',quail:'sunset',miriam:'gale',grapes:'rose',stoneus:'flames',tassels:'mist',korah:'sand',incense:'gale',portion:'gold',twice:'sand',hor:'rose',serpent:'sand',donkey:'moonlit',star:'moonlit',spear:'flames',remnant:'over',charge:'gold',bulls:'rose',vow:'moonlit',midian:'flames',cattle:'noon',camps:'moonlit',map:'rose',refuge:'sunset',daughters:'gold'},{bless:1.200});LOOK.map.fogA=.12;LOOK.korah.fogA=.05;LOOK.grapes.fogA=.35;LOOK.donkey.fogA=.45;LOOK.camps.fogA=.3;
+
+// ---- Deuteronomy: wide shots, close-ups and still lifes, and no sunbursts
+const glyphs=(o,x,y,n,s,c,a,seed=3,cols=9,sp=1.3,row=1.7)=>{const R=rng(seed);for(let i=0;i<n;i++){const X=x+(i%cols)*s*sp,Y=y+Math.floor(i/cols)*s*row,d=['m0 .45h.85m-.45 -.5v1','h.7v.4h-.7m.7 0v.6','m.15 0v1m0 -.8h.55m-.55 .35h.55','m0 .5a.36 .36 0 1 0 .72 0a.36 .36 0 1 0 -.72 0','l.35 .45l.35 -.45m-.35 .45v.55','m.7 0l-.6 .5l.6 .5'][Math.floor(R()*6)];o.at(X,Y,s,0,()=>o.tone('M0 0'+d,c,a,.16))}};
+const TC2=['#c83a2a','#3a6ab0','#e0a838','#4a8a4a','#7a3a8a','#d8703a','#2a8a8a','#b03a5a','#8a6a3a','#5a7ac8','#c8583a','#6a9a40'];
+
+add('carried','DEU.1','"Jehovah thy God bare thee, as a man doth bear his son," the whole way across the desert (1:31)','sand',[.72,.40],'dust',o=>{const R=rng(4);
+  o.put('M-10 300C60 268 130 262 200 288S330 306 410 262V440H-10Z',{y:[262,440],c:['#c88a58','#8a5638']},.16);o.put('M-10 340C70 318 130 330 190 342S320 330 410 300V440H-10Z',{y:[300,440],c:['#d89a64','#9a6040']},.28);
+  o.put('M-10 420C70 392 150 372 230 366C300 364 360 376 410 390V440H-10Z',{y:[364,440],c:['#f0c088','#b87848','#4a2a22']},.60);for(let i=0;i<20;i++){const y=374+i*3.500;o.tone(`M${-10} ${y+42-i}Q${120} ${y+10} ${230} ${y}T410 ${y+22}`,i%2?'#fff0c8':'#9a6040',.30,1.400)}
+  // one set of footprints, all the way back
+  for(let i=0;i<46;i++){const u=i/46,x=206-u*190-Math.sin(u*9)*10*u,y=372+(1-Math.pow(1-u,1.300))*42*(u<.5?1:1)-(u>.5?(u-.5)*150:0),k=1-u*.75;o.put(`M${x} ${y+(i%2?-2.500:2)*k}q${3*k} ${-2.500*k} ${7*k} ${-.5*k}q${1*k} ${2.500*k} ${-2*k} ${3*k}q${-4*k} ${.5*k} ${-5*k} ${-2.500*k}Z`,'#8a5434',.61,{s:1,a:.85})}
+  carrySon(o,236,372,206,.94,{c:'#5a6a7a',cape:'#8a3a34',kid:'#e0a84a',pose:'trudge',wind:1.500,hood:0});
+  for(let i=0;i<110;i++){const y=250+R()*170,x=R()*400;o.put(`M${x} ${y}l${14+R()*30} ${-4-R()*3}`,'#ffe8c0',.96,{lw:.6+R()*.9,s:1,a:.32})}o.put('M-10 440V432C80 424 300 426 410 434V440Z','#2a1614',.95)},{fogA:.6});
+
+add('retell','DEU.4','Tell your children, and your children\'s children, about the day the mountain burned (4:9-12)','moonlit',[.50,.70],'embers',o=>{const R=rng(6);
+  // the memory, in the smoke
+  for(let i=0;i<150;i++){const u=R(),w=60+u*150;puff(o,200+(R()-.5)*2*w,330-u*250,24+R()*34,['#3a3448','#5a4048','#2a2838','#7a4a3a'][i%4],.24)}o.put('M70 262C104 246 120 214 140 200C152 186 160 160 178 148C188 134 206 128 218 140C230 150 238 176 254 186C276 206 292 240 334 262C280 276 120 276 70 262Z',{y:[130,268],c:['#e8743a','#6a2a22','#2a1c2a']},.12,{s:1,a:.9});for(let i=0;i<34;i++){const u=R(),x=200+(R()-.5)*(30+u*180);o.flame(x,136+u*96,8+R()*10,30+R()*44,.8)}o.flame(200,150,30,96,1);bolt(o,150,70,168,150,1.600,4);bolt(o,262,64,240,156,1.600,7);
+  ground(o,372,['#4a3a38','#1e1a22','#09080c'],.36,23);for(const[x,s]of[[20,.8],[380,.8]])tent(o,x,370,s,.38,{});pool(o,200,412,170,30,'#ffa050',1);
+  o.flame(200,418,24,70,1);for(let i=0;i<5;i++)o.put(`M${172+i*7} 424L${228-i*7} ${418+i%2*3}`,'#3a2216',.88,{lw:7,s:1});
+  fig(o,78,424,214,.94,'#6a5a7a','sit',{...OLD,hood:'#c8b088',cape:'#4a4060'});{const[a,b]=hp(78,424,214,'sit')}
+  for(const[x,y,h,c,f,v]of[[292,426,130,'#a83a4a',1,'#1a100c'],[340,424,146,'#3a7a6a',1,0],[250,432,96,'#d8a048',1,0]])fig(o,x,y,h,.94+y/9e4,c,'sit',{flip:f,hair:'#1a100c',veil:v});rocks(o,'M-10 440V437H410V440Z')},{});
+
+add('gap','DEU.5','"I stood between Jehovah and you." They were afraid of the fire, so Moses stood in the gap (5:4-5)','flames',[.10,.50],'embers',o=>{const R=rng(5);
+  o.put('M-10 392H410V440H-10Z',{y:[388,440],c:['#8a4a34','#1a0e10']},.5);for(let i=0;i<9;i++)puff(o,20,250,70+i*26,'#ffb060',.12);
+  for(let i=0;i<60;i++){const u=R(),x=-20+u*150;o.flame(x,398-R()*30,14+R()*14,90+(1-u)*230*R()+40,.42)}for(let i=0;i<30;i++)o.flame(R()*110-10,398-R()*230,16+R()*16,50+R()*100,.34);pool(o,60,410,260,30,'#ffb060',1);
+  fig(o,196,398,84,.88,'#3a1c1c','spread',{flip:1,beard:'#2b2320',hair:'#2b2320',salt:1,cape:'#241418',wind:1.400});o.put('M200 402L400 414 400 422 206 406Z','#0c0608',.6,{s:1,a:.7});
+  const P=[];for(let i=0;i<120;i++){const u=Math.pow(R(),.8);P.push([282+u*130,398+R()*20,34+R()*16+u*18])}P.sort((a,b)=>a[1]-b[1]).forEach(([x,y,h],i)=>person(o,x,y,h,.66+y/2e3,['#3a1e1c','#2a161a','#4a2620','#241418'][i%4],{flip:1,raise:i%19===0,lean:.12}));rocks(o,'M-10 440V430H410V440Z')},{});
+
+add('doorpost','DEU.6','"Hear, O Israel." Say it at breakfast, on the road and at bedtime, and write it on your doorposts (6:4-9)','blue',[.86,.44],'dust',o=>{const R=rng(7);
+  o.put('M-10 -10H410V440H-10Z',{x:[0,400],c:['#7a5a50','#a87c64','#8a6452']},.40);for(let i=0;i<70;i++){const x=R()*400,y=R()*430;o.tone(`M${x} ${y}h${14+R()*30}v${10+R()*6}h${-20}Z`,i%2?'#c89a7c':'#4a322c',.16)}
+  o.put('M204 440V120H384V440Z',{y:[120,440],c:['#ffd898','#f0b064','#c87838']},.42,{l:.955});o.put('M204 402H384V440H204Z',{y:[400,440],c:['#a86a40','#5a3420']},.43,{s:1});
+  // inside: bedtime. The bed, and the boy tucked in
+  o.put('M222 408V366M374 408V346','#6a4024',.455,{lw:9,s:1});o.put('M218 394H378V376H218Z',{y:[376,394],c:['#8a5a34','#5a3420']},.45,{s:1});o.put('M222 378C222 368 230 364 240 364H366C374 364 376 370 376 378Z','#f0e4d0',.452,{s:1});o.put('M334 366C334 352 344 346 356 346C370 346 376 354 376 366Z',{y:[346,366],c:['#ffffff','#d8ccb8']},.453,{s:1});
+  o.put('M346 352m-13 0a13 13.500 0 1 0 26 0a13 13.500 0 1 0 -26 0','#8a5e42',.460,{s:1});o.put('M334 350C334 334 350 330 359 340C364 348 362 358 356 364C358 352 352 344 334 350Z','#1c110c',.461,{s:1});o.tone('M340 355q3 2 5 0','#2a1610',.9,1.600);
+  o.put('M226 384C222 366 232 352 252 350C282 344 312 344 336 356C342 364 342 376 340 384Z',{x:[224,342],c:['#8a2e44','#c04a5c','#9a3650']},.465,{s:1});for(const d of['M250 352C254 362 252 374 248 383','M280 347C286 360 284 372 280 383','M310 349C314 360 312 372 308 383'])o.tone(d,'#4a1222',.5,2.500);o.put('M322 354C330 352 338 356 341 362L338 372C330 366 324 362 316 362Z','#f0e4d0',.466,{s:1});
+  fig(o,262,406,172,.47,'#3a7a7a','glean',{veil:'#f0d8a0',hair:'#1a100c',sash:'#d8a050'});
+  // the frame, with the words on it
+  o.put('M132 440V74H410V120H204V440Z',{x:[132,206],c:['#8a5a36','#c08a58','#a06c42']},.62,{s:1});o.put('M384 440V120H410V440Z','#8a5a36',.62,{s:1});for(let i=0;i<13;i++)o.tone(`M${136+i*5.200} 78q${(i%3-1)*2} 180 0 362`,'#4a2a16',.22,1.200);o.tone('M132 76V440M204 120V440M132 120H410','#2a1610',.7,2.500);
+  const ny=carve(o,168,120,58,['HEAR,','O ISRAEL','JEHOVAH','OUR GOD','IS ONE','JEHOVAH'],{max:17});carve(o,168,ny+5,58,['AND THOU','SHALT LOVE'],{max:12});
+  fig(o,56,442,262,.94,'#3e5a74','reach',{beard:1,cape:'#2a4058',sash:'#d8b070'});{const[a,b]=hand(56,442,262,'reach',0);o.put(`M${a-4} ${b+3}L${a+18} ${b-16}`,'#f0e0c0',.96,{lw:4,s:1});o.put(`M${a+17} ${b-15}l5 -4`,'#1a0c08',.961,{lw:4.500,s:1})}fig(o,136,434,130,.95,'#c8603a','hold',{hair:'#1a100c',flip:1});{const[a,b]=hand(136,434,130,'hold',1);o.put(`M${a-9} ${b-8}h18l-3 14h-12Z`,'#5a3420',.96,{s:1});o.put(`M${a-8} ${b-8}h16`,'#0c0604',.961,{lw:3,s:1})}},{fogA:.1});
+
+add('fewest','DEU.7','God did not pick them for being big. "Ye were the fewest of all peoples." He picked them because He loved them (7:7-8)','over',[.50,.66],'dust',o=>{const R=rng(3);
+  // the great nations, enormous
+  const tower=(x,w,h,z,c)=>{o.put(`M${x} 392V${392-h}h${w}V392Z`,{y:[392-h,392],c},z,{s:1});for(let i=0;i<w/11;i++)o.put(`M${x+i*11} ${392-h+1}v-8h6v8Z`,c[0],z,{s:1});for(let r=0;r<h/26;r++)for(let k=0;k<w/18-1;k++)if(R()<.4)o.put(`M${x+9+k*18} ${392-h+16+r*26}h5v9h-5Z`,'#e8c890',z+.002,{s:1,a:.7})};
+  tower(-10,90,230,.24,['#6a7078','#4a4e56']);tower(320,100,250,.24,['#6a7078','#4a4e56']);tower(60,60,150,.20,['#7a8088','#5a6068']);tower(286,56,160,.20,['#7a8088','#5a6068']);o.put('M96 392H156L148 366H142V346H136V326H130V306H122V326H116V346H110V366H104Z',{y:[306,392],c:['#8a8e94','#5e626a']},.18,{s:1});pyramid(o,256,392,110,80,.17,['#8a8e94','#666a72']);
+  o.at(38,430,300,0,()=>{const z=.60,g={x:[-.2,.2],c:['#7a7e84','#3a3c44']};o.put('M-.22 0V-.10H.22V0ZM-.14 -.10L-.12 -.52C-.20 -.60 -.16 -.72 -.08 -.74H.08C.16 -.72 .20 -.60 .12 -.52L.14 -.10Z',g,z,{s:1});o.put('M-.07 -.72V-.84C-.10 -.94 .10 -.94 .07 -.84V-.72ZM-.10 -.84L-.12 -.96H.12L.10 -.84Z',g,z,{s:1})});o.at(366,430,290,0,()=>{const z=.60,g={x:[-.2,.2],c:['#3a3c44','#7a7e84']};o.put('M-.24 0V-.10H.24V0ZM-.18 -.10V-.40C-.20 -.60 .20 -.60 .18 -.40V-.10Z',g,z,{s:1});o.put('M-.10 -.52C-.12 -.72 .12 -.72 .10 -.52ZM-.10 -.64C-.24 -.66 -.26 -.76 -.22 -.84M.10 -.64C.24 -.66 .26 -.76 .22 -.84',g,z,{lw:.03,s:1});o.put('M-.10 -.52C-.12 -.72 .12 -.72 .10 -.52Z',g,z,{s:1})});
+  o.put('M-10 388H410V440H-10Z',{y:[386,440],c:['#6a6460','#1a181c']},.46);
+  // and them
+  for(let i=0;i<7;i++)puff(o,200,392,18+i*15,'#ffd890',.24);pool(o,200,414,110,18,'#ffd890',1);const F=[[172,58,'#7a3a3a','#e8c070'],[186,64,'#4a5a7a',0],[200,34,'#d8a048',0],[212,66,'#6a5a3a',0],[226,56,'#5a3a6a','#c8803a'],[238,30,'#4a8a6a',0],[160,44,'#8a5a34',0]];for(const[x,h,c,v]of F)fig(o,x,416,h,.86,c,'stand',{veil:v,beard:!v&&h>50,flip:x>200,hair:'#1a100c'});rocks(o,'M-10 440V432H410V440Z')},{fogA:.5});
+
+add('sandals','DEU.8','Forty years of walking, and their clothes never wore out and their feet never swelled (8:2-4, 8:15)','sand',[.80,.40],'none',o=>{const R=rng(5);
+  o.put(ridge(286,20,17,{rough:.6}).d,'#a86a48',.12);o.put('M-10 312H410V440H-10Z',{y:[308,440],c:['#e0a870','#9a6440','#2a1814']},.34);for(let i=0;i<54;i++){const x=R()*410;person(o,x,318+R()*8,18+R()*9,.36,DK[i%5],{staff:i%5===0})}
+  for(let i=0;i<90;i++){const x=R()*400,y=334+R()*96,r=1+(y-320)/14;o.put(`M${x-r} ${y}l${r*.5} ${-r*.8} ${r} ${-r*.1} ${r*.7} ${r*.9}Z`,['#c88a5c','#7a4a34'][i%2],.36+(y-320)/320,{s:1})}
+  // two feet, from the ground
+  const foot=(x,y,s,z,lift)=>o.at(x,y,s,lift,()=>{o.put('M-14 -110C-15 -70 -12 -40 -10 -20C-18 -14 -18 0 -8 2H40C52 2 56 -4 50 -9C40 -14 24 -16 15 -24C14 -50 18 -80 18 -110Z',{x:[-18,50],c:['#6a4430','#b8855a','#8a5e42']},z,{s:1});for(let i=0;i<5;i++)o.put(`M${52-i*3.200} ${-4-i*1.200}h.1`,'#c0906a',z+.001,{lw:7-i*.7,s:1}),o.tone(`M${54-i*3.200} ${-5-i*1.200}h.1`,'#f0d0b0',.7,2);o.put('M-19 2C0 5 40 5 58 1V8C40 12 0 12 -19 9Z','#4a2a16',z+.002,{s:1});o.tone('M-18 9H56','#1a0e08',.8,2);o.tone('M-16 4H54','#a8703e',.6,1.500);o.put('M44 2C42 -10 36 -14 28 -17M30 3C28 -10 24 -18 14 -24M-16 4C-14 -6 -12 -14 -10 -20M-11 -18C-2 -10 8 -12 15 -22M-12 -34C-4 -28 8 -28 15 -34M-11 -18L-12 -34M15 -22L15 -34','#6a3a1a',z+.003,{lw:4.500,s:1});o.tone('M44 2C42 -10 36 -14 28 -17M30 3C28 -10 24 -18 14 -24M-12 -34C-4 -28 8 -28 15 -34','#c88a50',.6,1.300)});
+  foot(268,404,1.900,.86,0);foot(136,380,1.800,.84,.34);
+  o.put('M92 -10H346C350 60 354 130 346 200C330 214 312 200 292 212C270 222 250 206 226 216C202 224 180 206 156 214C134 220 112 204 92 210C86 130 86 60 92 -10Z',{x:[90,350],c:['#5a2c2a','#b04c3e','#7a342c','#4a2424']},.90,{s:1});for(let i=0;i<9;i++)o.tone(`M${112+i*27} 0C${114+i*27} 70 ${108+i*27.500} 140 ${108+i*28} 206`,'#2a1012',.5,5);o.tone('M90 202C170 210 270 206 348 194','#e8c070',.85,7);o.tone('M90 190C170 198 270 194 348 182','#3a6ab0',.75,3);
+  o.put('M52 -10L66 426','#7a4c26',.94,{lw:14,s:1});o.put('M48 -10L62 426','#c89058',.941,{lw:3,s:1});
+  // what they walked past
+  o.at(212,424,1.300,0,()=>{const c='#1e1210',z=.96;o.put('M-22 0C-20 -10 12 -12 20 -3C14 6 -16 6 -22 0Z',c,z,{s:1});o.put('M-20 -2C-36 -6 -40 -24 -28 -32C-20 -36 -14 -30 -16 -26',c,z,{lw:4.500,s:1});o.put('M-17 -26l4 4','#c83a1a',z+.001,{lw:2.500,s:1});o.put('M18 -4C28 -10 32 -4 38 -10M18 2C28 6 32 2 40 4',c,z,{lw:3.500,s:1});o.put('M38 -10l6 -4M38 -10l7 2M40 4l7 -3M40 4l6 4',c,z,{lw:3,s:1});for(let i=0;i<4;i++)o.put(`M${-10+i*7} 2l-5 8M${-10+i*7} -6l-4 -7`,c,z,{lw:2,s:1})});for(let i=0;i<40;i++)o.put(`M${96+R()*70} ${410+R()*22}h.1`,'#fff8ec',.96,{lw:2+R()*4,s:1})},{fogA:.4});
+
+add('shards','DEU.9','Moses burned the golden calf, smashed it as fine as dust, and threw the dust into the brook (9:21)','blue',[.70,.40],'embers',o=>{const R=rng(9);
+  o.put(ridge(306,60,27,{rough:.64,f:x=>bump(330,80,60)(x)}).d,'#34344e',.12);ground(o,346,['#5a4a52','#28202a','#0a090e'],.30,23);crowdOn(o,x=>366,250,406,8,64,.36,DK,5,i=>({flip:1,veil:i%3===1?'#8a4a3a':0,beard:i%3!==1}),['weep','sad','grieve']);
+  // the brook, running gold
+  water(o,'M300 352C280 362 300 372 268 382C220 394 250 408 180 420C120 430 60 432 -10 434V440H330C350 420 372 404 340 392C322 384 340 366 326 352Z',[350,440],[.5,.94],['#8ab0d0','#3a5a80','#16243a']);for(let i=0;i<260;i++){const u=Math.pow(R(),.7),x=300-u*250+(R()-.5)*(16+u*120),y=358+u*70+(R()-.5)*(4+u*10);o.put(`M${x} ${y}l${3+R()*5} ${1}`,['#ffe08a','#f0b440','#fff0b8'][i%3],.94,{lw:.9+R()*1.900,l:i%4?0:.96,s:i%4?1:0})}
+  // the fire, and what is left of the calf
+  for(let i=0;i<7;i++)puff(o,236,320,40+i*26,'#ff9a40',.16);pool(o,230,396,150,26,'#ffb050',1);for(let i=0;i<8;i++)o.put(`M${160+i*8} ${402-i%3*4}L${316-i*9} ${398+i%2*5}`,['#5a3420','#341c12'][i%2],.62,{lw:11,s:1});for(const[x,w,h]of[[190,20,70],[232,30,110],[276,24,84],[306,12,40]])o.flame(x,398,w,h,.9);
+  o.at(262,392,1,.30,()=>{cow(o,0,0,104,.74,{y:[-1.200,0],c:['#fff0a8','#f0b840','#9a5a18']},{flip:0})});for(const d of['M232 296L246 318 236 334 256 352 248 372','M246 318L268 322 280 310','M256 352L282 350','M296 306L290 324 304 338'])o.put(d,'#2a1006',.75,{lw:4,s:1}),o.tone(d,'#ff9a30',.8,1.300);
+  o.put('M168 392L176 372 196 376 202 392Z',{y:[372,392],c:['#fff0a8','#c8862a']},.76,{s:1});o.put('M316 404L330 386 350 392 344 408Z',{y:[386,408],c:['#fff0a8','#b8741f']},.76,{s:1});for(let i=0;i<34;i++)o.put(`M${150+R()*200} ${392+R()*20}l5 -6 6 3 -2 6Z`,['#ffe08a','#d8962c','#a8641c'][i%3],.77,{s:1});
+  // Moses, with a sledge, in the middle of the swing
+  moses(o,104,428,224,.95,'strike',{wind:1.500});{const[a,b]=hand(104,428,224,'strike',0,0);line(o,[a-14,b+30],[a+22,b-48],'#7a4c26',8,.957);o.at(a+23,b-52,1,.42,()=>{o.put('M-27 -13H27V13H-27Z',{y:[-13,13],c:['#b8b4b8','#6a666e','#3a363e']},.96,{s:1});o.tone('M-27 -9H27','#ffffff',.5,2)});o.put(`M${a} ${b}h.1`,'#7a5238',.961,{lw:13,s:1})}
+  for(let i=0;i<120;i++){const a=-R()*3.140,q=8+R()*R()*110;o.put(`M${228+Math.cos(a)*q} ${312+Math.sin(a)*q*.9}l${Math.cos(a)*(2+R()*5)} ${Math.sin(a)*(2+R()*5)}`,['#ffe89a','#ffc850'][i%2],.965,{lw:1+R()*2,l:.965})}rocks(o,'M-10 440V437H410V440Z')},{fogA:.3});
+
+add('twohands','DEU.11','Moses holds out two things and tells them to pick: a blessing in one hand, a curse in the other (11:26-28)','mist',[.50,.34],'dust',o=>{const R=rng(5);
+  // two mountains behind him: Gerizim green, Ebal bare (11:29)
+  o.put('M-10 440V260C20 220 70 196 110 214C150 234 172 300 206 348V440Z',{y:[204,440],c:['#8ab868','#4e7a3e','#22361c']},.16);o.put('M410 440V250C376 208 330 196 292 216C252 238 232 300 196 348V440Z',{y:[204,440],c:['#b0a098','#6e5e58','#2a2224']},.16);for(let i=0;i<34;i++){tree(o,R()*150,250+R()*150,14+R()*14,.18+R()*.05,'#3a4a2a',['#3e6a34','#6a9a4a'],i)}for(let i=0;i<34;i++)o.tone(`M${240+R()*160} ${230+R()*180}l${(R()-.5)*16} 14`,i%2?'#d8c8c0':'#1a1416',.4,2);
+  const x=200,y=500,h=338;for(let i=0;i<5;i++)puff(o,200,240,60+i*30,'#fff4e0',.08);moses(o,x,y,h,.94,'spread',{wind:.3});const[a,b]=hand(x,y,h,'spread',0,0),[c,d]=hand(x,y,h,'spread',0,1);
+  // living, in one hand
+  o.put(`M${a} ${b}C${a-4} ${b-36} ${a+4} ${b-60} ${a} ${b-92}M${a} ${b-40}q-24 -8 -30 -30M${a} ${b-50}q22 -10 28 -32`,'#5a8a3a',.955,{lw:5,s:1});for(const[p,q,s,r]of[[0,-90,46,0],[-30,-66,38,-.7],[28,-80,38,.6],[-20,-34,30,-1.200],[22,-46,30,1.100]])leaf5(o,a+p,b+q,s,r,.96,'#5aa03a');cluster(o,a+16,b-34,50,.965,4);cluster(o,a-20,b-28,38,.964,9);
+  // dead, in the other
+  for(let i=0;i<9;i++){const t=-1.570+(i-4)*.24;let X=c+(i-4)*2.500,Y=d,s=`M${X} ${Y}`;for(let k=0;k<4;k++){const u=t+(R()-.5)*.5;X+=Math.cos(u)*24;Y+=Math.sin(u)*24;s+=`L${X} ${Y}l${(k%2?-1:1)*8} -5M${X} ${Y}`}o.put(s,'#241614',.955,{lw:3.600-i%2,s:1})}for(const[p,w,k]of[[0,9,44],[-14,7,26],[14,7,30]])o.flame(c+p,d-4,w,k,.9);for(let i=0;i<30;i++)puff(o,c+(R()-.5)*30-R()*10,d-60-R()*70,16,'#1e1a1a',.16);for(let i=0;i<26;i++)o.put(`M${c+(R()-.5)*30} ${d+6+R()*70}h.1`,'#8a8080',.96,{lw:1.500+R()*2.500,s:1});
+  o.put(`M${a-9} ${b}q9 8 18 0M${c-9} ${d}q9 8 18 0`,'#8a5e42',.97,{lw:9,s:1});rocks(o,'M-10 440V436H410V440Z')},{fogA:.45});
+
+add('oneplace','DEU.12','Smash the idols on every hill. Worship at the one place God chooses (12:2-7)','moonlit',[.50,.44],'stars',o=>{const R=rng(8);
+  o.put(ridge(318,24,17,{f:x=>bump(200,110,70,1.500)(x),rough:.55}).d,{y:[230,340],c:['#4a4a68','#26283c']},.14);meet(o,200,256,.44,.18,{lit:2});for(let i=0;i<9;i++)puff(o,200,236,16+i*18,'#fff0c0',.2);ground(o,336,['#46424e','#201e2a','#0a0a10'],.24,23);
+  // every road, and a lamp in every hand
+  for(const[x0,x1,b]of[[-20,190,60],[70,194,-40],[200,200,30],[330,206,40],[420,210,-60]])for(let i=0;i<46;i++){const u=i/46,x=x0+(x1-x0)*u+Math.sin(u*3.140)*b,y=436-Math.pow(u,.62)*172,h=30*(1-u)+3;if(h>7)person(o,x+3,y,h,.3+(1-u)*.5,DK[i%5],{flip:x0>200});puff(o,x,y-h*.7,3+h*.55,'#ffb050',.55);o.put(`M${x} ${y-h*.7}h.1`,'#fff0c0',.3+(1-u)*.5,{lw:1.200+h*.11,l:.99})}
+  // what they smashed on the way
+  o.put('M-10 440V402C40 392 96 398 130 420L140 440Z','#17131c',.92);idolBig(o,56,430,74,-.9,.94,['#8a8088','#3e3840']);o.at(98,420,60,.5,()=>o.put('M-.13 -.1C-.13 -.26 .13 -.26 .13 -.1C.13 0 -.13 0 -.13 -.1Z',{x:[-.13,.13],c:['#9a9098','#4a444c']},.95,{s:1}));o.put('M330 440L346 404 352 372 360 370 358 404 380 436Z','#2a2028',.93,{s:1});for(let i=0;i<5;i++)o.put(`M${300+i*14} 434l8 -10 9 3 -2 8Z`,'#7a7078',.95,{s:1});o.flame(372,430,12,30,.8)},{});
+
+add('whisper','DEU.13','It may be your own brother who whispers, "Let us go and serve other gods." Do not listen (13:6-8)','flames',[.86,.60],'embers',o=>{
+  o.put('M-10 -10H410V440H-10Z',{y:[0,440],c:['#100a10','#2a1614','#4a2218']},.2);idolBig(o,352,330,120,0,.40,['#ffd070','#8a4a1c']);for(let i=0;i<6;i++)puff(o,352,270,30+i*20,'#ffa040',.14);o.flame(316,330,8,30,.8);o.flame(388,330,8,30,.8);
+  // two heads, very close
+  fig(o,196,800,640,.86,'#3e5a74','stand',{beard:1,hair:'#1a100c',cape:'#2a3e54',sash:'#d8b070'});
+  fig(o,66,820,640,.94,'#5a2a3a','hug',{beard:'#3a2418',hair:'#3a2418',cape:'#2a141c',hood:'#6a3444',sash:'#c89a4a'});{const X=172,Y=262;o.put('M130 330C140 300 150 286 166 268C172 258 184 258 184 268L178 292C186 288 192 294 188 304C176 326 160 344 148 356Z',{x:[130,190],c:['#6a4430','#a8754e']},.96,{s:1});for(let i=0;i<3;i++)o.tone(`M${168+i*5} ${276+i*10}l-14 10`,'#3a2016',.7,2)}
+  for(let i=0;i<5;i++)o.put(`M${196+i*2} ${222+i*9}q10 -3 18 2`,'#ffb060',.965,{lw:1.800,s:1,a:.5-i*.07})},{fogA:.1});
+
+add('fulltable','DEU.14','Every third year the tithe stays in town, so the widow, the orphan, the foreigner and the Levite eat until they are full (14:28-29)','blue',[.50,.50],'dust',o=>{const R=rng(4);
+  city(o,-10,410,330,.2,7,{h:90,c:['#5a4a6a','#2e2640'],lit:.7,towers:5});ground(o,334,['#6a5468','#2e2434','#0c0a12'],.26,23);for(let i=0;i<9;i++){const x=20+i*45,y=196+Math.sin(i/8*3.140)*22;o.put(`M${x} ${y}v8`,'#3a2a20',.3,{lw:1.500,s:1});o.put(`M${x} ${y+13}h.1`,'#ffd890',.32,{lw:9,l:.99});puff(o,x,y+13,26,'#ffb050',.4)}o.put('M-10 178Q200 236 410 178','#3a2a30',.29,{lw:2,s:1});
+  // behind the table
+  const P=[[34,'#f0e8d8',0,.0],[88,'#3a3440','#4a4048',1],[136,'#c8603a',0,2],[176,'#2e6a6a','#e0b050',3],[226,'#7a4a6a','#c8b088',1],[270,'#d8a048',0,2],[314,'#4a5a3a',0,3],[366,'#8a3a4a','#e8c070',1]];for(const[x,c,v,k]of P){const h=k===2?122:176;k===0?priest(o,x,416+(h<150?-14:20),h,.70,'hold',{}):fig(o,x,416+(h<150?-14:20),h,.70,c,['hold','cradle','raise','hold'][k]==='cradle'?'hold':k===2?'raise':'hold',{flip:x>200,veil:k===1?v:0,hood:k===3?(v||'#8a7a4a'):0,beard:k===3,hair:k===1&&x<100?'#c8c0b8':'#1a100c',skin:k===3?'#4a2e20':'#7a5238'})}
+  o.put('M-10 366H410L410 440H-10Z',{y:[364,440],c:['#f4e8d4','#c8b49c','#7a6a64']},.86,{s:1});for(let i=0;i<14;i++)o.tone(`M${10+i*30} 372q4 30 -4 66`,'#8a7868',.5,3);o.tone('M-10 368H410','#ffffff',.7,3);
+  for(let i=0;i<9;i++){const x=24+i*44;o.put(`M${x-17} 364C${x-15} 348 ${x+15} 348 ${x+17} 364Z`,{y:[348,364],c:['#e8b070','#a8642c']},.90,{s:1});for(let k=-1;k<2;k++)o.tone(`M${x+k*8} 351l3 7`,'#6a3a18',.6,2)}for(const x of[46,200,354]){cluster(o,x,340,34,.905,x)}for(const x of[110,154,246,290])o.put(`M${x-8} 338h16c0 10 -4 13 -6 14v8h5v3h-14v-3h5v-8c-2 -1 -6 -4 -6 -14Z`,'#e8b850',.91,{s:1})},{});
+
+add('debts','DEU.15','Every seventh year the lender lets it go. All of it. Every debt is broken (15:1-2)','gold',[.80,.40],'dust',o=>{const R=rng(7);
+  city(o,200,410,340,.18,5,{h:60,c:['#c8986a','#8a6248'],lit:0,towers:3});o.put('M-10 342H410V440H-10Z',{y:[340,440],c:['#d8a870','#8a6044','#2a1a16']},.30);for(let i=0;i<6;i++)o.tone(`M-10 ${350+i*i*3.200}H410`,'#5a3a28',.4,1.500);
+  for(const[x,h,c,p,v]of[[286,150,'#6a4a5a','raise','#e0b060'],[330,156,'#4a5a4a','weep',0],[372,148,'#8a4a34','raise',0],[312,92,'#c8803a','raise',0]])fig(o,x,404,h,.56,c,p,{flip:1,veil:v,beard:!v&&h>100,hair:'#1a100c'});
+  fig(o,122,410,236,.90,'#8a3a5a','raise',{beard:'#5a4a40',hair:'#4a3c34',cape:'#c89a4a',sash:'#ffe08a',wind:.5});{const[a,b]=hand(122,410,236,'raise',1),[c,d]=hand(122,410,236,'raise',0);tablet(o,(a+c)/2,b+8,74,.06,.925);}
+  // the heap of broken clay
+  const T=[];for(let i=0;i<74;i++){const u=R(),x=60+R()*320,y=440-Math.pow(1-Math.abs(x-230)/190,.8)*46*R()-2;T.push([x,y])}T.sort((a,b)=>a[1]-b[1]).forEach(([x,y],i)=>o.at(x,y,.55+R()*.5,(R()-.5)*2.600,()=>{const d=['M-26 14L-22 -14 6 -20 24 -8 18 14Z','M-18 -16L16 -12 22 10 -4 18 -22 8Z','M-22 -10L0 -18 20 -4 10 16 -16 14Z'][i%3];o.put(d,{y:[-20,18],c:[['#e0a878','#a86a48'],['#c88a60','#7a4a34'],['#d89a70','#8a5638']][i%3]},.95+i*.0004,{s:1});for(let k=0;k<4;k++)o.tone(`M${-14+k*2} ${-9+k*6}h${8+R()*14}`,'#5a2e1c',.8,2)}));for(let i=0;i<30;i++)puff(o,60+R()*300,400+R()*20,18,'#f0c8a0',.10)},{fogA:.3});
+
+add('threefeasts','DEU.16','Three times a year, everybody comes: unleavened bread in spring, the wheat harvest, and the huts in the fall (16:1-17)','blue',[.50,.40],'dust',o=>{const R=rng(5);
+  // three windows, one for each feast
+  const W=[[6,128,['#0c1430','#2a3a6a','#c88a5a']],[136,264,['#4a90b8','#a8d0d8','#f0e0a8']],[272,394,['#2a1830','#8a4048','#e8a058']]];o.put('M-10 -10H410V440H-10Z','#1a1418',.60,{s:1});
+  const win=(i,fn)=>{const[a,b,c]=W[i],d=`M${a} 432V176C${a} 128 ${b} 128 ${b} 176V432Z`,p=new Path2D(d);o.put(p,{y:[130,432],c},.62,{s:1});for(const g of[o.c,o.d]){g.save();g.clip(p)}fn((a+b)/2);for(const g of[o.c,o.d])g.restore();o.put(d,'#d8a850',.97,{lw:5,s:1});o.tone(d,'#fff0b8',.6,1.500)};
+  win(0,x=>{o.put(`M${x+30} 190m-11 0a11 11 0 1 0 22 0a11 11 0 1 0 -22 0`,'#f8f0d8',.63,{l:.96});o.put('M0 350H140V440H0Z',{y:[350,440],c:['#4a3a48','#1a141c']},.66,{s:1});o.put('M14 400V262H120V400Z',{y:[262,400],c:['#9a7458','#5a4034']},.67,{s:1});doorway(o,x,400,46,96,11,.68,{seed:4});fig(o,x-8,398,76,.71,'#4a5a7a','stand',{beard:1,staff:1});fig(o,x+12,398,44,.715,'#c8803a','stand',{flip:1});for(let i=0;i<4;i++)o.put(`M${20+i*30} 424m-15 0a15 5 0 1 0 30 0a15 5 0 1 0 -30 0`,'#f0dcb0',.90,{s:1}),o.tone(`M${10+i*30} 424h.1M${18+i*30} 422h.1M${26+i*30} 425h.1`,'#a86a34',.8,2)});
+  win(1,x=>{o.put('M130 372C170 356 230 356 270 368V440H130Z',{y:[356,440],c:['#d8b050','#8a6424']},.66,{s:1});wheat(o,128,270,90,96,.70,4,y=>428,{});fig(o,x-14,424,150,.80,'#a83a4a','carry',{veil:'#f0e0b0',hair:'#1a100c'});sheaf(o,x-12,276,62,.81,3);wheat(o,128,270,50,44,.90,9,446,{});for(const k of[-34,0,34])o.put(`M${x+k-17} 432C${x+k-15} 414 ${x+k+15} 414 ${x+k+17} 432Z`,'#b8702c',.95,{s:1})});
+  win(2,x=>{o.put('M260 372H410V440H260Z',{y:[372,440],c:['#7a4a38','#2a1614']},.66,{s:1});o.put(`M${x-44} 412V274H${x+44}V412Z`,'#ffc878',.67,{l:.96});for(const k of[-44,44])o.put(`M${x+k} 416V262`,'#5a3a22',.70,{lw:6,s:1});for(let i=0;i<90;i++){const a=x+(R()-.5)*124,l=14+R()*16,d=R()<.5?-1:1;o.put(`M${a} ${276-R()*16}q${d*l*.45} ${-l*.4} ${d*l} ${l*.4}q${-d*l*.5} ${-l*.1} ${-d*l} ${-l*.4}Z`,['#3a6a34','#5a8a3e','#24442a','#8aa850'][i%4],.72,{s:1})}for(const k of[-26,0,26])cluster(o,x+k,280,24,.73,k+40);fig(o,x-20,410,104,.69,'#3a6a7a','sit',{beard:1});fig(o,x+22,410,98,.69,'#8a3a5a','sit',{flip:1,veil:'#f0c868'});fig(o,x+2,426,64,.90,'#d8a048','raise',{})})},{fogA:0,cloud:0});
+
+add('kingscopy','DEU.17','A king must not pile up horses, wives or gold. He must copy out God\'s law by hand and read it every day (17:14-20)','room',[.30,.62],'dust',o=>{const R=rng(6);
+  room(o,[[250,140,96,150,30]],366,{wall:['#120c14','#3a2830'],floor:['#4a3434','#120c10'],z:.35});o.put('M250 320H346V290H250Z','#26304a',.2,{s:1});horse(o,282,290,64,.24,'#5a4a5a',{});horse(o,318,292,58,.23,'#3e3444',{flip:1});for(const x of[26,384])pillar(o,x,420,120,34,.5,{});
+  // the gold he is not to love, in the dark
+  for(let i=0;i<120;i++){const x=300+R()*110,y=424-R()*Math.max(0,60-Math.abs(x-364)*.9);o.put(`M${x} ${y}m-5 0a5 3 0 1 0 10 0a5 3 0 1 0 -10 0`,['#8a6a34','#6a4c24','#a8843e'][i%3],.56,{s:1})}
+  for(let i=0;i<8;i++)puff(o,150,300,30+i*22,'#ffc070',.14);
+  o.put('M62 440V372H286V440Z',{y:[370,440],c:['#8a5a38','#2a1610']},.90,{s:1});o.put('M52 374H296V362H52Z','#b87c4c',.905,{s:1});
+  fig(o,66,430,250,.86,'#6a1e3a','slump',{beard:1,cape:'#3a1026',sash:'#ffd060',hair:'#1a100c'});{const[a,b]=hand(66,430,250,'slump',0);o.put(`M${a} ${b+8}L${a+26} ${b-34}`,'#f4ecdc',.93,{lw:3,s:1});o.put(`M${a} ${b}h.1`,'#7a5238',.931,{lw:12,s:1})}
+  o.put('M98 356C140 346 200 348 232 356L244 372C200 362 130 362 86 372Z','#fff0d0',.92,{s:1});for(let i=0;i<10;i++)o.tone(`M${128+i*10} 354l-3 11`,'#4a3420',.8,1.500);
+  // the crown, set down
+  o.put('M236 362L232 334 243 346 250 326 259 344 269 324 275 345 286 332 283 362Z',{x:[232,286],c:['#a8742a','#ffe89a','#d89a38']},.94,{s:1});for(const x of[246,259,272])o.put(`M${x} 355h.1`,['#c83a3a','#3a8ac8','#3aa86a'][(x-246)/13|0],.945,{lw:5,s:1});
+  o.at(112,350,1,0,()=>o.put('M-15 8C-13 -4 8 -4 13 2L24 -3L15 9Z','#c8804a',.95,{s:1}));o.flame(134,342,8,30,1)},{rays:.05,lc:[1,.78,.44],dark:.3});
+
+add('likeme','DEU.18','"A prophet from the midst of thee, of thy brethren, like unto me." Peter says Moses meant Jesus (18:15, Acts 3:20-22)','blue',[.62,.70],'stars',o=>{const R=rng(5);
+  o.put(ridge(316,22,17,{rough:.55}).d,'#3a3a5e',.12);o.put('M-10 322H410V440H-10Z',{y:[320,440],c:['#7a5a6a','#3a2e44','#0e0c16']},.24);
+  // a long road, and a light at the end of it
+  o.put('M244 322C236 334 262 342 236 354C196 372 236 388 150 408L70 440H250C262 418 268 398 258 380C246 366 284 356 268 344C254 336 262 328 252 322Z',{y:[322,440],c:['#ffe8c0','#c89078','#5a4050']},.30,{s:1});for(let i=0;i<13;i++)puff(o,248,312,6+i*11,'#fff4d8',.24);o.put('M248 296h.1','#ffffff',.26,{lw:9,l:1});o.put('M248 304V319','#ffffff',.26,{lw:7,l:1});
+  // the ages in between: figures along the road
+  for(const[x,y,h]of[[250,334,9],[258,342,12],[246,352,16],[214,364,22],[232,378,30]])person(o,x,y,h,.32+h*.006,'#2a2236',{staff:h>12});
+  o.put('M-10 440V400C30 384 80 384 118 404L150 440Z','#120e18',.92);fig(o,70,410,216,.95,'#2a1c26','reach',{beard:'#2b2320',hair:'#2b2320',salt:1,cape:'#1c1a2c',sash:'#6a4a4a',skin:'#3a2620',wind:.6,staff:0});},{fogA:.4});
+
+add('axehead','DEU.19','The axe head flies off the handle. Nobody meant it. God made a place for that man to run to (19:4-6)','mist',[.26,.30],'dust',o=>{const R=rng(8);
+  // a wood
+  for(let k=0;k<4;k++)for(let i=0;i<9-k;i++){const x=R()*420-10,w=5+k*6+R()*4,c=[['#7a9a90','#6a8a82'],['#5a7a6a','#4a685c'],['#3e5a48','#2e4638'],['#2e4234','#1e2e24']][k];o.put(`M${x-w/2} ${350+k*16}L${x-w*.4} -10H${x+w*.4}L${x+w/2} ${350+k*16}Z`,{x:[x-w/2,x+w/2],c},.12+k*.13,{s:1})}for(let i=0;i<260;i++){const x=R()*420-10,y=R()*150;o.put(`M${x} ${y}q${8+R()*12} -8 ${16+R()*20} 2q-14 6 ${-18-R()*10} -2Z`,['#4a6a48','#2e4a34','#6a8a58','#8aa868'][i%4],.40+R()*.12,{s:1})}
+  ground(o,362,['#6a7a4a','#364228','#12160f'],.54,23);
+  o.put('M160 440C166 380 168 300 162 160L156 -10H214L206 160C202 300 210 380 226 440Z',{x:[156,220],c:['#4a3424','#8a6444','#5a4230','#2a1c14']},.80,{s:1});for(let i=0;i<40;i++)o.tone(`M${166+R()*44} ${R()*400}q4 14 0 ${20+R()*20}`,i%2?'#a8805a':'#1a100c',.45,1.800);o.put('M204 300L176 316 204 330Z','#f0d0a0',.82,{s:1});
+  fig(o,286,428,234,.94,'#8a4a34','strike',{flip:1,beard:1,bare:0,sash:'#d8b070',wind:.6});{const[a,b]=hand(286,428,234,'strike',1,0);o.put(`M${a+4} ${b+6}L${a-42} ${b-46}`,'#a87a48',.955,{lw:8,s:1});o.put(`M${a-42} ${b-46}l-5 -6`,'#e8c890',.956,{lw:6,s:1})}
+  // the head of it, in the air
+  o.at(146,186,1.400,-.5,()=>{o.put('M-16 -9L4 -7V7L-16 9C-24 6 -24 -6 -16 -9Z',{x:[-24,4],c:['#ffffff','#7a8490']},.96,{s:1});o.put('M4 -7H11V7H4Z','#4a525c',.96,{s:1})});for(let i=0;i<4;i++)o.put(`M${172+i*16} ${172-i*4}q${18} -8 ${34} -8`,'#f4fff8',.955,{lw:2.200,s:1,a:.6-i*.12});for(let i=0;i<14;i++)o.put(`M${206+R()*30} ${300+R()*30}l6 -3`,'#f0d0a0',.955,{lw:3,s:1});
+  fig(o,64,428,222,.95,'#4a5a7a','glean',{beard:1,hood:'#8a7a5a'});for(let i=0;i<5;i++)o.put(`M${112+i*3} ${412+i*4}L${170+i*2} ${404+i*5}`,'#7a5636',.955,{lw:8,s:1})},{fogA:.7});
+
+add('gohome','DEU.20','Built a house and never lived in it? Engaged? The officers send you home. God is not counting on numbers (20:1-8)','sunset',[.18,.50],'dust',o=>{const R=rng(5);
+  o.put(ridge(320,16,17,{rough:.6}).d,'#7a4038',.12);ground(o,342,GR.sand,.24,23);
+  // the enemy: horses and chariots along the whole horizon
+  for(let i=0;i<40;i++){const x=190+i*5.600;o.put(`M${x} 336v${-12-R()*8}`,'#2a1618',.2,{lw:1.200,s:1})}for(let i=0;i<9;i++)chariot(o,210+i*24,340,15,.21,{flip:1});for(let i=0;i<26;i++)puff(o,180+R()*230,326,22,'#e8a878',.16);
+  // the army going one way
+  for(let r=0;r<3;r++)for(let i=0;i<13;i++){const x=-14+i*34+r*13,y=372+r*17,h=64+r*20,z=.40+r*.09;if(x>286+r*8&&r>0)continue;fig(o,x,y,h,z,['#4a3034','#3a2a34','#543634'][(i+r)%3],'walk',{beard:1,hair:'#160c0c',cape:i%3?0:'#6a2420'});o.put(`M${x+h*.25} ${y-h*.2}L${x+h*.33} ${y-h*1.450}`,'#2a1816',z+.005,{lw:1.600+r*.5,s:1})}
+  banner(o,46,392,150,.62,'#c83a2a');
+  // and one man going the other
+  o.put('M330 440V322H410V440Z',{y:[322,440],c:['#d8a888','#6a4238']},.74);o.put('M322 326H410V312H322Z','#8a5a44',.75,{s:1});o.put('M352 440V356H394V440Z','#ffd890',.76,{l:.97});fig(o,366,434,96,.78,'#f0e0c8','raise',{flip:1,veil:'#ffffff',hair:'#1a100c',sash:'#c83a4a'});
+  fig(o,226,430,216,.95,'#3e7a8a','run',{beard:1,cape:'#c89a4a',wind:1,sash:'#f0e0c0'});},{});
+
+add('railing','DEU.21','When you build a house, put a railing around the roof, so nobody falls off and dies (22:8)','blue',[.80,.36],'dust',o=>{const R=rng(9);
+  city(o,-10,410,404,.18,8,{h:120,c:['#6a5a7a','#322a46'],lit:.5,towers:4});for(let i=0;i<7;i++)puff(o,R()*400,380,60,'#e8a0a0',.08);
+  // the roof, and how far down it is
+  o.put('M-10 440V300H278V440Z',{y:[300,440],c:['#c8a088','#6a4c48']},.70);o.put('M278 300L322 286V440H278Z',{y:[286,440],c:['#8a6458','#3a2a30']},.70);for(let r=0;r<8;r++)for(let k=0;k<9;k++)o.tone(`M${-8+k*34+(r%2)*17} ${312+r*17}h30v13h-30Z`,(r+k)%3?'#4a302c':'#f0ccb0',.15);o.put('M-10 304V278H240L322 286 278 304Z',{y:[278,304],c:['#e8c4a4','#b88c74']},.72);o.put('M34 440V346H78V440Z','#ffc878',.73,{l:.97});
+  // the railing so far
+  for(let r=0;r<3;r++)for(let k=0;k<7;k++)o.put(`M${-8+k*26+(r%2)*13} ${302-r*12}h24v-11h-24Z`,['#d8b094','#c49a80','#e4c0a4'][(r+k)%3],.80,{s:1});
+  fig(o,196,302,196,.86,'#7a5a3a','glean',{beard:1,hood:'#c8a878'});{const[a,b]=hand(196,302,196,'glean',1);o.put(`M${a-15} ${b+2}h26v12h-26Z`,'#e4c0a4',.87,{s:1})}
+  // a child, a step too far
+  fig(o,300,294,92,.90,'#d8a048','run',{hair:'#1a100c',wind:.4});fig(o,120,292,100,.79,'#a83a5a','run',{veil:'#1a100c',hair:'#1a100c'});o.put('M352 268h.1','#c83a2a',.91,{lw:15,s:1});o.tone('M346 264q6 5 12 1','#ffb090',.8,2);for(let i=0;i<3;i++)o.put(`M${342-i*9} ${256-i*2}q-6 -8 -12 -6`,'#f0e0e8',.905,{lw:1.600,s:1,a:.6});
+  fig(o,60,288,150,.78,'#3a6a6a','raise',{veil:'#e8c070',hair:'#1a100c'});for(let i=0;i<4;i++)person(o,350+i*14,436,17,.6,DK[i],{})},{fogA:.4});
+
+add('oxeats','DEU.23','Do not muzzle the ox while he treads the grain. Whoever does the work gets to eat (25:4)','gold',[.24,.36],'dust',o=>{const R=rng(6);
+  o.put(ridge(312,22,17).d,'#c89058',.1);o.put('M-10 334H410V440H-10Z',{y:[332,440],c:['#d8a860','#8a6034','#2a1a12']},.26);for(const[x,s]of[[24,44],[60,50],[372,50],[336,42],[396,40]])sheaf(o,x,362,s,.34,x);
+  // the threshing floor
+  o.put('M200 340C320 340 392 366 392 394C392 422 310 440 200 440S8 422 8 394C8 366 80 340 200 340Z',{y:[340,440],c:['#f0d088','#d8a848','#a87430']},.50,{s:1});for(let i=0;i<420;i++){const a=R()*6.283,q=Math.sqrt(R()),x=200+Math.cos(a)*q*184,y=390+Math.sin(a)*q*46;o.put(`M${x} ${y}l${(R()-.5)*16} ${(R()-.5)*5}`,['#fff0b0','#c8903a','#e8c060','#8a5c24'][i%4],.51+(y-340)/800,{lw:1.200+R()*1.500,s:1})}
+  fig(o,96,378,130,.56,'#6a4a5a','raise',{beard:1,hood:'#e0c080'});{const[a,b]=hand(96,378,130,'raise',1);o.put(`M${a-10} ${b+58}L${a+10} ${b-24}M${a+10} ${b-24}l-8 -14M${a+10} ${b-24}l0 -16M${a+10} ${b-24}l8 -14`,'#6a4426',.57,{lw:3,s:1})}for(let i=0;i<200;i++){const u=R();o.put(`M${116+u*170} ${250+Math.sin(u*3)*-40+R()*90}l${4+R()*4} -1`,'#fff0b8',.58,{lw:1+R()*1.500,s:1,a:.7})}
+  // the ox, head down in it
+  o.at(0,0,1,0,()=>{bull2(o,240,424,142,.90,{y:[-1.150,0],c:['#b0744a','#7a4a30','#4a2a1c']},{flip:1})});o.put('M84 418C92 398 130 400 140 416Z','#f0d078',.93,{s:1});for(let i=0;i<30;i++)o.put(`M${88+R()*52} ${416-R()*10}l${(R()-.5)*18} ${-6-R()*8}`,['#fff0b0','#d8a040'][i%2],.935,{lw:2,s:1});for(let i=0;i<9;i++)o.put(`M${92+i*4} ${300+i%3*5}l${-10-R()*8} ${6+R()*14}`,['#fff0b0','#e8b850'][i%2],.94,{lw:2.200,s:1});
+  o.put('M140 262C160 236 196 232 208 262L200 268C190 250 166 250 150 268Z','#5a3820',.935,{s:1});fig(o,356,430,196,.95,'#3e6a5a','walk',{flip:1,beard:1,hood:'#c8a060'});{const[a,b]=hand(356,430,196,'walk',1);o.put(`M${a} ${b}L${a-70} ${b-46}`,'#6a4426',.955,{lw:4,s:1})}},{fogA:.4});
+
+add('firstbasket','DEU.26','The first of everything goes in a basket for God, along with the story of where they came from (26:1-10)','rose',[.30,.36],'dust',o=>{const R=rng(3);
+  o.put(ridge(318,18,17).d,'#a86a6a',.1);ground(o,350,['#d8a08a','#7a5048','#241618'],.24,23);meet(o,320,362,.90,.30,{lit:1});crowdOn(o,x=>380,-6,190,8,70,.44,SK,5,i=>({veil:i%2?'#c8803a':0,beard:i%2===0}),['walk','carry']);
+  // the basket, very close, and the hands holding it
+  o.put('M58 330C64 400 92 440 120 452H280C308 440 336 400 342 330Z',{x:[58,342],c:['#6a4022','#c88a50','#e0a868','#a86a38','#5a3418']},.88,{s:1});for(let r=0;r<7;r++)for(let k=0;k<17;k++){const x=62+k*17.500+(r%2)*8,y=346+r*15;if(Math.abs(x-200)<142-r*9)o.tone(`M${x} ${y}q8 -7 16 0`,(r+k)%2?'#f4c88c':'#4a2a14',.55,4)}o.put('M50 332C52 320 348 320 350 332C348 344 52 344 50 332Z',{x:[50,350],c:['#8a5a30','#f0c080','#8a5a30']},.90,{s:1});
+  for(let i=0;i<16;i++)leaf5(o,70+i*17,328-Math.sin(i/15*3.140)*24,30+R()*12,(R()-.5)*2.400,.905+i*.0003,['#4a8a34','#6aa040','#3a6a2c'][i%3]);
+  const po=(x,y,r)=>{o.put(`M${x-r} ${y}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`,{x:[x-r,x+r],c:['#8a1c24','#e8483a','#a82428']},.915,{s:1});o.put(`M${x-r*.35} ${y-r*.9}l${r*.12} ${-r*.5} ${r*.2} ${r*.3} ${r*.2} ${-r*.35} ${r*.18} ${r*.55}Z`,'#c83a2a',.916,{s:1});o.tone(`M${x-r*.4} ${y-r*.3}q${r*.1} ${-r*.3} ${r*.4} ${-r*.35}`,'#ffd0c0',.7,r*.16)};po(116,300,25);po(286,296,27);po(164,282,22);cluster(o,220,262,66,.918,5);cluster(o,136,312,40,.92,8);for(const[x,y]of[[256,312],[272,322],[182,316],[196,322],[98,326]])o.put(`M${x-9} ${y+5}C${x-10} ${y-5} ${x-3} ${y-9} ${x} ${y-14}C${x+3} ${y-9} ${x+10} ${y-5} ${x+9} ${y+5}C${x+6} ${y+11} ${x-6} ${y+11} ${x-9} ${y+5}Z`,{x:[x-9,x+9],c:['#3a2440','#7a4a6a']},.925,{s:1});for(let i=0;i<14;i++)o.put(`M${300+(i%5)*8} ${314+Math.floor(i/5)*8}h.1`,['#8a9a3a','#5a6a24'][i%2],.926,{lw:9,s:1});
+  o.at(0,0,1,0,()=>{for(let i=0;i<16;i++){const x=322+i*1.500,X=330+i*5;o.put(`M${x-10} 326Q${x} 280 ${X-8} ${226+i*2}`,'#d8a840',.91,{lw:2.200,s:1});o.put(`M${X-8} ${226+i*2}q3 -10 8 -18`,'#f0c860',.911,{lw:7,s:1})}});
+  o.put('M-10 440V428L60 424 120 432 280 432 340 424 410 428V440Z','#2a1a1c',.95,{s:1})},{fogA:.4});
+
+add('amen','DEU.27','Six tribes on one mountain, six on the other, shouting blessings and curses across the valley. All the people say Amen (27:11-26)','noon',[.50,.30],'birds',o=>{const R=rng(7);
+  o.put(ridge(330,10,17).d,'#9ab0a8',.10);
+  const A='M-10 440V214C20 186 50 176 84 190C124 210 150 262 178 330L206 392V440Z',Q='M410 440V204C380 176 346 172 314 188C276 210 252 262 226 330L198 392V440Z';o.put(A,{y:[180,440],c:['#8ab05a','#5a8040','#24361e']},.34);o.put(Q,{y:[176,440],c:['#c8a888','#8a6a58','#30221e']},.34);for(let i=0;i<60;i++){o.tone(`M${R()*170} ${220+R()*190}q5 -7 11 0`,'#d0e890',.35,2);const x=230+R()*170;o.tone(`M${x} ${220+R()*190}l${(R()-.5)*14} 10`,i%2?'#f0d8c0':'#3a2820',.4,2)}
+  const lim=(x,f)=>f?(x>314?190:190+(314-x)*1.700):(x<84?190:190+(x-84)*1.700);for(const f of[0,1]){const L=[];for(let i=0;i<330;i++){const x=f?214+R()*196:-8+R()*196,t=lim(x,f)+6,y=t+R()*(424-t);if(y<424)L.push([x,y])}L.sort((a,b)=>a[1]-b[1]).forEach(([x,y],i)=>person(o,x,y,11+(y-190)*.075,.36+(y-190)/800,[...SK,'#8a3a3a','#3a5a7a'][i%7],{flip:f,raise:i%13===0}))}for(let i=0;i<6;i++){banner(o,20+i*24,216+i*(i>2?22:4),46,.52,TC2[i],{});banner(o,384-i*24,212+i*(i>2?22:4),46,.52,TC2[i+6],{flip:1})}
+  // the valley: the ark, the Levites, and the plastered stones
+  arkBox(o,202,398,38,.62,{glow:1});for(const x of[170,234])priest(o,x,402,50,.62,'lift',{flip:x>200});for(const[x,h]of[[60,104],[118,120],[282,120],[340,104]]){o.put(`M${x-24} 440L${x-20} ${440-h}C${x-10} ${432-h} ${x+12} ${431-h} ${x+20} ${441-h}L${x+25} 440Z`,{x:[x-24,x+24],c:['#ffffff','#d8d0c4','#9a9088']},.93,{s:1});glyphs(o,x-15,448-h,24,6.500,'#3a2a24',.85,x,4,1.250,1.700)}},{fogA:.3});
+
+add('allofyou','DEU.29','Chiefs, children, foreigners, the man who chops the wood and the girl who draws the water. "Ye stand this day all of you" (29:10-15)','over',[.50,.36],'dust',o=>{
+  o.put(ridge(312,34,17,{rough:.6}).d,'#6a7078',.12);ground(o,372,['#8a8078','#4a4444','#16141a'],.26,23);camp(o,350,372,20,.18,.22,5,{lit:0,c:['#8a8078','#5a5450','#2a282c']});crowdOn(o,x=>398,-10,410,20,130,.42,['#4a4a52','#5a5450','#4a4448'],5,i=>({veil:i%3===0?'#7a6a5a':0,beard:i%3!==0,flip:i>9}),['stand']);
+  // shoulder to shoulder, the whole length of the picture
+  const y=432;fig(o,30,y,216,.90,'#7a5a3a','stand',{beard:1,hair:'#1a100c',bare:1,sash:'#5a3a24'});for(let i=0;i<7;i++)o.put(`M${-12+i*3} ${246+i*5}L${66+i*2} ${236+i*5}`,['#6a4a2c','#8a6440'][i%2],.905,{lw:7,s:1});
+  fig(o,86,y,176,.91,'#2e7a8a','carry',{veil:'#f0e0c0',hair:'#1a100c',jar:1});fig(o,136,y,232,.92,'#6a2a5a','stand',{...OLD,cape:'#c89a4a',sash:'#ffe08a',staff:1});fig(o,184,y,112,.94,'#d8a048','hug',{hair:'#1a100c'});moses(o,222,y,238,.93,'spread',{wind:0});fig(o,276,y,214,.915,'#d8783a','stand',{flip:1,hood:'#f4e8d0',beard:1,skin:'#3e261a',sash:'#2a6a6a',cape:'#2a4a6a'});fig(o,320,y,206,.92,'#a83a4a','hold',{flip:1,veil:'#e8c070',hair:'#1a100c'});{const[a,b]=hand(320,y,206,'hold',1);babe(o,a+8,b+2,1.150,.925)}fig(o,360,y,120,.94,'#4a8a5a','stand',{flip:1,hair:'#1a100c'});fig(o,386,y,226,.91,'#4a5a7a','stand',{flip:1,beard:1,cape:'#8a2a24'})},{fogA:.5});
+
+add('choose','DEU.30','Life and good down one road, death down the other. "Choose life, that thou mayest live, thou and thy seed" (30:15-20)','mist',[.20,.40],'dust',o=>{const R=rng(5);
+  // left: water, trees, a town with its lamps lit. right: smoke and ruins
+  o.put('M-10 310C60 296 130 300 200 318V440H-10Z',{y:[300,440],c:['#a8c870','#5a8a40','#22381c']},.26);o.put('M200 318C260 300 340 304 410 290V440H200Z',{y:[294,440],c:['#5a4a4a','#2e2426','#100c0e']},.26);o.put('M196 -10H410V330C340 300 260 306 200 320C214 220 190 110 196 -10Z',{x:[196,410],c:['#3a343800','#2a2226','#1a1216']},.10,{s:1,a:.85});
+  city(o,20,120,322,.28,6,{h:34,c:['#e0c8a0','#a88a68'],lit:.6,towers:2});water(o,'M-10 340C50 334 90 352 140 344C160 350 120 366 90 372C40 382 10 372 -10 380Z',[338,380],[.4,.5],['#e8fbff','#6ac0d0','#2a7088']);palm(o,28,366,84,8,.46,'#2e5a30',3);palm(o,70,350,60,-6,.42,'#2e5a30',5);tree(o,132,356,70,.44,'#4a3422',['#5a9a40','#8ac050','#3a7a34'],4);for(let i=0;i<9;i++)sheep(o,20+R()*130,384+R()*14,11,.52,1);
+  for(const[x,w,h]of[[290,26,60],[330,34,90],[374,30,46],[258,18,34]]){o.put(`M${x} 330V${330-h}l${w*.3} 6 ${w*.2} -12 ${w*.2} 16 ${w*.3} 4V330Z`,'#1e1618',.28,{s:1});}for(const[x,h]of[[310,40],[362,54]])o.flame(x,326,10,h,.9);smoke(o,330,300,230,50,['#1a1416','#3a2826'],.34,4,.2);tree(o,368,398,110,.60,'#120c0e',['#120c0e'],6);for(let i=0;i<9;i++)o.put(`M${270+R()*120} ${372+R()*30}l${8+R()*8} ${(R()-.5)*6}`,'#d8ccc0',.62,{lw:2.800,s:1});
+  // the fork
+  o.put('M150 440C166 408 186 398 190 384C176 366 120 356 60 340L66 336C130 346 186 356 204 372C222 354 270 344 336 332L342 336C284 352 232 364 220 384C226 400 246 410 262 440Z',{y:[334,440],c:['#f4e4c0','#c8a880','#8a6a50']},.56,{s:1});
+  fig(o,196,434,188,.95,'#7a4a3a','stand',{flip:1,beard:1,cape:'#4a5a6a',wind:.5,staff:1});fig(o,240,434,104,.955,'#d8a048','reach',{flip:1,hair:'#1a100c'})},{fogA:.25});
+
+add('courage','DEU.31','"Be strong and of good courage." Joshua looks across the river at the walls he has to take (31:7-8, 31:23)','moonlit',[.78,.30],'stars',o=>{const R=rng(6);
+  o.put(ridge(306,22,17,{rough:.6}).d,'#2a3450',.12);city(o,226,330,318,.20,5,{h:42,c:['#5a5a78','#2e3048'],lit:.7,towers:4});for(const x of[214,222,338,346])palm(o,x,320,26,2,.21,'#1e2a3a',x);
+  o.put('M-10 318H410V440H-10Z',{y:[318,440],c:['#3a4058','#1a1c2a']},.24);water(o,'M-10 340C80 330 180 352 280 342S380 336 410 342V368C330 360 260 378 170 368S40 362 -10 372Z',[336,376],[.3,.4],['#c8dcf8','#4a6a94','#1c2c4a']);
+  o.put('M-10 440V392L50 380 116 366 176 372 210 392 250 404 300 440Z',{y:[366,440],c:['#3a3444','#0c0a12']},.86);for(let i=0;i<20;i++)o.tone(`M${R()*220} ${384+R()*46}l14 5`,'#7a80a0',.35,2);
+  // from below: big against the sky
+  fig(o,120,374,300,.94,'#33506e','stand',{beard:'#4a4440',hair:'#3a3430',cape:'#8a2a28',wind:1.600,sash:'#d8b070'});{const[a,b]=hand(120,374,300,'stand',0);o.put(`M${a} ${b-14}V${b+118}`,'#e8f0ff',.955,{lw:7,s:1});o.put(`M${a-15} ${b+2}H${a+15}`,'#c89a4a',.956,{lw:6,s:1});o.put(`M${a} ${b-16}h.1`,'#e8b850',.957,{lw:11,s:1})}for(let i=0;i<4;i++)puff(o,60,190,60+i*30,'#a8c4ff',.05)},{fogA:.4});
+
+add('eagle','DEU.32','"As an eagle that stirreth up her nest, that fluttereth over her young," so God guarded them (32:9-12)','storm',[.74,.22],'rain',o=>{const R=rng(5);
+  bolt(o,60,40,96,210,2.600,4);bolt(o,88,130,40,232,1.600,8);for(let i=0;i<5;i++)puff(o,204,200,90+i*34,'#dfe8f4',.10);
+  for(let k=0;k<4;k++)o.put(ridge(352+k*22,60-k*8,11+k*7,{rough:.64}).d,['#5a6a78','#46545f','#333f49','#222b33'][k],.10+k*.09);
+  // the crag
+  o.put('M-10 440V432L56 420 78 398 104 392 118 378H288L302 392 330 398 350 420 410 430V440Z',{y:[376,440],c:['#7a7470','#3a3634','#141314']},.70);for(let i=0;i<30;i++)o.tone(`M${60+R()*290} ${394+R()*36}l${(R()-.5)*16} ${8+R()*10}`,i%2?'#b8b0a8':'#0e0c0c',.4,1.800);
+  const F=(x,y,L,w,a,z,c,e='#c8a87a',sh=1)=>o.at(x,y,1,a,()=>{o.put(`M${-w*.34} 0C${-w*.62} ${L*.35} ${-w*.56} ${L*.78} 0 ${L}C${w*.56} ${L*.78} ${w*.62} ${L*.35} ${w*.34} 0Z`,{x:[-w*.6,w*.6],c},z,{s:1});o.tone(`M0 2V${L*.94}`,e,.45,1.100);if(sh)for(let k=1;k<5;k++)o.tone(`M0 ${L*k*.18}l${w*.36} ${L*.07}M0 ${L*k*.18}l${-w*.36} ${L*.07}`,'#120a06',.35,.8);o.tone(`M${w*.10} ${L*.985}C${w*.5} ${L*.80} ${w*.56} ${L*.45} ${w*.34} ${L*.1}`,e,.55,1.200)});
+  // her wings, spread and curved down round them like a tent
+  for(const s of[-1,1]){const X=q=>204+s*q;for(let i=10;i>=0;i--){const u=i/10;F(X(54+u*104),232-Math.sin(u*2.700)*30+u*14,142+Math.sin(u*2.600)*30-u*18,25,-s*(.02+u*.50),.76-u*.03,['#1e130d','#4a3020','#2a1a12'],'#a8845c')}
+    for(let i=11;i>=0;i--){const u=i/11;F(X(46+u*106),220-Math.sin(u*2.700)*32+u*8,78-u*8,20,-s*(.04+u*.56),.79-u*.02,['#33200f','#6a4629','#3e2816'],'#d8b486')}
+    for(let r=0;r<3;r++)for(let i=12;i>=0;i--){const u=i/12;F(X(40+u*108),208-r*9-Math.sin(u*2.700)*34+u*2,34-r*5,14,-s*(.06+u*.62),.80+r*.006,[['#4a2f1a','#8a6038','#543620'],['#573820','#9a6e44','#604028'],['#6a4628','#ac8054','#704c2e']][r],'#e8c89c',0)}
+    o.put(`M${X(26)} 200C${X(52)} 170 ${X(96)} 152 ${X(134)} 160C${X(158)} 166 ${X(170)} 186 ${X(172)} 212C${X(160)} 190 ${X(140)} 182 ${X(116)} 182C${X(82)} 182 ${X(52)} 196 ${X(34)} 222Z`,{y:[152,220],c:['#a87c50','#6a4628']},.825,{s:1});for(let i=0;i<16;i++){const u=i/16;o.tone(`M${X(40+u*120)} ${190-Math.sin(u*2.600)*26}q${s*5} 6 ${s*10} 2`,i%2?'#e8c89c':'#3a2412',.55,1.800)}}
+  // body: dark scales of feather, then her legs
+  for(let i=-3;i<4;i++)F(204+i*9,338,56-Math.abs(i)*4,17,-i*.09,.83,['#d8d0c4','#ffffff','#c8beb0'],'#8a8278');
+  o.put('M160 204C142 246 148 316 176 350C194 366 214 366 232 350C260 316 266 246 248 204Z',{x:[146,262],c:['#2a1a10','#5a3c24','#2e1c12']},.84,{s:1});for(let r=11;r>=0;r--)for(let k=0;k<7;k++){const y=206+r*12,w=(1-Math.pow((r-5)/9,2))*50,x=204+(k-3+(r%2)*.5)*w/3.300;if(Math.abs(x-204)<w)F(x,y,22,13,(204-x)*.006,.845+(11-r)*.001,[['#2e1c10','#6a4629','#38230f'],['#38240f','#7a5232','#402a18']][(r+k)%2],'#c89c68',0)}
+  for(const s of[-1,1]){F(204+s*24,330,44,30,-s*.10,.862,['#33200f','#6a4629','#3a2614'],'#c89c68');const x=204+s*26;o.put(`M${x} 366V384`,'#e8b030',.866,{lw:11,s:1});for(const k of[-1,0,1]){o.put(`M${x} 384Q${x+k*11} 384 ${x+k*15} 394`,'#f0bc3c',.868,{lw:6.500,s:1});o.put(`M${x+k*15} 393q${k*4} 3 ${k*3} 11`,'#1a120c',.869,{lw:3.600,s:1})}for(let i=0;i<4;i++)o.tone(`M${x-5} ${368+i*4.500}h10`,'#8a5a10',.7,1.200)}
+  // the head: white, fierce, turned toward the storm
+  o.put('M158 222L166 196C164 170 172 142 196 132C222 124 244 138 250 160C254 176 250 192 246 204L252 226 240 216 234 236 224 220 214 242 204 222 192 240 184 220 172 236 170 216Z',{x:[158,254],c:['#c8ccd4','#ffffff','#e4e6ea']},.88,{s:1});for(let i=0;i<34;i++){const x=170+R()*72,y=150+R()*66;o.tone(`M${x} ${y}q${(R()-.5)*5} 8 ${(R()-.5)*7} 15`,i%3?'#98a0b0':'#ffffff',.55,1.400)}
+  o.put('M238 150C258 146 276 154 282 170C284 182 280 192 273 199C272 188 266 182 254 180L236 180C230 170 230 158 238 150Z',{y:[148,198],c:['#ffdc58','#f0a820','#a86a10']},.885,{s:1});o.tone('M236 172C250 170 262 172 272 180','#7a4a0a',.9,2);o.put('M252 160q5 -3 8 0','#5a3408',.887,{lw:2.600,s:1});o.tone('M246 154C260 152 272 160 277 172','#fff4c0',.7,2.200);
+  o.put('M222 160m-8.500 0a8.500 8 0 1 0 17 0a8.500 8 0 1 0 -17 0','#ffd040',.888,{s:1});o.put('M224 160h.1','#0c0806',.889,{lw:9,s:1});o.put('M226 157h.1','#ffffff',.89,{lw:2.600,s:1});o.put('M206 150L240 154 236 160C226 154 216 153 206 154Z','#a8aebc',.891,{s:1});o.tone('M206 152L240 156','#3a4250',.9,2.400);
+  // three chicks, safe against her
+  const chick=(x,y,s,f,z)=>o.at(x,y,s,0,()=>{const q=d=>flipd(d,f);o.put(q('M-19,16C-26,-4 -14,-20 2,-20C18,-20 24,-2 18,16Z'),{y:[-20,16],c:['#e4e2e0','#a8a4a4']},z,{s:1});for(let i=0;i<14;i++)o.tone(q(`M${-15+(i%7)*5},${-10+Math.floor(i/7)*11}q2,5 0,8`),i%2?'#ffffff':'#7a7678',.6,1.300);o.put(q('M-9,-22C-10,-38 8,-44 17,-34C22,-26 18,-14 6,-13C-3,-13 -8,-16 -9,-22Z'),{y:[-42,-13],c:['#fbfaf8','#c4c0c0']},z+.001,{s:1});o.put(q('M15,-32C24,-32 29,-27 27,-20C22,-23 18,-23 14,-23Z'),'#4a4240',z+.002,{s:1});o.put(q('M10,-29h.1'),'#120c0a',z+.003,{lw:5,s:1});o.put(q('M11,-30.5h.1'),'#ffffff',z+.004,{lw:1.600,s:1})});chick(134,378,1.150,0,.90);chick(98,386,.95,0,.905);chick(276,378,1.120,1,.90);
+  // the nest, every stick of it
+  for(let i=0;i<190;i++){const u=R(),x=66+R()*278,y=386+Math.abs(x-204)*-.06+u*36,l=26+R()*54,a=(R()-.5)*.62;o.put(`M${x-l/2} ${y-a*l/2}q${l/2} ${(R()-.5)*9} ${l} ${a*l}`,['#8a6a48','#5a4028','#a88660','#3a281a','#6e5236'][i%5],.92+u*.03,{lw:2+R()*3.400,s:1})}for(let i=0;i<16;i++)F(110+R()*190,392+R()*12,20,7,(R()-.5)*2.600,.953,['#e8e4dc','#ffffff','#c8c0b4'],'#8a8278',0);rocks(o,'M-10 440V437H410V440Z')},{rays:.04,fogA:.35,cloud:1,lc:[.90,.95,1]});
+
+add('beneath','DEU.33','"The eternal God is thy dwelling-place, and underneath are the everlasting arms" (33:26-29)','moonlit',[.50,.86],'stars',o=>{const R=rng(9);
+  milky(o);
+  // light only: two great arcs under the whole camp
+  o.at(0,-44,1,0,()=>{
+  for(let k=0;k<60;k++){const u=k/60,v=Math.sin(u*3.140);o.put(`M-20 ${214+u*70}C${40+u*26} ${404+u*30} ${140+u*10} ${430+u*10} 200 ${430+u*8}C${260-u*10} ${430+u*10} ${360-u*26} ${404+u*30} 420 ${214+u*70}`,['#fff6dc','#ffe0a0','#ffc878'][k%3],.2,{lw:3.500,only:1,a:.05+.20*v})}for(let i=0;i<34;i++){const u=i/33,x=-10+u*420,y=262+Math.pow(Math.sin(u*3.140),.62)*172;puff(o,x,y,60,'#ffe0a0',.17);puff(o,x,y,24,'#fff6dc',.22)}
+  // the land, resting in them
+  o.put('M34 344C70 326 130 318 200 318S330 326 366 344C346 376 290 402 200 406C110 402 54 376 34 344Z',{y:[318,406],c:['#5a6048','#3a3634','#1a141a']},.50,{s:1});o.tone('M34 344C54 376 110 402 200 406C290 402 346 376 366 344','#ffd890',.9,4);for(let i=0;i<54;i++){const a=R()*6.283,q=Math.sqrt(R()),x=200+Math.cos(a)*q*142,y=342+Math.sin(a)*q*17;tent(o,x,y,.13+(y-320)*.003,.52+(y-320)/600,{lit:i%2?'#ffc870':0,c:['#a8806a','#6a4c48','#2a2028']})}
+  for(let i=0;i<12;i++){const x=62+i*25,y=342+Math.sin(i/11*3.140)*14;banner(o,x,y+6,40,.62,TC2[i],{flip:i>5})}meet(o,200,350,.26,.60,{lit:2});for(let i=0;i<4;i++)puff(o,200,334,12+i*12,'#fff0c0',.22);
+  moses(o,200,316,70,.48,'raise',{wind:.6});for(let i=0;i<5;i++)puff(o,200,286,16+i*12,'#ffe8b0',.08)})},{fogA:.1,rays:0});
+
+add('nebo','DEU.34','God shows Moses the whole land from the top of Mount Nebo. He sees it all, and he does not cross over (34:1-5)','sunset',[.70,.46],'dust',o=>{const R=rng(7);
+  // everything, out to the sea
+  o.put('M-10 280H410V300H-10Z','#ffd0a0',.10,{s:1});for(let k=0;k<5;k++)o.put(ridge(300+k*14,16,21+k*9,{rough:.55}).d,['#c88a78','#b07468','#94605a','#7a5048','#64443e'][k],.11+k*.045);
+  water(o,'M170 346C220 338 300 340 360 346C392 352 400 366 372 372C310 380 220 380 176 372C150 364 150 350 170 346Z',[340,380],[.34,.38],['#fff0d0','#e8a878','#7a6474']);water(o,'M286 300C296 312 270 318 282 328S262 340 272 346H284C276 338 296 332 292 324S306 312 296 300Z',[300,346],[.26,.32],['#fff0d0','#e8b088','#a88078']);
+  for(let i=0;i<22;i++)palm(o,96+R()*70,360+R()*8,16+R()*8,2,.40,'#3a4a30',i);city(o,104,150,356,.39,4,{h:16,c:['#e0b898','#a87c68'],lit:.4,towers:2});for(let i=0;i<40;i++){const x=R()*400,y=318+R()*50;o.tone(`M${x} ${y}q5 -4 10 0`,'#f0c8a0',.35,1.400)}camp(o,384,396,26,.42,.46,8,{x0:230,s0:.07,s1:.12,lit:'#ffd080'});
+  o.put('M-10 440V356L34 340 84 334 122 346 150 372 168 402 206 440Z',{y:[334,440],c:['#8a5a4a','#3a2222','#150c0e']},.80);for(let i=0;i<30;i++)o.tone(`M${R()*150} ${356+R()*76}l${10+R()*10} 6`,i%2?'#e8a880':'#120808',.4,2);
+  moses(o,86,342,208,.95,'stand',{wind:.9});line(o,[126,344],[116,176],'#8a5a30',5,.955)},{fogA:.5});
+
+add('buried','DEU.34','He was 120, and his eye was not dim. God buried him, and to this day nobody knows where (34:5-8)','moonlit',[.58,.34],'stars',o=>{const R=rng(4);
+  o.put(ridge(330,18,17,{rough:.55}).d,'#2a3450',.12);camp(o,352,384,110,.2,.32,7,{lit:'#ffb860',s0:.06,s1:.17,c:['#6a6070','#3e3848','#1a1820']});
+  o.put('M-10 440V396L60 380 130 360 200 344 262 346 316 362 356 390 410 408V440Z',{y:[344,440],c:['#7a7a94','#363446','#0a0a10']},.80);for(let i=0;i<50;i++)o.tone(`M${R()*400} ${366+R()*70}l${12+R()*12} 6`,i%2?'#b8c0e0':'#08080e',.35,2);for(let i=0;i<8;i++)puff(o,232,250,24+i*22,'#e8eeff',.10);pool(o,232,356,90,20,'#e8eeff',.7);
+  // footprints that come up the hill and stop
+  for(let i=0;i<13;i++){const u=i/12,x=20+u*186,y=430-u*72;o.put(`M${x} ${y+(i%2?-5:3)}q5 -4 11 -1q2 4 -3 5q-6 1 -8 -4Z`,'#14141e',.82,{s:1,a:.85});}
+  // his staff, standing by itself, and his sandals
+  line(o,[236,360],[226,128],'#9a6c40',9,.93);o.tone('M228 134L238 354','#ffe8c4',.5,2.200);for(let i=0;i<9;i++)o.put(`M${218+i*4.500} 362l3 ${-7-R()*6} 6 1 2 8Z`,['#8a8aa0','#565468'][i%2],.94,{s:1});
+  for(const[x,r]of[[262,-.10],[290,.08]])o.at(x,364,1.350,r,()=>{o.put('M-14 0C-16 -8 10 -8 16 -3C18 2 -12 6 -14 0Z','#8a5a36',.95,{s:1});o.put('M-6 -3C-2 -12 6 -11 8 -4M-13 -2C-12 -10 -8 -10 -6 -4','#c08a54',.951,{lw:2.600,s:1})});rocks(o,'M-10 440V436H410V440Z')},{fogA:.35});
+
 // ---- what moves on top of a picture: hopping frogs, flies, locusts, light off a face. f is drawn in scene coordinates.
 const ALIVE=(()=>{
 const sprite=(w,h,fn)=>{let c=null;return()=>{if(!c){c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'))}return c}};
@@ -1530,6 +2084,47 @@ locusts(f,t){bugs??=(()=>{const R=rng(9);return[[520,2.600,.045,'#1c0f08'],[330,
   for(const[x,y,s,m,a,o]of[[296,330,86,-1,.5,0],[366,300,74,-1,-.9,2],[254,392,64,1,-.5,4],[346,402,92,-1,.12,1],[92,412,46,1,-.2,3]]){const j=Math.max(0,Math.sin(t*.9+o*1.700)-.93)*14;hopper(f,x,y+Math.sin(t*2+o)*1.200-j*8,s,m,a+Math.sin(t*2.600+o)*.05,0,0)}fade(f)},
 shine(f,t){const X=203,Y=207;f.save();f.globalCompositeOperation='lighter';for(let i=0;i<30;i++){const a=i/30*6.283+Math.sin(t*.10+i)*.05+t*.012,L=(i%3===0?250:i%3===1?170:120)*(.88+.12*Math.sin(t*1.100+i*2.300)),w=(i%3===0?.050:.032),al=(i%3===0?.34:.24)*(.78+.22*Math.sin(t*1.700+i*1.300)),g=f.createRadialGradient(X,Y,10,X,Y,L);g.addColorStop(0,`rgba(255,238,190,${al})`);g.addColorStop(.45,`rgba(255,222,150,${al*.45})`);g.addColorStop(1,'rgba(255,210,130,0)');f.fillStyle=g;f.beginPath();f.moveTo(X+Math.cos(a)*9,Y+Math.sin(a)*9);f.lineTo(X+Math.cos(a-w)*L,Y+Math.sin(a-w)*L);f.lineTo(X+Math.cos(a+w)*L,Y+Math.sin(a+w)*L);f.fill()}
   const g=f.createRadialGradient(X,Y,2,X,Y,64);g.addColorStop(0,`rgba(255,244,210,${.62+.08*Math.sin(t*1.300)})`);g.addColorStop(.3,'rgba(255,226,160,.30)');g.addColorStop(1,'rgba(255,214,140,0)');f.fillStyle=g;f.fillRect(X-64,Y-64,128,128);f.restore();fade(f,404,430)}}})();
+
+// ---- more that moves: quail on the wing, snakes, water bursting from a rock, a sinkhole still falling in
+Object.assign(ALIVE,(()=>{
+const fade=(f,y0=404,y1=430)=>{const g=f.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');f.globalCompositeOperation='destination-out';f.fillStyle=g;f.fillRect(0,y0,400,440-y0);f.globalCompositeOperation='source-over'};
+const pen=f=>(d,c,w)=>{const p=new Path2D(d);if(w){f.strokeStyle=c;f.lineWidth=w;f.stroke(p)}else{f.fillStyle=c;f.fill(p)}};
+let birds=null,flock=null;
+const mkBirds=()=>Array.from({length:10},(_,k)=>{const c=document.createElement('canvas');c.width=c.height=150;const g=c.getContext('2d');g.translate(75,82);g.lineCap=g.lineJoin='round';const P=pen(g),q=Math.cos(k/10*6.283),u=q>0?q:q*.62,wing=(x,y,a,b,e)=>{P(`M${x+12} ${y}C${x+10} ${y-20*u} ${x-2} ${y-42*u} ${x-22} ${y-54*u}C${x-30} ${y-40*u} ${x-32} ${y-14*u+4} ${x-14} ${y+5}Z`,a);for(let i=0;i<5;i++)P(`M${x+4-i*4} ${y-3*u}Q${x-2-i*5} ${y-24*u} ${x-10-i*5} ${y-(46-i*5)*u}`,b,1.600);P(`M${x+12} ${y}C${x+10} ${y-20*u} ${x-2} ${y-42*u} ${x-22} ${y-54*u}`,e,2)};
+  wing(8,-8,'#4e3626','#2e1e14','#7a5a40');P('M-34 4C-22 -14 10 -18 26 -10C34 -18 46 -14 46 -4L53 -1L46 2C40 18 4 22 -16 14L-38 14C-36 10 -36 8 -34 4Z','#a47c54');P('M-26 10C-6 20 26 18 42 4C36 20 4 24 -16 14Z','#e6cda4');for(let i=0;i<7;i++)P(`M${-20+i*7} ${-3+(i%2)*4}l5 3`,'#5e4028',2);P('M27 -10C34 -9 40 -8 45 -8','#3a2618',2.600);P('M28 -13C34 -14 40 -13 44 -11','#f0dcb4',1.600);P('M39 -7h.1','#120a06',4);P('M46 -4L53 -1L46 1Z','#3a2c22');wing(2,-6,'#8a6444','#4e3422','#d8b48c');return c});
+const bird=(f,x,y,s,ph,a,m=1)=>{const c=birds[((Math.floor(ph*10)%10)+10)%10];f.save();f.translate(x,y);f.rotate(a);f.scale(m,1);f.drawImage(c,-s*.75,-s*.82,s*1.500,s*1.500);f.restore()};
+const snake=(f,pts,w,c,t)=>{const n=pts.length,W=i=>{const u=i/(n-1);return w*Math.min(1,.18+u*2.400)*(u>.90?.80:1)};f.lineCap='round';for(const[k,col,dy]of[[1.280,'rgba(20,6,4,.55)',w*.34],[1.160,'#1e0a06',0],[1,c[0],0]]){f.strokeStyle=col;for(let i=1;i<n;i++){f.lineWidth=W(i)*k;f.beginPath();f.moveTo(pts[i-1][0],pts[i-1][1]+dy);f.lineTo(pts[i][0],pts[i][1]+dy);f.stroke()}}
+  for(let i=3;i<n-3;i+=3){const[x,y]=pts[i],[X,Y]=pts[i+1],a=Math.atan2(Y-y,X-x);f.save();f.translate(x,y);f.rotate(a);f.fillStyle=c[1];f.beginPath();f.ellipse(0,0,W(i)*.42,W(i)*.34,0,0,7);f.fill();f.restore()}f.strokeStyle='rgba(255,214,150,.55)';f.lineWidth=w*.14;f.beginPath();for(let i=2;i<n-1;i++){const[x,y]=pts[i],[X,Y]=pts[i-1],L=Math.hypot(x-X,y-Y)||1,o=-W(i)*.28;f[i===2?'moveTo':'lineTo'](x+(y-Y)/L*-o*(x>X?1:-1)*0,y+o)}f.stroke()};
+const head=(f,x,y,a,s,m,open,t,c)=>{f.save();f.translate(x,y);f.scale(m,1);f.rotate(a);f.scale(s,s);f.lineCap=f.lineJoin='round';const P=pen(f),j=open*.55;if(open>.25){P('M.1 .06C.5 .05 .9 .1 1.25 .2C.9 .3 .4 .34 .05 .22Z','#7a1410')}f.save();f.rotate(j*.9);P('M-.25 .08C.2 .1 .8 .12 1.18 .1C.9 .34 .2 .4 -.25 .28Z',c[0]);P('M-.1 .3C.4 .36 .8 .3 1.1 .14','#1e0a06',.05);f.restore();f.save();f.rotate(-j*.55);P('M-.45 .2C-.55 -.2 -.2 -.52 .25 -.46C.7 -.42 1.12 -.2 1.32 .04C1.3 .14 1.1 .14 .9 .12L-.2 .14Z',c[0]);P('M-.45 .2C-.55 -.2 -.2 -.52 .25 -.46C.7 -.42 1.12 -.2 1.32 .04','#1e0a06',.06);P('M-.3 -.24C0 -.42 .4 -.4 .8 -.24','rgba(255,220,160,.6)',.07);P('M-.25 .0L.1 -.12 .0 .08Z',c[1]);P('M.55 -.2h.001','#ffd23a',.24);P('M.57 -.27V-.12','#120402',.07);P('M.36 -.34L.76 -.26','#1e0a06',.09);if(open>.25)for(const k of[1.02,.86])P(`M${k} .08l-.03 .26`,'#fff6e8',.05);f.restore();
+  const fl=Math.sin(t*9+x)>.1?1:.15;if(open<.25||fl>.5){const L=.55*fl;P(`M1.25 .1L${1.25+L} ${.12+Math.sin(t*22)*.06}l.2 -.12M${1.25+L} ${.12+Math.sin(t*22)*.06}l.2 .1`,'#e01818',.05)}f.restore()};
+const FC=[['#d8481e','#5a120a'],['#c8641e','#4a1a08'],['#e0702a','#6a1c0c'],['#b83018','#3e0c08']];
+let drops=null,falls=null;
+return{
+quail(f,t){birds??=mkBirds();flock??=(()=>{const R=rng(12),L=[];for(const[n,s0,s1,v,y0,y1]of[[70,9,14,.030,64,250],[44,18,26,.050,90,300],[20,32,46,.075,120,330],[9,54,72,.11,150,372]])for(let i=0;i<n;i++)L.push([R(),n===9?(i%2?64+R()*50:318+R()*50):y0+R()*(y1-y0),s0+R()*(s1-s0),v*(.85+R()*.4),R()*7,3.400+R()*1.600]);return L})();
+  for(const[a,y,s,v,o,fl]of flock){const p=(a+t*v)%1,x=-70+p*545,gl=Math.sin(t*.9+o*3)>.72,Y=y+Math.sin(p*9+o)*12+Math.sin(t*2+o)*3+p*p*34;bird(f,x,Y,s,gl?.12:t*fl+o,.06+Math.cos(p*9+o)*.10)}
+  // a few coming down by their feet
+  for(let i=0;i<6;i++){const P=4.500+i*.7,u=((t+i*1.300)%P)/P,x=30+i*66+u*36,y=300+u*u*104;if(u<.94)bird(f,x,y,30+i%3*5,t*6+i,.3)}fade(f)},
+snakes(f,t){
+  // crossing in front
+  for(const[i,[y,w,v,d,L]]of[[392,7,15,1,120],[418,10,21,-1,170],[402,6,12,-1,100],[428,9,17,1,150]].entries()){const X=((d>0?t*v+i*170:-t*v-i*150)%620+620)%620-110,pts=[];for(let k=0;k<=34;k++){const u=k/34,x=X-d*(1-u)*L;pts.push([x,y+Math.sin(x*.085*d-t*3.200*1+i)*w*1.050*(1-u*.35)])}const h=pts.at(-1),g=pts.at(-3);snake(f,pts,w,FC[i],t);head(f,h[0],h[1]-w*.2,-.12,w*1.050,d,0,t,FC[i])}
+  // coiled, swaying, striking
+  for(const[i,[x,y,s,m,o]]of[[150,414,1.250,-1,0],[262,410,1.150,1,1.900],[24,426,1.100,1,3.300],[372,424,1.350,-1,4.700]].entries()){const c=(t*.42+o)%2.600,st=c>2.200?Math.sin((c-2.200)/.4*3.140):0,rear=c>1.700&&c<2.200?(c-1.700)/.5:0,sw=Math.sin(t*1.900+o)*7,C=FC[(i+1)%4],w=10*s;
+    const co=[];for(let k=0;k<=30;k++){const u=k/30,a=u*11+o,r=(26-u*10)*s;co.push([x+Math.cos(a)*r,y-4*s-u*13*s+Math.sin(a)*r*.34])}snake(f,co,w,C,t);
+    const b=co.at(-1),hx=x+m*(st*52-rear*12)*s+sw*(1-st),hy=y-(66-st*30+rear*8)*s,nk=[];for(let k=0;k<=16;k++){const u=k/16,q=1-u;nk.push([q*q*q*b[0]+3*q*q*u*(x-m*26*s)+3*q*u*u*(x-m*(20-st*40)*s+sw)+u*u*u*hx,q*q*q*b[1]+3*q*q*u*(y-34*s)+3*q*u*u*(hy-6*s)+u*u*u*hy])}snake(f,nk,w,C,t);head(f,hx,hy,st*.25-rear*.25,w*1.300,m,Math.max(st,rear*.7),t+i,C)}fade(f)},
+gush(f,t){const X=126,Y=264;drops??=(()=>{const R=rng(8);return Array.from({length:420},(_,i)=>{const big=R();return{p:R(),P:.75+R()*.9,vx:30+R()*200,vy:-150+R()*170,r:.7+big*big*3.200,y:R()*46-14}})})();
+  f.save();f.lineCap='round';
+  // the rush itself: streaks sliding down inside the fall
+  const S=[];for(let i=0;i<26;i++){const u=i/25,x0=X+2,y0=Y-10+u*58,x1=122+u*128+Math.sin(t*2.600+i*1.700)*5,y1=408+Math.sin(i*2.300)*5;S.push([x0,y0,x0+34+u*44+Math.sin(t*3+i)*4,y0+6+u*14,x1,y1])}
+  for(const[k,col,w,d,v]of[[0,'rgba(168,220,236,.55)',7,[46,18],210],[1,'rgba(240,252,255,.85)',2.600,[22,30],300],[2,'rgba(255,255,255,.95)',1.300,[9,26],380]]){f.strokeStyle=col;f.lineWidth=w;f.setLineDash(d);for(const[i,[a,b,c,e,g,h]]of S.entries()){if((i+k)%(k+1))continue;f.lineDashOffset=-t*v-i*17;f.beginPath();f.moveTo(a,b);f.quadraticCurveTo(c,e,g,h);f.stroke()}}f.setLineDash([]);
+  // spray, thrown out and falling
+  for(const d of drops){const u=((t/d.P+d.p)%1)*d.P,x=X+6+d.vx*u,y=Y+d.y+d.vy*u+300*u*u;if(y>416||x>392)continue;const vy=d.vy+600*u,l=.020;f.strokeStyle=`rgba(240,251,255,${.92-u*.35})`;f.lineWidth=d.r;f.beginPath();f.moveTo(x,y);f.lineTo(x-d.vx*l,y-vy*l);f.stroke()}
+  // foam and rings where it lands
+  for(let i=0;i<44;i++){const u=((t*(.8+i%5*.12)+i*.37)%1),x=118+((i*47)%150)+Math.sin(i)*8,r=2+u*11;f.fillStyle=`rgba(244,252,255,${.55*(1-u)})`;f.beginPath();f.ellipse(x,408-u*8+(i%4)*2,r,r*.55,0,0,7);f.fill()}for(let i=0;i<9;i++){const u=((t*.34+i/9)%1);f.strokeStyle=`rgba(232,248,255,${.6*(1-u)})`;f.lineWidth=1.600;f.beginPath();f.ellipse(196,414,40+u*150,4+u*15,0,0,7);f.stroke()}
+  for(let i=0;i<12;i++){const u=((t*.22+i/12)%1),g=f.createRadialGradient(150+i*9+u*36,390-u*90,0,150+i*9+u*36,390-u*90,16+u*34);g.addColorStop(0,`rgba(226,244,250,${.20*Math.sin(u*3.140)})`);g.addColorStop(1,'rgba(226,244,250,0)');f.fillStyle=g;f.fillRect(90,240,300,180)}f.restore();fade(f,410,430)},
+sink(f,t){falls??=(()=>{const R=rng(14);return Array.from({length:46},()=>{const a=R()*6.283;return{a,p:R(),P:1.600+R()*1.800,s:3+R()*R()*13,r:(R()-.5)*9,k:Math.floor(R()*3)}})})();
+  for(const d of falls){const u=(t/d.P+d.p)%1,e=u*u,q=1-u*.62,x=206+Math.cos(d.a)*172*q,y=322+Math.sin(d.a)*62*q+e*78,s=d.s*(1-u*.55);if(y>424)continue;f.save();f.translate(x,y);f.rotate(d.r*u);f.globalAlpha=Math.min(1,(1-u)*4);f.fillStyle=['#7a4432','#4a2820','#a0634a'][d.k];f.beginPath();f.moveTo(-s,s*.5);f.lineTo(-s*.5,-s*.7);f.lineTo(s*.5,-s*.6);f.lineTo(s,s*.2);f.lineTo(s*.2,s*.8);f.closePath();f.fill();f.fillStyle='rgba(255,170,100,.35)';f.fillRect(-s*.5,-s*.7,s,s*.25);f.restore()}f.globalAlpha=1;
+  for(let i=0;i<70;i++){const u=((t*(.16+(i%7)*.02)+i*.137)%1),x=206+Math.sin(i*3.700)*110*(1-u*.2)+Math.sin(t*1.500+i)*9,y=400-u*250;f.fillStyle=`rgba(255,${150+i%4*22},80,${Math.sin(u*3.140)*.85})`;f.beginPath();f.arc(x,y,.7+(i%5)*.45,0,7);f.fill()}
+  for(let i=0;i<16;i++){const u=((t*.11+i/16)%1),x=206+Math.cos(i*2.400)*176,y=318+Math.sin(i*2.400)*58-u*96,r=18+u*44,g=f.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(190,118,84,${.30*Math.sin(u*3.140)})`);g.addColorStop(1,'rgba(190,118,84,0)');f.fillStyle=g;f.fillRect(x-r,y-r,r*2,r*2)}fade(f)}}})());
 
 const v=document.createElement('canvas'),fx=document.createElement('canvas'),box=document.createElement('div');box.className='live';box.append(v,fx);
 const shoot=!!window.__shoot,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=null,g=null,U={},dead=false,name='',raf=0,last=0,t0=0,flash=0,seen=true,bits=[],n=0,since=0;const sky=[];
