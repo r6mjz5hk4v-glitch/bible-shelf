@@ -37,12 +37,16 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .sm{animation:sm 6s ease-in-out infinite alternate}@keyframes sm{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
 .wv{animation:wv 7s linear infinite}.w2{animation-duration:11s;animation-direction:reverse}@keyframes wv{to{transform:translateX(40px)}}
 .rn{animation:rn 1.3s linear infinite}@keyframes rn{from{transform:translate(8px,-26px);opacity:0}30%{opacity:1}to{transform:translate(-8px,26px);opacity:0}}
+.scene.film{background:var(--bg)!important}@media (max-width:360px){.scene.film .in{min-height:calc(107.5vw + 64px + var(--t))!important}}.scene.film>#art{display:none}#pic{position:absolute;bottom:0;left:50%;width:min(100%,520px);transform:translateX(-50%);aspect-ratio:400/430;-webkit-mask:linear-gradient(transparent,#000 14%);mask:linear-gradient(transparent,#000 14%)}#pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#14405ae0,#14405a8c 34%,#14405a00 54%)}
+#pic img,#pic .live,#pic canvas,.frame img,.frame .live,.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.live{opacity:0;transition:opacity 1.1s}.live.on{opacity:1}
+.scene.film .in{min-height:calc(min(107.5vw,559px) + 34px + var(--t));padding-bottom:0;pointer-events:none}.scene.film .in a,.scene.film .in button{pointer-events:auto}
+@media (min-width:521px){#pic{-webkit-mask:linear-gradient(transparent,#000 14%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 14%),linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}}
 .bb,.rk{transform-origin:50% 80%;animation:bb 6s ease-in-out infinite alternate}@keyframes bb{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
 </style>
 <header class="scene" id="scene">
 <svg id="art" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 400 170"></svg>
 <svg id="sky" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 100"></svg>
-<div class="in"><div><p class="cap">Just finished</p><h2 id="done"></h2><p class="cap">Up next</p><h1 id="next"></h1><p class="cap" style="margin-top:4px"><button id="where"></button></p></div><a id="now"></a></div>
+<button id="pic" hidden></button><div class="in"><div><p class="cap">Just finished</p><h2 id="done"></h2><p class="cap">Up next</p><h1 id="next"></h1><p class="cap" style="margin-top:4px"><button id="where"></button></p></div><a id="now"></a></div>
 </header>
 
 <style>
@@ -72,12 +76,15 @@ main{padding-top:calc(18px + var(--t))}#v-tonight{margin-top:calc(-1*var(--t))}#
 .f{display:block;margin-top:22px}.f span{display:block;font-weight:600;margin-bottom:8px}textarea,input{width:100%;font-size:17px;border:1px solid var(--line);border-radius:12px;background:var(--deep);padding:12px 14px}textarea{min-height:124px;resize:vertical;display:block}::placeholder{color:var(--dim);opacity:1}
 #date{width:auto;min-height:44px;padding:6px 12px;font-size:16px}
 </style>
-<section id="v-text" hidden><div class="head"><div class="row"><button class="lk" id="tb">Back</button><h3 id="th"></h3><button class="lk" id="aa" aria-label="Change text size">Aa</button></div></div><article id="verses"></article></section>
+<section id="v-text" hidden><div class="head"><div class="row"><button class="lk" id="tb">Back</button><h3 id="th"></h3><button class="lk" id="aa" aria-label="Change text size">Aa</button></div></div><div id="pics"></div><article id="verses"></article></section>
 <style>
 #v-text .head{padding-bottom:6px}#th{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:66vw;text-align:center}.head .row>#th{flex:0 1 auto}
 @font-face{font-family:"Shelf Serif";src:url(serif.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Shelf Serif";src:url(serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}
 #verses{font-size:var(--fs,20px);line-height:1.62;padding-top:4px}#verses h2{font-size:1.15em;margin:26px 0 10px;scroll-margin-top:calc(70px + var(--t))}#verses .vv,#verses .pt{font-family:"Shelf Serif",Georgia,serif;font-weight:400}#verses .pt{font-style:italic;color:var(--soft);font-size:.86em;margin-bottom:8px}
 #verses sup{font:600 .6em/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--sun);margin-right:.35em;vertical-align:.45em}#verses span[data-v]{border-radius:4px;transition:background .3s}#verses .now{background:#2a6484;box-shadow:0 0 0 3px #2a6484;-webkit-box-decoration-break:clone;box-decoration-break:clone}#verses .fn{color:var(--soft);font-size:.86em}
+#pics:empty{display:none}#pics{margin:0 -20px;position:relative}#pics .reel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}#pics .reel::-webkit-scrollbar{display:none}#pics .reel>*{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:4/3;overflow:hidden;position:relative;display:block}#pics.two .reel{padding-inline:20px;scroll-padding-inline:20px}#pics.two .reel>*{flex-basis:88%;border-radius:14px;scroll-snap-align:start}#pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;display:block;transition:filter 1.4s,transform 1.4s}
+#pics:not(.two) .reel>*{-webkit-mask:linear-gradient(#000 80%,transparent);mask:linear-gradient(#000 80%,transparent)}#pics.shut .reel>*{aspect-ratio:16/8}#pics.shut img{filter:blur(16px) brightness(.5) saturate(.8);transform:scale(1.15)}#pics.shut p{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 40px;font-size:15px;color:#fff;text-shadow:0 0 6px #0b2636,0 0 12px #0b2636;pointer-events:none;text-wrap:balance}
+@media (min-width:641px){#pics{margin-inline:0}#pics .reel>*{border-radius:14px}}
 .turn{margin-top:14px;font-size:17px;line-height:1.35}
 #play{background:var(--deep);border-top:1px solid var(--line);padding:10px 0 max(12px,var(--b))}#play .row{gap:10px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#2a5a73;color:var(--soft)}#pp svg{width:20px;height:20px}#pt{white-space:nowrap;flex:none}#sp{text-align:center;padding:0;flex:none;min-width:58px;min-height:44px!important;margin:2px 0 0 4px;border:1px solid var(--line);border-radius:12px;font-weight:600}#ps{flex:1;min-width:0}.ear{width:17px;height:17px;margin-left:7px;vertical-align:-2px;color:var(--sun);display:inline-block}.ear.some{opacity:.45}.rec{display:flex;align-items:center;gap:7px;margin-top:3px}.rec .ear{margin:0;width:16px;height:16px;flex:none}#pp{position:relative;overflow:hidden}#pp .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
 #play .sk{min-width:54px;min-height:48px;border:1px solid var(--line);border-radius:12px;text-align:center;font-size:15px}#play .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}#ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play .lk{min-height:32px}#seek{width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
@@ -128,7 +135,13 @@ nav{background:#0c2433;display:grid;grid-template-columns:repeat(3,1fr);padding-
 #news{min-height:100dvh;display:flex;flex-direction:column;max-width:560px;margin:auto;padding-top:var(--t)}#news .ns{width:100%;height:96px;flex:none;display:block}
 #news .nb{flex:1;padding:4px 24px 20px}#news h1{font-size:28px;outline:0}#news .ni{border-top:1px solid var(--line);padding:16px 0 8px}#news h1+.ni{margin-top:20px}#news h2{font-size:18px}#news p{color:var(--soft);margin:5px 0 8px}#news .nf{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22px);padding:26px 24px max(18px,var(--b))}
 </style>
-<section id="news" hidden></section>
+<style>
+.showing{overflow:hidden}#show{position:fixed;inset:0;z-index:30;background:#0b2636;overflow:auto;overscroll-behavior:contain}#show .glow{position:fixed;inset:-60px;background-size:cover;background-position:50% 60%;filter:blur(44px) brightness(.42) saturate(1.1)}
+.sheet{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;padding:var(--t) 0 max(18px,var(--b))}.frame{position:relative;width:min(100vw,560px,calc((100dvh - var(--t) - var(--b) - 236px)*.93));min-width:min(100vw,240px);aspect-ratio:400/430;margin-top:auto;-webkit-mask:linear-gradient(transparent,#000 12%,#000 84%,transparent);mask:linear-gradient(transparent,#000 12%,#000 84%,transparent)}
+.sheet .tx{width:100%;max-width:560px;padding:2px 24px 0;text-shadow:0 0 8px #0b2636b0}.sheet .tx .note{display:flex;justify-content:space-between}.sheet h1{font-size:28px;color:var(--sun);margin-top:2px;text-wrap:balance}.sheet .tx p+h1+p{margin-top:8px;font-size:17px;text-wrap:pretty}.sheet .ft{width:100%;max-width:560px;padding:22px 24px 0;margin-bottom:auto}
+.rise .frame img{animation:rise 2s cubic-bezier(.2,.6,.3,1) both}@keyframes rise{from{filter:blur(26px) brightness(.12);transform:scale(1.12)}to{filter:none;transform:none}}.rise .tx,.rise .ft{animation:risen .9s 1.1s both}@keyframes risen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<section id="show" hidden></section><section id="news" hidden></section>
 <section id="gate" hidden></section><div id="ask" hidden></div>
 <script>
 // Saves to a private GitHub repo in place of a server. progress.json holds the reading; journal/ holds the
@@ -678,7 +691,7 @@ function sync(){say('Saved');setTimeout(()=>$('saved').textContent==='Saved'&&sa
 const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const SEAL='<svg class="seal" viewBox="0 0 26 26" role="img" aria-label="Badge earned"><circle cx="13" cy="13" r="12" fill="#ffd9a0"/><circle cx="13" cy="13" r="9.500" fill="none" stroke="#a9773a"/><path d="m8.500 13.300 3 3 6-6.500" fill="none" stroke="#12303f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // One star per story, always in the same place; a finished story lights its star, and the latest night's stars twinkle.
-const spot=i=>{const f=(a,b)=>{const x=Math.sin(i*a+b)*43758.5453;return x-Math.floor(x)};return[f(12.9898,1)*100,f(78.233,2)*60]};
+const spot=i=>{const f=(a,b)=>{const x=Math.sin(i*a+b)*43758.5453;return x-Math.floor(x)};return[f(12.9898,1)*100,f(78.233,2)*($('scene').classList.contains('film')?40:60)]};
 function paintSky(){
   const W=$('scene').clientWidth||390,H=$('scene').clientHeight||420,dot=(i,r)=>{const[x,y]=spot(i),a=x*W/100,b=y*H/100;return`M${(a-r).toFixed(1)} ${b.toFixed(1)}a${r} ${r} 0 1 0 ${2*r} 0a${r} ${r} 0 1 0 ${-2*r} 0`};
   let off='',on='',glow='',back='',last='',tw='';const lit=[];for(const s of ST){if(S.left(s).length){if(s.i%4===0)off+=dot(s.i,.8);continue}const d=s.cs.reduce((m,c)=>S.read[s.b.id][c]>m?S.read[s.b.id][c]:m,'');lit.push([s.i,d]);if(d>last)last=d}
@@ -855,7 +868,7 @@ const titles=l=>l.length>4?l.slice(0,3).join(', ')+' and '+(l.length-3)+' more':
 function paintTop(){
   $('done').textContent=S.done?S.done.t:'Nothing yet';const n=S.ahead[0],k=n?n.b.s:7,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;
   $('next').textContent=n?n.t:'The whole Bible is read';$('where').innerHTML=n?`Read ${esc(place(n))}`:'';$('where').onclick=()=>n&&openText(storyRef(n));
-  $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,15,mid(118,d+' of '+bs.length,'books',19))+SECT[k][0];paintSky();paintScene();
+  $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,15,mid(118,d+' of '+bs.length,'books',19))+SECT[k][0];paintArt();paintSky();
   const w=S.week.n,t=nights[today()],ds=gap(today(),START),row=(a,b)=>`<div class="li"><span>${a}</span><span class="note num">${b}</span></div>`;
   const pace=!S.started?['Plan starts',ds===1?'Tomorrow':'January 1, in '+ds+' days']:['Pace',S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'On schedule'];
   $('facts').innerHTML=(t&&!empty(t)?`<button class="li" id="edit" ${FAM.edit?'':'disabled'}><span>Tonight<span class="note" style="display:block">${esc(t.seq.length?titles(t.seq.map(k=>KEY[k].t)):'Journal only')}</span></span><span class="lk edit" style="min-height:0">Edit</span></button>`:'')
@@ -944,14 +957,15 @@ const navOf=v=>v==='family'?'progress':v;
 function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText();if(v==='timeline')paintTimeline()}
 let from='tonight',tlFrom='section-1';
 function paintTimeline(){if(!$('v-timeline').firstChild)$('v-timeline').innerHTML='<button class="lk" id="tlb">Back</button><iframe src="timeline.html" title="Kings and prophets, a timeline from Joshua to Malachi"></iframe>'}
-let last='';
+let last='',reveal=null;
 function route(){
   const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef='';trail=[]}if(h==='timeline'){if(last&&last!==h)tlFrom=last}else $('v-timeline').innerHTML='';if(last!==h)outline=false;const back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;
   const[k,id]=where(),v=tab();document.body.classList.toggle('reading',v==='read');const ask=k==='read'&&id?id.toUpperCase():'';
   for(const x of['tonight','read','write','progress','journal','family','text','timeline'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
   if(v!=='read'&&v!=='write'&&v!=='text'&&v!=='timeline'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read'){const i=back?list.findIndex(x=>x.s.b.id===back[1].toUpperCase()&&(x.c?x.c>=+back[2]:x.s.z>=+back[2])):-1;i<0?toNext(ask):roll(i)}}
-let tt;function toast(t,label,fn){const[x,b]=$('toast').children;x.textContent=t;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('toast').hidden=true;fn?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+navOf(v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint(true);scrollTo(0,0);if(v==='read'){const i=back?list.findIndex(x=>x.s.b.id===back[1].toUpperCase()&&(x.c?x.c>=+back[2]:x.s.z>=+back[2])):-1;i<0?toNext(ask):roll(i)}
+  if(v!=='tonight')holdStill();if(v==='write')warm();const l=reveal;reveal=null;if(l&&v==='tonight'){const back=$('toast').hidden?null:toast.last;$('toast').hidden=true;openShow(l,0,true,()=>back&&toast(...back))}else closeShow()}
+let tt;function toast(t,label,fn){toast.last=[t,label,fn];const[x,b]=$('toast').children;x.textContent=t;b.hidden=!label;b.textContent=label||'';b.onclick=()=>{$('toast').hidden=true;fn?.()};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,8000)}
 
 // Nothing counts as read until Log it. Until then picks and words are a draft that stays on this phone.
 let pick=new Map(),text={};
@@ -971,6 +985,7 @@ function logIt(){
   if(!ready||!pick.size&&!wrote())return;const d=day,ps=picks(),was=[pick,text],notes=val('notes'),prayer=val('prayer');
   pick=new Map();text={...text};delete text[d];
   commit(d,n=>{for(const[s,cs]of ps){const id=s.b.id;n.ch[id]=[...new Set([...(n.ch[id]||[]),...cs])].sort((a,b)=>a-b);n.seq=[...n.seq.filter(k=>k!==s.key),s.key]}n.notes=notes;n.prayer=prayer},d===today()?'Logged':'Logged for '+short(d),()=>{[pick,text]=was;day=d;follow=d===today();keep()});
+  reveal=ps.filter(([s])=>!S.left(s).length).flatMap(([s])=>picsOf(s));if(!reveal.length)reveal=null;
   day=today();follow=true;bookId='';keep();document.activeElement?.blur();location.hash='tonight';
 }
 function paintBar(){
@@ -997,7 +1012,7 @@ function beside(r,d){const chap=!isStory(r)||mode==='c'&&r.a===r.z;let i;
 const SIZES=[17,20,24];let big=1;try{big=Math.min(2,Math.max(0,+(localStorage.getItem('shelf-size')??1)))}catch{}
 let shownRef='',textFrom='tonight',trail=[],backTo=null;   // trail: the pages left by tapping a signpost, so Back returns to them
 async function paintText(){
-  const r=refNow();if(!r)return;const key=refOf(r);$('v-text').style.setProperty('--fs',SIZES[big]+'px');if(shownRef===key)return;
+  const r=refNow();if(!r)return;const key=refOf(r);paintPics(r);$('v-text').style.setProperty('--fs',SIZES[big]+'px');if(shownRef===key)return;
   shownRef=key;stopAll();const s=isStory(r);$('th').textContent=s?s.t:refName(r);$('verses').innerHTML='<p class="note">Opening</p>';paintPlay();
   let d;try{d=await textOf(r.b.id)}catch{if(shownRef===key){shownRef='';$('verses').innerHTML='<p>The text could not load. Check your connection.</p><button class="lk" id="retry">Try again</button>'}return}
   if(shownRef!==key)return;let h='';
@@ -1149,6 +1164,43 @@ async function pickVoice(){
 $('pp').onclick=press;$('sp').onclick=()=>setPace(PACE[(PACE.indexOf(pace)+1)%PACE.length]);$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
 $('tb').onclick=()=>{const t=trail.pop();if(t)[location.hash,backTo]=t;else location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
 $('verses').onclick=e=>{if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}if(e.target.closest('.sign a'))trail.push([shownRef,scrollY]);const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
+// ---- Pictures. A story with a picture shows it dim and blurred until it is read. Logging it opens the picture full screen,
+// and then it stays on the story's page and behind Tonight. The still loads first; the moving one fades in over it.
+const PICS={"GEN.1":[["creation","GEN.1","First light breaks over new water and new land (1:3, 1:9)"]],"GEN.3":[["fall","GEN.3","They hear God walking in the garden, and they hide from him among the trees (3:7-10)"]],"GEN.4":[["cain","GEN.4","Cain raises a stone over his brother in the field (4:8)"]],"GEN.5":[["fam5","GEN.5","Two lines from Adam: Cain's (4:17-22) and Seth's, down to Noah (5)"]],"GEN.6":[["ark","GEN.6","The flood swallows the last mountaintop while the ark rides past (7:19-20)"]],"GEN.9":[["rainbow","GEN.9","Noah gives thanks at the altar under the first rainbow (8:20, 9:13)"]],"GEN.10":[["fam10","GEN.10","Family tree, Noah's three sons and the nations"]],"GEN.11":[["babel","GEN.11","The tower climbs for heaven, brick by brick (11:4)"]],"GEN.12":[["call","GEN.12","Abram walks away from everything he knows, into an empty land (12:1, 12:4)"]],"GEN.13":[["lot","GEN.13","Lot looks at the green valley and sees everything but the storm over Sodom (13:10-13)"]],"GEN.14":[["rescue","GEN.14","A night raid. Abram and 318 men fall on the kings to take back Lot (14:14-15)"]],"GEN.15":[["stars","GEN.15","Fire passes between the pieces, and God binds Himself to His promise under countless stars (15:5, 15:17)"]],"GEN.16":[["hagar","GEN.16","Pregnant and running, Hagar is found at the spring. Ishmael is not born yet (16:7-11)"]],"GEN.17":[["name","GEN.17","God Almighty appears, and Abram goes face down in the dirt (17:1-3)"]],"GEN.18":[["visitors","GEN.18","Three strangers under the oak, and Abraham on his face in front of them (18:1-2)"]],"GEN.19":[["sodom","GEN.19","Fire falls on Sodom. Lot runs, and his wife looks back (19:24-26)"]],"GEN.20":[["abimelech","GEN.20","\"She is my sister.\" Abraham looks away while the king's men take his wife (20:2)"]],"GEN.21":[["isaac","GEN.21","Sarah is ninety, Abraham is a hundred, and the baby is real (21:2-6)"],["shrub","GEN.21b","The water is gone. Hagar turns away so she won't see her son die, and God hears the boy (21:15-19)","Hagar in the Wilderness"]],"GEN.22":[["moriah","GEN.22","His son is old enough to know. The knife is up, and the ram is already caught (22:9-13)"]],"GEN.23":[["sarah","GEN.23","Abraham buries Sarah in the only land he owns (23:19-20)"]],"GEN.24":[["rebekah","GEN.24","At the well at evening, the answer to a prayer walks up with a jar (24:11-15)"]],"GEN.25":[["stew","GEN.25","Starving, Esau trades his birthright for a bowl of red stew (25:30-34)"]],"GEN.26":[["wells","GEN.26","They brawl over the water. Isaac shoulders his spade and goes to dig another well (26:19-22)"]],"GEN.27":[["stolen","GEN.27","Blind Isaac blesses the wrong son, with Esau at the door (27:22-30)"]],"GEN.28":[["ladder","GEN.28","Heaven opens over a man asleep on a rock (28:11-12)"]],"GEN.29":[["rachel","GEN.29","\"In the morning, behold, it was Leah.\" Seven years of work, and the wrong bride (29:20-25)"]],"GEN.30":[["family","GEN.30","\"Give me children, or else I die.\" Rachel weeps while Leah's tents fill (30:1)"]],"GEN.31":[["laban","GEN.31","A heap of stones between two camps, and neither side may cross it (31:46-52)"]],"GEN.32":[["wrestle","GEN.32","Jacob wrestles until daybreak, and will not let go without a blessing (32:24-26)"]],"GEN.33":[["peace","GEN.33","Four hundred men are coming, and Esau runs. Then he throws his arms around his brother (33:1-4)"]],"GEN.34":[["shechem","GEN.34","Simeon and Levi burn for revenge, and bring their sister out (34:25-26)"]],"GEN.35":[["bethel","GEN.35","He once slept here alone, on the run. Now he pours oil on a stone where God spoke with him, his whole house behind him (35:7, 35:14)"]],"GEN.36":[["fam36","GEN.36","Family tree, Esau's sons, who became Edom"]],"GEN.37":[["coat","GEN.37","From the bottom of the pit: his brothers above, his coat in their hands (37:23-24)"]],"GEN.38":[["tamar","GEN.38","Dragged out to burn, Tamar holds up his staff and seal: \"Whose are these?\" (38:24-25)"]],"GEN.39":[["potiphar","GEN.39","Potiphar's wife has him by the robe, and Joseph tears loose and runs (39:12)"]],"GEN.40":[["prison","GEN.40","One dream ends with a cup in Pharaoh's hand. The other ends with birds (40:9-19)"]],"GEN.41":[["cows","GEN.41","Pharaoh's dream: seven starved cows come up from the Nile after seven fat ones (41:1-4)"]],"GEN.42":[["bowing","GEN.42","Ten brothers bow to the governor of Egypt, and do not know his face (42:6-8)"]],"GEN.45":[["reveal","GEN.45","Joseph falls on Benjamin's neck and weeps so loudly that all Egypt hears (45:2, 45:14)"]],"GEN.46":[["wagons","GEN.46","Seventy people and one old man roll toward Egypt, and the son he thought was dead (46:5, 46:27-30)"]],"GEN.48":[["hands","GEN.48","Old Jacob crosses his arms and gives the younger boy the better blessing (48:14-19)"]],"GEN.50":[["coffin","GEN.50","\"Ye shall carry up my bones from hence.\" Joseph lies in a coffin in Egypt, and the road home is waiting (50:24-26)"]]};
+const picsOf=s=>s&&PICS[s.key]?PICS[s.key].map(([id,file,say,title])=>({id,src:'art/'+file+'.webp',say,s,t:title||s.t})):[];
+let filmJs=null;const film=()=>filmJs??=still()?Promise.reject():new Promise((ok,no)=>{const e=document.createElement('script');e.src='art.js';e.onload=()=>ok(window.Film);e.onerror=()=>{filmJs=null;no()};document.head.append(e)});
+let moving='';   // which place should have the moving picture: '' for none
+function move(place,el,id,wait){moving=place+id;const me=moving;setTimeout(()=>{if(moving===me)film().then(F=>{if(moving===me&&el.isConnected)F.start(el,id)}).catch(()=>{})},wait)}
+function holdStill(){moving='';window.Film?.stop()}
+let artNow='';
+function paintArt(){
+  const p=picsOf(S.done)[0],b=$('pic');if(!p||p.src===paintArt.bad){artNow='';$('scene').classList.remove('film');b.hidden=true;if(!moving.startsWith('full'))holdStill();return paintScene()}
+  $('scene').classList.add('film');b.hidden=false;if(artNow!==p.src){artNow=p.src;b.setAttribute('aria-label','See the picture: '+p.t);b.innerHTML='<img alt="">';const i=b.firstChild;i.onerror=()=>{paintArt.bad=p.src;paintArt();paintSky()};i.src=p.src}
+  if(tab()==='tonight'&&$('show').hidden&&moving!=='tonight'+p.id)move('tonight',b,p.id,900);
+}
+// On a story's page: the picture once it is read, a blurred one until then.
+const storyAt=r=>r&&(isStory(r)||r.b.st.find(s=>r.a>=s.a&&r.z<=s.z));
+function paintPics(r){
+  const s=storyAt(r),l=picsOf(s),e=$('pics');if(!l.length||!ready){e.innerHTML='';e.dataset.k='';return}const open=!S.left(s).length,k=s.key+open;if(e.dataset.k===k)return;e.dataset.k=k;
+  e.className=(open?'shown':'shut')+(l.length>1?' two':'');
+  e.innerHTML=`<div class="reel">${l.map((p,i)=>open?`<button data-pic="${i}" aria-label="See the picture: ${esc(p.say)}"><img src="${p.src}" alt="" width="800" height="860"></button>`:`<div><img src="${p.src}" alt="" width="800" height="860"></div>`).join('')}</div>${open?'':`<p>${FAM.edit?'Log this story to see its picture':'You will see this picture once the story is logged'}${l.length>1?'s':''}</p>`}`.replace('its pictures','its two pictures').replace('this pictures','these pictures');
+  e.querySelectorAll('img').forEach(i=>i.onerror=()=>{e.innerHTML='';e.dataset.k=''});
+}
+// Full screen. fresh: just logged, so each picture comes up out of the dark.
+let showing=null;
+function openShow(l,at=0,fresh=false,after){if(!l.length)return;showing={l,at,fresh,after,back:document.activeElement};$('show').hidden=false;document.body.classList.add('showing');drawShow();document.addEventListener('keydown',showKey)}
+function drawShow(){
+  const{l,at,fresh}=showing,p=l[at],more=at<l.length-1,e=$('show');holdStill();
+  e.innerHTML=`<div class="glow" style="background-image:url(${p.src})"></div><div class="sheet${fresh?' rise':''}" role="dialog" aria-modal="true" aria-labelledby="st1"><div class="frame"><img src="${p.src}" alt="${esc(p.say)}"></div><div class="tx"><p class="note num">${esc(place(p.s))}${l.length>1?`<span>${at+1} of ${l.length}</span>`:''}</p><h1 id="st1">${esc(p.t)}</h1><p>${esc(p.say)}</p></div><div class="ft"><button class="go" id="nx">${more?'Next picture':fresh?'Done':'Close'}</button></div></div>`;
+  e.scrollTop=0;$('nx').focus({preventScroll:true});move('full',e.querySelector('.frame'),p.id,fresh?2100:500);if(more)new Image().src=l[at+1].src}
+function nextShow(){if(!showing)return;if(showing.at<showing.l.length-1){showing.at++;drawShow()}else closeShow()}
+function closeShow(){if(!showing)return;const{after,back}=showing;showing=null;holdStill();$('show').hidden=true;$('show').innerHTML='';document.body.classList.remove('showing');document.removeEventListener('keydown',showKey);after?.();if(tab()==='tonight')paintArt();if(back?.isConnected)back.focus({preventScroll:true})}
+const showKey=e=>{if(e.key==='Escape')closeShow();else if(e.key==='ArrowRight')nextShow()};
+$('show').onclick=e=>{if(e.target.closest('#nx'))nextShow()};
+$('pic').onclick=()=>openShow(picsOf(S.done));
+$('pics').onclick=e=>{const b=e.target.closest('[data-pic]');if(b)openShow(picsOf(storyAt(refNow())),+b.dataset.pic)};
+// Before logging, have the pictures ready so nothing has to load on the night.
+const warm=()=>{const l=picks().filter(([s,cs])=>S.left(s).every(c=>cs.includes(c))).flatMap(([s])=>picsOf(s));for(const p of l)new Image().src=p.src;if(l.length)film().catch(()=>{})};
 $('date').max=today();
 $('go').onclick=()=>{const v=tab();if(v==='write')return logIt();if(v==='read')return void(location.hash='write');if(!pick.size&&!wrote())bookId='';location.hash=wrote()&&!pick.size?'write':'read'};
 $('cancel').onclick=()=>{const was=[pick,{...text},day],any=pick.size||wrote();pick=new Map();delete text[day];day=today();follow=true;keep();location.hash=from;if(any)toast('Draft cleared','Undo',()=>{[pick,text,day]=was;follow=day===today();keep();paint(true)})};
@@ -1183,6 +1235,8 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:2,at:'2026-12-27',items:[
+    {t:'Genesis in pictures',p:'Every Genesis story has its own picture now. It stays blurred until you log the story, then opens full screen and stays on that story\'s page.',go:'text-GEN.1-2'}]},
   {n:1,at:'2026-12-27',items:[
     {t:'Kings and prophets',p:'Swipe through a timeline from Joshua to Malachi, and see who ruled when each prophet spoke.',go:'timeline'},
     {t:'What each section is about',p:'A short summary at the top, with an outline to open before you dive in.',go:'section-0'},
@@ -1204,8 +1258,8 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='3bd379b93a62';let newer='',asked=Date.now();
-const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&$('ask').hidden&&$('news').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
+const BUILD='d7defe0846d6';let newer='',asked=Date.now();
+const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewer()});addEventListener('hashchange',()=>setTimeout(refresh,400));
