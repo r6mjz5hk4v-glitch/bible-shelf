@@ -2269,7 +2269,7 @@ return(f,t)=>{if(!body)make();const p=PEN(f);
   const q=f.createLinearGradient(0,404,0,430);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(1,'#000');f.globalCompositeOperation='destination-out';f.fillStyle=q;f.fillRect(0,404,400,36);f.globalCompositeOperation='source-over'}})();
 
 const v=document.createElement('canvas'),fx=document.createElement('canvas'),box=document.createElement('div');box.className='live';box.append(v,fx);
-const shoot=!!window.__shoot,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=null,g=null,U={},dead=false,name='',raf=0,last=0,t0=0,flash=0,seen=true,bits=[],n=0,since=0;const sky=[];
+const shoot=!!window.__shoot,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let f=null,g=null,U={},dead=false,name='',raf=0,last=0,t0=0,flash=0,seen=true,bits=[],n=0,since=0,held=0;const sky=[];
 v.addEventListener('webglcontextlost',e=>{e.preventDefault();dead=true;stop()});
 function ready(){if(g)return true;if(dead)return false;f=fx.getContext('2d');g=v.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power',preserveDrawingBuffer:shoot});if(!g){dead=true;return false}
   const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(x));return x},pr=g.createProgram();
@@ -2298,11 +2298,12 @@ function paint(W2,H2,t){if(v.width!==W2||v.height!==H2){v.width=fx.width=W2;v.he
   g.viewport(0,0,W2,H2);g.uniform1f(U.t,t);g.uniform1f(U.flash,flash);g.drawArrays(g.TRIANGLES,0,3);over(t)}
 function load(id){name=id;const s=LOOK[id],b=Board();s.draw(b);[b.c,b.d].forEach((c,i)=>{g.activeTexture(g.TEXTURE0+i);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c.canvas);c.canvas.width=c.canvas.height=0});g.uniform2f(U.L,...s.L);for(const k of['s0','s1','s2','lc','cl'])g.uniform3f(U[k],...s[k]);g.uniform3f(U.fogc,...s.fog);for(const k of['cloud','rays','fogA','wind','hor','disc','dark'])g.uniform1f(U[k],s[k]);
   const q=rng(4);bits=Array.from({length:s.fx==='rain'?90:s.fx==='birds'?13:s.fx==='none'?0:46},()=>[q(),q(),q(),q()])}
-const frame=()=>{const w=box.clientWidth,r=Math.min(devicePixelRatio||1,2);if(w)paint(Math.round(w*r),Math.round(w*1.075*r),(performance.now()-t0)/1000+6)};
+const frame=()=>{const w=box.clientWidth,r=Math.min(devicePixelRatio||1,2);if(w)paint(Math.round(w*r),Math.round(w*1.075*r),((held||performance.now())-t0)/1000+6)};
 // Thirty pictures a second at most. A phone that cannot manage about twelve keeps the still picture instead.
 function loop(now){raf=requestAnimationFrame(loop);if(now-last<32)return;if(now-last<400){since+=now-last;if(++n===40&&since>3300&&!window.__slowok){dead=true;return stop()}}last=now;frame()}
-const run=()=>{cancelAnimationFrame(raf);if(box.isConnected&&seen&&!document.hidden){n=since=0;raf=requestAnimationFrame(loop)}};
+const run=()=>{cancelAnimationFrame(raf);if(box.isConnected&&seen&&!document.hidden){if(held)return frame();n=since=0;raf=requestAnimationFrame(loop)}};
 new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;run()}).observe(box);document.addEventListener('visibilitychange',run);
 function stop(){cancelAnimationFrame(raf);box.classList.remove('on');box.remove()}
-return{start(el,id){if(calm||!LOOK[id]||!ready())return false;if(name!==id){load(id);t0=performance.now()}if(box.parentNode!==el){box.classList.remove('on');el.append(box)}seen=true;frame();box.offsetWidth;box.classList.add('on');run();return true},stop,get on(){return box.isConnected?name:''},get dead(){return dead},ids:()=>Object.keys(LOOK),say:id=>LOOK[id].say,
+const hold=on=>{if(on===!!held)return;if(on)held=performance.now();else{t0+=performance.now()-held;held=0}run()};
+return{hold,start(el,id,still=false){if(calm||!LOOK[id]||!ready())return false;hold(false);if(name!==id){load(id);t0=performance.now()}if(still)held=performance.now();if(box.parentNode!==el){box.classList.remove('on');el.append(box)}seen=true;frame();box.offsetWidth;box.classList.add('on');run();return true},stop,get on(){return box.isConnected?name:''},get dead(){return dead},ids:()=>Object.keys(LOOK),say:id=>LOOK[id].say,
   still(id,w=800){if(!ready())return'';load(id);paint(w,Math.round(w*1.075),6);const c=document.createElement('canvas');c.width=v.width;c.height=v.height;const x=c.getContext('2d');x.drawImage(v,0,0);x.drawImage(fx,0,0);return c.toDataURL('image/webp',.84)}}})();
