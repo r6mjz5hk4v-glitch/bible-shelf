@@ -29,7 +29,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .scene>#art{inset:auto 0 -1px;height:clamp(150px,42.5vw,280px);-webkit-mask:linear-gradient(transparent,#000 16%);mask:linear-gradient(transparent,#000 16%)}
 .scene .in{position:relative;padding-top:calc(20px + var(--t));padding-bottom:clamp(162px,45vw,290px);text-shadow:0 0 3px var(--bg),0 0 5px var(--bg),0 0 7px var(--bg);display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
 /* Safari paints stray copies of shadowed text inside a drawing, so none there. */.scene svg,.scene svg text{text-shadow:none}.scene .in>div{flex:1}.cap{color:var(--soft);font-size:14px}.scene h2{font-size:18px}.scene h1{font-size:25px;color:var(--sun);text-wrap:balance}.scene h2+.cap{margin-top:14px}#where{color:var(--ink);min-height:44px;margin:-6px 0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8fb3c4}
-#now{flex:none;width:118px;color:inherit;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}#now svg{width:118px;height:118px;display:block;margin-bottom:6px}
+#now{flex:none;width:118px;color:inherit;text-align:center;text-decoration:none;font-size:14px;font-weight:600;line-height:1.25}#now svg{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:6px}@media (min-width:361px){#now{width:130px}}@media (min-width:385px){#now{width:140px}}
 .fm,.gl,.sm,.wv,.rn,.bb,.rk{transform-box:fill-box}
 .fm{transform-origin:50% 100%;animation:fm 2.2s ease-in-out infinite alternate}@keyframes fm{0%{transform:scale(1)}50%{transform:scale(.96,1.04)}100%{transform:scale(1.03,.97)}}
 .tw{animation:tw 3.6s ease-in-out infinite alternate}@keyframes tw{0%,25%{opacity:1}100%{opacity:.35}}
@@ -50,7 +50,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 
 <style>
 main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:calc(-1*var(--t))}#warn{border:1px solid var(--sun);border-radius:12px;padding:11px 14px;margin-bottom:16px;font-size:15px}
-.wk{display:flex;gap:6px}.wk i{width:9px;height:9px;border-radius:50%;background:#47758b}.wk i.y{background:var(--sun)}
+
 #facts .li:first-child{border-top:0}
 .head{position:sticky;top:0;z-index:4;background:var(--bg);margin:calc(-18px - var(--t)) -20px 0;padding:calc(6px + var(--t)) 20px 12px;border-bottom:1px solid var(--line)}
 .head .row{min-height:46px}.head .row>*{flex:1}.head .row>.lk{flex:1}.head .row>:nth-child(2){flex:none}.head .row>:last-child{text-align:right}
@@ -882,13 +882,11 @@ const titles=l=>l.length>4?l.slice(0,3).join(', ')+' and '+(l.length-3)+' more':
 
 function paintTop(){
   $('done').textContent=S.done?S.done.t:'Nothing yet';const n=S.ahead[0],k=n?n.b.s:7,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;
-  $('next').textContent=n?n.t:'The whole Bible is read';$('where').innerHTML=n?`Read ${esc(place(n))}`:'';$('where').onclick=()=>n&&openText(storyRef(n));
+  $('next').textContent=n?n.t:'The whole Bible is read';const h=$('next');h.style.fontSize='';if(h.scrollWidth>h.clientWidth&&h.clientWidth)h.style.fontSize=Math.max(17,Math.floor(25*h.clientWidth/h.scrollWidth))+'px';$('where').innerHTML=n?`Read ${esc(place(n))}`:'';$('where').onclick=()=>n&&openText(storyRef(n));
   $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,15,mid(118,d+' of '+bs.length,'books',19))+SECT[k][0];paintArt();
-  const w=S.week.n,t=nights[today()],ds=gap(today(),START),row=(a,b)=>`<div class="li"><span>${a}</span><span class="note num">${b}</span></div>`;
-  const pace=!S.started?['Plan starts',ds===1?'Tomorrow':'January 1, in '+ds+' days']:['Pace',S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'On schedule'];
+  const t=nights[today()],long=d=>fmt(d,{month:'long',day:'numeric',year:'numeric'}),end=S.total===TOTAL?['Finished',long(Object.keys(nights).filter(d=>nights[d].seq.length).sort().at(-1))]:['Estimated finish',long(S.end)];
   $('facts').innerHTML=(t&&!empty(t)?`<button class="li" id="edit" ${FAM.edit?'':'disabled'}><span>Tonight<span class="note" style="display:block">${esc(t.seq.length?titles(t.seq.map(k=>KEY[k].t)):'Journal only')}</span></span><span class="lk edit" style="min-height:0">Edit</span></button>`:'')
-    +`<div class="li"><span>This week</span><span class="wk" aria-hidden="true">${Array.from({length:Math.max(NIGHTS,w)},(_,i)=>`<i class="${i<w?'y':''}"></i>`).join('')}</span><span class="note num">${w} of 5 nights</span></div>`
-    +row('Streak',pl(S.streak,'week'))+row(...pace);
+    +`<div class="li"><span>${end[0]}</span><span class="note num">${end[1]}</span></div>`;
   const go=n?alongside(n):[];if(go.length)$('facts').insertAdjacentHTML('afterbegin',`<div class="li with"><span>Goes with</span><span>${go.slice(0,4).map(([r,t])=>`<a href="#text-${r}">${esc(t)}</a>`).join('')}</span></div>`);
 }
 let bookId='',mode='s';try{mode=localStorage.getItem('shelf-mode')==='c'?'c':'s'}catch{}
@@ -1460,7 +1458,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='f02b1e6f59c8';let newer='',asked=Date.now();
+const BUILD='22c5b45e118a';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
