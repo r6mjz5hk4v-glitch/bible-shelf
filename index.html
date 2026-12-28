@@ -97,7 +97,7 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 #nb{display:flex;align-items:center;justify-content:center;gap:5px;flex:none}#nb svg{width:22px;height:22px}#nb b:empty{display:none}
 .verses span[data-v]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.verses .nt{background:#ffd9a02e;box-shadow:0 0 0 3px #ffd9a02e;-webkit-box-decoration-break:clone;box-decoration-break:clone}.verses .np{background:#ffd9a066!important;box-shadow:0 0 0 3px #ffd9a066!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 #nsheet,.nslip{position:fixed;left:0;right:0;bottom:0;z-index:15}.nslip{overflow:hidden;padding-top:40px}:is(#nsheet,.nslip) .card{display:flex;flex-direction:column;max-width:640px;margin:0 auto;background:var(--bg);border-radius:20px 20px 0 0;border-top:1px solid var(--line);box-shadow:0 -10px 30px #06172266;overflow:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1);will-change:transform}
-.nhd{flex:none;padding:0 20px;touch-action:none;-webkit-user-select:none;user-select:none}.grab{display:block;width:100%;height:22px;padding:0}.grab::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#6f97aa;margin:0 auto}.nbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px max(14px,var(--b))}@media (pointer:coarse){.card:not(.tall)>.nbd{overflow:hidden;touch-action:none}}.wr .nbd{display:flex;flex-direction:column}.wr .nbd>*{flex:none}.tall.wr .nbd>textarea{flex:1 0 auto}.nbd>.nc:first-child{border:0}
+.nhd{flex:none;padding:0 20px;touch-action:none;-webkit-user-select:none;user-select:none}.grab{display:block;width:100%;height:22px;padding:0}.grab::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#6f97aa;margin:0 auto}.nbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px max(14px,var(--b))}.flat>.nbd{touch-action:none}.wr .nbd{display:flex;flex-direction:column}.wr .nbd>*{flex:none}.wr .nbd>textarea{flex:1 0 auto}.nbd>.nc:first-child{border:0}
 :is(#nsheet,.nslip) h2{font-size:20px}:is(#nsheet,.nslip) textarea{min-height:92px;margin-top:10px}:is(#nsheet,.nslip) input{margin-top:10px;min-height:46px}:is(#nsheet,.nslip) .go{margin-top:12px}:is(#nsheet,.nslip) .nf0{margin-top:2px}.noting #verses{padding-bottom:60vh}
 .nc{border-top:1px solid var(--line);padding:6px 0 12px}.nc .lk{min-height:40px;font-weight:600}.nc p{white-space:pre-wrap;overflow-wrap:anywhere}.nc .note{margin-top:4px}
 .pr{width:44px;height:44px;flex:none}.taping{overflow:hidden}#tape{position:fixed;inset:0;z-index:28;background:var(--bg);overflow:hidden}.tart{flex:1;min-height:0;margin:-44px -20px 10px;position:relative;pointer-events:none;container-type:size;transition:opacity .8s}.over .tart{opacity:.45}.tpic{position:absolute;inset:0;margin:auto;overflow:hidden;opacity:0;transition:opacity 1.600s;width:min(100cqw,calc(100cqh*400/430));height:min(100cqh,calc(100cqw*430/400))}.tpic.on{opacity:1}.tpic img,.tpic .live,.tpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.tpic.shut img{filter:blur(14px) brightness(.82)}.tpic::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),#14405a00 15%,#14405a00 95%,var(--bg))}@container (min-aspect-ratio:401/430){.tpic::after{background:linear-gradient(90deg,var(--bg),#14405a00 9%,#14405a00 91%,var(--bg)),linear-gradient(var(--bg),#14405a00 15%,#14405a00 95%,var(--bg))}}@supports not (width:1cqw){.tpic .live{display:none}}
@@ -1288,29 +1288,36 @@ function paintNotes(){const r=refNow();if(!r||tab()!=='text')return;const l=note
 // up: bring the verse to the top, so the ones after it can be tapped above the sheet
 const toVerse=(k,room=0,up)=>{const e=k&&document.querySelector(`#verses [data-v="${k}"]`);if(!e)return;const q=e.getBoundingClientRect(),top=document.querySelector('#v-text .head').offsetHeight+24,low=up?top+40:innerHeight-room-24;if(q.top<top||q.bottom>low)scrollTo({top:scrollY+q.top-Math.max(top,Math.min(top+(up?0:60),up?top:low-q.height)),behavior:still()?'instant':'smooth'})};
 // The sheet. It leaves the page behind it free, so verses can be tapped while it is open.
-// It slides up when it opens. It sits partway, or nearly full screen after a swipe up; a swipe down shrinks it, then closes it.
-let nTall=false,pull=null;const nBody=()=>$('nsheet').querySelector('.nbd');
-function sheet(head,html,cls=''){const e=$('nsheet'),was=e.firstChild;if(!was)nTall=false;const h=was?.style.height,c=was||document.createElement('div');c.className='card '+cls;c.setAttribute('role','dialog');c.setAttribute('aria-labelledby','nh1');
+// It slides up when it opens, and stays at whatever height it is dragged to. Each phone remembers its height, one for reading and one for
+// writing, so a tall reading panel never covers the verse being written about. nF: that height as a share of the screen (null: as tall as the words need).
+const NLOW=130;let nF=null,nK=null,nMin=false,nPrev=null,pull=null;const nBody=()=>$('nsheet').querySelector('.nbd'),nKind=()=>nst?.how==='write'?'w':'r';
+const nMem=()=>{try{const m=JSON.parse(localStorage.getItem('shelf-noteh'));return m&&typeof m==='object'?m:{}}catch{return{}}};
+function keepH(f){nF=f;const m=nMem();if(f==null)delete m[nKind()];else m[nKind()]=+f.toFixed(4);try{localStorage.setItem('shelf-noteh',JSON.stringify(m))}catch{}}
+function sheet(head,html,cls=''){const e=$('nsheet'),was=e.firstChild;if(!was){const f=nMem()[nKind()];nF=f>0&&f<=1?f:null;nK=nPrev=null}nMin=nKind()==='w';const h=was?.style.height,c=was||document.createElement('div');c.className='card '+cls;c.setAttribute('role','dialog');c.setAttribute('aria-labelledby','nh1');
   c.innerHTML=`<div class="nhd"><button class="grab" data-ng></button><div class="row"><h2 id="nh1">${head}</h2><button class="lk" data-nx>Close</button></div></div><div class="nbd">${html}</div>`;pull=null;c.style.transform='';
   if(was){c.style.height=h;fit(true);return}
   e.append(c);e.hidden=false;document.body.classList.add('noting');fit();if(!still())c.slide=c.animate?.([{transform:'translateY(105%)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.32,.72,0,1)'})}
-// The two heights: partway is as tall as the words need, up to most of the screen. Tall stops just under the phone's own buttons.
+// lo: as tall as the words need, up to most of the screen. hi: just under the phone's own buttons. A panel that opens for writing always shows its Save button.
+const nFit=(c,h)=>Math.round(Math.min(c.hi,Math.max(NLOW,h)));
+function nMark(c,h){c.classList.toggle('flat',c.need<=h+1);c.querySelector('.grab').setAttribute('aria-label',h>c.hi-4?'Make the panel shorter':'Make the panel taller')}
 function fit(slow){const e=$('nsheet'),c=e.firstChild;if(!c||e.hidden||pull?.on)return;const v=window.visualViewport,vh=v?v.height:innerHeight,up=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,d=nBody(),y=d.scrollTop,h=c.style.height;e.style.bottom=up+'px';
-  c.style.transition='none';c.classList.remove('tall');c.style.height='auto';const need=c.offsetHeight,top=parseFloat(getComputedStyle(document.body,'::before').height)||0,hi=Math.round(Math.min(vh-8,innerHeight-up-top-8)),lo=Math.min(need,hi,Math.round(vh*(up>80?.92:.72)));
-  c.lo=lo;c.hi=hi;c.kb=up>80;c.classList.toggle('tall',nTall);const to=(nTall?hi:lo)+'px';if(slow&&h){c.style.height=h;c.offsetHeight;c.style.transition=''}c.style.height=to;if(!slow){c.offsetHeight;c.style.transition=''}d.scrollTop=y;
-  const g=c.querySelector('.grab');g.setAttribute('aria-label',nTall?'Make the panel shorter':'Make the panel taller')}
-function tallNotes(on){nTall=on;fit(true);if(!on)nBody().scrollTo({top:0,behavior:still()?'instant':'smooth'})}
+  c.style.transition='none';c.style.height='auto';c.need=c.offsetHeight;const top=parseFloat(getComputedStyle(document.body,'::before').height)||0;c.hi=Math.round(Math.min(vh-8,innerHeight-up-top-8));c.kb=up>80;c.lo=Math.min(c.need,c.hi,Math.round(vh*(c.kb?.92:.72)));
+  const mine=nF*innerHeight,to=c.kb&&nK!=null?nFit(c,nK):nF==null?c.lo:nFit(c,c.kb||nMin?Math.max(mine,c.lo):mine);
+  if(slow&&h){c.style.height=h;c.offsetHeight;c.style.transition=''}c.style.height=to+'px';if(!slow){c.offsetHeight;c.style.transition=''}d.scrollTop=y;nMark(c,to)}
+// Tapping the bar: all the way up, and back to where it was.
+function tapBar(){const c=$('nsheet').firstChild,f=nPrev;if(parseFloat(c.style.height)<c.hi-4){nPrev=[nF];if(c.kb)nK=c.hi;else keepH(c.hi/innerHeight)}else{nPrev=nK=null;if(!c.kb)keepH(f?f[0]:null)}nMin=false;fit(true)}
 window.visualViewport?.addEventListener('resize',()=>fit());window.visualViewport?.addEventListener('scroll',()=>{const e=$('nsheet'),v=window.visualViewport;if(!e.hidden)e.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
-// Dragging: the bar and the title always move the panel. The words move it too, except when it is tall and there is more to scroll.
-const pullStart=(t,x,y)=>{const c=$('nsheet').firstChild,f=t.closest('textarea,input');pull=!c||f&&(f===document.activeElement||f.scrollHeight>f.clientHeight+2)?null:{x,y,hd:!!t.closest('.nhd'),on:false,log:[]}};
-function pullMove(x,y,ev){const p=pull,c=$('nsheet').firstChild;if(!p||!c)return;const d=nBody();
-  if(!p.on){const dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<5)return;if(Math.abs(dx)>Math.abs(dy)*1.3||!p.hd&&nTall&&(dy<0||d.scrollTop>0))return pull=null;c.slide?.cancel();p.on=true;p.y=y;p.h=c.offsetHeight;p.s=nTall?d.scrollTop:0;c.style.transition='none'}
+// Dragging: the bar and the title set the height. The words scroll; pulled down from their top they can close the panel, never resize it.
+// With nothing to scroll, the words set the height too.
+const pullStart=(t,x,y)=>{const c=$('nsheet').firstChild,f=t.closest('textarea,input');pull=!c||f&&(f===document.activeElement||f.scrollHeight>f.clientHeight+2)?null:{x,y,sets:!!t.closest('.nhd')||c.classList.contains('flat'),on:false,log:[]}};
+function pullMove(x,y,ev){const p=pull,c=$('nsheet').firstChild;if(!p||!c)return;
+  if(!p.on){const dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<5)return;if(Math.abs(dx)>Math.abs(dy)*1.3||!p.sets&&(dy<0||nBody().scrollTop>0))return pull=null;c.slide?.cancel();p.on=true;p.h=c.offsetHeight;c.style.transition='none'}
   if(ev?.cancelable)ev.preventDefault();p.log.push([performance.now(),y]);if(p.log.length>6)p.log.shift();
-  const h=p.now=p.h-(y-p.y),lo=Math.min(c.lo,p.h);c.classList.toggle('tall',h>c.lo+4);c.style.height=Math.max(lo,Math.min(c.hi,h))+'px';c.style.transform=h<lo?`translateY(${lo-h}px)`:'';if(!p.hd&&h>c.hi)d.scrollTop=p.s+h-c.hi}
-function pullEnd(){const p=pull,c=$('nsheet').firstChild;pull=null;if(!p?.on||!c)return;c.style.transition='';const[a,b]=[p.log[0],p.log.at(-1)],late=performance.now()-b[0]>90,v=late||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),h=p.now,lo=c.lo;
-  let to=v<-.45?'tall':v>.45?(h>lo+12?'part':'shut'):h<lo-Math.min(110,lo*.35)?'shut':h>(lo+c.hi)/2?'tall':'part';const f=document.activeElement;
-  if(to==='shut'&&c.kb&&$('nsheet').contains(f)&&/^(TEXTAREA|INPUT)$/.test(f.tagName)){f.blur();to='part'}   // the first swipe down only puts the keyboard away
-  if(to==='shut')return shutNotes();const was=nTall;nTall=to==='tall';c.classList.toggle('tall',nTall);c.offsetHeight;c.style.transform='';c.style.height=(nTall?c.hi:lo)+'px';c.querySelector('.grab').setAttribute('aria-label',nTall?'Make the panel shorter':'Make the panel taller');if(was&&!nTall)nBody().scrollTo({top:0,behavior:still()?'instant':'smooth'})}
+  const h=p.now=p.h-(y-p.y),low=p.sets?NLOW:p.h;if(p.sets)c.style.height=nFit(c,h)+'px';c.style.transform=h<low?`translateY(${low-h}px)`:''}
+function pullEnd(){const p=pull,c=$('nsheet').firstChild;pull=null;if(!p?.on||!c)return;c.style.transition='';const a=p.log[0],b=p.log.at(-1),v=performance.now()-b[0]>90||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),h=p.now,f=document.activeElement;
+  if(v>.8&&h<p.h-30||h<(p.sets?NLOW:p.h-Math.min(110,p.h*.35))){if(!(c.kb&&$('nsheet').contains(f)&&/^(TEXTAREA|INPUT)$/.test(f.tagName)))return shutNotes();
+    f.blur();c.style.transform='';c.style.height=p.h+'px';return}   // the first swipe down only puts the keyboard away
+  c.style.transform='';if(!p.sets)return;const to=v<-.8?c.hi:nFit(c,h);c.style.height=to+'px';nMin=false;nPrev=null;if(c.kb)nK=to;else keepH(to/innerHeight);nMark(c,to)}
 {const e=$('nsheet');e.addEventListener('touchstart',t=>t.touches.length>1?pull=null:pullStart(t.target,t.touches[0].clientX,t.touches[0].clientY),{passive:true});e.addEventListener('touchmove',t=>pullMove(t.touches[0].clientX,t.touches[0].clientY,t),{passive:false});e.addEventListener('touchend',pullEnd);e.addEventListener('touchcancel',pullEnd);
 e.addEventListener('pointerdown',t=>{if(t.pointerType!=='mouse'||t.button||!t.target.closest('.nhd')||t.target.closest('.lk'))return;pullStart(t.target,t.clientX,t.clientY);const m=q=>pullMove(q.clientX,q.clientY,q),u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);if(pull?.on)dragged=performance.now();pullEnd()};addEventListener('pointermove',m);addEventListener('pointerup',u)})}
 let dragged=-1e4;
@@ -1329,13 +1336,13 @@ function saveNote(){const r=refNow(),s=nst,t=$('nw').value.trim(),nn=$('nn');if(
   const id=s.old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),o={b:r.b.id,c:s.a?s.c:s.old?.c||r.a,a:s.a,z:s.z,...(s.a?{}:{e:s.old?.e||r.z}),t,by:s.old?s.old.by||'':name,at:s.old?.at||new Date().toISOString()};
   if(!mineN.includes(id)){mineN.push(id);try{localStorage.setItem('shelf-mine',JSON.stringify(mineN))}catch{}}nst.old={...o};nst=null;shutNotes();sendNote(id,o,'Note saved')}
 function sendNote(id,o,msg,undo){FAM.setNote(id,o).then(()=>toast(msg,undo&&'Undo',undo),e=>toast(e.code==='offline'?'Saved on this phone. It goes to the family when you are back online.':e.code==='readonly'?'This link cannot save notes. Ask for a new one.':'Saved on this phone. It tries again by itself.'))}
-$('nsheet').onclick=e=>{const g=s=>e.target.closest(s);if(g('[data-nx]'))return shutNotes();if(g('[data-ng]'))return void(performance.now()-dragged>80&&tallNotes(!nTall));if(g('[data-ns]'))return saveNote();
+$('nsheet').onclick=e=>{const g=s=>e.target.closest(s);if(g('[data-nx]'))return shutNotes();if(g('[data-ng]'))return void(performance.now()-dragged>80&&tapBar());if(g('[data-ns]'))return saveNote();
   const a=g('[data-na]');if(a){const[c,v]=(a.dataset.na||'0:0').split(':').map(Number);return writeNote({c,a:v,z:v})}
   const x=g('[data-ne]');if(x){const n=notesAll().find(n=>n.id===x.dataset.ne);if(n)writeNote({c:n.c,a:n.a,z:n.z,old:n});return}
   if(g('[data-nd]')){const{id,...o}=nst.old;nst=null;shutNotes();return sendNote(id,null,'Note deleted',()=>sendNote(id,o,'Note is back'))}
   if(g('[data-nm]')){$('nsig').innerHTML=`<input id="nn" maxlength="24" value="${esc(nName())}" placeholder="Your name" aria-label="Your name">`;$('nn').focus();return void(g('[data-nm]').textContent='')}
   if(g('[data-ny]')){const r=refNow(),s=nst,d=DATA[r.b.id];navigator.clipboard.writeText(d.c[s.c-1].slice(s.a-1,s.z).filter(Boolean).join(' ')+`\n${nRef({b:r.b.id,...s})}, ASV`).then(()=>toast('Copied'),()=>toast('This phone blocked the copy. Try again.'));return}
-  const v=g('[data-nv]');if(v?.dataset.nv){if(nTall)tallNotes(false);toVerse(v.dataset.nv,$('nsheet').firstChild.lo)}};
+  const v=g('[data-nv]');if(v?.dataset.nv){const c=$('nsheet').firstChild,h=Math.min(parseFloat(c.style.height),Math.round(innerHeight*.72));c.style.height=h+'px';nMark(c,h);nF=h/innerHeight;toVerse(v.dataset.nv,h)}};
 $('nb').onclick=()=>$('nsheet').hidden?listNotes():shutNotes();
 // Hold: about half a second without moving. The tap that ends a hold is not a tap.
 let hold=0,holdAt=null,heldT=-1e4,held1=false;const endHold=()=>{clearTimeout(hold);hold=0};
@@ -1485,7 +1492,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='d240a8c43449';let newer='',asked=Date.now();
+const BUILD='a8f9a61cb820';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
