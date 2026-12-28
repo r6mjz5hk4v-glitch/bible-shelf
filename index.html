@@ -948,7 +948,7 @@ function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.wid
   for(const b of bs){at+=b.n/SUM[k]*free+gap;if(p<=at){hit=b;break}}return hit.id===lit?'':hit.id}
 let outline=false;
 const ROPE='<svg class="rope" viewBox="0 0 104 40" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M2 14C10 14 12 26 20 26S30 14 38 14 50 26 60 30 82 34 102 34" stroke="#ffe0a3"/><path d="M2 26C10 26 12 14 20 14S30 26 38 26 50 14 60 10 82 6 102 6" stroke="#7cc7f7"/><g fill="#fff" stroke="none"><circle cx="60" cy="10" r="2.600"/><circle cx="82" cy="6.600" r="2.600"/><circle cx="60" cy="30" r="2.600"/><circle cx="90" cy="33.800" r="2.600"/><path d="M74 14.500l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/></g></svg>';
-const about=k=>{const[[how,what],...rest]=ABOUT[k];return`<p class="about"><b>${esc(how)}.</b> ${esc(what)}</p><details class="ol"${outline?' open':''}><summary>Outline<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>${[1,3,4].includes(k)?`<button class="li tl" data-go="timeline"><span>Kings and prophets<span class="note" style="display:block">A timeline from Joshua to Malachi</span></span>${ROPE}</button>`:''}`};
+const about=k=>{const[[how,what],...rest]=ABOUT[k];return`<p class="about"><b>${esc(how)}.</b> ${esc(what)}</p><details class="ol"${outline?' open':''}><summary>Outline<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>${[1,3,4].includes(k)?`<button class="li tl" data-go="timeline"><span>Kings and prophets<span class="note" style="display:block">A timeline from Joshua to Jesus</span></span>${ROPE}</button>`:''}`};
 function paintProgress(){
   const[kind,id]=where();if(kind==='badges')return paintWall(+id);if(kind==='notes')return paintNoteWall(+id);
   if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
@@ -971,7 +971,7 @@ const tab=()=>{const k=where()[0];return['section','badges','notes'].includes(k)
 const navOf=v=>v==='family'?'progress':v;
 function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText();if(v==='timeline')paintTimeline()}
 let from='tonight',tlFrom='section-1';
-function paintTimeline(){if(!$('v-timeline').firstChild)$('v-timeline').innerHTML='<button class="lk" id="tlb">Back</button><iframe src="timeline.html" title="Kings and prophets, a timeline from Joshua to Malachi"></iframe>'}
+function paintTimeline(){if(!$('v-timeline').firstChild)$('v-timeline').innerHTML='<button class="lk" id="tlb">Back</button><iframe src="timeline.html" title="Kings and prophets, a timeline from Joshua to the birth of Jesus"></iframe>'}
 let last='',reveal=null;
 function route(){
   const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef='';trail=[]}if(h==='timeline'){if(last&&last!==h)tlFrom=last}else $('v-timeline').innerHTML='';if(last!==h)outline=false;const was=last,back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;shutNotes();
@@ -1411,6 +1411,8 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:11,at:'2026-12-28',items:[
+    {t:'The timeline reaches Bethlehem',p:'Twelve strands now, one for each tribe. See the torn cloak, the split, four hundred years of silence, and the light coming down.',go:'timeline'}]},
   {n:10,at:'2026-12-28',items:[
     {t:'Notes on verses',p:'Hold any verse to write a note, and tap more verses to cover them too. Everyone in the family can read them and add their own.',go:'text-GEN.9'},
     {t:'Listen straight through',p:'Play every recording in order from Progress, with the pictures full screen behind it.',go:'progress'},
@@ -1452,7 +1454,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='7d7fee7f97e0';let newer='',asked=Date.now();
+const BUILD='f7121d9517cc';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}

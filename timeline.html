@@ -40,14 +40,15 @@ ul.key[hidden],ul.key li[hidden]{display:none}
 </head>
 <body>
 <header><div><p id="yr">1406 BC</p><h1 id="cap">Israel comes to the Jordan</h1></div><button id="play">Play</button></header>
-<div id="sc" tabindex="0" role="group" aria-label="Timeline from Joshua to Malachi. Scroll sideways, or use the left and right arrow keys."><div id="wide"><canvas id="cv"></canvas></div></div>
+<div id="sc" tabindex="0" role="group" aria-label="Timeline from Joshua to the birth of Jesus. Scroll sideways, or use the left and right arrow keys."><div id="wide"><canvas id="cv"></canvas></div></div>
 <section id="cd" aria-atomic="true"></section>
 <ul id="kj" class="key" aria-label="Legend"><li><svg viewBox="-9 -9 18 18"><circle r="8.500" fill="#ffd27a" opacity=".3"/><circle r="5" fill="#ffd27a" stroke="#fff" stroke-width="1.400"/></svg>Judge who rescues</li><li><svg viewBox="-9 -9 18 18"><circle r="3.800" fill="#fff"/></svg>Other leader</li><li><svg viewBox="0 0 14 14"><rect y="2" width="14" height="10" rx="3" fill="#8f4a3c"/></svg>Neighbor in charge</li><li class="dim">* Estimate</li></ul>
 <ul id="kk" class="key" aria-label="Legend" hidden><li class="good">Did right</li><li class="bad">Did evil</li><li><span class="mix">Mixed</span></li><li>No verdict</li><li><svg viewBox="-8 -8 16 16"><path d="M0-7 1.9-1.9 7 0 1.9 1.9 0 7-1.9 1.9-7 0-1.900-1.900Z" fill="#fff"/></svg>Prophet</li><li><svg viewBox="-8 -8 16 16"><path d="M0-6.500 1.900-1.900 6.500 0 1.900 1.900 0 6.500-1.900 1.900-6.500 0-1.900-1.900Z" fill="none" stroke="#fff" stroke-width="1.400"/></svg>Prophet, no book</li><li id="lb"><svg viewBox="-9 -8 18 16"><path d="M-.7-3.600Q-4-6.400-8-4.600V4Q-4 2.200-.7 5ZM.7-3.600Q4-6.400 8-4.600V4Q4 2.200 .7 5Z" fill="#ffe0a3"/></svg>Book by a king</li><li id="lt"><svg class="w" viewBox="0 0 34 14"><path d="M0 3H34" stroke="#ffe0a3" stroke-width="4"/><circle cx="4" cy="11" r="2.300" fill="#fff"/><path d="M8 11H18C24 11 25 4 31 4" fill="none" stroke="#ffe0a3" stroke-width="2"/></svg>Shared throne</li><li class="dim">* Estimate</li></ul>
+<ul id="ks" class="key" aria-label="Legend" hidden><li><svg class="w" viewBox="0 0 34 14"><path d="M1 9C7 3 12 11 18 6S28 5 33 8" fill="none" stroke="#7cc7f7" stroke-width="2.400" stroke-linecap="round"/></svg>Scattered tribes</li><li><svg class="w" viewBox="0 0 34 14"><path d="M1 7H33" stroke="#ffe0a3" stroke-width="4"/></svg>Judah</li><li><svg viewBox="-8 -8 16 16"><path d="M0-6.500 1.900-1.900 6.500 0 1.900 1.900 0 6.500-1.900 1.900-6.500 0-1.900-1.900Z" fill="none" stroke="#fff" stroke-width="1.400"/></svg>Prophet, no book</li><li class="dim">* Estimate</li></ul>
 <script>
 {
 const $=i=>document.getElementById(i),sc=$('sc'),cv=$('cv'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const P=5.4,X0=1422,X=y=>(X0-y)*P,Yr=x=>X0-x/P,END=X(414);
+const P=5.4,X0=1422,X=y=>(X0-y)*P,Yr=x=>X0-x/P,XB=X(5),END=XB+300;   // XB: Bethlehem. What is past it has no date: it is promised
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,t)=>{t=clamp((t-a)/(b-a));return t*t*(3-2*t)};
 const BLUE='#7cc7f7',GOLD='#ffe0a3',RIB=38,IN=RIB+10,NO=150,SO=292,MID=222;
 
@@ -115,7 +116,9 @@ D.push({k:'Q',n:'Esther',c:483,s:483,e:473,y:76,K:'Esther'});
 ].forEach(([n,by,s,e,y,x])=>D.push({k:'B',n,by,c:s,s,e,y,x}));
 const EMP=[{k:'E',n:'Assyria',c:745,s:745,e:612,col:'#b8493a',K:'2 Kings 15-19, Nahum',o:'It carries off the north in 722 BC. Then Babylon and the Medes destroy its capital, Nineveh, as Nahum said would happen.'},
 {k:'E',n:'Babylon',c:612,s:612,e:539,col:'#6b4db8',K:'2 Kings 24-25, Daniel 1-5',o:'It carries off the south in waves and burns the temple. Then it falls to Persia in a single night (Daniel 5).'},
-{k:'E',n:'Persia',c:539,s:539,e:400,col:'#1f8088',K:'Ezra 1, Daniel 6, Esther, Nehemiah',o:'It conquers Babylon, then sends the exiles home the next year with permission to rebuild.'}];
+{k:'E',n:'Persia',when:'539 to 332 BC',c:539,s:539,e:332,col:'#1f8088',K:'Ezra 1, Daniel 6, Esther, Nehemiah',o:'It conquers Babylon, then sends the exiles home the next year with permission to rebuild.'},
+{k:'E',n:'Greece',c:332,s:332,e:142,col:'#a06a22',K:'Daniel 8:20-22',o:'Alexander the Great takes it all from Persia. Daniel had named Greece as next about 200 years before (Daniel 8:21).'},
+{k:'E',n:'Rome',when:'From 63 BC on',c:63,s:63,e:-12,col:'#97324f',K:'Luke 2:1-3',o:'Its general Pompey takes Jerusalem in 63 BC. Rome is still in charge when Caesar calls for the count that brings Joseph and Mary to Bethlehem.'}];
 EMP.forEach(e=>D.push(e));
 // Judges. The years count back from 1 Kings 6:1 (480 years from the exodus to the temple), using the book's own reign and rest lengths.
 // name, start, end, story, then rows for the card
@@ -137,14 +140,30 @@ const SAVED=['Othniel','Ehud','Shamgar','Deborah and Barak','Gideon','Tola','Jep
 ['Abdon',1061,1053,'Judges 12:13-15',['Judged','8 years'],['Known for','a family that rode 70 donkeys (Judges 12:14)']]
 ].forEach(([n,s,e,K,...x])=>D.push({k:'J',n,c:s,s,e,K,x,bad:n==='Abimelech',save:SAVED.includes(n)}));
 D.push({k:'M',n:'They ask for a king',c:1053,s:1053,e:1053,y:170,K:'1 Samuel 8',x:[['They want','a king “like all the nations” (1 Samuel 8:5)'],['God says','they have rejected him, not Samuel (8:7)'],['Samuel says','God was already their king (12:12)']]});
+D.push({k:'M',n:'The torn cloak',c:937,s:937,e:937,y:272,to:MID+13,K:'1 Kings 11:26-40',x:[['Ahijah','tears his new cloak into twelve pieces (1 Kings 11:30)'],['Jeroboam gets','ten pieces, for ten tribes (11:31)'],["David's house keeps",'Judah, and Benjamin stays with it (11:36, 12:21)'],['Then','Jeroboam hides in Egypt until Solomon dies (11:40)']]},
+{k:'M',n:'Some come south',c:896,s:896,e:896,y:238,to:0,dx:46,K:'2 Chronicles 11, 15, 30',x:[['At the split','the faithful from every tribe go to Jerusalem (2 Chronicles 11:16)'],['Under Asa','people of Ephraim, Manasseh and Simeon join him (15:9)'],["At Hezekiah's Passover",'some of Asher, Manasseh and Zebulun come (30:11)'],['After the exile','Ephraim and Manasseh live in Jerusalem (1 Chronicles 9:3)'],['At the end','Anna, who meets baby Jesus, is from Asher (Luke 2:36)']]},
+{k:'M',n:'Jesus is born',c:5,s:5,e:5,y:SO+32,to:0,mid:1,when:'About 5 BC*, in Bethlehem',K:'Matthew 1-2, Luke 1-2',x:[['The light comes down','“the Word became flesh, and dwelt among us” (John 1:14)'],['Son of','David (Matthew 1:1)'],['He will reign','over the house of Jacob for ever (Luke 1:33)']]},
+{k:'M',n:'One nation, one king',c:Yr(XB+128),s:Yr(XB+128),e:Yr(XB+128),y:228,to:0,when:'Promised, and still ahead',K:'Ezekiel 37:15-28',ref:'Read',x:[['God says','“I will make them one nation” (Ezekiel 37:22)'],['Their king','“my servant David shall be king over them” (37:24)'],['All twelve','no more two kingdoms “any more at all” (37:22)']]});
+{const m=D.find(d=>d.n==='Malachi');m.x=[['His last words','“I will send you Elijah the prophet” (Malachi 4:5)'],['After him','no prophet for over 400 years']]}
+D.push({k:'P',n:'John the Baptist',c:6,s:6,e:6,y:182,K:'Luke 1, 3',no:1,big:1,on:20,when:'Born about 6 BC*, months before Jesus',x:[['He is','the Elijah that Malachi promised (Matthew 11:14)'],['The angel says','he goes “in the spirit and power of Elijah” (Luke 1:17)']]});
 const FOE=[['Mesopotamia',1382,1374,'8 years (Judges 3:8)','Othniel','Judges 3'],['Moab',1334,1316,'18 years (Judges 3:14)','Ehud','Judges 3'],['Canaan',1236,1216,'20 years (Judges 4:3)','Deborah and Barak','Judges 4-5'],['Midian',1176,1169,'7 years (Judges 6:1)','Gideon','Judges 6-7'],['Philistines',1102,1062,'40 years (Judges 13:1)','Samson begins it, and Samuel finishes it','Judges 13-16, 1 Samuel 4-7'],['Ammon',1102,1084,'18 years in the east (Judges 10:8)','Jephthah','Judges 10-11',1]
 ].map(([n,s,e,t,by,K,low])=>({k:'F',n,c:s,s,e,low,K,x:[[n==='Philistines'?'Rule them':'Rules them',t],['Broken by',by]]}));
 FOE.forEach(f=>D.push(f));D.forEach((d,i)=>d.i=i);
-const CAP=[[1405,'Israel comes to the Jordan'],[1391,'Joshua leads them into the land'],[1383,'Joshua dies, and they forget God'],[1375,'Mesopotamia rules them'],[1335,'Othniel rescues them, then 40 years of peace'],[1317,'They forget again, and Moab rules them'],[1237,'Ehud rescues them, then 80 years of peace'],[1217,'They forget again, and Canaan crushes them'],[1177,'Deborah and Barak win, then 40 years of peace'],[1170,'They forget again, and Midian strips the land'],[1130,'Gideon wins with 300 men, then 40 years of peace'],[1126,'Abimelech makes himself king'],[1103,'Everyone does what is right in his own eyes'],[1083,'Ammon on one side, Philistines on the other'],[1063,'Samson fights the Philistines'],[1054,'Samuel turns them back to God'],[1011,'Israel asks for a king'],[971,'David is king over all Israel'],[931,'Solomon builds the temple'],[876,'The kingdom splits in two'],[846,'Elijah and Elisha call the north back'],[792,'Two kingdoms, side by side'],[746,'The north grows rich and forgets God'],[723,'Assyria closes in'],[702,'Assyria carries off the north'],[626,'Judah stands alone'],[606,'Babylon conquers Assyria'],[587,'Babylon carries off the south, wave by wave'],[541,'The temple is gone, and Judah is in exile'],[522,'Persia conquers Babylon and sends them home'],[470,'Rebuilding the temple'],[0,'Rebuilding the walls, and waiting for the King']];
+const CAP=[[1405,'Israel comes to the Jordan'],[1391,'Joshua leads them into the land'],[1383,'Joshua dies, and they forget God'],[1375,'Mesopotamia rules them'],[1335,'Othniel rescues them, then 40 years of peace'],[1317,'They forget again, and Moab rules them'],[1237,'Ehud rescues them, then 80 years of peace'],[1217,'They forget again, and Canaan crushes them'],[1177,'Deborah and Barak win, then 40 years of peace'],[1170,'They forget again, and Midian strips the land'],[1130,'Gideon wins with 300 men, then 40 years of peace'],[1126,'Abimelech makes himself king'],[1103,'Everyone does what is right in his own eyes'],[1083,'Ammon on one side, Philistines on the other'],[1063,'Samson fights the Philistines'],[1054,'Samuel turns them back to God'],[1011,'Israel asks for a king'],[971,'David is king over all Israel'],[931,'Solomon builds the temple'],[876,'The kingdom splits in two'],[846,'Elijah and Elisha call the north back'],[792,'Two kingdoms, side by side'],[746,'The north grows rich and forgets God'],[723,'Assyria closes in'],[702,'Assyria carries off the north'],[626,'Judah stands alone'],[606,'Babylon conquers Assyria'],[587,'Babylon carries off the south, wave by wave'],[541,'The temple is gone, and Judah is in exile'],[522,'Persia conquers Babylon and sends them home'],[470,'Rebuilding the temple'],[425,'Rebuilding the walls, and waiting for the King'],[333,'Malachi speaks, and then no one does'],[143,'Greece rules, and still no prophet'],[64,'Judah rules itself, and still no prophet'],[21,'Rome rules, and still no prophet'],[6,'Then, at last, a prophet'],[-20,'The light comes down'],[-999,'And one day, all twelve again']];
 
 const OFF=X(1066),phase=y=>(X(y)-OFF)*.05;
-const yN=y=>{const s=ss(0,30,930-y),b=MID+(NO-MID)*s+7*(1-s)*Math.sin(phase(y));return b+(RIB-b)*ss(0,16,722-y)};
-const yS=y=>{const s=ss(0,30,930-y),b=MID+(SO-MID)*s-7*(1-s)*Math.sin(phase(y));return b+(IN-b)*(ss(0,11,586-y)-ss(0,13,538-y))};
+const yN=y=>{const b=MID+(NO-MID)*ss(0,30,930-y);return b+(RIB-b)*ss(0,16,722-y)};
+const yS=y=>{const b=MID+(SO-MID)*ss(0,30,930-y);return b+(IN-b)*(ss(0,11,586-y)-ss(0,13,538-y))};
+// Twelve strands, one for each tribe, wound together. The torn cloak loosens ten of them; at Solomon's death those ten peel off
+// one after another and wind on alone in the north. Two stay with David's house in the south.
+const TRIBE=Array.from({length:12},(_,i)=>({i,so:i===3||i===9,c:i===3?'#ffe7b8':i===9?'#f4bd62':['#7cc7f7','#4f9fdc','#a9dcff','#62b6e6','#3f8fd0'][i%5]}));{let a=0,b=0;for(const s of TRIBE)s.j=s.so?b++:a++}
+const NOR=TRIBE.filter(s=>!s.so),SOU=TRIBE.filter(s=>s.so),TW=.040;
+// Where a strand is at a year: its height, and how near it is to us (above 0 is in front)
+const lay=(s,y)=>{const x=X(y),a=x*TW+s.i*Math.PI/6,q=ss(0,24,930-(s.so?0:s.j*.9)-y),b=x*TW*(s.so?1.2:1.05)+s.j*2*Math.PI/(s.so?2:10),up=s.so?0:ss(0,16,722-y),ex=s.so?ss(0,9,586-y)-ss(0,12,538-y):0;
+  const fray=s.so?0:ss(0,3,937-y)*(1-q)*(3+s.j*1.150+1.500*Math.sin(x*.06+s.j*2));
+  return[MID+(1-q)*11.500*Math.sin(a)-fray+q*((s.so?SO:NO)-MID+(s.so?4.600-1.800*ex:9*(1+up*.7))*Math.sin(b))+(s.so?(IN-SO)*ex:(RIB-NO)*up),(1-q)*Math.cos(a)+q*Math.cos(b)]};
+// A few from the north slip across to Judah: at the split, under Asa, and at Hezekiah's Passover
+const SLIP=[[917,'#7cc7f7',0],[896,'#a9dcff',2.100],[716,'#62b6e6',4.200]].map(([y0,c,o])=>({c,y0,at:y=>{const q=ss(0,10,y0-y),b=X(y)*TW*1.200+o,n=y0<722?NO:yN(y);return[n+(yS(y)-n)*q+q*5*Math.sin(b),q<1?1:Math.cos(b)]}}));
 const kingAt=(k,y)=>D.find(d=>d.k===k&&d.s>=y&&d.e<y);
 
 
@@ -154,7 +173,7 @@ function size(){const r=Math.min(3,devicePixelRatio||1);W=sc.clientWidth;H=sc.cl
   $('wide').style.width=END+Math.max(0,W-360)*.2+'px';font=getComputedStyle(document.body).fontFamily;place()}
 function place(){labels=[];g.font='500 13px '+font;const rows={U:[],N:[],S:[]};
   for(const d of D.slice().sort((a,b)=>b.c-a.c||a.i-b.i)){if('EF'.includes(d.k))continue;const w=g.measureText(d.n).width;let x=X(d.c),y;
-    if('PQBM'.includes(d.k)){y=Y(d.y)+4;x=d.side===-1?x-9-w:d.side===2?X(d.n==='Daniel'?571:568):x+(d.k==='B'?17:10)}
+    if('PQBM'.includes(d.k)){y=Y(d.y)+4;x=d.mid?x-w/2:d.side===-1?x-9-w:d.side===2?X(d.n==='Daniel'?571:568):x+(d.dx||(d.k==='B'?17:10))}
     else{const q=d.k==='H'?'S':d.k==='J'?'U':d.k,r=rows[q];let i=r.findIndex(e=>e+9<x);if(i<0){i=r.length;r.push(0)}r[i]=x+w;y=q==='N'?Y(NO)-27-i*16:q==='S'?Y(SO)+30+i*15:Y(MID)+44+i*16;x-=3}
     labels.push({d,x,y,w})}}
 
@@ -162,6 +181,11 @@ const noise=i=>{const v=Math.sin(i*127.1)*43758.5453;return v-Math.floor(v)};
 const show=x=>clamp((T-x)/70);
 function line(f,a,b,col,w,al,off=0){let on=false;g.beginPath();const x1=Math.max(X(a),sl-20),x2=Math.min(X(b),sl+W+20,T);for(let x=x1;x<=x2+3;x+=4){const q=Math.min(x,x2);if(q<x1)break;const y=Y(f(Yr(q)))+off;on?g.lineTo(q-sl,y):g.moveTo(q-sl,y);on=true}
   if(!on)return;g.strokeStyle=col;g.lineWidth=w;g.globalAlpha=al;g.stroke();g.globalAlpha=1}
+// strands, back ones first and shaded, front ones over them with a dark edge
+function wind(list,a,b,w=2.800,al=1){const x1=Math.max(X(a),sl-20),x2=Math.min(X(b),sl+W+20,T);if(x2<=x1)return;const L=list.map(s=>{const o=[];for(let x=Math.floor(x1/4)*4;;x+=4){const q=clamp(x,x1,x2);o.push([q-sl,...(s.at?s.at(Yr(q)):lay(s,Yr(q)))]);if(x>=x2)break}return o});
+  const go=(o,f)=>{g.beginPath();let on=false;for(let i=0;i<o.length;i++){if(o[i][2]>=0===f){if(!on){const e=o[i-1]||o[i];g.moveTo(e[0],Y(e[1]))}g.lineTo(o[i][0],Y(o[i][1]));on=true}else{if(on)g.lineTo(o[i][0],Y(o[i][1]));on=false}}};
+  g.lineCap='butt';for(const f of[false,true])list.forEach((s,i)=>{const lw=s.at?1.200:w;go(L[i],f);g.globalAlpha=al*(f?1:.8);g.strokeStyle='#0c2838';g.lineWidth=lw+1.500;g.stroke();g.strokeStyle=s.c;g.lineWidth=lw;g.stroke();if(!f){g.globalAlpha=al*.42;g.strokeStyle='#0a2434';g.stroke()}});g.globalAlpha=1;g.lineCap='round'}
+const glow=(f,a,b,c)=>{line(f,a,b,c,30,.06);line(f,a,b,c,19,.09)};
 function thread(f,a,b,col,al=1,w=5){line(f,a,b,col,w*4,.07*al);line(f,a,b,col,w*2.2,.14*al);line(f,a,b,col,w,al);line(f,a,b,'#fff',w*.28,.55*al,-w*.16)}
 function text(s,x,y,col,al=1,wt=500,sz=13){g.globalAlpha=al;g.font=`${wt} ${sz}px ${font}`;g.fillStyle=col;g.fillText(s,x,y);g.globalAlpha=1}
 const fade=(x,w,m,on)=>{const q=g.createLinearGradient(x,0,x+w,0),c=on?['#0b6431','#a3201a']:['#86e6a6','#ff9d92'];if(m==='rg')c.reverse();q.addColorStop(.3,c[0]);q.addColorStop(.75,c[1]);return q};
@@ -171,7 +195,7 @@ function temple(x,y,col,al,t,fire){g.save();g.translate(x,y);g.globalAlpha=al;g.
   for(const[i,q]of[-11,-3.5,4,11.5].entries()){const h=fire?[10,5,8,3][i]:11;g.fillRect(q-1.5,-h,3,h)}g.fillRect(-17,0,34,3);
   if(fire)for(let i=0;i<5;i++){const h=9+5*Math.sin(t*5+i*2.1),q=-12+i*6;g.globalAlpha=al*.85;g.fillStyle=i%2?'#ffb45e':'#ff7a45';g.beginPath();g.moveTo(q-4,-1);g.quadraticCurveTo(q-3,-h*.6,q+Math.sin(t*4+i)*2,-h-6);g.quadraticCurveTo(q+4,-h*.5,q+4,-1);g.fill()}
   g.restore()}
-const mixTint=y=>{const a=ss(0,60,765-y)*(1-ss(0,16,620-y)),b=ss(0,16,620-y)*(1-ss(0,14,546-y)),c=ss(0,14,546-y),f=FOE.reduce((q,z)=>Math.max(q,ss(0,9,z.s+3-y)*(1-ss(0,7,z.e+3-y))),0)*.55,m=(i)=>Math.round([15,48,68][i]*(1-.62*(a+b+c)-.62*f)+.62*(a*[122,42,40][i]+b*[70,46,132][i]+c*[18,98,102][i]+f*[122,46,40][i]));return`rgb(${m(0)},${m(1)},${m(2)})`};
+const mixTint=y=>{const a=ss(0,60,765-y)*(1-ss(0,16,620-y)),b=ss(0,16,620-y)*(1-ss(0,14,546-y)),c=ss(0,14,546-y)*(1-ss(0,14,339-y)),d=ss(0,14,339-y)*(1-ss(0,14,149-y)),e=ss(0,14,70-y)*(1-ss(0,16,5-y)),h=ss(0,30,2-y)*.75,f=FOE.reduce((q,z)=>Math.max(q,ss(0,9,z.s+3-y)*(1-ss(0,7,z.e+3-y))),0)*.55,m=(i)=>Math.round([15,48,68][i]*(1-.62*(a+b+c+d+e+h)-.62*f)+.62*(a*[122,42,40][i]+b*[70,46,132][i]+c*[18,98,102][i]+d*[104,72,34][i]+e*[108,38,62][i]+h*[92,138,176][i]+f*[122,46,40][i]));return`rgb(${m(0)},${m(1)},${m(2)})`};
 
 function draw(t){
   g.clearRect(0,0,W,H);
@@ -181,14 +205,16 @@ function draw(t){
   // hills
   for(const[a,b,c,sp]of[[352,13,'#14435a',.45],[374,9,'#0c2737',.75]]){g.fillStyle=c;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+8;x+=8)g.lineTo(x,Y(a)+b*Math.sin((x+sl*sp)/71)+b*.6*Math.sin((x+sl*sp)/31+a));g.lineTo(W,H);g.fill()}
   // years
-  for(let y=1400;y>=450;y-=50){const x=X(y)-sl;if(x>-60&&x<W+10){g.fillStyle='#ffffff40';g.fillRect(x,H-18,1,6);text(y+' BC',x+5,H-8,'#b9d0dc',.9,400,12)}}
+  for(let y=1400;y>=50;y-=50){const x=X(y)-sl;if(x>-60&&x<W+10){g.fillStyle='#ffffff40';g.fillRect(x,H-18,1,6);text(y+' BC',x+5,H-8,'#b9d0dc',.9,400,12)}}
   g.lineCap='round';g.lineJoin='round';
   // God their king, over all of it, first year to last
-  {const ly=Y(10),s='God is their king';g.font='600 13px '+font;const w=g.measureText(s).width;for(const[h,a]of[[14,.07],[7,.14],[2.2,1]]){g.globalAlpha=a;g.strokeStyle=a===1?'#fff6df':GOLD;g.lineWidth=h;g.beginPath();g.moveTo(-9,ly);g.lineTo(7,ly);g.moveTo(22+w,ly);g.lineTo(W+9,ly);g.stroke()}g.globalAlpha=1;text(s,14,ly+4.5,GOLD,1,600)}
+  const ly=Y(10),bx=XB-sl,DROP=190,fall=x=>ly+(Y(SO)-ly)*ss(bx-DROP,bx,x);
+  {const s='God is their king';g.font='600 13px '+font;const w=g.measureText(s).width,a=clamp((bx-DROP-w-26)/70);for(const[h,o]of[[14,.07],[7,.14],[2.2,1]]){g.globalAlpha=o;g.strokeStyle=o===1?'#fff6df':GOLD;g.lineWidth=h;g.beginPath();g.moveTo(-9,ly);if(a>.02){g.lineTo(7,ly);g.moveTo(22+w,ly)}g.lineTo(Math.min(W+9,bx-DROP),ly);g.stroke()}g.globalAlpha=1;if(a>.02)text(s,14,ly+4.5,GOLD,a,600)}
   // who holds power
   const ry=Y(RIB),rh=17;
-  for(const e of EMP){const a=X(e.s)-sl,b=Math.min(X(e.e),T)-sl;if(b<a||a>W+20||b<-30)continue;g.fillStyle=e.col;g.globalAlpha=.92;g.beginPath();g.moveTo(a-13,ry);g.lineTo(a,ry-rh);g.lineTo(b,ry-rh);g.lineTo(b,ry+rh);g.lineTo(a,ry+rh);g.closePath();g.fill();g.globalAlpha=1}
+  for(const e of EMP){const a=X(e.s)-sl,b=Math.min(X(e.e),T)-sl;if(b<a||a>W+20||b<-30)continue;g.fillStyle=e.col;if(e.n==='Rome'){const q=g.createLinearGradient(X(8)-sl,0,X(-12)-sl,0);q.addColorStop(0,e.col);q.addColorStop(1,e.col+'00');g.fillStyle=q}g.globalAlpha=.92;g.beginPath();g.moveTo(a-13,ry);g.lineTo(a,ry-rh);g.lineTo(b,ry-rh);g.lineTo(b,ry+rh);g.lineTo(a,ry+rh);g.closePath();g.fill();g.globalAlpha=1}
   if(745<Yr(sl)&&Yr(sl+W)<1046&&T>X(1046)){const b=Math.min(X(745)-16,T)-sl,a=Math.max(-5,X(1050)-sl);g.setLineDash([2,7]);g.strokeStyle='#ffffff55';g.lineWidth=1.5;g.beginPath();g.moveTo(a,ry);g.lineTo(b,ry);g.stroke();g.setLineDash([]);const s='No great empire over them yet';g.font='400 13px '+font;const w=g.measureText(s).width,x=Math.min(Math.max(14,a),X(745)-62-w-sl);text(s,x,ry+17,'#b9d0dc',.9,400)}
+  if(142>Yr(sl+W)&&63<Yr(sl)&&T>X(142)){const a=Math.max(-5,X(142)-sl+4),b=Math.min(X(63)-16,T)-sl;if(b>a){g.setLineDash([2,7]);g.strokeStyle='#ffffff55';g.lineWidth=1.5;g.beginPath();g.moveTo(a,ry);g.lineTo(b,ry);g.stroke();g.setLineDash([]);const s='Judah rules itself';g.font='400 13px '+font;const w=g.measureText(s).width;text(s,Math.min(Math.max(14,a+6),X(63)-26-w-sl),ry+17,'#b9d0dc',.9*show(X(140)),400)}}
   for(const f of FOE){const a=X(f.s)-sl,b=Math.min(X(f.e),T)-sl,y=f.low?ry+38:ry,h=f.low?13:rh;if(b<a||a>W+90||b<-90)continue;g.fillStyle='#8f4a3c';g.globalAlpha=.95;g.beginPath();g.roundRect(a,y-h,Math.max(2,b-a),h*2,5);g.fill();g.globalAlpha=1;g.font='600 13px '+font;const w=g.measureText(f.n).width,al=show(X(f.s)),fit=X(f.e)-X(f.s)>w+12;text(f.n,fit?clamp(14,a+8,Math.max(a+8,X(f.e)-sl-w-8)):(a+X(f.e)-sl)/2-w/2,fit?y+4.5:y+h+16,fit?'#fff':'#ffc9b5',fit?al*clamp((b-a-w-8)/14):al,600)}
   if(Yr(sl)>1049){
     // the Jordan, standing open
@@ -198,30 +224,43 @@ function draw(t){
     const a=show(X(1366)),x=X(1368)-sl;text('Judges',x,Y(112),'#fff',a,600,14);text('Leaders God raised up,',x,Y(112)+18,'#b9d0dc',a,400);text('most of them to rescue Israel',x,Y(112)+35,'#b9d0dc',a,400)}
   // the kingdom's threads
   const yv=Yr(Math.min(sl+W,T)),y0=Yr(sl);
-  if(y0>896){const half=Math.PI/.05,lo=Math.max(X(1421),sl-20),hi=Math.min(sl+W+20,T,X(896)),seg=(f,c,a,b,cap)=>{const path=()=>{g.beginPath();for(let x=a;;x+=3){const q=Math.min(x,b);x===a?g.moveTo(q-sl,Y(f(Yr(q)))):g.lineTo(q-sl,Y(f(Yr(q))));if(q>=b)break}};path();g.lineCap='butt';g.globalAlpha=.1;g.strokeStyle=c;g.lineWidth=20;g.stroke();g.lineWidth=11;g.stroke();g.globalAlpha=1;g.strokeStyle='#0f3044';g.lineWidth=9;g.stroke();g.strokeStyle=c;g.lineWidth=5;g.stroke();g.globalAlpha=.55;g.strokeStyle='#fff';g.lineWidth=1.4;g.translate(0,-1);path();g.stroke();g.translate(0,1);g.globalAlpha=1;g.lineCap='round'};
-    // each strand passes over at every other crossing
-    for(let n=Math.floor((lo-OFF)/half-.5);n<=(hi-OFF)/half+1;n++){const a=Math.max(lo,OFF+(n-.5)*half),b=Math.min(hi,OFF+(n+.5)*half+.6);if(b<=a)continue;const N=[yN,BLUE],S=[yS,GOLD];for(const[f,c]of n%2?[N,S]:[S,N])seg(f,c,a,b)}}
-  thread(yN,897,716,BLUE);line(yN,716,710,BLUE,5,.5);line(yN,710,704,BLUE,4,.2);
-  if(T>X(720))for(let i=0;i<34;i++){const p=((still?noise(i):t*.09+noise(i))%1),x=X(717-p*32)-sl,y=ry+(noise(i+7)-.5)*24+Math.sin(p*7+i)*4;if(x<W&&x>0){g.globalAlpha=(1-p)*.8*show(X(717-p*32));g.fillStyle=BLUE;g.beginPath();g.arc(x,y,1.2+noise(i+3)*1.6,0,7);g.fill()}}g.globalAlpha=1;
-  thread(yS,897,586,GOLD);
+  // the scattered tribes: strands adrift from the day Assyria takes them
+  const adrift=n=>{const x=X(716)+20+n*47+noise(n+11)*34;return[x,84+noise(n+31)*162]};
+  for(let n=Math.max(0,Math.floor((sl-X(716)-90)/47));;n++){const[x,h]=adrift(n);if(x>Math.min(sl+W+20,XB-30))break;if(x<sl-30||x>T)continue;const quiet=ss(0,30,430-Yr(x)),near=(Math.abs(x-XB+90)<110?.5:1)*(quiet&&x-sl<196&&Math.abs(h-214)<30?.12:1),a=(.26+.56*quiet)*near*show(x),l=17+noise(n+5)*15,q=still?0:Math.sin(t*.45+n*1.700)*3.500,u=still?0:Math.sin(t*.31+n)*5,c=NOR[n%10].c;g.save();g.translate(x-sl+u,Y(h)+q);g.rotate((noise(n+3)-.5)*.9+(still?0:Math.sin(t*.22+n)*.16));for(const[w,o]of[[6,.14],[1.800,1]]){g.globalAlpha=a*o;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(-l,1);g.bezierCurveTo(-l*.35,-6*(noise(n+8)>.5?1:-1),l*.2,5,l,-2);g.stroke()}g.restore()}g.globalAlpha=1;
+  glow(yN,1421,716,BLUE);glow(yS,929,5,GOLD);
+  if(y0>896)wind(TRIBE,1421,896);wind(NOR,896,716);wind(NOR,716,709,2,.5);wind(NOR,709,703,1.500,.22);
+  if(T>X(720))for(let i=0;i<34;i++){const p=((still?noise(i):t*.09+noise(i))%1),x=X(717-p*32)-sl,y=ry+(noise(i+7)-.5)*24+Math.sin(p*7+i)*4;if(x<W&&x>0){g.globalAlpha=(1-p)*.8*show(X(717-p*32));g.fillStyle=NOR[i%10].c;g.beginPath();g.arc(x,y,1.2+noise(i+3)*1.6,0,7);g.fill()}}g.globalAlpha=1;
+  for(const s of SLIP)wind([s],s.y0,5,1,.85);wind(SOU,896,5,4.200);
   g.setLineDash([3,8]);line(()=>SO,583,576,'#ffe0a3',1.6,.35);line(()=>SO,545,530,'#ffe0a3',1.6,.35);g.setLineDash([]);
-  thread(yS,586,538,GOLD,.95,4);thread(yS,538,402,GOLD);
-  line(()=>IN,538,402,'#e9c48f',2.5,.6);
+  line(()=>IN,538,352,'#e9c48f',2.5,.6);line(()=>IN,352,344,'#e9c48f',2.5,.3);line(()=>IN,344,337,'#e9c48f',2,.12);
   const wave=(a,b,down)=>{const f=y=>{const s=ss(0,b,a-y);return down?IN+(SO-IN)*s:SO+(IN-4-SO)*s};line(f,a,a-b,GOLD,8,.13);line(f,a,a-b,GOLD,2.4,.95);if(!down)line(()=>IN-4,a-b,576,GOLD,2,.7)};
   wave(605,11);wave(597,11);wave(458,11,1);wave(445,11,1);
   for(const d of D)if((d.k==='S'||d.k==='N')&&d.c>d.s+1.5){const up=d.k==='N'?-13:13,f=y=>(d.k==='N'?NO:SO)+up*(1-ss(0,Math.min(7,d.c-d.s),d.s+Math.min(7,d.c-d.s)-y))*ss(-1,3,d.c-y+2);line(f,d.c,d.s,d.k==='N'?BLUE:GOLD,2.6,.85)}
   // light running along the threads
-  if(!still)for(const[f,a,b]of[[yN,1406,716],[yS,1406,402]])for(let L=X(b)-X(a),n=Math.round(L/(f===yN?128:250)),i=0;i<n;i++){const x=X(a)+((t*46+i*L/n)%L);if(x>sl-5&&x<Math.min(sl+W+5,T)){const y=Y(f(Yr(x)));g.fillStyle='#fff';g.globalAlpha=.22;g.beginPath();g.arc(x-sl,y,6,0,7);g.fill();g.globalAlpha=.95;g.beginPath();g.arc(x-sl,y,2.1,0,7);g.fill()}}g.globalAlpha=1;
+  if(!still)for(const[f,a,b]of[[NOR,1406,716],[SOU,1406,8]])for(let L=X(b)-X(a),n=Math.round(L/(f===NOR?150:230)),i=0;i<n;i++){const x=X(a)+((t*46+i*L/n)%L);if(x>sl-5&&x<Math.min(sl+W+5,T)){const y=Y(lay(f[i%f.length],Yr(x))[0]);g.fillStyle='#fff';g.globalAlpha=.22;g.beginPath();g.arc(x-sl,y,6,0,7);g.fill();g.globalAlpha=.95;g.beginPath();g.arc(x-sl,y,2.1,0,7);g.fill()}}g.globalAlpha=1;
   // prophets
-  for(const d of D)if(d.k==='M'){const x=X(d.s)-sl;if(x>-20&&x<W+20){g.globalAlpha=show(X(d.s));g.strokeStyle='#ffffff88';g.lineWidth=1.4;g.beginPath();g.moveTo(x,Y(d.y)-9);g.lineTo(x,Y(MID)-8);g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,Y(MID)-8,3,0,7);g.fill();g.globalAlpha=1}}else if('PQB'.includes(d.k)){const x=X(d.s)-sl,x2=X(d.e)-sl;if(x>W+20||x2<-20)continue;const al=show(X(d.s));const l=labels.find(l=>l.d===d),ln=(a,b)=>b-a>5&&line(()=>d.y,Yr(a),Yr(b),d.k==='B'?GOLD:'#fff',1.6,d.k==='B'?.5:.38);if(d.k!=='Q'){if(d.side===2){ln(X(d.s)+10,l.x-7);ln(l.x+l.w+7,X(d.e))}else ln(d.side===-1?X(d.s)+10:l.x+l.w+7,X(d.e))}if(d.k==='B')book(x,Y(d.y),al);else if(d.k==='P')star(x,Y(d.y),6.5+(still?0:.9*Math.sin(t*2+d.i)),al,d.no);else{g.globalAlpha=al*.25;g.fillStyle='#ffd9a0';g.beginPath();g.arc(x,Y(d.y),9,0,7);g.fill();g.globalAlpha=al;g.beginPath();g.arc(x,Y(d.y),4,0,7);g.fill();g.globalAlpha=1}}
+  for(const d of D)if(d.k==='M'){const x=X(d.s)-sl,to=d.to??MID;if(to&&x>-20&&x<W+20){g.globalAlpha=show(X(d.s));g.strokeStyle='#ffffff88';g.lineWidth=1.4;g.beginPath();g.moveTo(x,Y(d.y)+(to>d.y?0:-9)+(d.n[0]==='T'&&to<d.y?14:0)-(to>d.y?9:0));g.lineTo(x,Y(to)-(to===MID?8:0));g.stroke();g.fillStyle='#fff';g.beginPath();g.arc(x,Y(to)-(to===MID?8:0),3,0,7);g.fill();if(d.n==='The torn cloak'){const al=show(X(d.s));for(let i=0;i<12;i++){const k=i<10,q=x+11+i*6.400+(k?0:9),h=Y(d.y)+10+(k?noise(i+2)*3:1);g.globalAlpha=al;g.fillStyle=TRIBE.filter(z=>z.so!==k)[k?i:i-10].c;g.save();g.translate(q,h);g.rotate(k?(noise(i+40)-.5)*.5:0);g.beginPath();g.moveTo(-2.200,0);g.lineTo(2.400,1);g.lineTo(1.900,10);g.lineTo(.4,8.500);g.lineTo(-1,11);g.lineTo(-2.400,9);g.closePath();g.fill();g.restore()}}g.globalAlpha=1}}else if('PQB'.includes(d.k)){const x=X(d.s)-sl,x2=X(d.e)-sl;if(x>W+20||x2<-20)continue;const al=show(X(d.s));const l=labels.find(l=>l.d===d),ln=(a,b)=>b-a>5&&line(()=>d.y,Yr(a),Yr(b),d.k==='B'?GOLD:'#fff',1.6,d.k==='B'?.5:.38);if(d.k!=='Q'){if(d.side===2){ln(X(d.s)+10,l.x-7);ln(l.x+l.w+7,X(d.e))}else ln(d.side===-1?X(d.s)+10:l.x+l.w+7,X(d.e))}if(d.k==='B')book(x,Y(d.y),al);else if(d.k==='P')star(x,Y(d.y),(d.big?9:6.5)+(still?0:.9*Math.sin(t*2+d.i)),al,d.no);else{g.globalAlpha=al*.25;g.fillStyle='#ffd9a0';g.beginPath();g.arc(x,Y(d.y),9,0,7);g.fill();g.globalAlpha=al;g.beginPath();g.arc(x,Y(d.y),4,0,7);g.fill();g.globalAlpha=1}}
   // moments
   const m=(y,h,s,col,fire)=>{const x=X(y),al=show(x);if(x>sl-160&&x<sl+W+30){temple(x-sl,Y(h),col,al,still?1:t,fire);text(s,x-sl+24,Y(h)-3,col,al)}};
   m(962,174,'Temple built',GOLD);m(570,SO+3,'Temple burned',"#ff9d6b",1);m(511,266,'Temple rebuilt',GOLD);
   const hand=(y,a,b)=>{const x=X(y)-sl;if(x>-10&&x<W+260){const al=show(X(y));g.textAlign='right';text(a,x-4,ry+rh+17,'#fff',al,600);text(b,x-4,ry+rh+33,'#ffe0c2',al,400,12);g.textAlign='left';g.globalAlpha=al*(still?.5:.35+.25*Math.sin(t*3));const r=g.createRadialGradient(x,ry,0,x,ry,42);r.addColorStop(0,'#fff');r.addColorStop(1,'#fff0');g.fillStyle=r;g.fillRect(x-42,ry-42,84,84);g.globalAlpha=1}};
-  hand(612,'Babylon conquers Assyria','612 BC');hand(539,'Persia conquers Babylon','539 BC');
+  hand(612,'Babylon conquers Assyria','612 BC');hand(539,'Persia conquers Babylon','539 BC');hand(332,'Greece conquers Persia','332 BC');hand(63,'Rome takes Jerusalem','63 BC');
   for(const e of EMP){const a=X(e.s)-sl,b=Math.min(X(e.e),T)-sl;g.font='600 14px '+font;const w=g.measureText(e.n).width,x=clamp(14,a+(e.n==='Persia'?24:10),Math.max(a+10,b-w-10));if(b-a>w+20&&x<W&&b>0){text(e.n,x,ry+2,'#fff',1,600,14)}}
+  // Malachi's star, left on all through the silence. It goes out as John's comes up.
+  {const m=D.find(d=>d.n==='Malachi'),a=X(m.c)-sl,j=X(6)-sl,o=clamp((j-W*.62)/90),so=o*clamp((22-a)/30);if(so>.01)star(24,Y(m.y),6.500+(still?0:.7*Math.sin(t*1.300)),.62*so);const o2=o*clamp((-64-a)/50);if(o2>.01){text('Malachi’s promise',38,Y(m.y)+1,'#fff',.72*o2,500);text('“I will send you Elijah”',38,Y(m.y)+17,'#b9d0dc',.85*o2,400,12.5)}}
+  // Bethlehem: the light comes down through Rome and rests on the cord
+  if(bx-DROP<W+20&&T>XB-DROP){const hi=Math.min(bx,W+20,T-sl),path=()=>{g.beginPath();for(let x=Math.max(-20,bx-DROP);;x+=4){const q=Math.min(x,hi);x<=Math.max(-20,bx-DROP)?g.moveTo(q,fall(q)):g.lineTo(q,fall(q));if(x>=hi)break}};for(const[h,o]of[[22,.07],[14,.10],[7,.20],[2.6,1]]){path();g.globalAlpha=o;g.strokeStyle=o===1?'#fff6df':GOLD;g.lineWidth=h;g.stroke()}
+    const al=show(XB);if(al>0){
+      // the promise, faint: all twelve wound together again, with the light among them
+      const x1=Math.max(bx+6,-20),x2=Math.min(W+20,T-sl),in1=ss(bx+20,bx+150,Math.min(x2,bx+150));if(x2>x1){const G=TRIBE.map((s,i)=>{const o=[];for(let x=x1;x<=x2;x+=4){const c=ss(bx+(s.so?-40:26),bx+165,x),a=(x+sl)*TW+s.i*Math.PI/6,h0=s.so?SO+4*Math.sin((x+sl)*TW*1.200+s.j*Math.PI):92+noise(s.j+61)*150+5*Math.sin(x*.05+s.j);o.push([x,h0+(SO+11*Math.sin(a)-h0)*c,Math.cos(a)])}return[s,o]});
+        g.lineCap='butt';for(const f of[false,true])for(const[s,o]of G)for(let i=1;i<o.length;i++){if(o[i][2]>=0!==f)continue;const u=ss(bx+14,bx+130,o[i][0]);g.globalAlpha=al*u*(f?.46:.24);g.strokeStyle=s.c;g.lineWidth=2.300;g.beginPath();g.moveTo(o[i-1][0],Y(o[i-1][1]));g.lineTo(o[i][0],Y(o[i][1]));g.stroke()}
+        for(const[h,o]of[[14,.09],[2.200,.5]]){g.globalAlpha=o*al;g.strokeStyle='#fff6df';g.lineWidth=h;g.beginPath();g.moveTo(Math.max(bx,-20),Y(SO));g.lineTo(x2,Y(SO));g.stroke()}g.lineCap='round'}
+      const pu=still?1:1+.06*Math.sin(t*1.600);for(const[R,o]of[[78,.42],[34,.75]]){const q=g.createRadialGradient(bx,Y(SO),0,bx,Y(SO),R*pu);q.addColorStop(0,'#fff3cf');q.addColorStop(.35,'#ffd98a88');q.addColorStop(1,'#ffd98a00');g.globalAlpha=o*al;g.fillStyle=q;g.fillRect(bx-R*1.2,Y(SO)-R*1.2,R*2.4,R*2.4)}
+      g.globalAlpha=al;g.fillStyle='#fffdf4';g.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4-Math.PI/2,l=(i%2?4:i%4?11:16)*pu;g.lineTo(bx+Math.cos(a)*l,Y(SO)+Math.sin(a)*l)}g.closePath();g.fill();g.globalAlpha=1;
+      text('Promised, still ahead',X(Yr(XB+128))-sl+10,Y(228)+21,'#b9d0dc',al*.9,400,12.5)}}
   // lanes
-  text('Israel, one nation',X(1403)-sl,Y(MID)-19,'#b9d0dc',show(X(1403)));
+  text('Israel, one nation',X(1403)-sl,Y(MID)-37,'#fff',show(X(1403)));text('Twelve tribes',X(1403)-sl,Y(MID)-21,'#b9d0dc',show(X(1403)),400,12.5);
+  if(y0<505&&bx>150)text('Judah',14,Y(SO)-13,GOLD,.95*clamp((505-y0)/10)*clamp((bx-150)/60));
   if(y0<925&&y0>730)text('North, Israel',14,Y(NO)+20,BLUE,.95*clamp((925-y0)/14)*clamp((y0-730)/8));
   if(y0<925&&y0>594)text('South, Judah',14,Y(SO)-13,GOLD,.95*clamp((925-y0)/14)*clamp((y0-594)/8));
   // names
@@ -231,7 +270,7 @@ function draw(t){
     if(on){g.globalAlpha=al*.95;g.fillStyle='#ffd9a0';g.beginPath();g.roundRect(x-6,l.y-14,l.w+12,20,7);g.fill();g.globalAlpha=1}
     text(d.n,x,l.y,d.m?fade(x,l.w,d.m,on):d.bad?on?'#a3201a':'#ff9d92':d.v?(d.r?on?'#0b6431':'#86e6a6':on?'#a3201a':'#ff9d92'):on?'#12303f':'#fff',al,on?600:500)}
   // the growing tips
-  if(!still&&T<X(418))for(const[f,b,c]of[[yN,716,BLUE],[yS,418,GOLD]]){const y=Yr(T);if(y>b&&y<1421){const x=T-sl,yy=Y(f(y)),r=g.createRadialGradient(x,yy,0,x,yy,20);r.addColorStop(0,'#fff');r.addColorStop(.25,c);r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(x-20,yy-20,40,40)}}
+  if(!still&&T<XB)for(const[f,b,c]of[[yN,716,BLUE],[yS,6,GOLD]]){const y=Yr(T);if(y>b&&y<1421){const x=T-sl,yy=Y(f(y)),r=g.createRadialGradient(x,yy,0,x,yy,20);r.addColorStop(0,'#fff');r.addColorStop(.25,c);r.addColorStop(1,c+'00');g.fillStyle=r;g.fillRect(x-20,yy-20,40,40)}}
 }
 
 let cap='',yrs='',held=null;
@@ -290,11 +329,11 @@ function frame(now){const t=now/1000,dt=Math.min(.05,(now-last)/1000||0);last=no
   if(play){pos+=dt*70;sc.scrollLeft=pos;if(pos>=mx)stop()}
   sl=play?Math.min(pos,mx):sc.scrollLeft;
   if(!still){const goal=sl+W*(.74+.3*clamp(sl/mx));if(goal>T)T+=Math.max(dt*60,(goal-T)*Math.min(1,dt*2.6));}
-  const y=Math.round(clamp(Yr(sl+W*.45+W*.5*clamp((sl-mx+W*.6)/(W*.6))-W*.4*(1-clamp(sl/(W*.5)))),430,1406)),c=CAP.find(e=>y>=e[0])[1];
-  if(c!==cap)$('cap').textContent=cap=c;if(y!==yrs)$('yr').textContent=(yrs=y)+' BC';
+  const y=Math.round(Math.min(1406,Yr(sl+W*.45+W*.5*clamp((sl-mx+W*.6)/(W*.6))-W*.4*(1-clamp(sl/(W*.5)))))),c=(CAP.find(e=>y>=e[0])||CAP.at(-1))[1];
+  if(c!==cap)$('cap').textContent=cap=c;const yw=y>5?y+' BC':y>-16?'About 5 BC':'Still ahead';if(yw!==yrs)$('yr').textContent=yrs=yw;
   if(held!==null&&Math.abs(sl-held)>90&&!gliding)held=null;
-  if(held===null){let n=ord[0];for(const d of ord){if(!'EF'.includes(d.k)&&d.c>=y)n=d}if(n.i!==sel)pick(n.i)}
-  const old=y>1050;if($('kj').hidden===old){$('kj').hidden=!old;$('kk').hidden=old}const early=y>905;if($('lt').hidden!==early){$('lt').hidden=early;$('lb').hidden=!early}
+  if(held===null){let n=ord[0];for(const d of ord){if(!'EF'.includes(d.k)&&(d.on??d.c)>=y)n=d}if(n.i!==sel)pick(n.i)}
+  const era=y>1050?'kj':y>420?'kk':'ks';if($(era).hidden)for(const i of['kj','kk','ks'])$(i).hidden=i!==era;const early=y>905;if($('lt').hidden!==early){$('lt').hidden=early;$('lb').hidden=!early}
   draw(t);requestAnimationFrame(frame)}
 let gliding=0;
 function tap(i,go){held=sc.scrollLeft;$('cd').setAttribute('aria-live','polite');pick(i,go);if(go){clearTimeout(gliding);gliding=setTimeout(()=>{gliding=0;held=sc.scrollLeft},still?80:900)}}
@@ -308,7 +347,7 @@ addEventListener('pointermove',e=>{if(!drag)return;drag.m=Math.max(drag.m,Math.a
 const dash=s=>s.replace(/(\d)-(\d)/g,'$1–$2'),REF={J:'The story',F:'Read',U:'The story',N:'The story',S:'The story',H:'The story',Q:'The story',M:'The story',P:'Read beside',E:'Read'};
 function pick(i,go){const d=D[i];sel=i;const n=Math.round,p=[],row=(a,b,c)=>p.push([a,b,c]);
   const share=d.c>d.s+1.5?(d.k==='S'?', the first years beside his father':d.n==='Pekah'?', the first years as a rival king':', the first years beside his father'):'';
-  row('',(d.n==='Persia'?'From 539':n(d.c)===n(d.e)?n(d.c):n(d.c)+' to '+n(d.e))+' BC'+(d.n==='Persia'?' on':'')+(d.k==='P'||d.c>930?'*':'')+(d.n==='Zimri'?', for seven days':share));if(d.n==='Shallum')row('Verdict','none given');if(d.x)for(const[a,b,c]of d.x)row(dash(a),dash(b),c);if(d.v)row('Verdict',d.m?dash(d.v[1]):d.v[1]+' ('+dash(d.v[0])+')',d.m?'mix '+d.m:d.r?'good':'bad');if(d.K)row(d.no?'The story':REF[d.k],dash(d.K));{const b=D.filter(x=>x.by===d.n&&d.k==='U').map(x=>x.n);if(b.length)row('Wrote',b[1]?b.slice(0,-1).join(', ')+' and '+b.at(-1):'many of the '+b[0])}if(d.n==='Hezekiah')row('His men copied',dash('Proverbs 25-29 (Proverbs 25:1)'));
+  row('',d.when||(d.n==='Persia'?'From 539':n(d.c)===n(d.e)?n(d.c):n(d.c)+' to '+n(d.e))+' BC'+(d.n==='Persia'?' on':'')+(d.k==='P'||d.c>930?'*':'')+(d.n==='Zimri'?', for seven days':share));if(d.n==='Shallum')row('Verdict','none given');if(d.x)for(const[a,b,c]of d.x)row(dash(a),dash(b),c);if(d.v)row('Verdict',d.m?dash(d.v[1]):d.v[1]+' ('+dash(d.v[0])+')',d.m?'mix '+d.m:d.r?'good':'bad');if(d.K)row(d.ref||(d.no?'The story':REF[d.k]),dash(d.K));{const b=D.filter(x=>x.by===d.n&&d.k==='U').map(x=>x.n);if(b.length)row('Wrote',b[1]?b.slice(0,-1).join(', ')+' and '+b.at(-1):'many of the '+b[0])}if(d.n==='Hezekiah')row('His men copied',dash('Proverbs 25-29 (Proverbs 25:1)'));
   if(d.C)row('Also in',dash(d.C));else if(d.k==='N')row('Chronicles','skips him');
   if(d.o)d.k==='E'?row('',dash(d.o)):row('Only in Chronicles',dash(d.o));
   if(!'EFBM'.includes(d.k)){const w=D.filter(x=>x!==d&&!'EQFBM'.includes(x.k)&&(x.k!==d.k||d.k==='J')&&x.c>d.e&&x.e<d.c).map(x=>x.n);if(w.length)row('At the same time',w.slice(0,5).join(', ')+(w.length>6?' and '+(w.length-5)+' more':w[5]?', '+w[5]:''));const e=EMP.filter(x=>x.s>d.e&&x.e<d.c).map(x=>x.n);if(e.length)row('Power',e.join(', then '))}
