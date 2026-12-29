@@ -122,7 +122,7 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 .bar{display:block;height:4px;border-radius:2px;background:#376177;margin-top:7px;overflow:hidden}.bar i{display:block;height:100%;background:var(--c)}
 .about{margin-top:14px;line-height:1.5}.ol{margin-top:4px}.ol summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--sun);font-size:15px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}.ol summary::-webkit-details-marker{display:none}.ol summary svg{width:14px;transition:transform .2s}.ol[open] summary svg{transform:rotate(180deg)}.ol dl{margin:0 0 14px;padding:2px 0 0 14px;border-left:2px solid var(--line)}.ol dt{font-weight:600;font-size:15px}.ol dd{margin:2px 0 12px;color:var(--soft);font-size:15px;line-height:1.45}.ol dd:last-child{margin-bottom:2px}
 .minis{display:flex;flex:none;gap:5px}.minis img{width:38px;height:38px;border-radius:9px;display:block}.wall{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 10px;margin:4px 0 26px}.wall button{display:block;text-align:center;font-size:13px;line-height:1.3;min-width:0;align-self:start;color:var(--soft)}.wall button{overflow-wrap:break-word;hyphens:auto}@media (max-width:350px){.wall button{font-size:12px}}.wall button[data-un]{color:inherit}.wall img{display:block;width:100%;aspect-ratio:1;border-radius:14px;margin-bottom:6px;background:#12303f}.wh{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.wh h3{margin:0}.wh.no{border-top:1px solid var(--line);flex-wrap:wrap;gap:0 12px;padding:9px 0}@media (min-width:520px){.wall{grid-template-columns:repeat(5,1fr)}}
-#v-progress .tl+.tl{border-top:0;margin-top:-20px}#v-progress .tl{border-bottom:1px solid var(--line);margin-bottom:20px;padding:12px 0}.rope{width:104px;height:40px;flex:none;display:block}
+#verses .tl{width:100%;border-bottom:1px solid var(--line);margin:0 0 18px;padding:12px 0}#v-progress .tl+.tl{border-top:0;margin-top:-20px}#v-progress .tl{border-bottom:1px solid var(--line);margin-bottom:20px;padding:12px 0}.rope{width:104px;height:40px;flex:none;display:block}
 .sign{font-size:15px;line-height:1.45;color:var(--soft);margin:0 0 8px}.sign a,.with a{color:var(--sun);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#8a7a5c}.verses .sign{font-size:max(15px,.76em)}.verses .sign+.vv,.verses .sign+.pt{margin-top:12px}.with>:last-child{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 14px}.with a{font-size:15px;display:inline-flex;align-items:center;min-height:36px}.with.li{padding:6px 0}
 #v-timeline{position:fixed;inset:0;z-index:6;background:#0f3044;display:flex;flex-direction:column;padding:var(--t) 0 var(--b)}#v-timeline>button{align-self:flex-start;padding:0 20px}#v-timeline iframe{flex:1;width:100%;border:0;display:block;min-height:0}
 </style>
@@ -948,7 +948,10 @@ function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.wid
   for(const b of bs){at+=b.n/SUM[k]*free+gap;if(p<=at){hit=b;break}}return hit.id===lit?'':hit.id}
 let outline=false;
 const ROPE='<svg class="rope" viewBox="0 0 104 40" aria-hidden="true" fill="none" stroke-width="3" stroke-linecap="round"><path d="M2 14C10 14 12 26 20 26S30 14 38 14 50 26 60 30 82 34 102 34" stroke="#ffe0a3"/><path d="M2 26C10 26 12 14 20 14S30 26 38 26 50 14 60 10 82 6 102 6" stroke="#7cc7f7"/><g fill="#fff" stroke="none"><circle cx="60" cy="10" r="2.600"/><circle cx="82" cy="6.600" r="2.600"/><circle cx="60" cy="30" r="2.600"/><circle cx="90" cy="33.800" r="2.600"/><path d="M74 14.500l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500Z"/></g></svg>';
-const about=k=>{const[[how,what],...rest]=ABOUT[k];return`<p class="about"><b>${esc(how)}.</b> ${esc(what)}</p><details class="ol"${outline?' open':''}><summary>Outline<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>${[1,3,4].includes(k)?`<button class="li tl" data-go="timeline"><span>Kings and prophets<span class="note" style="display:block">A timeline from Joshua to Jesus</span></span>${ROPE}</button>`:''}`};
+const TENT='<svg class="rope" viewBox="0 0 104 40" aria-hidden="true"><path d="M69 2c-2 8 3 9 1 18h6c-1-9 3-10 1-18z" fill="#ffe0a3"/><path d="M56 20h34v13H56z" fill="#8a3a2e"/><path d="M56 20h5v13h-5z" fill="#7cc7f7"/><path d="M61 20h5v13h-5z" fill="#c9466a"/><path d="M4 24h38v9H4z" fill="#e8e2d3"/><path d="M42 22h12v11H42z" fill="#9a6ad0"/><path d="M47 22h2.500v11H47z" fill="#7cc7f7"/><g fill="#ffd9a0"><circle cx="4" cy="23" r="1.600"/><circle cx="16" cy="23" r="1.600"/><circle cx="29" cy="23" r="1.600"/><circle cx="42" cy="21" r="1.600"/><circle cx="54" cy="21" r="1.600"/></g><path d="M2 34h100" stroke="#ffffff55" stroke-width="1.500"/></svg>',WALK=`<button class="li tl" data-go="tabernacle"><span>Walk into the tabernacle<span class="note" style="display:block">From the camp to the ark</span></span>${TENT}</button>`;
+// The passages the walk belongs beside.
+const onWalk=r=>r.b.id==='EXO'&&r.z>=25&&r.a<=40&&!(r.a>=32&&r.z<=34);
+const about=k=>{const[[how,what],...rest]=ABOUT[k];return`<p class="about"><b>${esc(how)}.</b> ${esc(what)}</p><details class="ol"${outline?' open':''}><summary>Outline<svg viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details>${[1,3,4].includes(k)?`<button class="li tl" data-go="timeline"><span>Kings and prophets<span class="note" style="display:block">A timeline from Joshua to Jesus</span></span>${ROPE}</button>`:k===0?WALK:''}`};
 function paintProgress(){
   const[kind,id]=where();if(kind==='badges')return paintWall(+id);if(kind==='notes')return paintNoteWall(+id);
   if(kind==='section'){const k=+id,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length,on=Object.fromEntries(S.fin.map(f=>[f.b.id,f.d]));
@@ -966,15 +969,17 @@ function paintJournal(){
   $('copy').disabled=!Object.keys(nights).length;
   $('jlist').innerHTML=list.map(d=>{const n=nights[d];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${show('notes')&&n.notes?`<p>${esc(n.notes)}</p>`:''}${show('prayer')&&n.prayer?`<p><span class="note">Prayer</span>\n${esc(n.prayer)}</p>`:''}</article>`}).join('')||`<p class="note">${q||only!=='all'?'Nothing matches.':'Your nights appear here, newest first.'}</p>`;
 }
-const where=()=>{if(refNow())return['text'];const h=location.hash.slice(1),m=/^(section|badges|notes|book|read)-(\w+)$/.exec(h);if(m&&(['section','badges','notes'].includes(m[1])?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family','timeline',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
-const tab=()=>{const k=where()[0];return['section','badges','notes'].includes(k)?'progress':k};
+const where=()=>{if(refNow())return['text'];const h=location.hash.slice(1),m=/^(section|badges|notes|book|read)-(\w+)$/.exec(h);if(m&&(['section','badges','notes'].includes(m[1])?SECT[m[2]]:BY[m[2].toUpperCase()]))return[m[1]==='book'?'read':m[1],m[2]];return[['progress','read','family','timeline','tabernacle',...(FAM.edit?['journal','write']:[])].includes(h)?h:'tonight']};
+const tab=()=>{const k=where()[0];return['section','badges','notes'].includes(k)?'progress':k==='tabernacle'?'timeline':k};
 const navOf=v=>v==='family'?'progress':v;
 function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='write')paintWrite(fields);if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText();if(v==='timeline')paintTimeline()}
-let from='tonight',tlFrom='section-1';
-function paintTimeline(){if(!$('v-timeline').firstChild)$('v-timeline').innerHTML='<button class="lk" id="tlb">Back</button><iframe src="timeline.html" title="Kings and prophets, a timeline from Joshua to the birth of Jesus"></iframe>'}
+// Pages of their own that open over the app, each with a way back.
+const OVER={timeline:['timeline.html','Kings and prophets, a timeline from Joshua to the birth of Jesus','section-1'],tabernacle:['tabernacle.html','A walk into the tabernacle','section-0']};
+let from='tonight',tlFrom='';
+function paintTimeline(){const[src,name]=OVER[where()[0]];if(!$('v-timeline').firstChild)$('v-timeline').innerHTML=`<button class="lk" id="tlb">Back</button><iframe src="${src}" title="${name}"></iframe>`}
 let last='',reveal=null;
 function route(){
-  const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last))textFrom=last}else{stopAll();shownRef='';trail=[]}if(h==='timeline'){if(last&&last!==h)tlFrom=last}else $('v-timeline').innerHTML='';if(last!==h)outline=false;const was=last,back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;shutNotes();
+  const h=location.hash.slice(1);if(REF.test(h)){if(last&&!REF.test(last)&&!OVER[last])textFrom=last}else{stopAll();shownRef='';trail=[]}if(last!==h)$('v-timeline').innerHTML='';if(OVER[h]){if(last&&last!==h&&!OVER[last])tlFrom=last;else if(!last)tlFrom=OVER[h][2]}if(last!==h)outline=false;const was=last,back=REF.test(last)&&/^read/.test(h)?REF.exec(last):null;last=h;lit='';$('ask').hidden=true;shutNotes();
   const[k,id]=where(),v=tab();document.body.classList.toggle('reading',v==='read');const ask=k==='read'&&id?id.toUpperCase():'';
   for(const x of['tonight','read','write','progress','journal','family','text','timeline'])$('v-'+x).hidden=x!==v;$('scene').hidden=v!=='tonight';
   if(v!=='read'&&v!=='write'&&v!=='text'&&v!=='timeline'){from=location.hash.slice(1)||'tonight';if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
@@ -1025,7 +1030,7 @@ function beside(r,d){const chap=!isStory(r)||mode==='c'&&r.a===r.z;let i;
   if(!chap){i=ST.indexOf(isStory(r))+d;return ST[i]&&storyRef(ST[i])}
   i=CHS.findIndex(x=>x.s.b===r.b&&x.c===(d>0?r.z:r.a))+d;return CHS[i]&&{b:CHS[i].s.b,a:CHS[i].c,z:CHS[i].c}}
 const SIZES=[17,20,24];let big=1;try{big=Math.min(2,Math.max(0,+(localStorage.getItem('shelf-size')??1)))}catch{}
-let shownRef='',textFrom='tonight',trail=[],backTo=null;   // trail: the pages left by tapping a signpost, so Back returns to them
+let tlY=0,shownRef='',textFrom='tonight',trail=[],backTo=null;   // trail: the pages left by tapping a signpost, so Back returns to them
 const DATA={};
 function versesHtml(r,d){let h='';
   for(let c=r.a;c<=r.z;c++)h+=`<h2 data-ch="${c}">${esc(r.b.id==='PSA'?'Psalm':r.b.name)} ${c}</h2>`+signs(r.b.id,c)+(d.t?.[c]?`<p class="pt">${esc(d.t[c])}</p>`:'')+'<p class="vv">'+d.c[c-1].map((t,i)=>{const f=d.f?.[c+':'+(i+1)],k=c+':'+(i+1),pic=picAt(r,k);
@@ -1036,7 +1041,7 @@ async function paintText(){
   await null;let d;try{d=DATA[r.b.id]??=await textOf(r.b.id)}catch{if(shownRef===key){shownRef='';$('verses').innerHTML='<p>The text could not load. Check your connection.</p><button class="lk" id="retry">Try again</button>'}return}
   if(shownRef!==key)return;const h=versesHtml(r,d);
   const p=beside(r,-1),n=beside(r,1),nm=x=>esc(isStory(x)&&!(mode==='c'&&x.a===x.z)?isStory(x).t:refName(x))+`<span data-ear="${x.b.id}.${x.a}.${x.z}">${ear(x.b,x.a,x.z)}</span>`;
-  $('verses').innerHTML=h+`<p class="note" style="margin-top:22px">American Standard Version, 1901</p><div class="endbox" id="end"></div><div class="turn">${p?`<button class="li" data-ref="${refOf(p)}"><span><span class="note" style="display:block">Previous</span>${nm(p)}</span></button>`:''}${n?`<button class="li" data-ref="${refOf(n)}"><span><span class="note" style="display:block">Next</span>${nm(n)}</span></button>`:''}</div>`;
+  $('verses').innerHTML=(onWalk(r)?WALK:'')+h+`<p class="note" style="margin-top:22px">American Standard Version, 1901</p><div class="endbox" id="end"></div><div class="turn">${p?`<button class="li" data-ref="${refOf(p)}"><span><span class="note" style="display:block">Previous</span>${nm(p)}</span></button>`:''}${n?`<button class="li" data-ref="${refOf(n)}"><span><span class="note" style="display:block">Next</span>${nm(n)}</span></button>`:''}</div>`;
   paintEnd(r);settle();if(backTo!==null){scrollTo(0,backTo);backTo=null}paintNotes();if(goVerse){toVerse(goVerse,120);goVerse=''}bar();look(r);
   // Have the pages on either side ready, so a swipe has something to show.
   for(const x of[n,p])if(x){if(!DATA[x.b.id])textOf(x.b.id).then(d=>DATA[x.b.id]=d).catch(()=>{});const q=picFor(x).l[0];if(q)new Image().src=q.src}
@@ -1191,6 +1196,7 @@ async function pickVoice(){
       b:[['Use this voice',async()=>{const id=picked0,v=all.find(x=>x.id===id);if(!v)return;if(v.id===voice.id){if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));return}const o={id:v.id,name:v.name,names:{...voice.names,[v.id]:v.name},...(voice.rates?{rates:voice.rates}:{})};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');if(r&&made[r.b.id]&&!lacking(r).length&&notMine(r).length)quote(r,notMine(r));paintPlay()}catch(e){toast(FAM.why(e))}}]]});
     let picked0=voice.id;$('ask').onchange=e=>{if(e.target.name==='vo')picked0=e.target.value}})}
 $('pp').onclick=press;$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
+$('verses').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){tlY=scrollY;location.hash=g.dataset.go}});
 $('tb').onclick=()=>{const t=trail.pop();if(t)[location.hash,backTo]=t;else location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
 $('verses').onclick=e=>{const id=e.target.id;if(id==='markit'||id==='unmark')return markEnd(id==='markit');if(id==='onward')return void(location.hash='write');if(e.target.id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}if(e.target.closest('.sign a'))trail.push([shownRef,scrollY]);const g=e.target.closest('[data-ref]');if(g)location.hash=g.dataset.ref};
 // ---- Pictures. A story with a picture shows it dim and blurred until it is read. Logging it opens the picture full screen,
@@ -1443,7 +1449,7 @@ $('v-progress').onclick=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e
 $('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
 $('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
 $('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
-$('v-progress').addEventListener('toggle',e=>{if(e.target.matches('.ol'))outline=e.target.open},true);$('v-timeline').onclick=e=>{if(e.target.id==='tlb')location.hash=tlFrom};
+$('v-progress').addEventListener('toggle',e=>{if(e.target.matches('.ol'))outline=e.target.open},true);$('v-timeline').onclick=e=>{if(e.target.id==='tlb'){if(REF.test(tlFrom))backTo=tlY;location.hash=tlFrom}};
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return void flush();$('date').max=today();if(follow&&day!==today()&&!pick.size&&!wrote())setDay(today());else paint()});addEventListener('pagehide',()=>flush());
 try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&x<=today();
@@ -1452,6 +1458,8 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:13,at:'2026-12-28',items:[
+    {t:'Walk into the tabernacle',p:'Go in through the gate, past the altar and all the way to the ark. Dad explains how it all gets packed up, and at the end you see the day the curtain tore.',go:'tabernacle'}]},
   {n:12,at:'2026-12-28',items:[
     {t:'Whole pictures while you listen',p:'Each picture now shows from edge to edge above the controls, and it moves while the reading plays.',go:'progress'}]},
   {n:11,at:'2026-12-28',items:[
@@ -1497,8 +1505,8 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='5cb0a0e68454';let newer='',asked=Date.now();
-const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
+const BUILD='7f1cb89b2f61';let newer='',asked=Date.now();
+const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','write','timeline','tabernacle'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewer()});addEventListener('hashchange',()=>setTimeout(refresh,400));
