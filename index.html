@@ -106,8 +106,8 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 .turn{margin-top:14px;font-size:17px;line-height:1.35}
 #nb b:empty{display:none}
 .verses span[data-v]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.verses .nt{background:#f3c8832e;box-shadow:0 0 0 3px #f3c8832e;-webkit-box-decoration-break:clone;box-decoration-break:clone}.verses .np{background:#f3c88366!important;box-shadow:0 0 0 3px #f3c88366!important;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-#nsheet,.nslip{position:fixed;left:0;right:0;bottom:0;z-index:15}.nslip{overflow:hidden;padding-top:40px}:is(#nsheet,.nslip) .card{display:flex;flex-direction:column;max-width:640px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -14px 40px #000a;overflow:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),height .5s cubic-bezier(.32,.72,0,1);will-change:transform}
-.nhd{flex:none;padding:0 20px;touch-action:none;-webkit-user-select:none;user-select:none}.nhd .row{min-height:48px}.nhd .rd{margin-right:-4px}.grab{display:block;width:100%;height:24px;padding:0}.grab::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#4b4b51;margin:0 auto}.nbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px max(14px,var(--b))}.flat>.nbd{touch-action:none}.wr .nbd{display:flex;flex-direction:column}.wr .nbd>*{flex:none}.wr .nbd>textarea{flex:1 0 auto}.nbd>.nc:first-child{border:0}
+#nsheet,.nslip{position:fixed;left:0;right:0;bottom:0;z-index:15}.nslip{overflow:hidden;padding-top:40px}:is(#nsheet,.nslip) .card{display:flex;flex-direction:column;max-width:640px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;box-shadow:0 -14px 40px #000a;overflow:hidden;contain:layout paint;will-change:transform}
+.nhd{flex:none;padding:0 20px;touch-action:none;-webkit-user-select:none;user-select:none}.nhd .row{min-height:48px}.nhd .rd{margin-right:-4px}.grab{display:block;width:100%;height:24px;padding:0}.grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#74747c;margin:0 auto}.nbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px max(14px,var(--b))}.flat>.nbd{touch-action:none}.wr .nbd{display:flex;flex-direction:column}.wr .nbd>*{flex:none}.wr .nbd>textarea{flex:1 0 auto}.nbd>.nc:first-child{border:0}
 :is(#nsheet,.nslip) h2{font-size:20px}:is(#nsheet,.nslip) textarea{min-height:92px;margin-top:10px}:is(#nsheet,.nslip) input{margin-top:10px;min-height:46px}:is(#nsheet,.nslip) .go{margin-top:12px}:is(#nsheet,.nslip) .nf0{margin-top:2px}.noting #verses{padding-bottom:60vh}
 .nc{border-top:1px solid var(--line);padding:6px 0 12px}.nc .lk{min-height:36px;margin:4px 0;padding:0 13px;font-size:14px}.nc .lk:first-child{margin-left:-3px}.nc p{white-space:pre-wrap;overflow-wrap:anywhere}.nc .note{margin-top:4px}
 .pr{width:44px;height:44px;flex:none}.taping{overflow:hidden}#tape{position:fixed;inset:0;z-index:28;background:var(--bg);overflow:hidden}.tart{flex:1;min-height:0;margin:-44px -20px 10px;position:relative;pointer-events:none;container-type:size;transition:opacity .8s}.over .tart{opacity:.45}.tpic{position:absolute;inset:0;margin:auto;overflow:hidden;opacity:0;transition:opacity 1.600s;width:min(100cqw,calc(100cqh*400/430));height:min(100cqh,calc(100cqw*430/400))}.tpic.on{opacity:1}.tpic img,.tpic .live,.tpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.tpic.shut img{filter:blur(14px) brightness(.82)}.tpic::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}@container (min-aspect-ratio:401/430){.tpic::after{background:linear-gradient(90deg,var(--bg),#0c0c0e00 9%,#0c0c0e00 91%,var(--bg)),linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}}@supports not (width:1cqw){.tpic .live{display:none}}
@@ -115,7 +115,7 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 .tb0{text-align:center}.tb0 h1{font-size:28px;text-wrap:balance;margin:2px 0 4px;text-shadow:0 0 14px #060607}#tl0:empty{display:none}#tk{width:100%;padding:0;border:0;margin:14px 0 0;background:none;accent-color:var(--sun);height:24px;display:block}.tctl{display:flex;align-items:center;justify-content:space-between;max-width:340px;margin:8px auto 6px}.tctl button{min-width:52px;min-height:52px;display:grid;place-items:center;font-size:16px;font-weight:600;border-radius:50%}.tctl svg{width:26px;height:26px}.tctl .mir svg{transform:scaleX(-1)}.tctl button:disabled{opacity:.35}#tp{width:72px;height:72px;background:var(--sun);color:var(--on)}#tp svg{width:32px;height:32px}.spin{width:26px;height:26px;border:3px solid #1c140755;border-top-color:var(--on);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}#tdone .go{margin-top:12px}#tdone{margin-top:22px}@media (orientation:landscape) and (max-height:520px){.tin{flex-direction:row;align-items:center;max-width:none;gap:20px;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}.tart{align-self:stretch;margin:0}#tx{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:6px}.tb0{flex:0 0 340px}}
 #play{background:#121214;border-top:1px solid var(--line);padding:11px 0 max(10px,var(--b))}#play .in{padding-inline:16px}#play .row{gap:9px}#pp{display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border-radius:16px;font-size:16px;background:var(--sun);color:var(--on);font-weight:600;flex:1}#pp:disabled{background:#1f1f23;color:var(--soft)}.busy #pp{flex:1.3}#pp svg{width:20px;height:20px}#pt{white-space:nowrap;flex:none}.spd{display:flex;align-items:center;gap:8px;flex:none}.spd button{touch-action:manipulation}.spd button:not(.lk){display:none;width:48px;height:44px;background:var(--btn);border-radius:14px;text-align:center;font-size:22px;line-height:1;color:var(--ink)}.sopen .spd button:not(.lk){display:block}.spd button:disabled{opacity:.35}@media (max-width:360px){.spd{gap:2px}.sopen #tz{display:none}}.sopen #ts{min-width:92px;text-align:center}#ps{flex:1;min-width:0}.ear{width:17px;height:17px;margin-left:7px;vertical-align:-2px;color:var(--sun);display:inline-block}.ear.some{opacity:.45}.rec{display:flex;align-items:center;gap:7px;margin-top:3px}.rec .ear{margin:0;width:16px;height:16px;flex:none}#pp{position:relative;overflow:hidden}#pp .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
 #play .sk{display:flex;align-items:center;justify-content:center;gap:7px;min-width:52px;min-height:50px;padding:0 8px;background:var(--btn);border-radius:16px;font-size:16px;font-weight:600;white-space:nowrap}#play .sk .i{width:20px;height:20px}#nb,#mk{flex:1}#mk{flex:1.16!important}.playing #nb,.playing #nb+#mk{flex:none!important}.playing #nb span,.busy #nb span{display:none}.busy #nb{flex:none}#mk.on{color:var(--sun);background:#3a3427}#mk:disabled{color:var(--dim);background:#1f1f23}@media (max-width:350px){#nb:not(.only) .i,#mk .i{display:none}.playing #nb .i,.busy #nb .i{display:block}}#play .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}#ps{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#play .lk{min-height:34px;padding:0 13px;font-size:14px}#seek{width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
-#ask{position:fixed;inset:0;z-index:20;background:#000000b0;display:flex;align-items:flex-end}#ask .card{width:100%;max-width:640px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:26px 20px max(16px,var(--b));max-height:86vh;overflow:auto;transition:transform .35s cubic-bezier(.32,.72,0,1)}#ask .nhd{margin:-26px -20px 4px;padding-top:10px}#ask .note{margin-top:8px;font-size:16px}#ask .go{margin-top:10px}#ask .go:first-of-type{margin-top:18px}#ask .lk{width:100%;min-height:50px;border-radius:16px;margin-top:10px;background:none;color:var(--soft)}#ask input[type=password]{margin-top:14px}
+#ask,.asko{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end}:is(#ask,.asko) .card{position:relative;width:100%;max-width:640px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:26px 20px max(16px,var(--b));max-height:86vh;overflow:auto;will-change:transform}:is(#ask,.asko) .nhd{margin:-26px -20px 4px;padding-top:10px}:is(#ask,.asko) .note{margin-top:8px;font-size:16px}:is(#ask,.asko) .go{margin-top:10px}:is(#ask,.asko) .go:first-of-type{margin-top:18px}:is(#ask,.asko) .lk{width:100%;min-height:50px;border-radius:16px;margin-top:10px;background:none;color:var(--soft)}#ask input[type=password]{margin-top:14px}
 .cost{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.note+.cost{margin-top:16px}.cost b{font-size:18px;color:var(--sun)}.vo input{width:22px;height:22px;flex:none;accent-color:var(--sun)}.vo .li{min-height:54px}
 </style>
 
@@ -161,8 +161,8 @@ nav{background:#121214;border-top:1px solid var(--line);display:grid;grid-templa
 </style>
 <style>
 /* Panels: the page stays under them, dimmed. Inside one, cards and buttons are a shade lighter than the panel. */
-.paneled,.paneled body{overflow:hidden}.fresh>#panel,.gated>#panel{display:none}#panel{position:fixed;inset:0;z-index:14}#panel .veil{position:absolute;inset:0;background:#000000b8;transition:opacity .4s}#panel.off{pointer-events:none}#panel.off .veil{opacity:0}
-#panel .card{--card:#26262a;--btn:#34343a;--line:#37373d;--deep:#111113;position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:#1a1a1d;border-radius:28px 28px 0 0;box-shadow:0 -14px 40px #000a;overflow:hidden;transition:transform .4s cubic-bezier(.32,.72,0,1),height .4s cubic-bezier(.32,.72,0,1);will-change:transform}#panel.off .card{transform:translateY(105%)!important}
+.paneled,.paneled body{overflow:hidden}.fresh>#panel,.gated>#panel{display:none}#panel{position:fixed;inset:0;z-index:14}.veil{position:absolute;inset:0;background:#000000b8;will-change:opacity}#panel.off,.asko{pointer-events:none}
+#panel .card{--card:#26262a;--btn:#34343a;--line:#37373d;--deep:#111113;position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:#1a1a1d;border-radius:28px 28px 0 0;overflow:hidden;contain:layout paint;will-change:transform}
 .phd{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;min-height:46px;margin:0 -4px;text-align:center}#ph{font-size:19px;outline:0}#ph .note{display:block;font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.3}
 .pbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 20px 14px;-webkit-overflow-scrolling:touch}.pbd>:first-child{margin-top:0}.pft{flex:none;padding:8px 20px max(18px,var(--b))}.pft:empty{display:none}.card:has(>.pft:empty)>.pbd{padding-bottom:max(26px,var(--b))}#panel #toast{flex:none;margin:4px auto 8px}
 .sec{display:grid;grid-template-columns:142px 1fr;gap:18px;align-items:start;margin-bottom:16px}#ab{min-height:142px;display:flex;flex-direction:column;justify-content:center}.sec .about{margin:0;font-size:15.500px;line-height:1.45}.bk .note{margin:2px 0 11px}.bk h3{font-size:19px}.sec #rs{text-align:center;margin-top:8px;color:var(--ink);font-weight:600;font-size:14.500px}@media (max-width:350px){.sec{grid-template-columns:118px 1fr;gap:14px}.sec .about{font-size:14.500px}}
@@ -173,7 +173,7 @@ nav{background:#121214;border-top:1px solid var(--line);display:grid;grid-templa
 .sheet .tx{width:100%;max-width:560px;padding:2px 24px 0;text-shadow:0 0 8px #060607b0}.sheet .tx .note{display:flex;justify-content:space-between}.sheet h1{font-size:28px;color:var(--sun);margin-top:2px;text-wrap:balance}.sheet .tx p+h1+p{margin-top:8px;font-size:17px;text-wrap:pretty}.sheet .ft{width:100%;max-width:560px;padding:22px 24px 0;margin-bottom:auto}
 .rise .frame img{animation:rise 2s cubic-bezier(.2,.6,.3,1) both}@keyframes rise{from{filter:blur(26px) brightness(.12);transform:scale(1.12)}to{filter:none;transform:none}}.rise .tx,.rise .ft{animation:risen .9s 1.1s both}@keyframes risen{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 </style>
-<div id="panel" hidden><div class="veil"></div><div class="card" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="nhd"><button class="grab" id="pg"></button><div class="phd"><span id="pl"></span><h2 id="ph" tabindex="-1"></h2><button class="rd" id="pz"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Close</span></button></div></div><div class="pbd" id="pb"></div><div class="pft" id="pf"></div></div></div>
+<div id="panel" hidden><div class="veil"></div><div class="card" role="dialog" aria-modal="true" aria-labelledby="ph"><div class="nhd"><button class="grab" id="pg"></button><div class="phd"><span id="pl"></span><h2 id="ph" tabindex="-1"></h2><span><button class="sr" id="pz">Close</button></span></div></div><div class="pbd" id="pb"></div><div class="pft" id="pf"></div></div></div>
 <div id="stash" hidden><div id="wr"><div id="sum"></div><div id="had"></div><label class="row nd"><span>Night</span><input id="date" type="date"></label>
 <label class="f"><span>Journal</span><textarea id="notes" placeholder="What stood out, what the kids said"></textarea></label>
 <label class="f"><span>Prayer</span><textarea id="prayer" placeholder="The prayer you prayed"></textarea></label></div></div>
@@ -968,7 +968,7 @@ function tapRing(e,g){const q=g.getBoundingClientRect(),x=e.clientX-q.left-q.wid
   for(const b of bs){at+=b.n/SUM[k]*free+gap;if(p<=at){hit=b;break}}return hit.id===lit?'':hit.id}
 let outline=false;
 const row=(icon,t,p,at)=>`<button class="rw ch" ${at}>${I(icon)}<span>${t}<span class="note num">${p}</span></span></button>`;
-const WALK=row('tent','Walk into the tabernacle','From the camp to the ark','data-go="tabernacle"'),MAP=row('map','Abram to Egypt','A moving map, Genesis 11 to 47','data-go="journeys"');
+const WALK=row('tent','Walk into the tabernacle','From the camp to the ark','data-go="tabernacle"'),MAP=row('map','Event map','From Abram to Egypt, Genesis 11 to 47','data-go="journeys"');
 // The passages the walk belongs beside.
 const onWalk=r=>r.b.id==='EXO'&&r.z>=25&&r.a<=40&&!(r.a>=32&&r.z<=34),onMap=r=>r.b.id==='GEN'&&r.z>=11&&r.a<=47;
 const sayPace=()=>S.diff>0?pl(S.diff,'chapter')+' ahead':S.diff<0?pl(-S.diff,'chapter')+' behind':'Right on pace';
@@ -994,13 +994,13 @@ const tab=()=>{const k=where()[0];return k==='tabernacle'||k==='journeys'?'timel
 const navOf=v=>v==='family'?'progress':v;
 function paint(fields){S=stats();if(ready)prune();paintBar();const v=tab();if(v==='tonight')paintTop();if(v==='read')paintRead();if(v==='progress')paintProgress();if(v==='journal')paintJournal();if(v==='family')paintFamily();if(v==='text')paintText();if(v==='timeline')paintTimeline();paintPane(fields)}
 // Pages of their own that open over the app, each with a way back.
-const OVER={timeline:['timeline.html','Kings and prophets, a timeline from Joshua to the birth of Jesus','section-1','Kings and prophets'],tabernacle:['tabernacle.html','A walk into the tabernacle','section-0','The tabernacle'],journeys:['journeys/index.html','A map of the journeys from Abram to Egypt','section-0','Abram to Egypt']};
+const OVER={timeline:['timeline.html','Kings and prophets, a timeline from Joshua to the birth of Jesus','section-1','Kings and prophets'],tabernacle:['tabernacle.html','A walk into the tabernacle','section-0','The tabernacle'],journeys:['journeys/index.html','A map of the journeys from Abram to Egypt','section-0','Event map']};
 let from='tonight',tlFrom='';
 function paintTimeline(){const[src,name,,short]=OVER[where()[0]];if(!$('v-timeline').firstChild)$('v-timeline').innerHTML=`<div class="obar">${RD('back','Back','id="tlb"')}<span>${short}</span></div><iframe src="${src}" title="${name}"></iframe>`}
 let last='',lastB='',lastV='',reveal=null;
 function route(){
   const h=location.hash.slice(1);if(!pane())under=h==='write'?'tonight':h||'tonight';const b=here(),v=tab(),was=last,wasB=lastB,page=was==='write'?wasB:was,moved=b!==wasB||v!==lastV;
-  if(PN&&PN.key!=='voice')pSpot[PN.key]=PB.scrollTop;if(PN?.key==='voice')closeP();if(was!==h)paneWas=was;last=h;lastB=b;lastV=v;$('ask').hidden=true;
+  if(PN&&PN.key!=='voice')pSpot[PN.key]=PB.scrollTop;if(PN?.key==='voice')closeP();if(was!==h)paneWas=was;last=h;lastB=b;lastV=v;askOff();
   if(h!=='write'&&!['read','text','timeline'].includes(v)){from=h||'tonight';unhold();if(day!==today()&&!pick.size&&!wrote()){day=today();follow=true}}
   if(!moved)paint(true);
   else{
@@ -1046,19 +1046,43 @@ let held=null;const openNight=d=>{if(d!==day&&(pick.size||wrote())){held??={day,
 const unhold=()=>{if(!held)return;pick=held.pick;day=held.day;follow=day===today();held=null;keep()};
 const already=(t,d,off)=>d===day?toast(t+' is logged for this night.','Remove',off):toast(`${t} was read ${fmt(d,long)}.`,'Open',()=>openNight(d));
 
+// ---- How every panel moves: up from the bottom when it opens, under the finger while it is dragged, and on a spring when it is let go,
+// starting at the speed the finger had. d is how much of the card shows; under low it keeps its height and slides away instead.
+const GL=new WeakMap(),glOf=c=>{let g=GL.get(c);if(!g)GL.set(c,g={d:0,v:0,to:0,raf:0,anim:null,veil:null});return g};
+const glY=c=>new DOMMatrix(getComputedStyle(c).transform).m42,glTop=c=>{const g=glOf(c);return g.raf?g.to:parseFloat(c.style.height)||c.offsetHeight};
+const spring=(x,v,w)=>t=>(x+(v+w*x)*t)*Math.exp(-w*t);   // how far it still has to go after t seconds, from x away at v a second
+// The moving picture on the page stands still while a panel moves, and for as long as one covers it.
+let calmT=0;function calmPic(ms=250){if(TAPE)return;window.Film?.hold(true);clearTimeout(calmT);calmT=setTimeout(()=>{if(!PN&&!TAPE)window.Film?.hold(false)},ms)}
+function glPut(c,d,low){const g=glOf(c);g.d=d;c.style.height=Math.max(low,d).toFixed(1)+'px';c.style.transform=d<low?`translateY(${(low-d).toFixed(1)}px)`:'';if(g.veil)g.veil.style.opacity=d<low?Math.max(0,d/low).toFixed(3):''}
+function glStop(c){const g=glOf(c);cancelAnimationFrame(g.raf);g.raf=0;g.v=0}
+function glTo(c,to,low,v=0){const g=glOf(c),from=g.raf||c.style.transform?g.d:parseFloat(c.style.height)||c.offsetHeight;glStop(c);g.to=to;calmPic(900);if(still()||g.anim||Math.abs(from-to)<1&&Math.abs(v)<30)return glPut(c,to,low);
+  const s=spring(from-to,v,15);let t0=0;const f=now=>{t0=t0||now-8;const t=(now-t0)/1000,x=s(t);g.v=(s(t+.004)-x)/.004;if(t>.8||Math.abs(x)<.4&&Math.abs(g.v)<12){g.raf=0;g.v=0;return glPut(c,to,low)}glPut(c,to+x,low);g.raf=requestAnimationFrame(f)};g.d=from;g.raf=requestAnimationFrame(f)}
+// Opening and closing are handed to the phone as one ready-made movement, so they stay smooth while the page is busy.
+function glRun(c,at,x,v,w,near){const g=glOf(c),s=spring(x,v,w),k=[];let t=0;for(;t<.9;t+=1/60){k.push(s(t));if(t>.12&&Math.abs(s(t))<near)break}k.push(0);g.anim?.cancel();const a=g.anim=c.animate(k.map(x=>({transform:`translateY(${Math.max(0,at+x).toFixed(1)}px)`})),{duration:(k.length-1)*1000/60,fill:'forwards'});return a}
+function glIn(c,veil=null){const g=glOf(c),H=c.offsetHeight+24,y=g.anim?Math.min(H,glY(c)):H;glStop(c);calmPic(750);g.veil=veil;if(veil)veil.style.opacity='';g.fade?.cancel();
+  if(still()){g.anim?.cancel();g.anim=null;c.animate([{opacity:0},{opacity:1}],180);return}
+  const a=glRun(c,0,y,0,13.5,.8);a.onfinish=()=>{if(g.anim===a){a.cancel();g.anim=null}};g.fade=veil?.animate([{opacity:1-y/H},{opacity:1}],{duration:380,easing:'ease-out'})}
+// v: pixels a second, down. Returns how long it takes.
+function glOut(c,veil=null,v=0){const g=glOf(c),H=c.offsetHeight+24,y=glY(c),o=veil?+getComputedStyle(veil).opacity:0;glStop(c);calmPic(650);g.fade?.cancel();
+  if(still()){c.animate([{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});g.fade=veil?.animate([{opacity:o},{opacity:0}],{duration:160,fill:'forwards'});return 160}
+  const a=glRun(c,H,y-H,Math.max(500,Math.min(4000,v)),14,22),ms=a.effect.getTiming().duration;g.fade=veil?.animate([{opacity:o},{opacity:0}],{duration:Math.min(300,ms),easing:'ease-out',fill:'forwards'});return ms}
+const glDone=c=>{const g=glOf(c);glStop(c);g.anim?.cancel();g.anim=null;g.fade?.cancel();for(const a of c.getAnimations?.()||[])a.cancel();if(g.veil)g.veil.style.opacity='';c.style.transform=''};
+// A finger can catch a panel that is still on its way: it carries on from where it is.
+function glGrab(c,low){const g=glOf(c);let d=g.raf||c.style.transform?g.d:c.offsetHeight;if(g.anim){d=c.offsetHeight-glY(c);g.anim.cancel();g.anim=null}glStop(c);glPut(c,d,low);return d}
 // ---- Panels. A section, the log, and voice and speed slide up over the page they belong to. The address says which one is open,
 // so Back and links work; the page under it stays as it was. Each kind remembers the height it is dragged to, on this phone.
 const pane=()=>{const h=location.hash.slice(1);if(h==='write')return FAM.edit?{k:'write',id:0}:null;const m=/^(section|badges|notes)-(\d)$/.exec(h);return m&&SECT[m[2]]?{k:m[1],id:+m[2]}:null};
 let under='tonight';const here=()=>{const p=pane();return!p?location.hash.slice(1):p.k==='write'?under:'progress'};
-const PLOW=180,PC=$('panel').querySelector('.card'),PB=$('pb');let PN=null,pBye=0,pSpot={},pPrev=null;   // PN: what is open {key, kind, html}
+const PLOW=180,PC=$('panel').querySelector('.card'),PB=$('pb'),PV=$('panel').querySelector('.veil');let PN=null,pBye=0,pSpot={},pPrev=null;   // PN: what is open {key, kind, html}
 const pMem=()=>{try{const m=JSON.parse(localStorage.getItem('shelf-panelh'));return m&&typeof m==='object'?m:{}}catch{return{}}};
 function pKeep(h){const m=pMem();if(h==null)delete m[PN.kind];else m[PN.kind]=+(h/innerHeight).toFixed(4);try{localStorage.setItem('shelf-panelh',JSON.stringify(m))}catch{}}
 const pFit=h=>Math.round(Math.min(PC.hi,Math.max(PLOW,h)));
 function pMark(h){PC.classList.toggle('flat',PC.need<=h+1);$('pg').setAttribute('aria-label',h>PC.hi-4?'Make the panel shorter':'Make the panel taller')}
 // As tall as the words need, up to most of the screen, unless it was dragged somewhere else. With the keyboard up it takes all the room there is.
-function fitP(slow){if(!PN||PC.pulling)return;const v=window.visualViewport,vh=v?v.height:innerHeight,up=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,y=PB.scrollTop,h=PC.style.height,top=parseFloat(getComputedStyle(document.body,'::before').height)||0;
-  PC.style.bottom=up+'px';PC.style.transition='none';PC.style.height='auto';PC.need=PC.offsetHeight;PC.hi=Math.round(Math.min(vh-8,innerHeight-up-top-8));PC.kb=up>80;const f=pMem()[PN.kind],to=PC.kb?PC.hi:f>0&&f<=1?pFit(f*innerHeight):Math.min(PC.need,PC.hi,Math.round(vh*.88));
-  if(slow&&h){PC.style.height=h;PC.offsetHeight;PC.style.transition=''}PC.style.height=to+'px';if(!slow){PC.offsetHeight;PC.style.transition=''}PB.scrollTop=y;pMark(to);
+function fitP(slow){if(!PN||PC.pulling)return;const g=glOf(PC),v=window.visualViewport,vh=v?v.height:innerHeight,up=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,y=PB.scrollTop,h=PC.style.height,was=parseFloat(PC.style.bottom)||0,top=parseFloat(getComputedStyle(document.body,'::before').height)||0;
+  PC.style.bottom=up+'px';PC.style.height='auto';PC.need=PC.offsetHeight;PC.style.height=h;PC.hi=Math.round(Math.min(vh-8,innerHeight-up-top-8));PC.kb=up>80;const f=pMem()[PN.kind],to=PC.kb?PC.hi:f>0&&f<=1?pFit(f*innerHeight):Math.min(PC.need,PC.hi,Math.round(vh*.88));
+  if(h&&Math.abs(up-was)>40){const d=glGrab(PC,PLOW);glPut(PC,d-(up-was),PLOW);slow=true}   // the keyboard came or went: the top edge starts from where it was
+  if(slow&&h)glTo(PC,to,PLOW,g.v);else{glStop(PC);glPut(PC,to,PLOW)}PB.scrollTop=y;pMark(to);
   const a=document.activeElement;if(PC.kb&&PB.contains(a))a.scrollIntoView({block:'nearest'})}
 const behind=on=>{for(const e of[$('scene'),document.querySelector('main'),$('foot')])e.inert=on;document.body.classList.toggle('paneled',on);on?$('pf').before($('toast')):$('foot').prepend($('toast'))};
 // o: key, kind (whose height it shares), title, sub, back, html or node, foot. Returns true when it has just opened.
@@ -1068,29 +1092,30 @@ function openP(o,quiet){
   $('ph').innerHTML=esc(o.title)+(o.sub?`<span class="note num">${esc(o.sub)}</span>`:'');$('pl').innerHTML=o.back||'';
   if(o.node){if(o.node.parentNode!==PB){PB.innerHTML='';PB.append(o.node)}PN.html=''}else if(PN.html!==o.html||fresh){PB.innerHTML=o.html;PN.html=o.html}
   if(fresh)$('pf').innerHTML=o.foot||'';if(!fresh){fitP(true);return false}
-  pPrev=null;PB.scrollTop=0;if(shut){behind(true);e.hidden=false;if(!quiet){e.classList.add('off');fitP();PC.offsetHeight}}
-  e.classList.remove('off');fitP(!shut);if(!shut&&!still())PB.animate?.([{opacity:0},{opacity:1}],{duration:220});$('ph').focus({preventScroll:true});return true}
-function closeP(){if(!PN)return;const b=PN.from,e=$('panel');PN=null;if(e.contains(document.activeElement))document.activeElement.blur();behind(false);PC.style.transition='';e.classList.add('off');
-  pBye=setTimeout(()=>{e.hidden=true;PC.style.transform='';$('stash').append($('wr'));PB.innerHTML=$('pf').innerHTML=''},still()?0:400);if(b?.isConnected&&b!==document.body)b.focus({preventScroll:true})}
-const shutP=()=>{if(!PN)return;PN.key==='voice'?closeP():location.hash=PN.key==='write'?under:'progress'};
+  pPrev=null;PB.scrollTop=0;if(shut){behind(true);if(e.hidden||quiet){glDone(PC);PC.style.height=''}e.hidden=false;e.classList.remove('off')}
+  fitP(!shut);if(shut&&!quiet)glIn(PC,PV);if(!shut&&!still())PB.animate?.([{opacity:0},{opacity:1}],{duration:220});$('ph').focus({preventScroll:true});return true}
+function closeP(v){if(!PN)return;const b=PN.from,e=$('panel');PN=null;if(e.contains(document.activeElement))document.activeElement.blur();behind(false);e.classList.add('off');
+  pBye=setTimeout(()=>{e.hidden=true;glDone(PC);PC.style.height='';$('stash').append($('wr'));PB.innerHTML=$('pf').innerHTML=''},glOut(PC,PV,v)+20);if(b?.isConnected&&b!==document.body)b.focus({preventScroll:true})}
+const shutP=v=>{if(!PN)return;v=+v||0;if(PN.key!=='voice')location.hash=PN.key==='write'?under:'progress';closeP(v)};
 // Dragging: the bar and the title set the height. The words scroll; pulled down from their top they close the panel, never resize it.
 // With nothing to scroll, the words set the height too.
-function puller(box,card,body,o){let p=null;
+// o: low and drop (shorter than drop, let go: closed), set(height, speed) when the height is free, shut(speed).
+function puller(box,card,body,o){let p=null,raf=0;
   const start=(t,x,y)=>{const c=card(),f=t.closest('textarea,input,select');p=!c||t.closest('.voices')||f&&(f===document.activeElement||f.type==='range'||f.scrollHeight>f.clientHeight+2)?null:{x,y,sets:!!o.set&&(!!t.closest('.nhd')||c.classList.contains('flat')),head:!!t.closest('.nhd'),on:false,log:[]}};
+  const draw=()=>{raf=0;const c=card();if(!p?.on||!c)return;calmPic();const over=p.d-c.hi;glPut(c,!p.sets?Math.min(p.d,p.low):over>0?c.hi+26*(1-1/(over*.02+1)):p.d,p.low)};   // past the top it gives a little, then holds
   const move=(x,y,ev)=>{const c=card();if(!p||!c)return;
-    if(!p.on){const dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<5)return;if(Math.abs(dx)>Math.abs(dy)*1.3||!p.sets&&(dy<0||!p.head&&body().scrollTop>0))return p=null;p.on=c.pulling=true;p.h=c.offsetHeight;c.style.transition='none'}
-    if(ev?.cancelable)ev.preventDefault();p.log.push([performance.now(),y]);if(p.log.length>6)p.log.shift();
-    const h=p.now=p.h-(y-p.y),low=p.sets?PLOW:p.h;if(p.sets)c.style.height=pFit(h)+'px';c.style.transform=h<low?`translateY(${low-h}px)`:''};
-  const end=()=>{const q=p,c=card();p=null;if(!q?.on||!c)return;c.pulling=false;o.last=performance.now();c.style.transition='';const a=q.log[0],b=q.log.at(-1),v=performance.now()-b[0]>90||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),h=q.now,f=document.activeElement;
-    if(v>.8&&h<q.h-30||h<(q.sets?PLOW+50:q.h-Math.min(110,q.h*.35))){if(!(c.kb&&box.contains(f)&&/^(TEXTAREA|INPUT)$/.test(f.tagName))){o.shut();return}f.blur();c.style.transform='';if(q.sets)c.style.height=q.h+'px';return}   // the first swipe down only puts the keyboard away
-    c.style.transform='';if(q.sets)o.set(v<-.8?c.hi:pFit(h))};
-  box.addEventListener('touchstart',t=>t.touches.length>1?p=null:start(t.target,t.touches[0].clientX,t.touches[0].clientY),{passive:true});box.addEventListener('touchmove',t=>move(t.touches[0].clientX,t.touches[0].clientY,t),{passive:false});box.addEventListener('touchend',end);box.addEventListener('touchcancel',end);
+    if(!p.on){const dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<5)return;if(Math.abs(dx)>Math.abs(dy)*1.3||!p.sets&&(dy<0||!p.head&&body().scrollTop>0))return p=null;p.on=c.pulling=true;p.low=p.sets?o.low:c.offsetHeight;p.mid=!!glOf(c).anim;p.h=glGrab(c,p.low);}
+    if(ev?.cancelable)ev.preventDefault();p.log.push([performance.now(),y]);if(p.log.length>6)p.log.shift();p.d=p.h-(y-p.y);raf=raf||requestAnimationFrame(draw)};
+  const end=()=>{const q=p,c=card();if(q?.on&&c){cancelAnimationFrame(raf);draw()}p=null;if(!q?.on||!c)return;c.pulling=false;o.last=performance.now();const a=q.log[0],b=q.log.at(-1),v=performance.now()-b[0]>90||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),d=q.d,f=document.activeElement;
+    if(v>.6&&d<q.h-30||d-Math.max(0,v)*90<(q.sets?o.drop:q.mid?q.low*.35:q.low-Math.min(110,q.low*.35))){if(!(c.kb&&box.contains(f)&&/^(TEXTAREA|INPUT)$/.test(f.tagName)))return o.shut(v*1000);f.blur();return glTo(c,q.h,q.low,-v*1000)}   // the first swipe down only puts the keyboard away
+    if(!q.sets)return glTo(c,q.low,q.low,-v*1000);o.set(v<-.8?c.hi:Math.round(Math.min(c.hi,Math.max(o.low,d-v*80))),-v*1000)};
+  box.addEventListener('touchstart',t=>t.touches.length>1?end():start(t.target,t.touches[0].clientX,t.touches[0].clientY),{passive:true});box.addEventListener('touchmove',t=>move(t.touches[0].clientX,t.touches[0].clientY,t),{passive:false});box.addEventListener('touchend',end);box.addEventListener('touchcancel',end);
   box.addEventListener('pointerdown',t=>{if(t.pointerType!=='mouse'||t.button||!t.target.closest('.nhd')||t.target.closest('.lk,.rd'))return;start(t.target,t.clientX,t.clientY);const m=q=>move(q.clientX,q.clientY,q),u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);end()};addEventListener('pointermove',m);addEventListener('pointerup',u)});return o}
-const pPull=puller($('panel'),()=>PN&&PC,()=>PB,{last:-1e4,shut:shutP,set(h){PC.style.height=h+'px';pPrev=null;if(!PC.kb)pKeep(h);pMark(h)}});
+const pPull=puller($('panel'),()=>PN&&PC,()=>PB,{last:-1e4,low:PLOW,drop:PLOW+50,shut:shutP,set(h,v){glTo(PC,h,PLOW,v);pPrev=null;if(!PC.kb)pKeep(h);pMark(h)}});
 // Tapping the bar: all the way up, and back to where it was.
-$('pg').onclick=()=>{if(!PN||performance.now()-pPull.last<80)return;if(parseFloat(PC.style.height)<PC.hi-4){pPrev=[pMem()[PN.kind]];if(!PC.kb)pKeep(PC.hi)}else{const f=pPrev?.[0];pPrev=null;if(!PC.kb)pKeep(f>0?f*innerHeight:null)}fitP(true)};
-$('pz').onclick=shutP;$('panel').querySelector('.veil').onclick=shutP;
-addEventListener('resize',()=>fitP());window.visualViewport?.addEventListener('resize',()=>fitP());window.visualViewport?.addEventListener('scroll',()=>{const v=window.visualViewport;if(PN)PC.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
+$('pg').onclick=()=>{if(!PN||performance.now()-pPull.last<80)return;if(glTop(PC)<PC.hi-4){pPrev=[pMem()[PN.kind]];if(!PC.kb)pKeep(PC.hi)}else{const f=pPrev?.[0];pPrev=null;if(!PC.kb)pKeep(f>0?f*innerHeight:null)}fitP(true)};
+$('pz').onclick=PV.onclick=()=>shutP();
+addEventListener('resize',()=>fitP());window.visualViewport?.addEventListener('resize',()=>fitP());window.visualViewport?.addEventListener('scroll',()=>{const v=window.visualViewport;if(PN&&!PC.pulling)PC.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PN&&$('ask').hidden&&$('show').hidden&&$('tape').hidden)shutP()});
 // What each address puts in the panel. was: the address before this one, so coming back to a section finds it where it was left.
 let paneWas='';
@@ -1232,8 +1257,8 @@ function speak(r){
   speechSynthesis.cancel();go();paintPlay()}
 
 // The sheet that asks before anything is spent.
-function ask({h,p,b,x='',cancel='Cancel'}){$('ask').innerHTML=`<div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><div class="nhd"><button class="grab" data-i="x" aria-label="Close"></button></div><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;
-  $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&e.target!==$('ask'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;$('ask').hidden=true;f(v)}else $('ask').hidden=true};$('ask').querySelector('.go')?.focus({preventScroll:true})}
+function ask({h,p,b,x='',cancel='Cancel'}){askOff();$('ask').innerHTML=`<div class="veil"></div><div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><div class="nhd"><button class="grab" data-i="x" aria-label="Close"></button></div><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;glIn($('ask').lastChild,$('ask').firstChild);
+  $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&!e.target.matches('#ask,.veil'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;askOff();f(v)}else askOff()};$('ask').querySelector('.go')?.focus({preventScroll:true})}
 // Credits as dollars, at ElevenLabs' listed rate of 8 cents per 1,000 characters (December 2026). Costs round up, what is left rounds down.
 const cash=(n,down)=>{const c=Math.max(down?0:1,Math[down?'floor':'ceil'](n*.008));return c<100?c+'¢':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 async function xi(path,key,o={}){let r;try{r=await fetch(XI+path,{...o,headers:{'xi-api-key':key,...(o.body?{'Content-Type':'application/json'}:{})}})}catch{throw Object.assign(Error('No connection to ElevenLabs.'),{code:0})}
@@ -1283,7 +1308,9 @@ function pickVoice(){const r=refNow();if(!r)return;const known=()=>[VEDA,CALM,..
   list(known());FAM.key().then(k=>k?more(k):list(known(),`<button class="rw ch" data-key>${I('mic')}<span>Connect ElevenLabs<span class="note">To record, and to see your own voices</span></span></button>`)).catch(()=>{});
   $('vl').onchange=async e=>{const v=all.find(x=>x.id===e.target.value);if(!v||v.id===voice?.id)return;const o={id:v.id,name:v.name,names:{...voice?.names,[v.id]:v.name},...(voice?.rates?{rates:voice.rates}:{})};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');paintPlay()}catch(x){toast(FAM.why(x))}list(all)};
   $('vx').onclick=e=>{if(e.target.closest('[data-redo]')){closeP();quote(r,notMine(r))}else if(e.target.closest('[data-key]'))withKey(k=>PN?.key==='voice'?more(k):0)}}
-puller($('ask'),()=>$('ask').hidden?null:$('ask').querySelector('.card'),()=>$('ask').querySelector('.card'),{shut:()=>{$('ask').hidden=true}});
+puller($('ask'),()=>$('ask').hidden?null:$('ask').querySelector('.card'),()=>$('ask').querySelector('.card'),{shut:askOff});
+// Answered or closed at once; what slides away is only its picture.
+function askOff(v){const a=$('ask'),c=a.querySelector('.card');if(a.hidden||!c)return;const y=c.scrollTop,g=document.createElement('div');if(a.contains(document.activeElement))document.activeElement.blur();g.className='asko';g.inert=true;g.setAttribute('aria-hidden','true');g.append(...a.childNodes);for(const x of g.querySelectorAll('[id]'))x.removeAttribute('id');a.hidden=true;document.body.append(g);c.scrollTop=y;setTimeout(()=>g.remove(),glOut(c,g.firstChild,+v||0)+20)}
 $('pp').onclick=press;$('mk').onclick=()=>{const on=endK==='open';markEnd(on);on?toast('Marked as read','Journal',()=>location.hash='write'):$('toast').hidden=true};$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
 $('verses').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){tlY=scrollY;location.hash=g.dataset.go}});
 $('tb').onclick=()=>{const t=trail.pop();if(t)[location.hash,backTo]=t;else location.hash=textFrom};$('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
@@ -1386,40 +1413,30 @@ const toVerse=(k,room=0,up)=>{const e=k&&document.querySelector(`#verses [data-v
 // The sheet. It leaves the page behind it free, so verses can be tapped while it is open.
 // It slides up when it opens, and stays at whatever height it is dragged to. Each phone remembers its height, one for reading and one for
 // writing, so a tall reading panel never covers the verse being written about. nF: that height as a share of the screen (null: as tall as the words need).
-const NLOW=130;let nF=null,nK=null,nMin=false,nPrev=null,pull=null;const nBody=()=>$('nsheet').querySelector('.nbd'),nKind=()=>nst?.how==='write'?'w':'r';
+const NLOW=130;let nF=null,nK=null,nMin=false,nPrev=null;const nBody=()=>$('nsheet').querySelector('.nbd'),nKind=()=>nst?.how==='write'?'w':'r';
 const nMem=()=>{try{const m=JSON.parse(localStorage.getItem('shelf-noteh'));return m&&typeof m==='object'?m:{}}catch{return{}}};
 function keepH(f){nF=f;const m=nMem();if(f==null)delete m[nKind()];else m[nKind()]=+f.toFixed(4);try{localStorage.setItem('shelf-noteh',JSON.stringify(m))}catch{}}
 function sheet(head,html,cls=''){const e=$('nsheet'),was=e.firstChild;if(!was){const f=nMem()[nKind()];nF=f>0&&f<=1?f:null;nK=nPrev=null}nMin=nKind()==='w';const h=was?.style.height,c=was||document.createElement('div');c.className='card '+cls;c.setAttribute('role','dialog');c.setAttribute('aria-labelledby','nh1');
-  c.innerHTML=`<div class="nhd"><button class="grab" data-ng></button><div class="row"><h2 id="nh1">${head}</h2>${RD('x','Close','data-nx')}</div></div><div class="nbd">${html}</div>`;pull=null;c.style.transform='';
+  c.innerHTML=`<div class="nhd"><button class="grab" data-ng></button><div class="row"><h2 id="nh1">${head}</h2><button class="sr" data-nx>Close</button></div></div><div class="nbd">${html}</div>`;
   if(was){c.style.height=h;fit(true);return}
-  e.append(c);e.hidden=false;document.body.classList.add('noting');fit();if(!still())c.slide=c.animate?.([{transform:'translateY(105%)'},{transform:'none'}],{duration:550,easing:'cubic-bezier(.32,.72,0,1)'})}
+  e.append(c);e.hidden=false;document.body.classList.add('noting');fit();glIn(c)}
 // lo: as tall as the words need, up to most of the screen. hi: just under the phone's own buttons. A panel that opens for writing always shows its Save button.
 const nFit=(c,h)=>Math.round(Math.min(c.hi,Math.max(NLOW,h)));
 function nMark(c,h){c.classList.toggle('flat',c.need<=h+1);c.querySelector('.grab').setAttribute('aria-label',h>c.hi-4?'Make the panel shorter':'Make the panel taller')}
-function fit(slow){const e=$('nsheet'),c=e.firstChild;if(!c||e.hidden||pull?.on)return;const v=window.visualViewport,vh=v?v.height:innerHeight,up=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,d=nBody(),y=d.scrollTop,h=c.style.height;e.style.bottom=up+'px';
-  c.style.transition='none';c.style.height='auto';c.need=c.offsetHeight;const top=parseFloat(getComputedStyle(document.body,'::before').height)||0;c.hi=Math.round(Math.min(vh-8,innerHeight-up-top-8));c.kb=up>80;c.lo=Math.min(c.need,c.hi,Math.round(vh*(c.kb?.92:.72)));
+function fit(slow){const e=$('nsheet'),c=e.firstChild;if(!c||e.hidden||c.pulling)return;const v=window.visualViewport,vh=v?v.height:innerHeight,up=v?Math.max(0,innerHeight-v.height-v.offsetTop):0,d=nBody(),y=d.scrollTop,h=c.style.height,was=parseFloat(e.style.bottom)||0;e.style.bottom=up+'px';
+  c.style.height='auto';c.need=c.offsetHeight;c.style.height=h;const top=parseFloat(getComputedStyle(document.body,'::before').height)||0;c.hi=Math.round(Math.min(vh-8,innerHeight-up-top-8));c.kb=up>80;c.lo=Math.min(c.need,c.hi,Math.round(vh*(c.kb?.92:.72)));
   const mine=nF*innerHeight,to=c.kb&&nK!=null?nFit(c,nK):nF==null?c.lo:nFit(c,c.kb||nMin?Math.max(mine,c.lo):mine);
-  if(slow&&h){c.style.height=h;c.offsetHeight;c.style.transition=''}c.style.height=to+'px';if(!slow){c.offsetHeight;c.style.transition=''}d.scrollTop=y;nMark(c,to)}
+  if(h&&Math.abs(up-was)>40){const x=glGrab(c,NLOW);glPut(c,x-(up-was),NLOW);slow=true}
+  if(slow&&h)glTo(c,to,NLOW,glOf(c).v);else{glStop(c);glPut(c,to,NLOW)}d.scrollTop=y;nMark(c,to)}
 // Tapping the bar: all the way up, and back to where it was.
-function tapBar(){const c=$('nsheet').firstChild,f=nPrev;if(parseFloat(c.style.height)<c.hi-4){nPrev=[nF];if(c.kb)nK=c.hi;else keepH(c.hi/innerHeight)}else{nPrev=nK=null;if(!c.kb)keepH(f?f[0]:null)}nMin=false;fit(true)}
-window.visualViewport?.addEventListener('resize',()=>fit());window.visualViewport?.addEventListener('scroll',()=>{const e=$('nsheet'),v=window.visualViewport;if(!e.hidden)e.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
+function tapBar(){const c=$('nsheet').firstChild,f=nPrev;if(glTop(c)<c.hi-4){nPrev=[nF];if(c.kb)nK=c.hi;else keepH(c.hi/innerHeight)}else{nPrev=nK=null;if(!c.kb)keepH(f?f[0]:null)}nMin=false;fit(true)}
+window.visualViewport?.addEventListener('resize',()=>fit());window.visualViewport?.addEventListener('scroll',()=>{const e=$('nsheet'),v=window.visualViewport;if(!e.hidden&&!e.firstChild?.pulling)e.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
 // Dragging: the bar and the title set the height. The words scroll; pulled down from their top they can close the panel, never resize it.
 // With nothing to scroll, the words set the height too.
-const pullStart=(t,x,y)=>{const c=$('nsheet').firstChild,f=t.closest('textarea,input');pull=!c||f&&(f===document.activeElement||f.scrollHeight>f.clientHeight+2)?null:{x,y,sets:!!t.closest('.nhd')||c.classList.contains('flat'),on:false,log:[]}};
-function pullMove(x,y,ev){const p=pull,c=$('nsheet').firstChild;if(!p||!c)return;
-  if(!p.on){const dx=x-p.x,dy=y-p.y;if(Math.hypot(dx,dy)<5)return;if(Math.abs(dx)>Math.abs(dy)*1.3||!p.sets&&(dy<0||nBody().scrollTop>0))return pull=null;c.slide?.cancel();p.on=true;p.h=c.offsetHeight;c.style.transition='none'}
-  if(ev?.cancelable)ev.preventDefault();p.log.push([performance.now(),y]);if(p.log.length>6)p.log.shift();
-  const h=p.now=p.h-(y-p.y),low=p.sets?NLOW:p.h;if(p.sets)c.style.height=nFit(c,h)+'px';c.style.transform=h<low?`translateY(${low-h}px)`:''}
-function pullEnd(){const p=pull,c=$('nsheet').firstChild;pull=null;if(!p?.on||!c)return;c.style.transition='';const a=p.log[0],b=p.log.at(-1),v=performance.now()-b[0]>90||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),h=p.now,f=document.activeElement;
-  if(v>.8&&h<p.h-30||h<(p.sets?NLOW:p.h-Math.min(110,p.h*.35))){if(!(c.kb&&$('nsheet').contains(f)&&/^(TEXTAREA|INPUT)$/.test(f.tagName)))return shutNotes();
-    f.blur();c.style.transform='';c.style.height=p.h+'px';return}   // the first swipe down only puts the keyboard away
-  c.style.transform='';if(!p.sets)return;const to=v<-.8?c.hi:nFit(c,h);c.style.height=to+'px';nMin=false;nPrev=null;if(c.kb)nK=to;else keepH(to/innerHeight);nMark(c,to)}
-{const e=$('nsheet');e.addEventListener('touchstart',t=>t.touches.length>1?pull=null:pullStart(t.target,t.touches[0].clientX,t.touches[0].clientY),{passive:true});e.addEventListener('touchmove',t=>pullMove(t.touches[0].clientX,t.touches[0].clientY,t),{passive:false});e.addEventListener('touchend',pullEnd);e.addEventListener('touchcancel',pullEnd);
-e.addEventListener('pointerdown',t=>{if(t.pointerType!=='mouse'||t.button||!t.target.closest('.nhd')||t.target.closest('.lk,.rd'))return;pullStart(t.target,t.clientX,t.clientY);const m=q=>pullMove(q.clientX,q.clientY,q),u=()=>{removeEventListener('pointermove',m);removeEventListener('pointerup',u);if(pull?.on)dragged=performance.now();pullEnd()};addEventListener('pointermove',m);addEventListener('pointerup',u)})}
-let dragged=-1e4;
+const nPull=puller($('nsheet'),()=>$('nsheet').firstChild,nBody,{last:-1e4,low:NLOW,drop:NLOW,shut:v=>shutNotes(v),set(h,v){const c=$('nsheet').firstChild;glTo(c,h,NLOW,v);nMin=false;nPrev=null;if(c.kb)nK=h;else keepH(h/innerHeight);nMark(c,h)}});
 // The panel is closed at once; what slides away is only its picture.
-function slideOut(){const e=$('nsheet'),c=e.firstChild,g=document.createElement('div');g.className='nslip';g.inert=true;g.setAttribute('aria-hidden','true');g.style.cssText='pointer-events:none;bottom:'+e.style.bottom;if(e.contains(document.activeElement))document.activeElement.blur();g.append(c);for(const x of g.querySelectorAll('[id]'))x.removeAttribute('id');e.hidden=true;document.body.append(g);c.offsetHeight;c.style.transition='';c.style.transform='translateY(105%)';setTimeout(()=>g.remove(),still()?0:600)}
-function shutNotes(){if($('nsheet').hidden)return;const was=nst,t=$('nw')?.value.trim();nst=null;pull=null;slideOut();document.body.classList.remove('noting');paintNotes();
+function slideOut(v){const e=$('nsheet'),c=e.firstChild,g=document.createElement('div');g.className='nslip';g.inert=true;g.setAttribute('aria-hidden','true');g.style.cssText='pointer-events:none;bottom:'+e.style.bottom;if(e.contains(document.activeElement))document.activeElement.blur();g.append(c);for(const x of g.querySelectorAll('[id]'))x.removeAttribute('id');e.hidden=true;document.body.append(g);setTimeout(()=>g.remove(),glOut(c,null,v)+20)}
+function shutNotes(v){if($('nsheet').hidden)return;const was=nst,t=$('nw')?.value.trim();nst=null;slideOut(+v||0);document.body.classList.remove('noting');paintNotes();
   if(was?.how==='write'&&t&&t!==(was.old?.t||''))toast('Note closed without saving','Reopen',()=>{if(refNow())writeNote({...was,t})})}
 function listNotes(v='',keep){const r=refNow(),all=notesIn(r),[c,w]=v.split(':').map(Number),l=v?all.filter(n=>n.a&&n.c===c&&n.a<=w&&n.z>=w):all;if(keep&&v&&!l.length)return shutNotes();const at=keep?nBody()?.scrollTop:0;nst={how:'list',v};
   sheet(v?esc(refName({b:r.b,a:c,z:c})+':'+w):'Notes',`${l.map(n=>nCard(n)).join('')||'<p class="note" style="margin-top:6px">None on this passage yet. Hold a verse to add one.</p>'}<button class="go${l.length?' q':''}" data-na="${v}">${v?'Add another note here':'Add a note on the whole passage'}</button>${l.length&&!v?'<p class="note" style="text-align:center;margin-top:10px">Or hold a verse to add one to it.</p>':''}`);if(at)nBody().scrollTop=at}
@@ -1432,13 +1449,13 @@ function saveNote(){const r=refNow(),s=nst,t=$('nw').value.trim(),nn=$('nn');if(
   const id=s.old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,6),o={b:r.b.id,c:s.a?s.c:s.old?.c||r.a,a:s.a,z:s.z,...(s.a?{}:{e:s.old?.e||r.z}),t,by:s.old?s.old.by||'':name,at:s.old?.at||new Date().toISOString()};
   if(!mineN.includes(id)){mineN.push(id);try{localStorage.setItem('shelf-mine',JSON.stringify(mineN))}catch{}}nst.old={...o};nst=null;shutNotes();sendNote(id,o,'Note saved')}
 function sendNote(id,o,msg,undo){FAM.setNote(id,o).then(()=>toast(msg,undo&&'Undo',undo),e=>toast(e.code==='offline'?'Saved on this phone. It goes to the family when you are back online.':e.code==='readonly'?'This link cannot save notes. Ask for a new one.':'Saved on this phone. It tries again by itself.'))}
-$('nsheet').onclick=e=>{const g=s=>e.target.closest(s);if(g('[data-nx]'))return shutNotes();if(g('[data-ng]'))return void(performance.now()-dragged>80&&tapBar());if(g('[data-ns]'))return saveNote();
+$('nsheet').onclick=e=>{const g=s=>e.target.closest(s);if(g('[data-nx]'))return shutNotes();if(g('[data-ng]'))return void(performance.now()-nPull.last>80&&tapBar());if(g('[data-ns]'))return saveNote();
   const a=g('[data-na]');if(a){const[c,v]=(a.dataset.na||'0:0').split(':').map(Number);return writeNote({c,a:v,z:v})}
   const x=g('[data-ne]');if(x){const n=notesAll().find(n=>n.id===x.dataset.ne);if(n)writeNote({c:n.c,a:n.a,z:n.z,old:n});return}
   if(g('[data-nd]')){const{id,...o}=nst.old;nst=null;shutNotes();return sendNote(id,null,'Note deleted',()=>sendNote(id,o,'Note is back'))}
   if(g('[data-nm]')){$('nsig').innerHTML=`<input id="nn" maxlength="24" value="${esc(nName())}" placeholder="Your name" aria-label="Your name">`;$('nn').focus();return void(g('[data-nm]').textContent='')}
   if(g('[data-ny]')){const r=refNow(),s=nst,d=DATA[r.b.id];navigator.clipboard.writeText(d.c[s.c-1].slice(s.a-1,s.z).filter(Boolean).join(' ')+`\n${nRef({b:r.b.id,...s})}, ASV`).then(()=>toast('Copied'),()=>toast('This phone blocked the copy. Try again.'));return}
-  const v=g('[data-nv]');if(v?.dataset.nv){const c=$('nsheet').firstChild,h=Math.min(parseFloat(c.style.height),Math.round(innerHeight*.72));c.style.height=h+'px';nMark(c,h);nF=h/innerHeight;toVerse(v.dataset.nv,h)}};
+  const v=g('[data-nv]');if(v?.dataset.nv){const c=$('nsheet').firstChild,h=Math.min(glTop(c),Math.round(innerHeight*.72));glTo(c,h,NLOW);nMark(c,h);nF=h/innerHeight;toVerse(v.dataset.nv,h)}};
 $('nb').onclick=()=>$('nsheet').hidden?listNotes():shutNotes();
 // Hold: about half a second without moving. The tap that ends a hold is not a tap.
 let hold=0,holdAt=null,heldT=-1e4,held1=false;const endHold=()=>{clearTimeout(hold);hold=0};
@@ -1544,6 +1561,8 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:17,at:'2026-12-30',items:[
+    {t:'Swipe down to close',p:'Panels glide up and follow your finger now. The X is gone: swipe a panel down, or tap the dimmed page behind it.',go:'section-0'}]},
   {n:16,at:'2026-12-30',items:[
     {t:'Tiles, and a black widget',p:'In each section, the things to explore are tiles now, and the books sit below in their own list. The Home Screen widget turns black to match.',go:'section-0'}]},
   {n:15,at:'2026-12-29',items:[
@@ -1551,7 +1570,7 @@ const NEWS=[
   {n:14,at:'2026-12-29',items:[
     {t:'A new look',p:'Black, with clear buttons. Gold is the main thing to do on each screen, gray is everything else, and a small arrow means it opens something.',go:'tonight'},
     {t:'Every section on its own card',p:'Tap a ring on Progress to open that section.',go:'progress'},
-    {t:'Abram to Egypt',p:'A moving map of Genesis 11 to 47. Follow each person step by step, from Ur to Canaan to Egypt.',go:'journeys'}]},
+    {t:'Event map',p:'A moving map of Genesis 11 to 47. Follow each person step by step, from Ur to Canaan to Egypt.',go:'journeys'}]},
   {n:13,at:'2026-12-28',items:[
     {t:'Walk into the tabernacle',p:'Go in through the gate, past the altar and all the way to the ark. Dad explains how it all gets packed up, and at the end you see the day the curtain tore.',go:'tabernacle'}]},
   {n:12,at:'2026-12-28',items:[
@@ -1599,7 +1618,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='560e68d215df';let newer='',asked=Date.now();
+const BUILD='175732eb019f';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!['text','read','timeline','tabernacle','journeys'].includes(where()[0])&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
