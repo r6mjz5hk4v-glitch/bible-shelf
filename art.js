@@ -33,7 +33,7 @@ vec3 film(vec2 u,out float dp,out float al,out float wt,out float cd,out float c
 float ln(float v,float w){float s=abs(fract(v)-.5)*2.;return smoothstep(w+.34,w-.34,s)*smoothstep(0.02,.12,w);}
 void main(){float dp,al,wt,cd,cv;vec3 c=film(uv,dp,al,wt,cd,cv);vec2 p=uv*A,P=uv*vec2(400.,430.);vec3 bg=vec3(.078,.251,.353);float top=smoothstep(.0,.52,uv.y);
   {c=mix(c*.62+bg*.2,c,top);c=c/(1.+max(max(c.r,c.g),c.b)*.16)*1.12;c+=(h(gl_FragCoord.xy+fract(t)*61.)-.5)*.035;c*=1.-.28*pow(abs(uv.x-.5)*2.,3.);}
-  c=mix(c,bg,smoothstep(.93,1.,uv.y));gl_FragColor=vec4(c,1.);}`;
+  c=mix(c,vec3(.047,.047,.055),smoothstep(.91,1.,uv.y));gl_FragColor=vec4(c,1.);}`;
 const W=400,H=430,Z=2.5;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function Board(){
