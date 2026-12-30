@@ -2,8 +2,8 @@
 const API = "https://api.github.com/repos/r6mjz5hk4v-glitch/bible-shelf-log/contents/progress.json";
 const SECTIONS = [["Law", "#FF8A66", [50, 40, 27, 36, 34]], ["History", "#6CC1F5", [24, 21, 4, 31, 24, 22, 25, 29, 36, 10, 13, 10]], ["Wisdom", "#FFCB57", [42, 150, 31, 12, 8]], ["Major Prophets", "#BDA5FF", [66, 52, 5, 48, 12]], ["Minor Prophets", "#57D6BD", [14, 3, 9, 1, 4, 7, 3, 3, 3, 2, 14, 4]], ["Gospels", "#FF9AB8", [28, 16, 24, 21, 28]], ["Paul's Letters", "#9CDB74", [16, 16, 13, 6, 6, 4, 4, 5, 3, 6, 4, 3, 1]], ["Final Books", "#A3B6FF", [13, 5, 5, 3, 5, 1, 1, 1, 22]]];
 const START = "2027-01-01", WEEKLY = 12;
-const NIGHTS = 5, INK = new Color("#FFFFFF"), GRAY = new Color("#CFE0E8"), SUN = new Color("#FFD9A0");
-const GROUND = Color.dynamic(new Color("#14405A"), new Color("#0C2433"));
+const NIGHTS = 5, INK = new Color("#F6F2EA"), GRAY = new Color("#B9B4AA"), SUN = new Color("#F3C883"), PACE = new Color("#FFFFFF");
+const GROUND = new Color("#0C0C0E");
 const sum = a => a.reduce((x, y) => x + y, 0), sysFont = (s, w) => w === "bold" ? Font.boldSystemFont(s) : w === "semibold" ? Font.semiboldSystemFont(s) : Font.systemFont(s);
 const iso = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
 const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
@@ -66,8 +66,8 @@ function slice(c, mid, r0, r1, a, b, color) {
 function ring(s, size, w, lines) {
   const c = canvas(size, size), n = s.books.length, gap = Math.min(0.03, 0.3 / n), free = 1 - gap * n, all = sum(s.books);
   let at = gap / 2, line = null;
-  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + len, new Color(s.hex, 0.28)); if (s.p[i]) slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); if (s.pace && s.pace.i === i) line = s.pace.p ? at + len * s.pace.p : at - gap / 2; at += len + gap; });
-  if (line !== null) { const e = 0.8 / (2 * Math.PI * (size / 2 - w / 2)); slice(c, size / 2, size / 2 - w - 4, size / 2, line - e, line + e, INK); }
+  s.books.forEach((k, i) => { const len = k / all * free; slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + len, new Color(s.hex, 0.36)); if (s.p[i]) slice(c, size / 2, size / 2 - w - 2, size / 2 - 2, at, at + Math.max(0.006, len * s.p[i]), new Color(s.hex)); if (s.pace && s.pace.i === i) line = s.pace.p ? at + len * s.pace.p : at - gap / 2; at += len + gap; });
+  if (line !== null) { const e = 0.8 / (2 * Math.PI * (size / 2 - w / 2)); slice(c, size / 2, size / 2 - w - 4, size / 2, line - e, line + e, PACE); }
   c.setTextAlignedCenter();
   const tall = sum(lines.map(l => l.size * 1.22)); let y = (size - tall) / 2;
   for (const l of lines) { c.setFont(sysFont(l.size, l.weight)); c.setTextColor(l.color); c.drawTextInRect(l.text, new Rect(w, y, size - 2 * w, l.size * 1.3)); y += l.size * 1.22; }
@@ -82,7 +82,7 @@ function blocks(parts, w, h, gap, wide) {
   const c = canvas(w, h), all = sum(parts.map(s => sum(s.books))), free = w - gap * sum(parts.map(s => s.books.length - 1)) - wide * (parts.length - 1);
   let x = 0;
   for (const s of parts) s.books.forEach((k, i) => {
-    const a = k / all * free; c.setFillColor(new Color(s.hex, 0.3)); c.fillRect(new Rect(x, 0, a, h));
+    const a = k / all * free; c.setFillColor(new Color(s.hex, 0.36)); c.fillRect(new Rect(x, 0, a, h));
     if (s.p[i]) { c.setFillColor(new Color(s.hex)); c.fillRect(new Rect(x, 0, Math.max(1, a * s.p[i]), h)); }
     x += a + (i < s.books.length - 1 ? gap : wide);
   });
@@ -153,7 +153,7 @@ module.exports.run = async link => {
 // and nothing keeps running while the app is open: the app knocks with a bibleshelf: address when it needs this script.
 const wait = ms => new Promise(done => Timer.schedule(ms, false, done));
 const within = (job, ms) => Promise.race([job.catch(() => null), wait(ms).then(() => null)]);
-const page = inner => `<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark}html,body{height:100%;margin:0;background:#14405a;color:#fff;font:17px/1.45 -apple-system,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 32px;box-sizing:border-box;text-align:center}p{margin:0}a{background:#ffd9a0;color:#12303f;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:12px}</style>${inner}`;
+const page = inner => `<!DOCTYPE html><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:dark}html,body{height:100%;margin:0;background:#0c0c0e;color:#f6f2ea;font:17px/1.45 -apple-system,sans-serif}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:0 32px;box-sizing:border-box;text-align:center}p{margin:0}a{background:#f3c883;color:#1c1407;font-weight:600;text-decoration:none;padding:14px 28px;border-radius:12px}</style>${inner}`;
 const TRIES = [12000, 20000];
 async function openApp(link) {
   const view = new WebView(), times = openings(), began = Date.now(), site = link.split("#")[0]; let open = true, busy = false;
