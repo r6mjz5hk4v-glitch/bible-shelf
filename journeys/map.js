@@ -245,7 +245,6 @@ function trip(){
   return`Roughly ${n} miles. `+(j.moves[0].herd==='flock'||j.moves[0].herd==='wagon'?`About ${herd} with herds and tents, or ${light} traveling light.`:`About ${light}.`);
 }
 function card(){
-  {const a=$('who'),x=STEPS[cur].st&&STEPS[cur].only&&!STEPS[cur].beat&&vw<620?vw-32-$('info').offsetWidth-a.offsetWidth:0;whoX=x;a.style.transform=x?`translateX(${x}px)`:''}
   const s=STEPS[cur];$('h').textContent=s.t;$('ref').textContent=s.r+(s.st?' · '+s.st:'');$('bg').hidden=!s.bg;$('body').textContent=s.x;
   const line=(id,l,v)=>{$(id).hidden=!v;$(id).innerHTML=v?`<b>${l}</b> ${esc(v)}`:''};
   line('trip','The trip',trip());line('stay',s.kl||'The stay',s.k);line('ages','Ages',s.o);
@@ -294,7 +293,7 @@ addEventListener('keydown',e=>{if(e.target===$('sl'))return;if(e.key==='ArrowRig
 {let x0=null,y0;const c=$('txt');c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
   if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){setPlay(false);if(dx<0&&cur<STEPS.length-1)go(cur+1);if(dx>0&&cur)go(cur-1)}})}
-function backTo(){$('fit').hidden=!(moved||spot);$('fit').textContent=spot?'Show everyone':'Recenter'}
+function backTo(){$('fit').hidden=!(moved||spot);$('fit').lastElementChild.textContent=spot?'Show everyone':'Recenter'}
 $('fit').onclick=()=>{moved=false;spot=null;backTo();V=plan(cur);if(running)resume();else fly(camAt(T),null,true)};
 function light(w){ // follow one person's whole road so far
   setPlay(false);halt();T=2;dial();sheet(true);spot=spot===w?null:w;moved=false;closePop();backTo();V=plan(cur);
@@ -304,8 +303,8 @@ function light(w){ // follow one person's whole road so far
 }
 /* ---------- popovers ---------- */
 function closePop(){$('pop').hidden=true;openPlace=null}
-function tall(){const p=$('pop');if(!wide()){p.style.bottom='12px';p.style.maxHeight=Math.max(240,H-84)+'px'}}
-function pop(html){$('pop').dataset.k='';$('pop').innerHTML='<button class="x" aria-label="Close">×</button>'+html;$('pop').style.bottom=wide()?'':(H-vh+12)+'px';$('pop').style.maxHeight=Math.max(190,vh-28)+'px';$('pop').hidden=false;$('pop').scrollTop=0;$('pop').querySelector('.x').onclick=()=>{closePop();draw()}}
+function tall(){const p=$('pop');if(!wide()){p.style.bottom='12px';p.style.maxHeight=Math.max(240,H-36)+'px'}}
+function pop(html){$('pop').dataset.k='';$('pop').innerHTML='<button class="x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('pop').style.bottom=wide()?'':(H-vh+12)+'px';$('pop').style.maxHeight=Math.max(190,vh-28)+'px';$('pop').hidden=false;$('pop').scrollTop=0;$('pop').querySelector('.x').onclick=()=>{closePop();draw()}}
 function markPop(n){const m=marks[n];openPlace=null;
   pop(`<h3>${esc(m.title)}</h3><p><b>Built by</b> ${esc(m.by||m.name)}</p><p><b>When</b> ${esc(m.when)} ${esc(m.year)}.</p><p><b>${esc(m.ref)}</b> ${esc(m.why)}</p><p class="fine">Ages come from Genesis. Years count back from Solomon’s temple (1 Kings 6:1, Exodus 12:40). Other counts land up to about 200 years later.</p>`);draw()}
 function placePop(k){
@@ -327,8 +326,8 @@ $('who').onclick=()=>{
   $('cast').querySelectorAll('canvas').forEach(c=>man(c.getContext('2d'),kindOf(c.dataset.p,cur,2),+c.dataset.g?'dead':hue(c.dataset.p),51,136,['trio','duo'].includes(PEOPLE[c.dataset.p][2])?27:33));
   $('cast').onclick=e=>{const b=e.target.closest('button');if(b)light(b.dataset.w)}};
 $('info').onclick=()=>pop(`<h3>About this map</h3>
-<p><b>The pieces.</b> When people are together and you zoom out, they gather on one platform, and its pin marks the exact spot. Kings and queens are the patriarchs and their wives. A king with a plain ball on his crown rules somewhere else. Each has one color. When someone dies, the piece goes gray and falls behind a headstone. God is never a piece; when he speaks or appears, the place glows. The two angels of Genesis 18 and 19 are the white pieces. Tap a piece, or use People, to see one person’s whole path.</p>
-<p><b>Getting around.</b> The slider runs only the scene you are in, forward or back. The arrows change scenes, and the number beside the title lists all of them.</p>
+<p><b>The pieces.</b> When people are together and you zoom out, they gather on one platform, and its pin marks the exact spot. Kings and queens are the patriarchs and their wives. A king with a plain ball on his crown rules somewhere else. Each has one color. When someone dies, the piece goes gray and falls behind a headstone. God is never a piece; when he speaks or appears, the place glows. The two angels of Genesis 18 and 19 are the white pieces. Tap a piece, or use the people button above the title, to see one person’s whole path.</p>
+<p><b>Getting around.</b> The slider runs only the scene you are in, forward or back. The arrows change scenes, and the number above the title lists all of them.</p>
 <p><b>The text panel.</b> Slide the handle above the title up or down to set its height. Tap it to hide the text or bring it back.</p>
 <p><b>The four kings.</b> Genesis 14 plays out in six steps. Tap Background on each one for the history, with a label for how sure each note is. Gold beads are tribute, crossed swords mark a people the kings beat, and the black pools are tar. The south end of the Dead Sea is drained for these steps because Genesis 14:3 says the valley “is the Salt Sea.”</p>
 <p><b>Altars and stones.</b> Each goes up in the scene where it was built. Tap the gold i beside it for who built it, when and why. In later scenes, tap the place name for the same notes. Genesis rarely describes the building, so the shape, the wood and the fire are ours.</p>
@@ -499,7 +498,7 @@ function settle(gs){
     used.push([G.x+G.shift[0]-t.w/2,G.y+G.shift[1]-G.h,t.w,t.h]);for(const o of G.who){o.tx+=G.shift[0];o.ty+=G.shift[1]}}
 }
 /* ---------- drawing ---------- */
-const boxes=[];let whoX=0;
+const boxes=[];
 const free=(x,y,w,h)=>x>=4&&y>=4&&x+w<=vw-4&&y+h<=vh-14&&!boxes.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h);
 function halo(s,x,y,fill='#2a1a0c',h='#fff3dce6',w=3.6){g.lineWidth=w;g.strokeStyle=h;g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=fill;g.fillText(s,x,y)}
 const REGION=[['Mediterranean Sea',32.6,33.4,17,14,130],['Persian Gulf',49.6,28.6,14,14,90],['Red Sea',35.0,27.0,14,20,200],['Mesopotamia',43.1,34.9,17,18,110],['Arabian Desert',41.5,30.2,16,18,110],['Canaan',34.98,32.75,17,75,330],['Sinai',33.7,29.45,15,50,400],['Philistines',34.5,31.72,14,170,900],['Dead Sea',35.47,31.5,13,190,900],['Sea of Galilee',35.59,32.81,13,190,900],['Gilead',36.05,32.62,15,110,900],['Edom',35.72,30.6,15,110,900],['Moab',35.85,31.3,15,130,900],['Valley of Siddim',35.432,31.303,14,240,900],['Euphrates',40.3,35.0,13,30,300],['Tigris',43.4,35.6,13,30,300],['Nile',31.05,28.9,13,40,400],['Jordan River',35.62,32.5,13,260,900]];
@@ -520,7 +519,7 @@ function draw(n=performance.now()){
   vh=wide()?H:Math.min(H,$('card').getBoundingClientRect().top-$('app').getBoundingClientRect().top+18);
   g.setTransform(dpr,0,0,dpr,0,0);g.save();g.beginPath();g.rect(0,0,vw,vh);g.clip();
   const fire=land(),k=cam.s,j=J[cur],s=STEPS[cur],still_=T>=2;scenery(k,fire);
-  boxes.length=0;hits=[];boxes.push([vw-92,0,92,62],[whoX,0,98,62]);
+  boxes.length=0;hits=[];
   const gs=crowd(cur,T,k,true).map(G=>{[G.x,G.y]=S(G.p);if(s.nudge&&G.place==='tamar')G.x+=s.nudge;return G});
   settle(gs);tar();const nt=night();dark(nt,gs);if(nt>0||(s.sink&&k>230))later();
   if(spot)for(let i=0;i<=cur;i++)for(const m of J[i].moves)if(m.who.includes(spot))strand(m,i<cur?m.len:prog(m,Math.min(1,T))*m.len,PEOPLE[spot][0]);
@@ -596,6 +595,7 @@ function draw(n=performance.now()){
   tar(true);clash();banner();
   // one name tag per piece: on a slim pole when they stand apart, stacked when they huddle
   g.font=TAGF();g.textAlign='center';g.textBaseline='middle';
+  for(const t of tags)if(t.px>0&&t.px<vw)t.x=clamp(t.x,t.o.tw/2+4,vw-t.o.tw/2-4); // a tag stays on the screen as long as its piece does
   for(const t of tags)if(t.b-t.y>3&&t.hd<.6){g.globalAlpha=t.al*(1-t.hd/.6);g.strokeStyle='#1b140dcc';g.lineWidth=1.200;g.beginPath();g.moveTo(t.x,t.y-2);g.lineTo(t.px,t.b+1);g.stroke()}
   for(const t of tags){const w=t.o.tw,h=TH(),x=t.x-w/2,y=t.y-h;g.globalAlpha=t.al;g.shadowColor='#1b120a80';g.shadowBlur=5;g.shadowOffsetY=1.500;const pale=t.o.w==='ang';g.fillStyle=t.gray?'#3b3c3f':pale?'#fbf5e4':tagHue(t.o.w);g.beginPath();g.roundRect(x,y,w,h,3.500);g.fill();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
     g.strokeStyle=pale?'#8a6a34':'#f3e3c08c';g.lineWidth=1;g.stroke();g.fillStyle=pale?'#3a2812':'#fdf6e6';g.fillText(t.o.name,t.x,y+h/2+.6)}
