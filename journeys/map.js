@@ -226,8 +226,10 @@ function start(t0){ // run the scene from t0 to its end
   if(t0<1)run(dur*(1-t0),u=>{T=lerp(t0,1,u);place()},rest);else rest();
 }
 function resume(){moved=false;backTo();running=true;ico();if(T<.001)fly(V.A||V.B,()=>start(0));else start(T)}
-function go(i,anim=true){
-  const read=VO.on&&VO.live;halt();{const n=clamp(i,0,STEPS.length-1);from=n!==cur&&marks.some(m=>m.i===cur&&T>m.t0)?cur:-1;leftAt=performance.now();cur=n}moved=pinned=false;$('fit').hidden=true;closePop();
+// Going to another event by hand: once Veda has been played she reads each one you go to, even if she had finished the last one or was paused.
+const turn=(i,on)=>{if(!on)setPlay(false);go(i,true,VO.on&&(VO.live||VO.heard))};
+function go(i,anim=true,read=VO.on&&VO.live){
+  halt();{const n=clamp(i,0,STEPS.length-1);from=n!==cur&&marks.some(m=>m.i===cur&&T>m.t0)?cur:-1;leftAt=performance.now();cur=n}moved=pinned=false;$('fit').hidden=true;closePop();
   if(spot&&!(spot in J[cur].start))spot=null;
   try{localStorage.setItem('journey-at',STEPS[cur].r)}catch(e){}
   card();V=plan(cur);dur=length(cur);tail=STEPS[cur].end||1500;warm();VO.lay();
@@ -297,17 +299,17 @@ const ICO={p:'<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></svg>',
 function ico(){const v=VO.on?VO.live:playing||running,h=VO.on&&VO.wait?'<i class="spin"></i>':v?ICO.s:ICO.p,b=$('play');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}b.setAttribute('aria-label',v?'Pause':VO.on?VO.name()+' reads '+STEPS[cur].r:T>=2?onward?'Play on from the next event':'Play this event again':'Play')}
 function setPlay(v){playing=v;clearTimeout(hold);ico()}
 $('play').onclick=()=>{if(VO.on)return VO.press();if(playing||running){setPlay(false);if(running)halt()}else{setPlay(true);if(T<2)resume();else go(!onward?cur:cur===STEPS.length-1?0:cur+1)}};
-$('prev').onclick=()=>{setPlay(false);go(cur-1)};$('next').onclick=()=>{setPlay(false);go(cur+1)};
+$('prev').onclick=()=>turn(cur-1);$('next').onclick=()=>turn(cur+1);
 $('sl').oninput=e=>{scrub(+e.target.value/1000);e.target.setAttribute('aria-valuetext',VO.on?$('t0').textContent+' of '+$('t1').textContent:Math.round(e.target.value/10)+' percent through this event')};
 const PART=[[0,'Abraham'],[24,'Isaac'],[27,'Jacob'],[37,'Joseph']];
 $('list').onclick=()=>{let p=-1;setPlay(false);
   pop('<h3>Scenes</h3><div id="sc">'+STEPS.map((s,i)=>{const c=parseInt(s.r.slice(8)),q=PART.findLastIndex(o=>c>=o[0]),h=q>p?`<h4>${PART[p=q][1]}</h4>`:'';return h+`<button data-i="${i}"${i===cur?' class="on" aria-current="true"':''}><i>${i+1}</i><span>${esc(s.t)}<small>${esc(s.r)}</small></span></button>`}).join('')+'</div>');
   tall();const on=$('sc').querySelector('.on');$('pop').scrollTop=Math.max(0,on.offsetTop-$('pop').clientHeight*.4);
-  $('sc').onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)}};
-addEventListener('keydown',e=>{if(e.target===$('sl')||CLIP.open&&e.key!=='Escape')return;if(e.key==='ArrowRight'){setPlay(false);go(cur+1)}if(e.key==='ArrowLeft'){setPlay(false);go(cur-1)}if(e.key==='Escape'){if(CLIP.open)CLIP.close();else closePop()}});
+  $('sc').onclick=e=>{const b=e.target.closest('button');if(b)turn(+b.dataset.i,true)}};
+addEventListener('keydown',e=>{if(e.target===$('sl')||CLIP.open&&e.key!=='Escape')return;if(e.key==='ArrowRight')turn(cur+1);if(e.key==='ArrowLeft')turn(cur-1);if(e.key==='Escape'){if(CLIP.open)CLIP.close();else closePop()}});
 {let x0=null,y0;const c=$('txt');c.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
  c.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){setPlay(false);if(dx<0&&cur<STEPS.length-1)go(cur+1);if(dx>0&&cur)go(cur-1)}})}
+  if(Math.abs(dx)>50&&Math.abs(dx)>2*Math.abs(dy)){setPlay(false);if(dx<0&&cur<STEPS.length-1)turn(cur+1);if(dx>0&&cur)turn(cur-1)}})}
 function backTo(){$('fit').hidden=!(moved||spot);$('fit').lastElementChild.textContent=spot?'Show everyone':'Recenter'}
 $('fit').onclick=()=>{moved=false;spot=null;backTo();V=plan(cur);if(running)resume();else if(VO.live)again();else fly(camAt(T),null,true)};
 function light(w){ // follow one person's whole road so far
@@ -656,7 +658,7 @@ const VO=(()=>{
   const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',vo=new Audio();vo.preload='auto';
   const keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},kept=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),ref=i=>STEPS[i].r.replace('Genesis ','');
-  let want=kept('journey-veda')!=='0',live=false,busy=false,wait=false,me=null,held=false,drag=false,L=null,vt=0,k=0,G=null,loop=0,last=0,lift=0,stride=0,rate=1,primed=false,seen='',shown=0,saved=0,odd=0,lamp=null,sayT=0,slow=0,vk=-1,url='',base=0,len=0,over=false,tries=0;const pos=()=>base+vo.currentTime;
+  let want=kept('journey-veda')!=='0',live=false,busy=false,wait=false,me=null,held=false,drag=false,L=null,vt=0,k=0,G=null,loop=0,last=0,lift=0,stride=0,rate=1,primed=false,heard=false,seen='',shown=0,saved=0,odd=0,lamp=null,sayT=0,slow=0,vk=-1,url='',base=0,len=0,over=false,tries=0;const pos=()=>base+vo.currentTime;
   const can=()=>!!TAPE&&TAPE.got(RANGE[cur][0][0]),on=()=>want&&can(),name=()=>TAPE&&TAPE.who(RANGE[cur][0][0])||'Veda';
   /* the chapters: three are kept unpacked, so the next event starts at once */
   const tapes=new Map(),times={};
@@ -709,7 +711,7 @@ const VO=(()=>{
       T=clock(t);dial();label();sheet(calm());moved=false;spot=null;backTo();
       const got=tape(c),there=document.hidden?0:new Promise(ok=>fly({...camAt(T)},ok));await Promise.all([got,there]);if(me!==my)return;
       if(!await cue(p,p.a+t-p.at))return;
-      busy=wait=false;lift=0;last=performance.now();ico();light_(true);media();cancelAnimationFrame(loop);loop=requestAnimationFrame(frame_);
+      heard=true;busy=wait=false;lift=0;last=performance.now();ico();light_(true);media();cancelAnimationFrame(loop);loop=requestAnimationFrame(frame_);
       const n=L.parts[k+1]?.c||(onward&&RANGE[cur+1]?.[0][0]);if(n&&TAPE.got(n))tape(n).catch(()=>{});
     }catch(e){if(me===my)failed(e,c)}finally{clearTimeout(spin)}}
   const frame_=n=>{loop=requestAnimationFrame(frame_);beat(n)};
@@ -733,7 +735,7 @@ const VO=(()=>{
   function press(){say('');if(live)return halt();
     if(L&&L.i===cur&&vt>0&&vt>=L.sec-.3){if(onward){live=true;return go(cur===STEPS.length-1?0:cur+1)}vt=0}speak(vt)}
   /* the screen of a locked phone, or the buttons on the headphones */
-  function media(){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:STEPS[cur].t,artist:STEPS[cur].r.split(';')[0],album:'Event map'});for(const[a,f]of[['play',()=>live||speak(vt)],['pause',()=>live&&halt()],['nexttrack',()=>go(cur+1)],['previoustrack',()=>go(cur-1)]])m.setActionHandler(a,f)}catch(e){}}
+  function media(){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:STEPS[cur].t,artist:STEPS[cur].r.split(';')[0],album:'Event map'});for(const[a,f]of[['play',()=>live||speak(vt)],['pause',()=>live&&halt()],['nexttrack',()=>turn(cur+1)],['previoustrack',()=>turn(cur-1)]])m.setActionHandler(a,f)}catch(e){}}
   vo.addEventListener('timeupdate',()=>{if(document.hidden)beat(performance.now())});
   vo.addEventListener('pause',()=>{if(live&&!busy&&!over&&L&&k<L.parts.length&&vo.currentTime<len-.4)halt()});
   // the sound ran out: where it should have, or too soon, and then it is taken up again from there
@@ -752,7 +754,7 @@ const VO=(()=>{
       if(i<refs.length-1){await new Promise(r=>setTimeout(r,650));if(me!==my)return false}}
     me=null;return true}
   if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;tapes.clear()})}
-  return{get on(){return on()},get live(){return live},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
+  return{get on(){return on()},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
     scrub(v){if(!L)return dial();const was=live;halt();drag=drag||was;closePop();setPlay(false);scrub_(v*L.sec)},
     hush(){if(live){halt();held=true}},stop_(){me=null;if(!vo.paused)vo.pause()},back(){if(held){held=false;speak(vt)}},
