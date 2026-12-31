@@ -2307,3 +2307,14 @@ function stop(){cancelAnimationFrame(raf);box.classList.remove('on');box.remove(
 const hold=on=>{if(on===!!held)return;if(on)held=performance.now();else{t0+=performance.now()-held;held=0}run()};
 return{hold,start(el,id,still=false){if(calm||!LOOK[id]||!ready())return false;hold(false);if(name!==id){load(id);t0=performance.now()}if(still)held=performance.now();if(box.parentNode!==el){box.classList.remove('on');el.append(box)}seen=true;frame();box.offsetWidth;box.classList.add('on');run();return true},stop,get on(){return box.isConnected?name:''},get dead(){return dead},ids:()=>Object.keys(LOOK),say:id=>LOOK[id].say,
   still(id,w=800){if(!ready())return'';load(id);paint(w,Math.round(w*1.075),6);const c=document.createElement('canvas');c.width=v.width;c.height=v.height;const x=c.getContext('2d');x.drawImage(v,0,0);x.drawImage(fx,0,0);return c.toDataURL('image/webp',.84)}}})();
+// A picture can also be a short silent film. It lies over the still like a scene does, loops, and stops for the same reasons.
+// It is loaded whole first, so it plays without a connection the next time. If the phone will not play it, the still picture stays.
+window.Film=(F=>{const CLIPS={fireonly:'art/GEN.15.mp4'},url={};let v=null,id='',held=false,seen=true;
+const sync=()=>{if(!v?.isConnected)return;if(held||!seen||document.hidden)return v.pause();const x=v;x.play().then(()=>{if(x===v&&!held)x.classList.add('on')}).catch(e=>{if(x===v&&e.name==='NotAllowedError')off()})};
+const eye=new IntersectionObserver(e=>{seen=e.at(-1).isIntersecting;sync()});document.addEventListener('visibilitychange',sync);
+const off=()=>{if(!v)return;const x=v;v=null;id='';eye.unobserve(x);x.pause();x.remove();x.removeAttribute('src');x.load()};
+const get=k=>url[k]??=fetch(CLIPS[k]).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))).catch(e=>{delete url[k];throw e});
+return Object.create(F,{start:{value(el,k,still=false){if(!CLIPS[k]){off();return F.start(el,k,still)}if(matchMedia('(prefers-reduced-motion:reduce)').matches)return false;F.stop();held=still;if(v&&id===k&&v.parentNode===el){sync();return true}
+  off();const x=v=document.createElement('video');id=k;seen=true;x.className='live';x.muted=x.loop=x.playsInline=true;for(const a of['muted','playsinline','disablepictureinpicture','disableremoteplayback'])x.setAttribute(a,'');x.setAttribute('aria-hidden','true');x.tabIndex=-1;x.style.cssText='pointer-events:none;object-fit:cover';el.append(x);eye.observe(x);
+  get(k).then(u=>{if(x!==v)return;x.src=u;sync()}).catch(()=>{if(x===v)off()});return true}},
+hold:{value(on){held=on;if(v)sync();F.hold(on)}},stop:{value(){off();F.stop()}},on:{get:()=>v?id:F.on}})})(window.Film);
