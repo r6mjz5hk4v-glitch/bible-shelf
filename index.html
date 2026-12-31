@@ -5,7 +5,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Bible Shelf">
 <meta name="theme-color" content="#0c0c0e"><meta name="robots" content="noindex"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:dark;--bg:#0c0c0e;--card:#1a1a1d;--deep:#151517;--btn:#2a2a2f;--ink:#f6f2ea;--soft:#b9b4aa;--dim:#8d887f;--line:#2c2c31;--on:#1c1407;--sun:#f3c883;--seg:#3a3a41;--hd:52px;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--bg:#0c0c0e;--card:#1a1a1d;--deep:#151517;--btn:#2a2a2f;--ink:#f6f2ea;--soft:#b9b4aa;--dim:#8d887f;--line:#2c2c31;--on:#1c1407;--sun:#f3c883;--seg:#3a3a41;--hd:52px;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--sab:env(safe-area-inset-bottom,0px)}
 /* Behind the clock and camera when the page runs to the top edge, as it does when the widget opens it. */
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--t);background:var(--bg);z-index:9}
 *{box-sizing:border-box;min-width:0}
@@ -35,11 +35,11 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 
 <style>
 .scene{position:relative;background:var(--bg)!important;padding-top:var(--t)}
-.shot{position:relative;width:min(100%,520px);margin:auto;height:min(100vw,440px,max(230px,100dvh - var(--t) - var(--b) - 354px - var(--mini,0px)))}.shot>svg{position:absolute;inset:auto 0 0;width:100%;height:88%;-webkit-mask:linear-gradient(transparent,#000 22%,#000 74%,transparent);mask:linear-gradient(transparent,#000 22%,#000 74%,transparent)}
+.shot{position:relative;width:min(100%,520px);margin:auto;height:min(100vw,440px,max(var(--least,230px),100dvh - var(--t) - var(--b) - 316px - var(--mini,0px)))}.shot>svg{position:absolute;inset:auto 0 0;width:100%;height:88%;-webkit-mask:linear-gradient(transparent,#000 22%,#000 74%,transparent);mask:linear-gradient(transparent,#000 22%,#000 74%,transparent)}
 .fin{position:absolute;inset:0 0 auto;padding:14px 20px 0;text-shadow:0 1px 3px #000c,0 0 10px #000a,0 0 18px #0009;pointer-events:none}.cap{color:var(--soft);font-size:14px}.fin .cap{color:#fffc}.scene h2{font-size:18px}
-.nx{position:relative;display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:6px}.nx>div{flex:1}.scene h1{font-size:28px;line-height:1.12;text-wrap:balance;margin-top:3px}#where{color:var(--soft);font-size:17px;margin-top:6px}
+.nx{position:relative;display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:6px}.nx>button{flex:1;display:block;text-align:left;min-width:0}.nx>button:disabled{opacity:1}.nx .cap,#where{display:block}#where:not(:empty)::after{content:"";display:inline-block;width:8px;height:8px;margin-left:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:translateY(-1px) rotate(45deg)}.scene h1{font-size:28px;line-height:1.12;text-wrap:balance;margin-top:3px}#where{color:var(--soft);font-size:17px;margin-top:6px}
 #now{flex:none;width:116px;color:inherit;text-decoration:none;display:block}#now svg{width:100%;height:auto;aspect-ratio:1;display:block}@media (min-width:361px){#now{width:130px}}@media (min-width:385px){#now{width:138px}}
-#v-tonight .go{margin-top:10px}#v-tonight #readit{margin-top:20px}#facts{margin-top:12px}
+#v-tonight .go{margin-top:10px}#facts{margin-top:18px}#facts .li{min-height:0;padding:0}#v-tonight #act{margin-top:20px}
 .fm,.gl,.sm,.wv,.rn,.bb,.rk{transform-box:fill-box}
 .fm{transform-origin:50% 100%;animation:fm 2.2s ease-in-out infinite alternate}@keyframes fm{0%{transform:scale(1)}50%{transform:scale(.96,1.04)}100%{transform:scale(1.03,.97)}}
 .tw{animation:tw 3.6s ease-in-out infinite alternate}@keyframes tw{0%,25%{opacity:1}100%{opacity:.35}}
@@ -47,7 +47,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 .sm{animation:sm 6s ease-in-out infinite alternate}@keyframes sm{from{transform:translateX(-3px)}to{transform:translateX(4px)}}
 .wv{animation:wv 7s linear infinite}.w2{animation-duration:11s;animation-direction:reverse}@keyframes wv{to{transform:translateX(40px)}}
 .rn{animation:rn 1.3s linear infinite}@keyframes rn{from{transform:translate(8px,-26px);opacity:0}30%{opacity:1}to{transform:translate(-8px,26px);opacity:0}}
-/* Always the whole picture: on a short phone it gets smaller, so both buttons under it stay in reach, and its sides fade. */.film .shot{height:auto;width:min(100%,520px,max(230px,(100dvh - var(--t) - var(--b) - 346px - var(--mini,0px))*.93));aspect-ratio:400/430}.film .fin{left:50%;right:auto;width:min(100vw,520px);transform:translateX(-50%)}.film #art{display:none}#pic{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:400/430}#pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0c0ecc,#0c0c0e66 13%,#0c0c0e00 27%)}
+/* Always the whole picture: on a short phone it gets smaller, so the button under it stays in reach, and its sides fade. */.film .shot{height:auto;width:min(100%,520px,max(var(--least,230px),(100dvh - var(--t) - var(--b) - 308px - var(--mini,0px))*.93));aspect-ratio:400/430}.film .fin{left:50%;right:auto;width:min(100vw,520px);transform:translateX(-50%)}.film #art{display:none}#pic{position:absolute;inset:0;width:100%;height:auto;aspect-ratio:400/430}#pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0c0c0ecc,#0c0c0e66 13%,#0c0c0e00 27%)}
 #pic img,#pic .live,#pic canvas,.frame img,.frame .live,.frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.live{opacity:0;transition:opacity 1.1s}.live.on{opacity:1}
 .film .nx{margin-top:-6px}#pic{--e:min(12%,(100vw - 100%)*99);-webkit-mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent);mask:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent)}
 .bb,.rk{transform-origin:50% 80%;animation:bb 6s ease-in-out infinite alternate}@keyframes bb{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
@@ -55,7 +55,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;bo
 <header class="scene" id="scene">
 <div class="shot"><svg id="art" aria-hidden="true" preserveAspectRatio="xMidYMax slice" viewBox="0 0 400 170"></svg>
 <button id="pic" hidden></button><div class="fin"><p class="cap">Just finished</p><h2 id="done"></h2></div></div>
-<div class="in nx"><div><p class="cap">Up next</p><h1 id="next"></h1><p id="where"></p></div><a id="now"></a></div>
+<div class="in nx"><button id="upnext"><span class="cap">Up next</span><h1 id="next"></h1><span id="where"></span></button><a id="now"></a></div>
 </header>
 
 <style>
@@ -74,7 +74,7 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 .ck{flex:none;width:22px;height:22px;display:block}
 </style>
 <main class="in"><p id="warn" hidden role="alert"></p>
-<section id="v-tonight"><button class="go" id="readit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-book"/></svg><span></span></button><div id="act"><button class="go" id="go" disabled>Opening</button><div class="row" id="stat"><span class="note" id="saved" aria-live="polite"></span><button class="lk" id="again" hidden>Update widget</button></div></div><div id="facts"></div></section>
+<section id="v-tonight"><div id="facts"></div><div id="act"><button class="go" id="go" disabled>Opening</button><div class="row" id="stat"><span class="note" id="saved" aria-live="polite"></span><button class="lk" id="again" hidden>Update widget</button></div></div></section>
 
 
 
@@ -103,11 +103,14 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 .nhd{flex:none;padding:0 20px;touch-action:none;-webkit-user-select:none;user-select:none}.nhd .row{min-height:48px}.nhd .rd{margin-right:-4px}.grab{display:block;width:100%;height:24px;padding:0}.grab::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:#74747c;margin:0 auto}.nbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 20px max(14px,var(--b))}.flat>.nbd{touch-action:none}.wr .nbd{display:flex;flex-direction:column}.wr .nbd>*{flex:none}.wr .nbd>textarea{flex:1 0 auto}.nbd>.nc:first-child{border:0}
 :is(#nsheet,.nslip) h2{font-size:20px}:is(#nsheet,.nslip) textarea{min-height:92px;margin-top:10px}:is(#nsheet,.nslip) input{margin-top:10px;min-height:46px}:is(#nsheet,.nslip) .go{margin-top:12px}:is(#nsheet,.nslip) .nf0{margin-top:2px}.noting #verses{padding-bottom:60vh}
 .nc{border-top:1px solid var(--line);padding:6px 0 12px}.nc .lk{min-height:36px;margin:4px 0;padding:0 13px;font-size:14px}.nc .lk:first-child{margin-left:-3px}.nc p{white-space:pre-wrap;overflow-wrap:anywhere}.nc .note{margin-top:4px}
-.pr{width:44px;height:44px;flex:none}.taping{overflow:hidden}#tape{position:fixed;inset:0;z-index:28;background:var(--bg);overflow:hidden}.tart{flex:1;min-height:0;margin:-44px -20px 10px;position:relative;pointer-events:none;container-type:size;transition:opacity .8s}.over .tart{opacity:.45}.tpic{position:absolute;inset:0;margin:auto;overflow:hidden;opacity:0;transition:opacity 1.600s;width:min(100cqw,calc(100cqh*400/430));height:min(100cqh,calc(100cqw*430/400))}.tpic.on{opacity:1}.tpic img,.tpic .live,.tpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.tpic.shut img{filter:blur(14px) brightness(.82)}.tpic::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}@container (min-aspect-ratio:401/430){.tpic::after{background:linear-gradient(90deg,var(--bg),#0c0c0e00 9%,#0c0c0e00 91%,var(--bg)),linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}}@supports not (width:1cqw){.tpic .live{display:none}}
-.tin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;padding:calc(6px + var(--t)) 20px max(18px,var(--b));max-width:640px;margin:auto}#tx{align-self:flex-start;position:relative;z-index:2;background:#1f1f23d9;margin-left:-4px}.nf0{gap:8px;margin-top:10px!important;flex-wrap:wrap;justify-content:center}.nf0 .lk:empty,.nf0 span:empty{display:none}
-.tb0{text-align:center}.tb0 h1{font-size:28px;text-wrap:balance;margin:2px 0 4px;text-shadow:0 0 14px #060607}#tl0:empty{display:none}#tk{width:100%;padding:0;border:0;margin:14px 0 0;background:none;accent-color:var(--sun);height:24px;display:block}.tctl{display:flex;align-items:center;justify-content:space-between;max-width:340px;margin:8px auto 6px}.tctl button{min-width:52px;min-height:52px;display:grid;place-items:center;font-size:16px;font-weight:600;border-radius:50%}.tctl svg{width:26px;height:26px}.tctl .mir svg{transform:scaleX(-1)}.tctl button:disabled{opacity:.35}#tp{width:72px;height:72px;background:var(--sun);color:var(--on)}#tp svg{width:32px;height:32px}.spin{width:26px;height:26px;border:3px solid #1c140755;border-top-color:var(--on);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}#tdone .go{margin-top:12px}#tdone{margin-top:22px}@media (orientation:landscape) and (max-height:520px){.tin{flex-direction:row;align-items:center;max-width:none;gap:20px;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}.tart{align-self:stretch;margin:0}#tx{position:absolute;left:max(20px,env(safe-area-inset-left,0px));top:6px}.tb0{flex:0 0 340px}}
-:is(#play,[data-id=play]){background:#121214;border-top:1px solid var(--line);padding:11px 0 max(10px,var(--b))}:is(#play,[data-id=play]) .in{padding-inline:16px}:is(#play,[data-id=play]) .row{gap:9px}:is(#pp,[data-id=pp]){display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border-radius:16px;font-size:16px;background:var(--sun);color:var(--on);font-weight:600;flex:1}:is(#pp,[data-id=pp]):disabled{background:#1f1f23;color:var(--soft)}.busy :is(#pp,[data-id=pp]){flex:1.3}:is(#pp,[data-id=pp]) svg{width:20px;height:20px}:is(#pt,[data-id=pt]){white-space:nowrap;flex:none}.spd{display:flex;align-items:center;gap:8px;flex:none}.spd button{touch-action:manipulation}.spd button:not(.lk){display:none;width:48px;height:44px;background:var(--btn);border-radius:14px;text-align:center;font-size:22px;line-height:1;color:var(--ink)}.sopen .spd button:not(.lk){display:block}.spd button:disabled{opacity:.35}@media (max-width:360px){.spd{gap:2px}.sopen #tz{display:none}}.sopen #ts{min-width:92px;text-align:center}:is(#ps,[data-id=ps]){flex:1;min-width:0}.ear{width:17px;height:17px;margin-left:7px;vertical-align:-2px;color:var(--sun);display:inline-block}.ear.some{opacity:.45}.rec{display:flex;align-items:center;gap:7px;margin-top:3px}.rec .ear{margin:0;width:16px;height:16px;flex:none}:is(#pp,[data-id=pp]){position:relative;overflow:hidden}:is(#pp,[data-id=pp]) .over{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:var(--sun);color:var(--on);clip-path:inset(0 100% 0 0)}
-:is(#play,[data-id=play]) .sk{display:flex;align-items:center;justify-content:center;gap:7px;min-width:52px;min-height:50px;padding:0 8px;background:var(--btn);border-radius:16px;font-size:16px;font-weight:600;white-space:nowrap}:is(#play,[data-id=play]) .sk .i{width:20px;height:20px}:is(#nb,[data-id=nb]),:is(#mk,[data-id=mk]){flex:1}:is(#mk,[data-id=mk]){flex:1.16!important}.playing :is(#nb,[data-id=nb]),.playing :is(#nb,[data-id=nb])+:is(#mk,[data-id=mk]){flex:none!important}.playing :is(#nb,[data-id=nb]) span,.busy :is(#nb,[data-id=nb]) span{display:none}.busy :is(#nb,[data-id=nb]){flex:none}:is(#mk,[data-id=mk]).on{color:var(--sun);background:#3a3427}:is(#mk,[data-id=mk]):disabled{color:var(--dim);background:#1f1f23}@media (max-width:350px){:is(#nb,[data-id=nb]):not(.only) .i,:is(#mk,[data-id=mk]) .i{display:none}.playing :is(#nb,[data-id=nb]) .i,.busy :is(#nb,[data-id=nb]) .i{display:block}}:is(#play,[data-id=play]) .foot{min-height:22px;margin-top:6px;font-size:14px;color:var(--soft)}:is(#ps,[data-id=ps]){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:is(#play,[data-id=play]) .lk{min-height:34px;padding:0 13px;font-size:14px}:is(#seek,[data-id=seek]){width:100%;padding:0;border:0;margin:10px 0 0;background:none;accent-color:var(--sun);height:22px;display:block}
+.pr{width:44px;height:44px;flex:none}.tart{flex:1;min-height:0;margin:0 -20px 10px;position:relative;pointer-events:none;container-type:size;transition:opacity .8s}.over .tart{opacity:.45}.tpic{position:absolute;inset:0;margin:auto;overflow:hidden;opacity:0;transition:opacity 1.600s;width:min(100cqw,calc(100cqh*400/430));height:min(100cqh,calc(100cqw*430/400))}.tpic.on{opacity:1}.tpic img,.tpic .live,.tpic canvas{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain}.tpic.shut img{filter:blur(14px) brightness(.82)}.tpic::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}@container (min-aspect-ratio:401/430){.tpic::after{background:linear-gradient(90deg,var(--bg),#0c0c0e00 9%,#0c0c0e00 91%,var(--bg)),linear-gradient(var(--bg),#0c0c0e00 15%,#0c0c0e00 95%,var(--bg))}}@supports not (width:1cqw){.tpic .live{display:none}}
+.tin{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;padding:0 20px max(18px,var(--sab));max-width:640px;margin:auto}.tin.done .tart{opacity:.45}.k-listen .nhd{position:absolute;inset:0 0 auto;z-index:3;padding:0 14px}.k-listen .nhd::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg)}.k-listen .grab{height:16px;padding-top:7px}.k-listen .phd{margin:0;min-height:48px}.k-listen:not(.list) .ph{opacity:0;pointer-events:none}.k-listen>.pbd{padding:0!important;overflow:hidden;position:relative}.k-listen.list>.pbd{overflow-y:auto;padding:72px 20px max(26px,var(--b))!important}#lb .grp{margin-top:16px}.lrow{justify-content:center;gap:9px;flex-wrap:wrap}#panel .lrow .lk{min-height:40px}
+.tin.offer .tart,.tin.rec .tart{max-height:46%}.tin.offer,.tin.rec{overflow-y:auto}.tin.offer .tart,.tin.rec .tart{flex:1 0 180px}.tin .go{margin-top:16px}.tin .go+.note{margin-top:10px}.tin .tb0>.lk{margin-top:14px}.cost{width:100%;text-align:left}.cost .vn{display:flex;align-items:center;gap:8px;font-weight:600}.cost .vn .i{width:18px;height:18px;color:var(--sun)}.cost.low span:last-child{color:#ffab8c}.tb0>.note+.cost{margin-top:18px}.tb0 .cost:last-of-type{border-bottom:1px solid var(--line)}
+.rbar{height:8px;border-radius:4px;background:var(--seg);overflow:hidden;margin:16px 0 14px}.rbar i{display:block;height:100%;width:0;border-radius:4px;background:var(--sun);transition:width 1s linear}#panel.hi{z-index:18}
+.nf0{gap:8px;margin-top:10px!important;flex-wrap:wrap;justify-content:center}.nf0 .lk:empty,.nf0 span:empty{display:none}
+.tb0{text-align:center}.tb0 h1{font-size:28px;text-wrap:balance;margin:2px 0 4px;text-shadow:0 0 14px #060607}#tl0:empty{display:none}#tk{width:100%;padding:0;border:0;margin:14px 0 0;background:none;accent-color:var(--sun);height:24px;display:block}.tctl{display:flex;align-items:center;justify-content:space-between;max-width:340px;margin:8px auto 6px}.tctl button{min-width:52px;min-height:52px;display:grid;place-items:center;font-size:16px;font-weight:600;border-radius:50%}.tctl svg{width:26px;height:26px}.tctl .mir svg{transform:scaleX(-1)}.tctl button:disabled{opacity:.35}#tp{width:72px;height:72px;background:var(--sun);color:var(--on)}#tp svg{width:32px;height:32px}.spin{width:26px;height:26px;border:3px solid #1c140755;border-top-color:var(--on);border-radius:50%;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(1turn)}}#tdone .go{margin-top:12px}#tdone{margin-top:22px}@media (orientation:landscape) and (max-height:520px){.tin{flex-direction:row;align-items:center;max-width:none;gap:20px;padding-inline:max(20px,env(safe-area-inset-left,0px)) max(20px,env(safe-area-inset-right,0px))}.tart{align-self:stretch;margin:0}.tb0{flex:0 0 340px}}
+:is(#play,[data-id=play]){background:#121214;border-top:1px solid var(--line);padding:11px 0 max(10px,var(--b))}:is(#play,[data-id=play]) .in{padding-inline:16px}:is(#play,[data-id=play]) .row{gap:9px}:is(#pp,[data-id=pp]){display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 10px;border-radius:16px;font-size:16px;background:var(--sun);color:var(--on);font-weight:600;flex:1}:is(#pp,[data-id=pp]) svg{width:20px;height:20px}.spd{display:flex;align-items:center;gap:8px;flex:none}.spd button{touch-action:manipulation}.spd button:not(.lk){display:none;width:48px;height:44px;background:var(--btn);border-radius:14px;text-align:center;font-size:22px;line-height:1;color:var(--ink)}.sopen .spd button:not(.lk){display:block}.spd button:disabled{opacity:.35}@media (max-width:360px){.spd{gap:2px}.sopen #tz{display:none}}.sopen #ts{min-width:92px;text-align:center}.ear{width:17px;height:17px;margin-left:7px;vertical-align:-2px;color:var(--sun);display:inline-block}.ear.some{opacity:.45}.rec{display:flex;align-items:center;gap:7px;margin-top:3px}.rec .ear{margin:0;width:16px;height:16px;flex:none}
+:is(#play,[data-id=play]) .sk{display:flex;align-items:center;justify-content:center;gap:7px;min-width:52px;min-height:50px;padding:0 8px;background:var(--btn);border-radius:16px;font-size:16px;font-weight:600;white-space:nowrap}:is(#play,[data-id=play]) .sk .i{width:20px;height:20px}:is(#nb,[data-id=nb]),:is(#mk,[data-id=mk]){flex:1}:is(#mk,[data-id=mk]){flex:1.16!important}:is(#mk,[data-id=mk]).on{color:var(--sun);background:#3a3427}:is(#mk,[data-id=mk]):disabled{color:var(--dim);background:#1f1f23}@media (max-width:350px){:is(#nb,[data-id=nb]):not(.only) .i,:is(#mk,[data-id=mk]) .i{display:none}}
 #ask,.asko{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end}:is(#ask,.asko) .card{position:relative;width:100%;max-width:640px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:26px 20px max(16px,var(--b));max-height:86vh;overflow:auto;will-change:transform}:is(#ask,.asko) .nhd{margin:-26px -20px 4px;padding-top:10px}:is(#ask,.asko) .note{margin-top:8px;font-size:16px}:is(#ask,.asko) .go{margin-top:10px}:is(#ask,.asko) .go:first-of-type{margin-top:18px}:is(#ask,.asko) .lk{width:100%;min-height:50px;border-radius:16px;margin-top:10px;background:none;color:var(--soft)}#ask input[type=password]{margin-top:14px}
 .cost{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.note+.cost{margin-top:16px}.cost b{font-size:18px;color:var(--sun)}.vo input{width:22px;height:22px;flex:none;accent-color:var(--sun)}.vo .li{min-height:54px}
 </style>
@@ -138,14 +141,14 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 
 <style>
 #foot{position:fixed;inset:auto 0 0;z-index:5}#act .row{min-height:20px;margin-top:8px}#act .lk{min-height:34px}
-/* What is playing, away from its own page. */
-#mini{position:relative;flex:none;z-index:3;display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;padding:7px 12px;background:#1f1f23;border-top:1px solid var(--line);overflow:hidden}#mini>button{min-height:44px}#mp,#mx{display:grid;place-items:center;border-radius:50%}#mp{background:var(--sun);color:var(--on)}#mp svg,#om svg{width:19px;height:19px}#mx{color:var(--soft)}#mt{padding:0 4px;line-height:1.25;grid-column:2}#mt b,#mt span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mt b{font-size:15px}#mt span{font-size:13px}#mb{position:absolute;left:0;bottom:0;height:2px;background:var(--sun);width:0}
-#panel #mini{background:#2a2a2f}.card:has(>#mini:not([hidden])):has(>.pft:empty)>.pbd{padding-bottom:12px}.card:has(>.pft:empty)>#mini{padding-bottom:max(12px,var(--b))}.mini{--mini:59px}body.mini{padding-bottom:calc(196px + var(--b))}
+/* Popped out: the gold player. */
+#pill{position:fixed;left:0;top:0;z-index:19;width:236px;height:60px;border-radius:30px;box-shadow:0 10px 30px #000b;transform-origin:30px 30px;touch-action:none;color:var(--on);-webkit-user-select:none;user-select:none;will-change:transform;transition:box-shadow .2s}#pill.fly{box-shadow:none;pointer-events:none}#pill.held{box-shadow:0 16px 40px #000d}.in0{position:absolute;inset:0;border-radius:30px;background:var(--sun);overflow:hidden}#mp{position:absolute;left:0;top:0;width:60px;height:60px;display:grid;place-items:center}#mp svg{width:24px;height:24px}#mp:disabled{opacity:1}#dk{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;background:#1c14071f;display:grid;place-items:center}#mt{position:absolute;left:60px;right:62px;top:10px}#mn{display:block;font-size:14px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#mt>span{display:block;height:5px;margin-top:8px;border-radius:3px;background:#1c140738;overflow:hidden}#mb{display:block;height:100%;width:0;border-radius:3px;background:var(--on)}
+.mini.low{--mini:96px;--least:150px}.mini.low #foot #toast{margin-bottom:84px}body.mini.low{padding-bottom:calc(200px + var(--b))}.mini.low :is(.k-text,.k-section,.k-journal,.k-notes)>.pbd::after{content:"";display:block;height:64px}
+.tpic.scn{width:100%;height:100%}#panel .tpic.scn::after{background:linear-gradient(var(--bg),#0c0c0e00 18%,#0c0c0e00 80%,var(--bg))}.tpic.scn svg{position:absolute;inset:0;width:100%;height:100%}.sopen .lrow>.lk{display:none}.lrow{min-height:44px}@media(max-width:359px){:is(#play,[data-id=play]) :is(#pp,[data-id=pp]) svg{display:none}#panel .lrow{gap:6px;flex-wrap:nowrap}#panel .lrow .lk{padding:0 11px;font-size:14px}}
 nav{background:#121214;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:max(4px,var(--b))}nav a{display:grid;justify-items:center;gap:4px;color:var(--dim);text-decoration:none;font-size:12px;font-weight:500;line-height:1.2;padding:9px 4px 8px}nav a .i{width:23px;height:23px}nav a[aria-current=page]{color:var(--sun)}
 #toast{width:min(440px,calc(100% - 32px));margin:0 auto 10px;background:#26262a;border:1px solid #3a3a41;border-radius:18px;padding:5px 8px 5px 16px;min-height:52px;display:flex;gap:14px;align-items:center;justify-content:space-between;font-size:15px}
 </style>
 <div id="foot"><div id="toast" role="status" hidden><span></span><button class="lk" hidden></button></div>
-<div id="mini" hidden><button id="mp"></button><button id="mt"></button><button id="mx"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg><span class="sr">Stop</span></button><i id="mb"></i></div>
 <nav id="nav"><a href="#tonight"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg>Tonight</a><a href="#progress"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-ring"/></svg>Progress</a><a href="#journal" class="edit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg>Journal</a></nav></div>
 
 <style>
@@ -158,7 +161,7 @@ nav{background:#121214;border-top:1px solid var(--line);display:grid;grid-templa
 .paneled,.paneled body{overflow:hidden}.fresh>:is(#panel,#v-timeline),.gated>:is(#panel,#v-timeline){display:none!important}#panel{position:fixed;inset:0;z-index:14;pointer-events:none}.lay{position:absolute;inset:0;pointer-events:auto}.lay.off,.asko{pointer-events:none}.veil{position:absolute;inset:0;background:#000000b8;will-change:opacity}.lay~.lay>.veil{background:#0000006b}
 #panel .card{--t:0px;--card:#26262a;--btn:#34343a;--line:#37373d;--deep:#111113;position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;display:flex;flex-direction:column;background:#1a1a1d;border-radius:28px 28px 0 0;overflow:hidden;contain:layout paint;will-change:transform;transform-origin:50% 0}#panel .card::after{content:"";position:absolute;inset:0;z-index:4;border-radius:inherit;border:1px solid #ffffff2e;border-bottom:0;pointer-events:none;-webkit-mask:linear-gradient(#000,#0000 64px);mask:linear-gradient(#000,#0000 64px)}
 /* The verses and the list keep the page's own black. */
-#panel :is(.k-text,.k-read){--hd:62px;--card:#1a1a1d;--btn:#2a2a2f;--line:#2c2c31;--deep:#151517;background:var(--bg)}.k-text>.pbd{padding:var(--hd) 20px 26px!important;overflow-x:hidden}.k-text>.pft{padding:0}.k-read>.pbd{padding:0 20px;overflow:hidden}.k-read .nhd{padding:0 16px}
+#panel :is(.k-text,.k-read,.k-listen){--hd:62px;--card:#1a1a1d;--btn:#2a2a2f;--line:#2c2c31;--deep:#151517;background:var(--bg)}.k-text>.pbd{padding:var(--hd) 20px 26px!important;overflow-x:hidden}.k-text>.pft{padding:0}.k-read>.pbd{padding:0 20px;overflow:hidden}.k-read .nhd{padding:0 16px}
 .phd{display:grid;grid-template-columns:minmax(44px,1fr) minmax(0,auto) minmax(44px,1fr);gap:8px;align-items:center;min-height:46px;margin:0 -4px;text-align:center}.phd>:last-child{justify-self:end}.phd>:first-child{justify-self:start}.phd .lk{min-height:36px;padding:0 13px;font-size:14px}.ph{font-size:19px;outline:0;overflow:hidden;text-overflow:ellipsis}.k-text .ph{white-space:nowrap}.ph .note{display:block;font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.3}
 .pbd{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:10px 20px 14px;-webkit-overflow-scrolling:touch}.pbd>:first-child{margin-top:0}.pft{flex:none;padding:8px 20px max(18px,var(--b))}.pft:empty{display:none}.card:has(>.pft:empty)>.pbd{padding-bottom:max(26px,var(--b))}#panel #toast{flex:none;margin:4px auto 8px;z-index:3}
 .sec{display:grid;grid-template-columns:142px 1fr;gap:18px;align-items:start;margin-bottom:16px}#ab{min-height:142px;display:flex;flex-direction:column;justify-content:center}.sec .about{margin:0;font-size:15.500px;line-height:1.45}.bk .note{margin:2px 0 11px}.bk h3{font-size:19px}.sec #rs{text-align:center;margin-top:8px;color:var(--ink);font-weight:600;font-size:14.500px}@media (max-width:350px){.sec{grid-template-columns:118px 1fr;gap:14px}.sec .about{font-size:14.500px}}
@@ -178,10 +181,10 @@ nav{background:#121214;border-top:1px solid var(--line);display:grid;grid-templa
 <div id="wrap"><div id="swipe" hidden aria-hidden="true"><span></span></div><div id="wheel" tabindex="0" role="group" aria-label="Flick through the list. Enter opens one to read, Space marks it as read"></div></div></section>
 <div id="rfoot" class="edit"><button class="go" id="ron"></button></div><button class="lk" id="cancel">Clear</button><button class="lk" id="jump">Up next</button>
 <section id="v-text"><div id="leaf"><div id="pics" class="pics"></div><article id="verses" class="verses"></article></div></section><button class="rd" id="aa" aria-label="Change text size">Aa</button>
-<div id="play"><div class="in"><div class="row"><button class="sk" id="b15" aria-label="Back 15 seconds" hidden>−15</button><button id="pp">Listen</button><button class="sk" id="f15" aria-label="Forward 15 seconds" hidden>+15</button><button class="sk" id="px" hidden>Stop</button><button class="sk" id="nb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Notes</span><b class="num"></b></button><button class="sk edit" id="mk" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Mark read</span></button></div><input id="seek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in the recording" hidden><div class="row foot"><span id="ps" aria-live="polite"></span><span id="pt" class="num" hidden></span><button class="lk num" id="pv"></button></div></div></div>
+<div id="play"><div class="in"><div class="row"><button id="pp">Listen</button><button class="sk" id="nb"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-note"/></svg><span>Notes</span><b class="num"></b></button><button class="sk edit" id="mk" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><span>Mark read</span></button></div></div></div>
 <section id="v-family"></section></div>
 <section id="show" hidden></section><section id="news" hidden></section>
-<section id="tape" hidden></section><div id="nsheet" hidden></div><section id="gate" hidden></section><div id="ask" hidden></div>
+<div id="pill" hidden role="group" aria-label="Player"><div class="in0"><button id="mp"></button><div id="mt" class="fade"><b id="mn"></b><span><i id="mb"></i></span></div><button id="dk" class="fade"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><span class="sr">Open the player</span></button></div></div><div id="nsheet" hidden></div><section id="gate" hidden></section><div id="ask" hidden></div>
 <script>
 // Saves to a private GitHub repo in place of a server. progress.json holds the reading; journal/ holds the
 // journal and prayers, scrambled with a code that only "Can log" links carry.
@@ -740,7 +743,7 @@ const I=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-
 const CK='<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg>';
 const SEAL='<svg class="seal" viewBox="0 0 26 26" role="img" aria-label="Badge earned"><circle cx="13" cy="13" r="12" fill="#f3c883"/><circle cx="13" cy="13" r="9.500" fill="none" stroke="#9a6d2f"/><path d="m8.500 13.300 3 3 6-6.500" fill="none" stroke="#1c1407" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // The picture behind Tonight. Each scene is drawn on a 400 x 170 board from a few shared pieces: places and things only, no people.
-const{SCENES,sceneOf,paintScene}=(()=>{
+const{SCENES,sceneOf,paintScene,sceneArt}=(()=>{
 const rnd=(i,k)=>{const x=Math.sin(i*127.1+k*311.7)*43758.5453;return x-Math.floor(x)};
 const n1=v=>+(+v).toFixed(1),P=(d,f,m='')=>`<path d="${d}" fill="${f}" ${m}/>`,L=(d,c,w=3,m='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${m}/>`;
 const R=(x,y,w,h,f,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,O=(x,y,r,f,m='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${m}/>`,V=(x,y,a,b,f,m='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${m}/>`;
@@ -876,7 +879,9 @@ function paintScene(){
   $('scene').style.background=`linear-gradient(var(--bg) 48%,${LIGHT[l]} 112%)`;$('scene').dataset.scene=k;
   $('art').innerHTML=SCENES[k]()+P('M0 163Q100 154 200 163T400 160V171H0Z','var(--bg)');
 }
-return{SCENES,sceneOf,paintScene}})();
+// The same scene as a still for the player, for a story without a picture of its own.
+const sceneArt=s=>{const[k,l]=sceneOf(s);return{id:k+l,svg:`<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true" style="background:linear-gradient(var(--bg) 30%,${LIGHT[l]} 112%)">${SCENES[k]()}</svg>`}};
+return{SCENES,sceneOf,paintScene,sceneArt}})();
 // Where the plan would be today, reading in Bible order: the section, the book, how far into it, and the story.
 function paceAt(){let g=S.goal;const last=B[B.length-1];for(const b of B){if(g<b.n||b===last){const c=Math.min(b.n,Math.floor(g)+1);return{k:b.s,b,p:Math.min(1,g/b.n),s:b.st.find(s=>s.cs.includes(c))}}g-=b.n}}
 // A ring for one section: one slice per book, as long as its share of chapters, filled by what is read.
@@ -904,12 +909,10 @@ const titles=l=>l.length>4?l.slice(0,3).join(', ')+' and '+(l.length-3)+' more':
 
 function paintTop(){
   $('done').textContent=S.done?S.done.t:'Nothing yet';const n=S.ahead[0],k=n?n.b.s:7,bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;
-  $('next').textContent=n?n.t:'The whole Bible is read';const h=$('next');h.style.fontSize='';if(h.scrollWidth>h.clientWidth&&h.clientWidth)h.style.fontSize=Math.max(19,Math.floor(28*h.clientWidth/h.scrollWidth))+'px';$('where').textContent=n?place(n):'';const had=nights[today()]?.seq.length;$('readit').hidden=!n;$('readit').lastElementChild.textContent=had?'Read the next story':"Read tonight's story";$('readit').onclick=()=>n&&openText(storyRef(n));
+  $('next').textContent=n?n.t:'The whole Bible is read';const h=$('next');h.style.fontSize='';if(h.scrollWidth>h.clientWidth&&h.clientWidth)h.style.fontSize=Math.max(19,Math.floor(28*h.clientWidth/h.scrollWidth))+'px';$('where').textContent=n?place(n):'';$('upnext').disabled=!n;$('upnext').onclick=()=>n&&openText(storyRef(n));
   $('now').href='#section-'+k;$('now').innerHTML=ring(k,118,13,mid(118,d+' of '+bs.length,SECT[k][0],18.5,Math.min(11.5,152/SECT[k][0].length)));$('now').setAttribute('aria-label',`${SECT[k][0]}, ${d} of ${bs.length} books`);paintArt();
-  const t=nights[today()],long=d=>fmt(d,{month:'long',day:'numeric',year:'numeric'}),end=S.total===TOTAL?['Finished',long(Object.keys(nights).filter(d=>nights[d].seq.length).sort().at(-1))]:['Estimated finish',long(S.end)];
-  $('facts').innerHTML=(t&&!empty(t)?`<button class="li" id="edit" ${FAM.edit?'':'disabled'}><span>Tonight<span class="note" style="display:block">${esc(t.seq.length?titles(t.seq.map(k=>KEY[k].t)):'Journal only')}</span></span><span class="lk edit">${I('pen')}Edit</span></button>`:'')
-    +`<div class="li"><span class="note" style="font-size:15px">${end[0]}</span><span class="num" style="font-size:15px">${end[1]}</span></div>`;
-  const go=n?alongside(n):[];if(go.length)$('facts').insertAdjacentHTML('afterbegin',`<div class="li with"><span>Goes with</span><span>${go.slice(0,4).map(([r,t])=>`<a href="#text-${r}">${esc(t)}</a>`).join('')}</span></div>`);
+  const long=d=>fmt(d,{month:'long',day:'numeric',year:'numeric'}),end=S.total===TOTAL?['Finished',long(Object.keys(nights).filter(d=>nights[d].seq.length).sort().at(-1))]:['Estimated finish',long(S.end)];
+  $('facts').innerHTML=`<div class="li"><span class="note" style="font-size:15px">${end[0]}</span><span class="num" style="font-size:15px">${end[1]}</span></div>`;
 }
 let bookId='',mode='s';try{mode=localStorage.getItem('shelf-mode')==='c'?'c':'s'}catch{}
 const nextBook=()=>S.ahead[0]?.b.id||'GEN';
@@ -980,7 +983,7 @@ const secHtml=k=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).l
 <details class="ol"${outline?' open':''}><summary>${I('list')}<span>Outline</span><svg class="dn" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m1.500 1.500 5.500 5.500 5.500-5.500"/></svg></summary><dl>${rest.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></details><div class="tiles">${[1,3,4].includes(k)?row('time','Kings and prophets','A timeline from Joshua to Jesus','data-go="timeline"'):k===0?MAP+WALK+FILM:''}${wallRow(k)}${notesRow(k)}</div>`
     +'<h3 class="bh">Books</h3><div class="grp bks">'+bs.map(b=>{const g=S.got(b);return`<button class="li ch" data-go="read-${b.id.toLowerCase()}" data-row="${b.id}" style="--c:${SECT[k][1]}"><span>${full(b)}<span class="note num" style="display:block">${on[b.id]?'Finished '+fmt(on[b.id],{month:'long',day:'numeric',year:'numeric'}):g+' of '+pl(b.n,'chapter')}</span>${tapesOf(b)?`<span class="note num rec">${EAR(tapesOf(b)===b.n?2:0)}${tapesOf(b)} of ${b.n} recorded${FAM.edit&&LEN?', about '+cash(paid([b])):''}</span>`:''}${g&&!on[b.id]?`<span class="bar" style="--c:${SECT[k][1]}"><i style="width:${Math.max(2,g*100/b.n)}%"></i></span>`:''}</span>${on[b.id]?SEAL:''}</button>`}).join('')+'</div>'};
 function paintProgress(){
-  const T=B.reduce((n,b)=>n+tapesOf(b),0);$('v-progress').innerHTML=`<div class="top"><h1>Progress</h1>${RD('fam',FAM.edit?'Family and widget':'Widget','data-go="family"')}</div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<div class="fr" id="fin"><span>${S.total===TOTAL?'Every chapter':'Estimated finish'}</span><span class="num">${S.total===TOTAL?'Read':fmt(S.end,{month:'long',day:'numeric',year:'numeric'})}</span></div>${S.total<TOTAL?`<div class="fr" id="pace"><span>Pace</span><span class="num">${sayPace()}</span></div>`:''}${T?listenRow(''):''}`
+  $('v-progress').innerHTML=`<div class="top"><h1>Progress</h1>${RD('fam',FAM.edit?'Family and widget':'Widget','data-go="family"')}</div><div class="tot">${[[S.total.toLocaleString('en-US'),'of 1,189 chapters'],[S.fin.length,'of 66 books'],[pl(S.streak,'week'),'streak']].map(x=>`<div><b class="num">${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${strip()}<div class="fr" id="fin"><span>${S.total===TOTAL?'Every chapter':'Estimated finish'}</span><span class="num">${S.total===TOTAL?'Read':fmt(S.end,{month:'long',day:'numeric',year:'numeric'})}</span></div>${S.total<TOTAL?`<div class="fr" id="pace"><span>Pace</span><span class="num">${sayPace()}</span></div>`:''}`
     +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]}<span class="sr"> chapters</span></span></span></button>`}).join('')}</div>`;
 }
 const what=n=>n.seq.map(k=>KEY[k].t).join(', ');
@@ -993,18 +996,18 @@ function paintJournal(){
 }
 // The floor is redrawn at once when it shows, and a moment later when panels cover it.
 let flT=0;function paintFloor(){if(floor==='tonight')paintTop();if(floor==='progress')paintProgress();if(floor==='journal')paintJournal()}
-function paint(fields){S=stats();if(ready)prune();paintBar();clearTimeout(flT);if(!PN)return paintFloor();flT=setTimeout(paintFloor,90);if(PN.k==='voice'&&STK.at(-2)?.k==='text')paintText();fill(PN,fields)}
+function paint(fields){S=stats();if(ready)prune();paintBar();clearTimeout(flT);if(!PN)return paintFloor();flT=setTimeout(paintFloor,90);if(['voice','listen'].includes(PN.k)&&topmost('text')&&tab()==='text')paintText();fill(PN,fields)}
 // Pages of their own that open full screen, each with a way back.
 const OVER={timeline:['timeline.html','Kings and prophets, a timeline from Joshua to the birth of Jesus','section-1','Kings and prophets'],tabernacle:['tabernacle.html','A walk into the tabernacle','section-0','The tabernacle'],journeys:['journeys/index.html','A map of the journeys from Abram to Egypt','section-0','Event map'],film:['film.html','God in the Camp, a film','section-0','God in the Camp']};
 // The page itself loads once the slide is done, so nothing heavy runs while it moves.
-function paintTimeline(){const l=PN,e=$('v-timeline');if(l?.k!=='over'||e.dataset.h===l.h&&e.firstChild)return;const[src,name,,short]=OVER[l.h];e.dataset.h=l.h;e.innerHTML=`<div class="obar">${RD('back','Back','id="tlb"')}<span>${short}</span><button class="rd" id="om" hidden></button></div>`;paintMini();
+function paintTimeline(){const l=PN,e=$('v-timeline');if(l?.k!=='over'||e.dataset.h===l.h&&e.firstChild)return;const[src,name,,short]=OVER[l.h];e.dataset.h=l.h;e.innerHTML=`<div class="obar">${RD('back','Back','id="tlb"')}<span>${short}</span></div>`;
   setTimeout(()=>{if(PN!==l||e.querySelector('iframe'))return;const f=document.createElement('iframe');f.title=name;f.src=src;e.append(f)},routed&&!still()?520:0)}
 let reveal=null,live=false;   // live: the family link has been read, so it is known what this phone may see
 function showFloor(h){const same=floor===h;floor=h;for(const x of['tonight','progress','journal'])$('v-'+x).hidden=x!==h;$('scene').hidden=h!=='tonight';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!same){if(h!=='tonight'&&!TX())holdStill();scrollTo(0,0)}}
 // The address changed: go back to that layer if it is in the pile, step sideways, lay it on top, or clear down to the floor.
 function route(){
-  askOff();closeP();const sw=swap;swap=false;let h=location.hash.slice(1),k=isFloor(h)?'floor':kindOf(h);if(!k){h='tonight';k='floor'}
+  askOff();closeP();if(PN?.k==='listen')popOut(true);const sw=swap;swap=false;let h=location.hash.slice(1),k=isFloor(h)?'floor':kindOf(h);if(!k){h='tonight';k='floor'}
   if(k==='floor'||!live){showFloor(isFloor(h)?h:'tonight');STK.length?pop(STK.length):paint(true)}
   else{const i=STK.findLastIndex(l=>l.h===h||k==='read'&&l.k===k);
     if(i>=0){const l=STK[i],to=l.h!==h&&/-(\w+)/.exec(h)?.[1];if(i<STK.length-1)pop(STK.length-1-i);else paint(true);if(l.h!==h){l.h=l.key=h;fill(l);if(to)toNext(to.toUpperCase())}}
@@ -1039,8 +1042,8 @@ function logIt(){
   const home=!ps.length&&floor==='journal'?'journal':'tonight';day=today();follow=true;bookId='';keep();document.activeElement?.blur();location.hash=home;
 }
 function paintBar(){
-  const n=pick.size,on=n||wrote(),g=$('go'),r=$('ron');$('readit').classList.toggle('q',!!on);$('stat').hidden=!$('saved').textContent;
-  g.classList.toggle('q',!on);g.disabled=r.disabled=!ready;g.innerHTML=(ready?I('check'):'')+'<span></span>';g.lastChild.textContent=!ready?'Opening':on?'Continue your log'+(day===today()?'':' for '+short(day)):'Log reading';
+  const n=pick.size,on=n||wrote(),g=$('go'),r=$('ron');$('stat').hidden=!$('saved').textContent;
+  g.disabled=r.disabled=!ready;g.innerHTML=(ready?I('check'):'')+'<span></span>';g.lastChild.textContent=!ready?'Opening':on?'Continue your log'+(day===today()?'':' for '+short(day)):'Log reading';
   const c=[...pick.values()].reduce((a,x)=>a+x.length,0);r.classList.toggle('q',!n);r.textContent=!ready?'Opening':n?'Next: '+(mode==='c'?pl(c,'chapter'):n===1?'1 story':n+' stories'):'Skip to journal';$('cancel').style.visibility=FAM.edit&&n?'':'hidden';
 }
 function take(s,cs=s.cs){commit(day,n=>{const id=s.b.id,a=(n.ch[id]||[]).filter(c=>!cs.includes(c));if(a.length)n.ch[id]=a;else delete n.ch[id];if(!s.cs.some(c=>a.includes(c)))n.seq=n.seq.filter(k=>k!==s.key)},s.t+' removed')}
@@ -1056,7 +1059,7 @@ const GL=new WeakMap(),glOf=c=>{let g=GL.get(c);if(!g)GL.set(c,g={d:0,v:0,to:0,r
 const glY=c=>new DOMMatrix(getComputedStyle(c).transform).m42,glTop=c=>{const g=glOf(c);return g.raf?g.to:parseFloat(c.style.height)||c.offsetHeight};
 const spring=(x,v,w)=>t=>(x+(v+w*x)*t)*Math.exp(-w*t);   // how far it still has to go after t seconds, from x away at v a second
 // The moving picture on the page stands still while a panel moves, and for as long as one covers it.
-let calmT=0;function calmPic(ms=250){if(tapeUp())return;window.Film?.hold(true);clearTimeout(calmT);calmT=setTimeout(()=>{if((!PN||PN.k==='text')&&!tapeUp())window.Film?.hold(false)},ms)}
+let calmT=0;function calmPic(ms=250){window.Film?.hold(true);clearTimeout(calmT);calmT=setTimeout(()=>{if(!PN||PN.k==='text'||PN.k==='listen'&&SND&&!au.paused)window.Film?.hold(false)},ms)}
 function glPut(c,d,low){const g=glOf(c);g.d=d;c.style.height=Math.max(low,d).toFixed(1)+'px';c.style.transform=d<low?`translateY(${(low-d).toFixed(1)}px)`:'';if(g.veil)g.veil.style.opacity=d<low?Math.max(0,d/low).toFixed(3):'';g.move?.(d)}
 function glStop(c){const g=glOf(c);cancelAnimationFrame(g.raf);g.raf=0;g.v=0}
 function glTo(c,to,low,v=0){const g=glOf(c),from=g.raf||c.style.transform?g.d:parseFloat(c.style.height)||c.offsetHeight;glStop(c);g.to=to;calmPic(900);if(still()||g.anim||Math.abs(from-to)<1&&Math.abs(v)<30)return glPut(c,to,low);
@@ -1076,7 +1079,7 @@ function glGrab(c,low){const g=glOf(c);let d=g.raf||c.style.transform?g.d:c.offs
 // ---- Layers. Tonight, Progress and Journal are the floor. Every tap from there lays a panel on top of the last one, and closing it
 // shows that one just as it was left. The address names the top one, so Back, links and a refresh work. STK is the pile, PN its top.
 // The timeline, the map and the walk are pages of their own: they lie on the pile too, but fill the screen.
-const PLOW=180,FULL=['text','read'];let STK=[],floor='tonight',PN=null,PC=null,PB=null,swap=false,routed=false;
+const PLOW=180,FULL=['text','read','listen'];let STK=[],floor='tonight',PN=null,PC=null,PB=null,swap=false,routed=false;
 const isFloor=h=>h==='tonight'||h==='progress'||h==='journal'&&FAM.edit;
 const kindOf=h=>{const m=/^(section|badges|notes)-[0-7]$/.exec(h),q=/^(?:book|read)(?:-(\w{3}))?$/i.exec(h);return m?m[1]:q&&(!q[1]||BY[q[1].toUpperCase()])?'read':refIn(h)?'text':OVER[h]?'over':h==='family'||h==='write'&&FAM.edit?h:''};
 const topmost=(...k)=>STK.findLast(l=>k.includes(l.k)),TX=()=>topmost('text');
@@ -1108,7 +1111,9 @@ function lead(l){const g=glOf(l.card),u=cardUnder(l);if(!u){g.move=g.path=null;r
 function crown(l){for(const k of['ph','pb','pf','pg','pl','pz'])$(k)?.removeAttribute('id');PN=l||null;PC=l?.card||null;PB=l?.body||null;
   if(PC){l.ttl.id='ph';l.body.id='pb';l.ft.id='pf';l.hd.firstChild.id='pg';l.lft.id='pl';l.card.querySelector('.cls').id='pz'}
   STK.forEach((x,i)=>{if(!x.card)return;x.lay.inert=x!==l;x.card.style.visibility=i<STK.length-3?'hidden':''});
-  for(const e of[$('scene'),document.querySelector('main'),$('foot')])e.inert=!!l;document.body.classList.toggle('paneled',!!l);PC?l.ft.before($('toast')):$('foot').prepend($('toast'));placeMini();paintMini()}
+  for(const e of[$('scene'),document.querySelector('main'),$('foot')])e.inert=!!l;document.body.classList.toggle('paneled',!!l);PC?l.ft.before($('toast')):$('foot').prepend($('toast'));
+  // The Listen panel can lie on one of the full-screen pages. Then the panels under that page keep out of sight.
+  const oi=STK.findIndex(x=>x.k==='over'),hi=oi>=0&&oi<STK.length-1;$('panel').classList.toggle('hi',hi);STK.forEach((x,i)=>{if(x.lay)x.lay.style.visibility=hi&&i<oi?'hidden':''});$('v-timeline').inert=hi}
 function layer(h,k){const l={h,key:h,k,id:/^(section|badges|notes)-/.test(h)?+h.at(-1):0,from:document.activeElement};if(k==='over')return l;
   const e=l.lay=document.createElement('div');e.className='lay';e.innerHTML=`<div class="veil"></div><div class="card k-${k}${FULL.includes(k)?' full':''}" role="dialog" aria-modal="true"><div class="nhd"><button class="grab"${FULL.includes(k)?' tabindex="-1" aria-hidden="true"':''}></button><div class="phd"><span></span><h2 class="ph" tabindex="-1"></h2><span></span></div><button class="sr cls">Close</button></div><div class="pbd"></div><div class="pft"></div></div>`;
   l.veil=e.firstChild;l.card=e.lastChild;l.card.sets=!FULL.includes(k);l.hd=l.card.firstChild;[l.lft,l.ttl,l.rgt]=l.hd.querySelector('.phd').children;[,l.body,l.ft]=l.card.children;l.card.setAttribute('aria-label','');
@@ -1120,7 +1125,7 @@ let gone=[];
 function mount(l,...pairs){for(const[x,box]of pairs){const p=x.parentNode;if(p===box)continue;const o=[...STK,...gone].find(q=>q!==l&&(q.body===p||q.ft===p||q.lft===p||q.rgt===p));if(o){const y=o.body.scrollTop;if(o.y==null&&p===o.body)o.y=y;p.replaceChild(photo(x),x);o.body.scrollTop=y}box.replaceChildren(x)}}
 // Draws what a layer shows: when it opens, when something changes, and when it comes back to the top.
 function fill(l,fields){if(!l)return;const n=SECT[l.id][0],k=l.k;
-  if(k==='over')return paintTimeline();
+  if(k==='over')return paintTimeline();if(k==='listen')return fillListen(l);
   if(k==='section'||k==='badges'||k==='notes'){named(l,k==='section'?n:n+(k==='badges'?' badges':' notes'),k==='section'?`${S.sect[l.id]} of ${SUM[l.id]} chapters`:'');const h=k==='section'?secHtml(l.id):k==='badges'?wallHtml(l.id):noteHtml(l.id);if(l.html!==h){const y=l.body.scrollTop;l.body.innerHTML=l.html=h;l.html=h;l.body.scrollTop=y}if(k==='section')light()}
   if(k==='family'){mount(l,[$('v-family'),l.body]);named(l,FAM.edit?'Family and widget':'Widget');paintFamily()}
   if(k==='read'){mount(l,[$('v-read'),l.body],[$('rfoot'),l.ft],[$('cancel'),l.lft],[$('jump'),l.rgt]);named(l,FAM.edit&&l.h==='read'?'What did you read?':'Stories');paintRead()}
@@ -1128,7 +1133,7 @@ function fill(l,fields){if(!l)return;const n=SECT[l.id][0],k=l.k;
   if(k==='write'){mount(l,[$('wr'),l.body]);const o=logSay();named(l,o.title);if(!l.ft.firstChild){l.ft.innerHTML='<button class="go" id="log"></button>';l.ft.firstChild.onclick=logIt}$('log').textContent=o.go;$('log').disabled=o.off;paintWrite(fields)}
   if(HK[k]&&l.lay.isConnected&&l.card.style.height)fitL(l,true)}
 let overT=0;
-function push(h,k,quiet){if(k==='section'){lit='';outline=false}const l=layer(h,k),v=$('v-timeline');STK.push(l);
+function push(h,k,quiet){if(h==='film'&&SND&&!au.paused)au.pause();if(k==='section'){lit='';outline=false}const l=layer(h,k),v=$('v-timeline');STK.push(l);
   if(k==='over'){clearTimeout(overT);glDone(v);v.hidden=false;v.classList.remove('off');crown(l);fill(l);if(!quiet)glIn(v);$('tlb').focus({preventScroll:true});return l}
   $('panel').hidden=false;$('panel').append(l.lay);crown(l);if(k==='write')warm();fill(l,true);fitL(l);lead(l);if(k==='read'){toNext(/-(\w+)/.exec(h)?.[1].toUpperCase()||'');nudge()}
   if(quiet)glOf(l.card).move?.(l.card.offsetHeight);else glIn(l.card,l.veil);l.ttl.focus({preventScroll:true});return l}
@@ -1145,10 +1150,10 @@ function leave(l,v){if(l.k==='over'){const e=$('v-timeline');e.classList.add('of
 // The voice panel has no address of its own.
 function openP(o){if(PN?.k==='voice')return;const l=layer(o.key,o.key);STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);named(l,o.title);l.body.innerHTML=o.html;fitL(l);lead(l);glIn(l.card,l.veil);l.ttl.focus({preventScroll:true})}
 const closeP=v=>{if(PN?.k==='voice')pop(1,v)};
-const shutP=v=>{if(!PN)return;v=+v||0;if(PN.k==='voice')return closeP(v);location.hash=STK.at(-2)?.h||floor;pop(1,v);kept()};
+const shutP=v=>{if(!PN)return;v=+v||0;if(PN.k==='voice')return closeP(v);if(PN.k==='listen'){if(fly)return;pop(1,v);return closeListen()}location.hash=STK.at(-2)?.h||floor;pop(1,v);kept()};
 // Sideways: the next passage takes the place of this one, so ten chapters are still one layer.
 const aside=h=>{swap=true;location.replace('#'+h)};
-const kept=()=>{try{sessionStorage.setItem('shelf-pile',JSON.stringify([floor,...STK.filter(l=>l.k!=='voice').map(l=>l.h)]))}catch{}};
+const kept=()=>{try{sessionStorage.setItem('shelf-pile',JSON.stringify([floor,...STK.filter(l=>l.k!=='voice'&&l.k!=='listen').map(l=>l.h)]))}catch{}};
 // Opened straight at an address: the pile this phone had, or the pages that lead there.
 function pileFor(h,k){try{const a=JSON.parse(sessionStorage.getItem('shelf-pile')||'[]');if(a.length>1&&a.at(-1)===h&&isFloor(a[0])&&a.slice(1).every(kindOf))return a}catch{}
   const m=/-(\d)$/.exec(h);return k==='over'?['progress',OVER[h][2],h]:k==='badges'||k==='notes'?['progress','section-'+m[1],h]:k==='section'||k==='family'?['progress',h]:['tonight',h]}
@@ -1173,9 +1178,8 @@ function barTap(){if(!PC?.sets||performance.now()-pPull.last<80)return;if(glTop(
 $('panel').addEventListener('click',e=>{const t=e.target;if(t.closest('.grab'))barTap();else if(t.matches('.veil')||t.closest('.cls'))shutP()});
 const refit=()=>{for(const l of STK)fitL(l);if(PC)glOf(PC).move?.(glTop(PC))};
 addEventListener('resize',refit);window.visualViewport?.addEventListener('resize',()=>fitP());window.visualViewport?.addEventListener('scroll',()=>{const v=window.visualViewport;if(PC&&!PC.pulling)PC.style.bottom=Math.max(0,innerHeight-v.height-v.offsetTop)+'px'});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PN&&$('ask').hidden&&$('show').hidden&&$('tape').hidden&&$('news').hidden)$('nsheet').hidden?shutP():shutNotes()});
-// The text of a story or chapter, and listening to it. Each chapter is recorded once with ElevenLabs, kept in the
-// private log, and plays free for everyone after that. Nothing is recorded until someone accepts the quote.
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PN&&$('ask').hidden&&$('show').hidden&&$('news').hidden)$('nsheet').hidden?shutP():shutNotes()});
+// The text of a story or chapter, and what the listening side needs to know about its recordings.
 const TEXT={},textOf=async id=>TEXT[id]??=await fetch('asv/'+id+'.json').then(r=>{if(!r.ok)throw Error('text');return r.json()});
 const REF=/^text-(\w{3})\.(\d+)(?:-(\d+))?$/i;
 const refIn=h=>{const m=REF.exec(h||''),b=m&&BY[m[1].toUpperCase()];if(!b)return null;const a=+m[2],z=+(m[3]||a);return a<1||z<a||z>b.n?null:{b,a,z}},refNow=()=>refIn(here());
@@ -1204,7 +1208,7 @@ async function paintText(){
 }
 // At the end of a passage: mark it as read, the same as a swipe on the list, then go on to the journal.
 // The button in the bar says where this passage stands: not read, marked for tonight's log, or read.
-let endK='';function paintMark(){const m=$('mk');m.hidden=!endK||sounds(refNow())||!!doing;m.disabled=endK==='done';m.classList.toggle('on',endK==='picked');m.setAttribute('aria-pressed',endK!=='open');m.lastElementChild.textContent={open:'Mark read',picked:'Marked',done:'Read'}[endK]||''}
+let endK='';function paintMark(){const m=$('mk');m.hidden=!endK;m.disabled=endK==='done';m.classList.toggle('on',endK==='picked');m.setAttribute('aria-pressed',endK!=='open');m.lastElementChild.textContent={open:'Mark read',picked:'Marked',done:'Read'}[endK]||''}
 const partOf=r=>r.b.st.filter(s=>s.a<=r.z&&s.z>=r.a).map(s=>[s,s.cs.filter(c=>c>=r.a&&c<=r.z)]);
 function paintEnd(r){const e=$('end');if(!e)return;const l=partOf(r),open=l.flatMap(([s,cs])=>cs.filter(c=>!S.read[s.b.id]?.[c])),mine=open.length&&l.every(([s,cs])=>cs.every(c=>S.read[s.b.id]?.[c]||pick.get(s.key)?.includes(c))),k=!FAM.edit||!ready?'':!open.length?'done':mine?'picked':'open';endK=k;paintMark();if(e.dataset.k===k&&k!=='done')return;e.dataset.k=k;
   const day=k==='done'?l.flatMap(([s,cs])=>cs.map(c=>S.read[s.b.id][c])).sort().at(-1):'';e.innerHTML=k==='open'?`<button class="go q" id="markit">${I('check')}Mark as read</button>`:k==='picked'?'<button class="go" id="onward">Next: journal and prayer</button><button class="lk" id="unmark">Not read yet</button>':k==='done'?`<p class="note" style="text-align:center">You read this ${fmt(day,long)}</p>`:''}
@@ -1216,7 +1220,7 @@ const openText=r=>{location.hash=refOf(r)};
 const knock=w=>window.__knock?window.__knock(w):void(location.href='bibleshelf://'+w);
 const VEDA={id:'1rnYMVDXZksVr6x7pZPX',name:'Veda Sky (Horror)'},CALM={id:'XcXEQzuLXRU9RcfWzEJt',name:'Veda Sky'},MODEL='eleven_multilingual_v2',XI=window.__XI||'https://api.elevenlabs.io';
 const HOW={stability:.6,similarity_boost:.75,style:0,use_speaker_boost:true};
-let voice=null,made={},P0=null,doing='',phone=null;   // made: book -> chapter -> [voice ids]; P0: what is playing
+let voice=null,made={};   // made: book -> chapter -> [voice ids]
 // Which chapters are recorded, for the headphones on the wheel, under the verses and on Progress. The last answer stays on the phone.
 const EAR=n=>`<svg class="ear${n===1?' some':''}" viewBox="0 0 20 20" role="img" aria-label="${n===1?'Partly recorded':'Recorded'}"><path d="M3.500 13v-2.500a6.500 6.500 0 0 1 13 0V13" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round"/><rect x="2.200" y="11" width="4.300" height="6.500" rx="1.600" fill="currentColor"/><rect x="13.500" y="11" width="4.300" height="6.500" rx="1.600" fill="currentColor"/></svg>`;
 const heard=(b,a,z)=>{let n=0;for(let c=a;c<=z;c++)if(made[b.id]?.[c]?.length)n++;return n?n>z-a?2:1:0},ear=(b,a,z)=>{const n=heard(b,a,z);return n?EAR(n):''};
@@ -1228,12 +1232,12 @@ function showEars(){try{localStorage.setItem('shelf-tapes',JSON.stringify(made))
 async function findEars(){try{
     const l=await FAM.tapes(),o={};for(const p of l){const m=/^audio\/(\w{3})\/(\d{3})\.(\w+)\.mp3$/.exec(p);if(m&&BY[m[1]])((o[m[1]]??={})[+m[2]]??=[]).push(m[3])}
     if(FAM.edit){LEN??=await fetch('asv/len.json').then(r=>r.ok?r.json():null).catch(()=>null);voice??=await FAM.voice().catch(()=>null)||null}
-    if(!doing)made=o;showEars()}catch{}}
+    if(!REC)made=o;showEars();resumeRec()}catch{}}
 const au=new Audio();au.preload='auto';
 // Speed belongs to this phone. A new recording resets the rate, so it is the default rate too.
 // Speed: half to double, a tenth at a time. Tap the number and − and + come out beside it; tap it again for 1×. They tuck away after a few seconds.
 let pace=1,paceT=0;try{const v=+localStorage.getItem('shelf-pace');if(v>=.5&&v<=2)pace=v}catch{}
-function paintPace(){for(const e of document.querySelectorAll('[data-pn]'))e.textContent=pace+'×';for(const e of document.querySelectorAll('[data-pace=n]')){e.disabled=pace===1;e.textContent=pace===1?'Normal speed':'Back to normal'}if(tab()==='text')sayVoice();if($('ts'))$('ts').textContent=pace+'× speed';for(const b of document.querySelectorAll('[data-pace]')){const d=+b.dataset.pace;if(d){b.disabled=d<0?pace<=.5:pace>=2;b.setAttribute('aria-label',(d<0?'Slower':'Faster')+', now '+pace+' times')}}}
+function paintPace(){for(const e of document.querySelectorAll('[data-pn]'))e.textContent=pace+'×';for(const e of document.querySelectorAll('[data-pace=n]')){e.disabled=pace===1;e.textContent=pace===1?'Normal speed':'Back to normal'}if($('ts'))$('ts').textContent=pace+'× speed';for(const b of document.querySelectorAll('[data-pace]')){const d=+b.dataset.pace;if(d){b.disabled=d<0?pace<=.5:pace>=2;b.setAttribute('aria-label',(d<0?'Slower':'Faster')+', now '+pace+' times')}}}
 const openPace=on=>{clearTimeout(paceT);document.body.classList.toggle('sopen',on);if(on)paceT=setTimeout(()=>openPace(false),6000)};
 function tapPace(d){if(isNaN(d))return setPace(1);if(d)setPace(pace+d/10);else if(document.body.classList.contains('sopen'))setPace(1);openPace(!!$('ts'))}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pace]');if(b)tapPace(+b.dataset.pace)});
@@ -1242,39 +1246,16 @@ const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACAB
 const chs=r=>Array.from({length:r.z-r.a+1},(_,i)=>r.a+i),pad=n=>String(n).padStart(3,'0');
 const voiceName=id=>voice?.names?.[id]||(id===voice?.id?voice.name:[VEDA,CALM].find(v=>v.id===id)?.name||'ElevenLabs');
 const takeOf=(b,c)=>{const l=made[b.id]?.[c]||[];return l.includes(voice?.id)?voice.id:l[0]};
-const lacking=r=>chs(r).filter(c=>!takeOf(r.b,c)),notMine=r=>chs(r).filter(c=>!(made[r.b.id]?.[c]||[]).includes(voice?.id));
+const all=b=>Array.from({length:b.n},(_,i)=>i+1),lacking=b=>all(b).filter(c=>!takeOf(b,c)),notMine=b=>all(b).filter(c=>!(made[b.id]?.[c]||[]).includes(voice?.id));
 async function look(r){
   try{voice??=await FAM.voice()||{...VEDA,names:{}};
-    const l=await FAM.list('audio/'+r.b.id),o={};for(const f of l){const m=/^(\d{3})\.(\w+)\.mp3$/.exec(f);if(m)(o[+m[1]]??=[]).push(m[2])}made[r.b.id]=o;showEars()}catch{}
+    const l=await FAM.list('audio/'+r.b.id),o={};for(const f of l){const m=/^(\d{3})\.(\w+)\.mp3$/.exec(f);if(m)(o[+m[1]]??=[]).push(m[2])}if(REC?.b!==r.b)made[r.b.id]=o;showEars()}catch{}
   paintPlay()}
 const clock=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
-function paintPlay(){
-  paintMini();const r=refNow();if(!r||tab()!=='text')return;const P=sounds(r)?P0:null,H=sounds(r)?phone:null,on=P||H,l=made[r.b.id],run=P?!au.paused:H&&!H.held;
-  $('pp').disabled=!!doing;if(rec){if(!$('pp').querySelector('.over'))$('pp').innerHTML='<span></span><span class="over" aria-hidden="true"></span>';for(const e of $('pp').children)e.textContent=doing}else $('pp').innerHTML=(doing?'':run?PAUSE:PLAY)+`<span>${doing||(run?'Pause':on?'Resume':'Listen')}</span>`;$('play').classList.toggle('playing',!!on&&!doing);$('play').classList.toggle('busy',!!doing);paintMark();
-  $('b15').hidden=$('f15').hidden=$('seek').hidden=$('pt').hidden=!P;$('px').hidden=!H;
-  const by=l&&!lacking(r).length?[...new Set(chs(r).map(c=>takeOf(r.b,c)))].map(voiceName).join(' and '):'';
-  $('ps').textContent=rec?'Keep the app open':H?'iPhone voice':P&&r.a!==r.z?`${r.b.name} ${P.c}, ${voiceName(takeOf(r.b,P.c))}`:!l?'':by?on?by:'Recorded by '+by+', plays free':l&&lacking(r).length<chs(r).length?'Partly recorded':'Not recorded yet';
-  $('pv').hidden=!!doing;sayVoice();
-}
-// The button that opens voice and speed: while something plays, or when it is not the normal speed, it shows the speed.
-function sayVoice(){const t=sounds(refNow())||pace!==1?pace+'×':FAM.edit?'Voice and speed':'Speed';if($('pv').dataset.t===t)return;$('pv').dataset.t=t;$('pv').innerHTML=I('tune')+t;$('pv').setAttribute('aria-label',(FAM.edit?'Voice and speed':'Speed')+', now '+pace+' times')}
-// ---- What is playing goes on while the rest of the app is used. sounds(r): this passage is the one being heard.
-// Away from it, a small bar at the bottom says what is on, pauses it, stops it, and leads back.
-let recR=null;const sounds=r=>{const q=P0?!P0.tape&&P0.r:phone&&phone.r;return!!r&&!!q&&refOf(q)===refOf(r)},tapeUp=()=>!!TAPE&&!TAPE.min;
-const tapSound=()=>{if(TAPE)tapePress();else if(phone){phone.held?speechSynthesis.resume():speechSynthesis.pause();phone.held=!phone.held}else if(P0)au.paused?au.play().catch(()=>{}):au.pause();paintPlay()};
-function paintMini(){const m=$('mini'),r=P0?.r||phone?.r||recR,x=TAPE?.q[TAPE.i],run=TAPE?!au.paused&&!TAPE.bad:P0?!au.paused:!!phone&&!phone.held,there=!TAPE&&(PN?.k==='text'||PN?.k==='voice')&&!!r&&refOf(refNow()||{b:{},a:0,z:0})===refOf(r),on=!!r&&!there&&!tapeUp()&&!TAPE?.over,was=!m.hidden;
-  m.hidden=!on;document.body.classList.toggle('mini',on);const om=$('om');if(om){om.hidden=!on||!!recR;om.innerHTML=run?PAUSE:PLAY;om.setAttribute('aria-label',run?'Pause':'Play')}
-  if(on){const t=x?x.b.st.find(s=>s.cs.includes(x.c)).t:isStory(r)?.t||refName(r),s=recR?doing:x?chName(x):phone?'iPhone voice':refName({b:r.b,a:P0.c,z:P0.c});if($('mt').dataset.t!==t+s){$('mt').dataset.t=t+s;$('mt').innerHTML=`<b>${esc(t)}</b><span class="note num">${esc(s)}</span>`;$('mt').setAttribute('aria-label',`${recR?'Recording':'Playing'} ${t}, ${s}. Open it`)}
-    $('mp').hidden=$('mx').hidden=!!recR;$('mp').innerHTML=run?PAUSE:PLAY;$('mp').setAttribute('aria-label',run?'Pause':'Play');$('mb').style.width=P0&&total()>1?Math.min(100,au.currentTime*100/total())+'%':'0'}
-  if(on!==was&&PC?.sets)fitP(true)}
-const placeMini=()=>PC?PN.ft.before($('mini')):$('nav').before($('mini'));
-// While recording, gold runs to each mark as its part is finished, and creeps toward the next one meanwhile.
-let rec=null;
-function fillTo(done,next=0,ms=0){const me=rec={};paintPlay();const go=(p,t,ease)=>{const o=$('pp').querySelector('.over');if(!o)return;o.style.transition=`clip-path ${t}ms ${ease}`;o.style.clipPath=`inset(0 ${((1-p)*100).toFixed(2)}% 0 0)`};
-  $('pp').offsetWidth;go(done,450,'ease-out');if(next>done&&!still())setTimeout(()=>{if(rec===me)go(done+(next-done)*.9,ms,'cubic-bezier(.2,.5,.5,1)')},460)}
+// The passage's own bar: Listen opens the panel at this passage, or brings it back when this is what is playing.
+const sounds=r=>!!r&&!!SND&&SND.b===r.b&&SND.c>=r.a&&SND.c<=r.z;
+function paintPlay(){const r=refNow();if(!r||tab()!=='text')return;const on=sounds(r),h=I('head')+`<span>${on?'Playing':'Listen'}</span>`;if($('pp').dataset.h!==h){$('pp').dataset.h=h;$('pp').innerHTML=h}$('pp').hidden=!FAM.edit&&!!made[r.b.id]&&!taped(r.b).length;paintMark()}
 const PLAY='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500v13l11-6.500z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3.500h3.500v13H5zM11.500 3.500H15v13h-3.500z" fill="currentColor"/></svg>';
-function stopAll(){if(TAPE)closeTape();if(P0){P0=null;au.pause();au.removeAttribute('src')}if(phone){phone=null;try{speechSynthesis.cancel()}catch{}}mark();paintMini()}
-const mark=(k,go)=>{document.querySelectorAll('#verses .now').forEach(e=>e.classList.remove('now'));if(k){const e=document.querySelector(`#verses [data-v="${k}"]`);e?.classList.add('now');if(go&&e){const L=TX().body,q=e.getBoundingClientRect(),b=L.getBoundingClientRect();if(q.top<b.top+78||q.bottom>b.bottom-24)L.scrollTo({top:L.scrollTop+q.top-b.top-118,behavior:still()?'instant':'smooth'})}}};
 // Sounds stay on this phone after the first play.
 const STORE='bible-audio';
 async function sound(path){
@@ -1290,30 +1271,6 @@ function whole(u){const BR=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],
     const g=i+4+(u[i+1]&1?0:2)+(u[i+3]>>6===3?17:32),tag=String.fromCharCode(...u.subarray(g,g+4));
     if(tag!=='Info'&&tag!=='Xing'){keep.push(u.subarray(i,i+len));n+=len;sec+=1152/sr}i+=len}
   if(!keep.length)return{u,sec:0};const o=new Uint8Array(n);let at=0;for(const k of keep){o.set(k,at);at+=k.length}return{u:o,sec}}
-const total=()=>P0?.sec||(isFinite(au.duration)?au.duration:0);
-async function playAt(r,c){
-  if(TAPE||phone)stopAll();const me=P0={r,c};au.src=HUSH;au.play().catch(()=>{});doing='Loading';paintPlay();
-  try{const b=await sound(`audio/${r.b.id}/${pad(c)}.${takeOf(r.b,c)}.mp3`);const w=whole(new Uint8Array(await b.arrayBuffer()));if(P0!==me)return;me.sec=w.sec;au.src=me.url=URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}));
-    if('mediaSession'in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:isStory(r)?.t||refName(r),artist:`${r.b.name} ${c}, ASV`,album:'Bible Shelf',artwork:[{src:'icon.png',sizes:'180x180',type:'image/png'}]});
-    if(r.a!==r.z&&c>r.a&&sounds(refNow())){const L=TX()?.body,e=document.querySelector(`#verses [data-ch="${c}"]`);if(L&&e)L.scrollTo({top:L.scrollTop+e.getBoundingClientRect().top-L.getBoundingClientRect().top-70,behavior:still()?'instant':'smooth'})}
-    doing='';await au.play()}catch(e){doing='';if(P0===me&&e.name!=='NotAllowedError'){P0=null;toast('That recording could not load. Check your connection.')}}
-  paintPlay()}
-au.onended=()=>{if(!P0||au.src===HUSH)return;if(P0.tape)return tapeEnded();const{r,c}=P0;if(c<r.z)playAt(r,c+1);else{stopAll();paintPlay()}};
-au.onplay=au.onpause=()=>{if(TAPE)drawTape();paintPlay()};
-au.ontimeupdate=()=>{if(!$('mini').hidden&&total()>1)$('mb').style.width=Math.min(100,au.currentTime*100/total())+'%';if(TAPE)return tapeTick();if(!P0||total()<1||au.src===HUSH)return;$('seek').max=total();if(document.activeElement!==$('seek')||!au.seeking)$('seek').value=au.currentTime;$('pt').textContent=clock(Math.min(au.currentTime,total()))+' of '+clock(total())};
-if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]])navigator.mediaSession.setActionHandler(k,f)}catch{}
-async function press(){
-  const r=refNow();if(!r||doing)return;if(sounds(r))return tapSound();
-  if(!made[r.b.id]||!voice){doing='Loading';paintPlay();await look(r);doing='';paintPlay();if(!made[r.b.id])return ask({h:'No connection to the recordings',p:'You can still listen with the iPhone voice.',b:[['Use the iPhone voice',()=>speak(r)]]})}
-  if(!lacking(r).length){stopAll();return playAt(r,r.a)}
-  if(!FAM.edit)return ask({h:'Not recorded yet',p:'Someone who can log has to record this one first. You can listen with the iPhone voice now.',b:[['Use the iPhone voice',()=>speak(r)]]});
-  quote(r,lacking(r))}
-// The iPhone's own voice, a verse at a time.
-function speak(r){
-  if(!('speechSynthesis'in window))return toast('This phone has no built-in voice here.');stopAll();const me=phone={held:false,r},q=[...document.querySelectorAll('#verses h2,#verses span[data-v]:not(.fn)')];let i=0;
-  const go=()=>{if(phone!==me)return;const e=q[i++];if(!e){stopAll();return paintPlay()}const u=new SpeechSynthesisUtterance(e.dataset.v?e.textContent.replace(/^\d+/,''):e.textContent.replace(/ (\d+)$/,r.b.id==='PSA'?' $1':', chapter $1'));u.lang='en-US';u.rate=.95*pace;u.onend=go;u.onerror=go;if(e.dataset.v&&sounds(refNow()))mark(e.dataset.v,PN===TX());speechSynthesis.speak(u)};
-  speechSynthesis.cancel();go();paintPlay()}
-
 // The sheet that asks before anything is spent.
 function ask({h,p,b,x='',cancel='Cancel'}){askOff();$('ask').innerHTML=`<div class="veil"></div><div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><div class="nhd"><button class="grab" data-i="x" aria-label="Close"></button></div><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;glIn($('ask').lastChild,$('ask').firstChild);
   $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&!e.target.matches('#ask,.veil'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;askOff();f(v)}else askOff()};$('ask').querySelector('.go')?.focus({preventScroll:true})}
@@ -1324,53 +1281,25 @@ async function xi(path,key,o={}){let r;try{r=await fetch(XI+path,{...o,headers:{
 const spoken=async(b,c)=>{const d=await textOf(b.id);return(b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`)+'\n\n'+(d.t?.[c]?d.t[c]+'\n\n':'')+d.c[c-1].filter(Boolean).join(' ')};
 function pieces(t,n=1000){const o=[];let s=t.trim();while(s.length>n){const c=s.slice(0,n);let e=Math.max(...['. ','? ','! '].map(x=>c.lastIndexOf(x)));if(e<n/3)e=Math.max(c.lastIndexOf('; '),c.lastIndexOf(': '));if(e<n/3)e=c.lastIndexOf(' ');if(e<1)e=n-1;o.push(s.slice(0,e+1).trim());s=s.slice(e+1).trim()}if(s)o.push(s);return o}
 async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return toast(FAM.why(e))}if(k)return then(k);
-  const save=async v=>{v=(v||'').trim();if(!v)return withKey(then);doing='Checking';paintPlay();
-    try{try{await xi('/v1/voices/'+voice.id,v)}catch(e){if(e.code===401&&!/permission/i.test(e.status+e.message)||e.code===0)throw e}await FAM.setKey(v)}catch(e){doing='';paintPlay();return ask({h:'That key did not work',p:e.code===401?'ElevenLabs did not accept it. Copy all of it and try again.':e.code===0?e.message:e.code==='readonly'?FAM.why(e):e.message||'Try again.',b:[['Try again',()=>withKey(then)]]})}
-    doing='';paintPlay();then(v)};
+  const save=async v=>{v=(v||'').trim();if(!v)return withKey(then);work('Checking the key');
+    try{try{await xi('/v1/voices/'+voice.id,v)}catch(e){if(e.code===401&&!/permission/i.test(e.status+e.message)||e.code===0)throw e}await FAM.setKey(v)}catch(e){work('');return ask({h:'That key did not work',p:e.code===401?'ElevenLabs did not accept it. Copy all of it and try again.':e.code===0?e.message:e.code==='readonly'?FAM.why(e):e.message||'Try again.',b:[['Try again',()=>withKey(then)]]})}
+    work('');then(v)};
   const paste=()=>ask({h:'Paste your ElevenLabs key',p:'It is locked the same way as the journal, and only sent to ElevenLabs.',x:'<input id="ak" type="password" placeholder="sk_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ElevenLabs key">',b:[['Save the key',save]]});
-  if(!IN)return ask({h:'Turn on listening',p:'Open Bible Shelf from the widget once and press Play there. It can use the ElevenLabs key Builder Stocks already saved on your phone. Or paste a key here.',b:[['Paste a key',paste]]});
-  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{doing='Looking for the key';paintPlay();const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';knock('key');setTimeout(()=>ok(''),9000)});window.shelfWants='';doing='';paintPlay();v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
-async function quote(r,list){
-  withKey(async key=>{doing='Getting the cost';paintPlay();let text,left=null,rate=1;
-    try{text=await Promise.all(list.map(c=>spoken(r.b,c)))}catch{doing='';paintPlay();return toast('The text could not load.')}
-    await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)left=Math.max(0,j.character_limit-(j.character_count||0))}).catch(()=>{}),xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>{rate=+j.sharing?.rate||1}).catch(()=>xi('/v1/shared-voices?page_size=100&search='+encodeURIComponent('Veda Sky'),key).then(x=>x.json()).then(j=>{rate=+j.voices?.find(v=>v.voice_id===voice.id)?.rate||1})).catch(()=>{})]);doing='';paintPlay();
-    const cost=Math.ceil(text.reduce((n,t)=>n+t.length,0)*rate),part=chs(r).length>list.length&&list.length<chs(r).length,short=left!=null&&left<cost;
-    ask({h:`Record ${part?refName({b:r.b,a:list[0],z:list.at(-1)}):isStory(r)?.t||refName(r)}?`,
-      p:short?`This needs about ${cash(cost)} and your plan has ${cash(left,true)} left this month. It refills when your plan renews.`:`${voiceName(voice.id)} will read it in high quality.${part?' The rest is already recorded.':''} After this it plays free for the whole family.`,
-      x:short?'':`<div class="cost"><span>One-time cost</span><b class="num">about ${cash(cost)}</b></div><div class="cost"><span>${left==null?'Left on your plan':'Left on your plan after this'}</span><span class="num">${left==null?'Your key does not show the balance':cash(left-cost,true)}</span></div>`,
-      b:short?[['Use the iPhone voice',()=>speak(r)]]:[['Accept and record',()=>{if(rate!==(voice.rates?.[voice.id]||1)){voice={...voice,rates:{...voice.rates,[voice.id]:rate}};FAM.setVoice(voice).catch(()=>{})}record(r,list,text,key)}],['Use the iPhone voice',()=>speak(r)]]})})}
-async function record(r,list,text,key){
-  stopAll();recR=r;const v={...voice};let screen=null;au.src=HUSH;au.play().catch(()=>{});try{screen=await navigator.wakeLock?.request('screen')}catch{}
-  const all=text.map(t=>pieces(t)),n=all.flat().length,sum=all.flat().reduce((m,t)=>m+t.length,0)*1.04;let k=0,did=0;
-  try{for(let i=0;i<list.length;i++){const c=list[i],bits=[];
-      for(let j=0;j<all[i].length;j++){doing=`Recording ${++k} of ${n}`;const more=all[i][j].length;fillTo(did/sum,(did+more)/sum,more*14);
-        // A finished piece is kept on the phone, so a dropped connection never pays twice.
-        const id=`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`;let bit=null,box=null;try{box=await caches.open(STORE);const h=await box.match(id);if(h)bit=await h.arrayBuffer()}catch{}
-        if(!bit){const send=ctx=>xi(`/v1/text-to-speech/${v.id}?output_format=mp3_44100_64`,key,{method:'POST',body:JSON.stringify({text:all[i][j],model_id:MODEL,voice_settings:HOW,...ctx})}),ctx={...(j?{previous_text:all[i][j-1].slice(-400)}:{}),...(all[i][j+1]?{next_text:all[i][j+1].slice(0,300)}:{})};
-          let x;try{x=await send(ctx)}catch(e){if(e.code!==400&&e.code!==422||!Object.keys(ctx).length)throw e;x=await send({})}bit=await x.arrayBuffer();try{await box?.put(id,new Response(bit.slice(0)))}catch{}}
-        bits.push(new Uint8Array(bit));did+=more}
-      doing='Saving';fillTo(did/sum,Math.min(1,(did/sum)+.04),4000);let full=new Uint8Array(bits.reduce((m,b)=>m+b.length,0));let at=0;for(const b of bits){full.set(b,at);at+=b.length}full=whole(full).u;
-      const path=`audio/${r.b.id}/${pad(c)}.${v.id}.mp3`;await FAM.putBytes(path,full,`Recording ${r.b.name} ${c}`);((made[r.b.id]??={})[c]??=[]).push(v.id);showEars();
-      try{const box=await caches.open(STORE);await box.put('/'+path,new Response(new Blob([full],{type:'audio/mpeg'})));for(let j=0;j<all[i].length;j++)await box.delete(`/piece/${v.id}/${r.b.id}/${pad(c)}/${j}-${all[i][j].length}`)}catch{}}
-    doing='Saved';fillTo(1);await new Promise(k=>setTimeout(k,700));rec=recR=null;doing='';paintPlay();if(shownRef===refOf(r))await playAt(r,r.a);else toast(refName(r)+' is recorded.')
-  }catch(e){rec=recR=null;doing='';paintPlay();const again=['Try again',()=>quote(r,lacking(r).length?lacking(r):list)],mine=['Use the iPhone voice',()=>speak(r)],s=(e.status||'')+' '+e.message;
-    if(e.code===401&&!/quota|permission/i.test(s)){await FAM.setKey(null).catch(()=>{});return ask({h:'ElevenLabs did not accept the key',p:'It may have been replaced. Turn on listening again with the new one.',b:[again,mine]})}
-    ask({h:/quota/i.test(s)?'Your ElevenLabs plan is used up':'The recording stopped',p:/quota/i.test(s)?'Finished parts are saved, so you will not pay for them again.':e.code===404||/voice/i.test(s)?`ElevenLabs would not use ${voiceName(v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another.`:(e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.'):FAM.why(e))+' Finished parts are saved, so you will not pay for them again.',b:/voice/i.test(s)||e.code===404?[['Pick another voice',pickVoice],mine]:[again,mine]})
-  }finally{screen?.release?.().catch?.(()=>{})}}
+  if(!IN)return ask({h:'Turn on listening',p:'Open Bible Shelf from the widget once and press Record there. It can use the ElevenLabs key Builder Stocks already saved on your phone. Or paste a key here.',b:[['Paste a key',paste]]});
+  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{work('Looking for the key');const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';knock('key');setTimeout(()=>ok(''),9000)});window.shelfWants='';work('');v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
 // Voice and speed, in a panel. Speed is this phone's; the voice is the family's, for whatever is recorded next.
-function pickVoice(){const r=refNow();if(!r)return;const known=()=>[VEDA,CALM,...(voice?[voice]:[]),...Object.entries(voice?.names||{}).map(([id,name])=>({id,name}))];let all=[];
-  const uniq=l=>l.filter((v,i,a)=>v.id&&v.name&&a.findIndex(w=>w.id===v.id)===i),redo=()=>FAM.edit&&made[r.b.id]&&!lacking(r).length&&notMine(r).length;
-  const list=(l,tail='')=>{if(PN?.k!=='voice')return;all=uniq(l);$('vl').innerHTML=all.map(v=>`<label class="li"><span>${esc(v.name)}</span><input type="radio" name="vo" value="${esc(v.id)}" ${v.id===voice?.id?'checked':''}></label>`).join('');$('vx').innerHTML=(redo()?`<button class="go q" data-redo style="margin-top:12px">Record this one in ${esc(voice.name)}</button>`:'')+tail;fitP(true)};
+function pickVoice(b){if(!b)return;const known=()=>[VEDA,CALM,...(voice?[voice]:[]),...Object.entries(voice?.names||{}).map(([id,name])=>({id,name}))];let all=[];
+  const uniq=l=>l.filter((v,i,a)=>v.id&&v.name&&a.findIndex(w=>w.id===v.id)===i),redo=()=>FAM.edit&&!REC&&!lacking(b).length&&notMine(b).length;
+  const list=(l,tail='')=>{if(PN?.k!=='voice')return;all=uniq(l);$('vl').innerHTML=all.map(v=>`<label class="li"><span>${esc(v.name)}</span><input type="radio" name="vo" value="${esc(v.id)}" ${v.id===voice?.id?'checked':''}></label>`).join('');$('vx').innerHTML=(redo()?`<button class="go q" data-redo style="margin-top:12px">Record ${esc(b.name)} again in this voice, about ${cash(costOf(b,notMine(b)))}</button>`:'')+tail;fitP(true)};
   openP({key:'voice',kind:'v',title:FAM.edit?'Voice and speed':'Speed',html:`<h3${FAM.edit?'':' class="sr"'}>Speed</h3><div class="pace"><button data-pace="-1">−</button><div><span data-pn aria-live="polite"></span><button data-pace="n">Normal speed</button></div><button data-pace="1">+</button></div>${FAM.edit?'<h3 class="sp">Voice for new recordings</h3><p class="note" style="margin-top:3px">Saved recordings keep the voice they were made with.</p><div class="grp vo" id="vl"></div><div id="vx"></div>':''}`});paintPace();if(!FAM.edit)return;
   const more=async key=>{list(all.length?all:known(),'<p class="note" style="margin-top:10px">Loading your other voices</p>');let l=[];try{l=(await(await xi('/v1/voices',key)).json()).voices||[]}catch{}list([...known(),...l.map(v=>({id:v.voice_id,name:v.name}))])};
   list(known());FAM.key().then(k=>k?more(k):list(known(),`<button class="rw ch" data-key>${I('mic')}<span>Connect ElevenLabs<span class="note">To record, and to see your own voices</span></span></button>`)).catch(()=>{});
-  $('vl').onchange=async e=>{const v=all.find(x=>x.id===e.target.value);if(!v||v.id===voice?.id)return;const o={id:v.id,name:v.name,names:{...voice?.names,[v.id]:v.name},...(voice?.rates?{rates:voice.rates}:{})};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');paintPlay()}catch(x){toast(FAM.why(x))}list(all)};
-  $('vx').onclick=e=>{if(e.target.closest('[data-redo]')){closeP();quote(r,notMine(r))}else if(e.target.closest('[data-key]'))withKey(k=>PN?.k==='voice'?more(k):0)}}
+  $('vl').onchange=async e=>{const v=all.find(x=>x.id===e.target.value);if(!v||v.id===voice?.id)return;const o={id:v.id,name:v.name,names:{...voice?.names,[v.id]:v.name},...(voice?.rates?{rates:voice.rates}:{})};try{await FAM.setVoice(o);voice=o;toast(v.name+' will read new recordings.');PLAN=null;paintListen()}catch(x){toast(FAM.why(x))}list(all)};
+  $('vx').onclick=e=>{if(e.target.closest('[data-redo]')){closeP();LV={view:'offer',b,c:1,k:b.s,list:notMine(b)};paintListen();prime()}else if(e.target.closest('[data-key]'))withKey(k=>PN?.k==='voice'?more(k):0)}}
 puller($('ask'),()=>$('ask').hidden?null:$('ask').querySelector('.card'),()=>$('ask').querySelector('.card'),{shut:askOff});
 // Answered or closed at once; what slides away is only its picture.
 function askOff(v){const a=$('ask'),c=a.querySelector('.card');if(a.hidden||!c)return;const y=c.scrollTop,g=document.createElement('div');if(a.contains(document.activeElement))document.activeElement.blur();g.className='asko';g.inert=true;g.setAttribute('aria-hidden','true');g.append(...a.childNodes);for(const x of g.querySelectorAll('[id]'))x.removeAttribute('id');a.hidden=true;document.body.append(g);c.scrollTop=y;setTimeout(()=>g.remove(),glOut(c,g.firstChild,+v||0)+20)}
-$('mp').onclick=tapSound;$('mx').onclick=()=>{stopAll();paintPlay()};$('mt').onclick=()=>{if(TAPE)return showTape();const r=P0?.r||phone?.r||recR;if(r)location.hash=refOf(r)};
-$('pp').onclick=press;$('mk').onclick=()=>{const on=endK==='open';markEnd(on);on?toast('Marked as read','Journal',()=>location.hash='write'):$('toast').hidden=true};$('pv').onclick=pickVoice;$('px').onclick=()=>{stopAll();paintPlay()};$('b15').onclick=()=>{au.currentTime=Math.max(0,au.currentTime-15)};$('f15').onclick=()=>{au.currentTime=Math.min(total(),au.currentTime+15)};$('seek').oninput=()=>{au.currentTime=+$('seek').value};
+$('pp').onclick=()=>{const r=refNow();if(r)openListen(sounds(r)?{b:SND.b,c:SND.c}:{b:r.b,c:r.a})};$('mk').onclick=()=>{const on=endK==='open';markEnd(on);on?toast('Marked as read','Journal',()=>location.hash='write'):$('toast').hidden=true};
 $('verses').addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)location.hash=g.dataset.go});
 $('aa').onclick=()=>{big=(big+1)%3;try{localStorage.setItem('shelf-size',big)}catch{}$('v-text').style.setProperty('--fs',SIZES[big]+'px')};
 $('verses').onclick=e=>{const id=e.target.closest('button')?.id;if(id==='markit'||id==='unmark')return markEnd(id==='markit');if(id==='onward')return void(location.hash='write');if(id==='retry'){delete TEXT[refNow()?.b.id];shownRef='';return paintText()}const g=e.target.closest('[data-ref]');if(g)aside(g.dataset.ref)};
@@ -1522,57 +1451,155 @@ const notesOf=k=>{const l=notesAll();return B.filter(b=>b.s===k).map(b=>[b,l.fil
 const notesRow=k=>{const n=notesOf(k).reduce((m,x)=>m+x[1].length,0);return row('note','Notes',n?pl(n,'note')+' from the family':'None yet. Hold a verse to add one',`data-go="notes-${k}"`)};
 const noteHtml=k=>{const l=notesOf(k);return`${l.map(([b,x])=>`<div class="wh"><h3>${full(b)}</h3><span class="note num">${x.length}</span></div><div class="grp">${x.map(n=>nCard(n,true)).join('')}</div>`).join('')||'<p class="note" style="margin-top:6px">None yet. Open a passage and hold a verse to add one.</p>'}`};
 FAM.noted=()=>{if(tab()==='text')paintNotes();else if(PN?.k==='section'||PN?.k==='notes')paint()};
-// ---- Listen straight through: every recording in Bible order, with the pictures behind it. k is a section, or '' for all.
-let TAPE=null;
-const queueOf=k=>B.filter(b=>k===''||b.s===+k).flatMap(b=>Object.keys(made[b.id]||{}).map(Number).filter(c=>c>=1&&c<=b.n&&takeOf(b,c)).sort((x,y)=>x-y).map(c=>({b,c})));
-const tapeSpot=k=>{try{const o=JSON.parse(localStorage.getItem('shelf-spot-'+k)||'null');return o&&BY[o.b]?o:null}catch{return null}},chName=x=>refName({b:x.b,a:x.c,z:x.c});
-function listenRow(k){const q=queueOf(k);if(!q.length)return'';const o=tapeSpot(k),at=o&&q.findIndex(x=>x.b.id===o.b&&x.c===o.c),on=at>0||at===0&&o.t>5;
-  const from=on?esc(chName(q[at])):'';
-  return k===''?`<button class="rw ch" data-listen="" style="margin-top:16px">${I('head')}<span>Listen to every recording<span class="note num" id="spent">${pl(q.length,'chapter')}${FAM.edit&&LEN?', about '+cash(paid(B))+' spent':''}${from?`<span style="display:block">Picks up at ${from}</span>`:''}</span></span></button>`
-    :`<button class="go" data-listen="${k}" style="margin-top:14px">${I('head')}<span>${from?'Keep listening from '+from:'Listen to this section'}</span></button>`}
-function openTape(k){if(TAPE&&TAPE.k===k)return showTape();const q=queueOf(k);if(!q.length||doing)return;stopAll();holdStill();film().catch(()=>{});const o=tapeSpot(k),i=o?q.findIndex(x=>x.b.id===o.b&&x.c===o.c):-1;TAPE={k,q,i:0,art:'',back:document.activeElement};
-  $('tape').innerHTML=`<div class="tin" role="dialog" aria-modal="true" aria-label="Listening"><button class="rd" id="tx">${I('down')}<span class="sr">Close, and keep playing</span></button><div class="tart" aria-hidden="true"></div><div class="tb0"><p class="note num" id="tw"></p><h1 id="tt" aria-live="polite"></h1><p class="note" id="tl0"></p><div id="tc"><input id="tk" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in this chapter"><div class="row note num"><span id="t0">0:00</span><span id="t1"></span></div><div class="tctl"><button id="tprev" aria-label="Chapter before">${SKIP}</button><button id="tm" aria-label="Back 15 seconds">−15</button><button id="tp"></button><button id="tf" aria-label="Forward 15 seconds">+15</button><button id="tnext" aria-label="Next chapter" class="mir">${SKIP}</button></div><div class="row"><span class="spd"><button data-pace="-1">−</button><button class="lk num" id="ts" data-pace="0"></button><button data-pace="1">+</button></span><button class="lk" id="tz">Start over</button></div></div></div></div>`;
-  raiseTape();media(true);tapeAt(Math.max(0,i),i>=0?o.t||0:0);$('tp').focus({preventScroll:true})}
-// The screen can be put away while the reading goes on: the small bar takes over, and brings it back.
-let tapeT=0;function raiseTape(){const e=$('tape');clearTimeout(tapeT);glDone(e);e.hidden=false;e.classList.remove('off');glIn(e);document.body.classList.add('taping');document.addEventListener('keydown',tapeKey)}
-function lowerTape(){const e=$('tape');document.body.classList.remove('taping');document.removeEventListener('keydown',tapeKey);e.classList.add('off');tapeT=setTimeout(()=>{e.hidden=true;glDone(e);if(!TAPE)e.innerHTML=''},glOut(e)+20)}
-function hideTape(){const T=TAPE;if(!T||T.min)return;if(T.over)return closeTape();holdStill(true);T.min=true;lowerTape();paint();paintMini();if(T.back?.isConnected&&!T.back.closest('[inert]'))T.back.focus({preventScroll:true})}
-function showTape(){const T=TAPE;if(!T)return;T.min=false;raiseTape();if(tapeArt().p){$('tape').querySelector('.tart').innerHTML='';T.art=''}drawTape();paintMini();$('tp').focus({preventScroll:true})}
+// ---- Listening. A book is recorded as a whole with ElevenLabs, for one price, or not at all. It is kept in the private log and
+// plays free for the family after that. It opens as a panel, from a section's wheel or from a chapter. Swiped down, it closes.
+// Popped out, it is the gold player that floats over the rest of the app, until it is docked again.
+let SND=null,REC=null,LV=null,doing='',PLAN=null,opening=false;   // SND: what plays. REC: the book being recorded. LV: what the panel shows. PLAN: what is left at ElevenLabs
+const taped=b=>all(b).filter(c=>takeOf(b,c)).map(c=>({b,c})),lane=k=>typeof k==='number'?B.filter(b=>b.s===k).flatMap(taped):taped(k),laneOf=T=>T.k==null?T.b:T.k,chName=x=>refName({b:x.b,a:x.c,z:x.c}),storyOf=x=>x.b.st.find(s=>s.cs.includes(x.c));
+const spotKey=k=>'shelf-spot-'+(typeof k==='number'?k:k.id),spotAt=k=>{try{const o=JSON.parse(localStorage.getItem(spotKey(k))||'null'),x=o&&BY[o.b]&&{b:BY[o.b],c:o.c,t:o.t||0};return x&&takeOf(x.b,x.c)?x:null}catch{return null}};
+const listenRow=k=>FAM.edit||lane(k).length?`<button class="go" data-listen="${k}" style="margin-top:14px">${I('head')}<span>Listen</span></button>`:'';
+const work=t=>{doing=t;paintListen()},total=()=>SND?.sec||(isFinite(au.duration)?au.duration:0),tapeUp=()=>STK.some(l=>l.k==='listen');
 const SKIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14L8.500 12zM5 5h2.600v14H5z" fill="currentColor"/></svg>';
-const prep=async x=>{const b=await sound(`audio/${x.b.id}/${pad(x.c)}.${takeOf(x.b,x.c)}.mp3`),w=whole(new Uint8Array(await b.arrayBuffer()));return{sec:w.sec,url:URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}))}};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+
+// ---- What plays: one chapter after another, through the book, or through the section when it was opened from a wheel.
+const prep=async x=>{const b=await sound(`audio/${x.b.id}/${pad(x.c)}.${takeOf(x.b,x.c)}.mp3`),w=whole(new Uint8Array(await b.arrayBuffer()));return{sec:w.sec,url:URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}))}},idOf=x=>x.b.id+x.c;
+function playFrom(k,x,t=0){if(SND)endSnd();film().catch(()=>{});SND={k:typeof k==='number'?k:null,b:x.b,c:x.c};LV={view:'play',b:x.b,c:x.c,k:x.b.s};media(true);tapeAt(x,t)}
 // The next chapter is unpacked while this one plays, and started in the same breath as this one ends.
-async function tapeAt(i,t=0){const T=TAPE,x=T.q[i],n=T.next?.i===i?T.next:{i,p:prep(x)};T.i=i;T.over=false;T.bad=false;T.wait=!n.done;const me=P0={r:{b:x.b,a:x.c,z:x.c},c:x.c,tape:T};if(T.url)URL.revokeObjectURL(T.url);T.url='';
-  const start=d=>{T.wait=false;T.url=me.url=d.url;me.sec=d.sec;au.src=d.url;const p=au.play();if(t>1)au.currentTime=Math.min(t,d.sec-1);awake(true);return p};
-  try{if(n.done){drawTape();await start(n.done)}else{au.src=HUSH;au.play().catch(()=>{});drawTape();const d=await n.p;if(P0!==me)return URL.revokeObjectURL(d.url);await start(d)}}
-  catch(e){if(P0!==me)return;if(e.name==='NotAllowedError')return drawTape();if(e.name==='AbortError')return;T.wait=false;T.bad=true;au.pause();return drawTape()}
-  drawTape();spot();T.next=null;if(T.q[i+1]){const m=T.next={i:i+1,p:prep(T.q[i+1])};m.p.then(d=>m.done=d,()=>{if(T.next===m)T.next=null})}}
-function tapeEnded(){const T=TAPE;if(T.i<T.q.length-1)return tapeAt(T.i+1);T.over=true;if(T.min){try{localStorage.removeItem('shelf-spot-'+T.k)}catch{}return closeTape()}awake(false);try{localStorage.removeItem('shelf-spot-'+T.k)}catch{}drawTape()}
-function spot(){const T=TAPE;if(!T||T.over)return;T.saved=au.currentTime;const x=T.q[T.i];try{localStorage.setItem('shelf-spot-'+T.k,JSON.stringify({b:x.b.id,c:x.c,t:Math.floor(T.wait?0:au.currentTime)}))}catch{}}
-// The whole picture, with its movement, fills the room above the controls. It holds still while the reading is paused.
-// Which picture: the story's first, then its second once the reading reaches that verse, going by the length of the words.
-const cuts={};async function cutOf(x,p){const k=x.b.id+'.'+x.c+'@'+p.at;if(k in cuts)return;cuts[k]=1;try{const d=DATA[x.b.id]??=await textOf(x.b.id),v=+p.at.split(':')[1],l=d.c[x.c-1],head=(d.t?.[x.c]||'').length+24,len=a=>a.filter(Boolean).join(' ').length;cuts[k]=(head+len(l.slice(0,v-1)))/(head+len(l))}catch{delete cuts[k]}}
-function tapeArt(){const T=TAPE,x=T.q[T.i],s=x.b.st.find(s=>s.cs.includes(x.c)),l=picsOf(s),u=total()>1?au.currentTime/total():0;let i=0;l.forEach((p,j)=>{if(!j||!p.at)return;const c=+p.at.split(':')[0];if(x.c>c)i=j;else if(x.c===c){cutOf(x,p);const f=cuts[x.b.id+'.'+x.c+'@'+p.at];if(f<1&&u>=f)i=j}});
-  const p=l[i]||null,open=p&&ready&&!S.left(s).length;return{s,p,open,src:p?(open?p.src:small(p,false)):T.art,shut:!!p&&!open}}
-function drawArt(){const T=TAPE;if(T.min)return;const a=tapeArt(),h=$('tape').querySelector('.tart');$('tl0').textContent=!T.over&&a.shut?(FAM.edit?'Log this story to see its picture':'The picture opens once the story is logged'):'';if(!a.src||a.src===T.art)return;T.art=a.src;const e=document.createElement('div'),m=new Image();e.className='tpic'+(a.shut?' shut':'');m.alt='';m.src=a.src;e.append(m);
-  m.onload=()=>{if(!TAPE||T.art!==a.src)return;const first=!h.children.length;h.append(e);e.offsetWidth;e.classList.add('on');
-  if(!T.over)a.open?move('tape',e,a.p.id,first?700:2000,()=>au.paused&&!TAPE?.wait):moving='';
-  setTimeout(()=>{while(h.children.length>1&&h.firstChild!==e)h.firstChild.remove();if(TAPE===T&&T.art===a.src&&!a.open)holdStill(true)},1900)};m.onerror=()=>{if(T.art===a.src)T.art=''}}
-function drawTape(){const T=TAPE;if(!T)return;if(!T.min)window.Film?.hold?.(T.over||au.paused&&!T.wait);const x=T.q[T.i],s=x.b.st.find(s=>s.cs.includes(x.c));$('tape').classList.toggle('over',T.over);$('tc').hidden=T.over;
-  if(T.over){$('tw').textContent='';$('tt').textContent='Recordings have ended';drawArt();if(!$('tagain')){const d=document.createElement('div');d.id='tdone';d.innerHTML='<button class="go" id="tagain">Start over</button><button class="go q" id="tclose">Close</button>';$('tc').after(d)}return}$('tdone')?.remove();
-  $('tw').textContent=`${chName(x)}${T.q.length>1?`, ${T.i+1} of ${T.q.length}`:''}`;if($('tt').textContent!==s.t)$('tt').textContent=s.t;const run=!au.paused&&!T.bad;$('tp').innerHTML=T.wait?'<i class="spin"></i>':run?PAUSE:PLAY;$('tp').setAttribute('aria-label',T.wait?'Loading':run?'Pause':'Play');$('tprev').disabled=false;$('tnext').disabled=T.i>=T.q.length-1;paintPace();
-  drawArt();if(T.bad)$('tl0').textContent='That one could not load. Check your connection, then press Play.';tapeTick();
-  if('mediaSession'in navigator&&typeof MediaMetadata!=='undefined'){const a=tapeArt();navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:chName(x)+', ASV',album:'Bible Shelf',artwork:[a.open?{src:a.p.src,sizes:'800x860',type:'image/webp'}:{src:'icon.png',sizes:'180x180',type:'image/png'}]})}}
-function tapeTick(){const T=TAPE;if(!T||T.over||T.wait||total()<1||au.src===HUSH)return;$('tk').max=total();if(document.activeElement!==$('tk')||!T.grab)$('tk').value=au.currentTime;$('t0').textContent=clock(Math.min(au.currentTime,total()));$('t1').textContent=clock(total());drawArt();if(Math.abs(au.currentTime-(T.saved||0))>5)spot()}
-function closeTape(){const T=TAPE;if(!T)return;if(!T.over)spot();const up=!T.min;if(up)holdStill(true);TAPE=null;P0=null;au.pause();au.removeAttribute('src');for(const u of[T.url,T.next?.done?.url])if(u)URL.revokeObjectURL(u);awake(false);media(false);openPace(false);up?lowerTape():$('tape').innerHTML='';paint();paintMini();if(up&&T.back?.isConnected&&!T.back.closest('[inert]'))T.back.focus({preventScroll:true})}
-function tapePress(){const T=TAPE;if(T.bad)return tapeAt(T.i,T.saved||0);if(T.wait)return;au.paused?au.play().catch(()=>{}):au.pause()}
-const tapeStep=d=>{const T=TAPE;if(!T)return;if(T.over)return tapeAt(0);if(d<0&&(au.currentTime>5||!T.i))return tapeAt(T.i);if(T.q[T.i+d])tapeAt(T.i+d)};
-// Keep the screen on while it plays, so the pictures stay up and the phone does not stop it between chapters.
+async function tapeAt(x,t=0){const T=SND,n=T.next?.id===idOf(x)?T.next:{id:idOf(x),p:prep(x)},me=T.me={};T.b=x.b;T.c=x.c;T.sec=0;T.over=T.bad=false;T.wait=!n.done;if(T.url)URL.revokeObjectURL(T.url);T.url='';const mine=()=>SND===T&&T.me===me;
+  const start=d=>{T.wait=false;T.url=d.url;T.sec=d.sec;au.src=d.url;const p=au.play();if(t>1)au.currentTime=Math.min(t,d.sec-1);awake(true);return p};
+  try{if(n.done){paintListen();await start(n.done)}else{au.src=HUSH;au.play().catch(()=>{});paintListen();const d=await n.p;if(!mine())return URL.revokeObjectURL(d.url);await start(d)}}
+  catch(e){if(!mine())return;if(e.name==='NotAllowedError')return paintListen();if(e.name==='AbortError')return;T.wait=false;T.bad=true;au.pause();return paintListen()}
+  if(!mine())return;paintListen();spot();T.next=null;const y=nextTo(1);if(y){const m=T.next={id:idOf(y),p:prep(y)};m.p.then(d=>m.done=d,()=>{if(T.next===m)T.next=null})}}
+const beside_=(T,d)=>{const q=lane(laneOf(T)),i=q.findIndex(x=>x.b===T.b&&x.c===T.c);return q[i+d]},nextTo=d=>beside_(SND,d);
+function spot(){const T=SND;if(!T||T.over)return;T.saved=au.currentTime;const o=JSON.stringify({b:T.b.id,c:T.c,t:Math.floor(T.wait?0:au.currentTime)});try{localStorage.setItem(spotKey(T.b),o);localStorage.setItem(spotKey(T.b.s),o)}catch{}}
+function endSnd(){const T=SND;if(!T)return;if(!T.over)spot();SND=null;au.pause();au.removeAttribute('src');for(const u of[T.url,T.next?.done?.url])if(u)URL.revokeObjectURL(u);awake(!!REC);media(false);openPace(false)}
+au.onended=()=>{const T=SND;if(!T||au.src===HUSH)return;const y=nextTo(1);if(y)return void tapeAt(y);T.over=true;try{localStorage.removeItem(spotKey(T.b));localStorage.removeItem(spotKey(T.b.s))}catch{}if(!tapeUp())endSnd();else awake(!!REC);paintListen()};
+au.onplay=au.onpause=()=>paintListen();
+au.ontimeupdate=()=>tick();
+const press=()=>{const T=SND;if(!T)return;if(T.over)return void tapeAt(lane(laneOf(T))[0]||T);if(T.bad)return void tapeAt(T,T.saved||0);if(T.wait)return;au.paused?au.play().catch(()=>{}):au.pause()};
+const step=d=>{const T=SND;if(!T)return;const y=nextTo(d);if(d<0&&(au.currentTime>5||!y))return void tapeAt(T);if(y)tapeAt(y)};
+if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]])navigator.mediaSession.setActionHandler(k,f)}catch{}
+const media=on=>{if('mediaSession'in navigator)for(const[k,d]of[['nexttrack',1],['previoustrack',-1]])try{navigator.mediaSession.setActionHandler(k,on?()=>step(d):null)}catch{}};
+// Keep the screen on while it plays or records, so the phone does not stop it halfway.
 let lamp=null;async function awake(on){try{if(on){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{await lamp?.release?.();lamp=null}}catch{lamp=null}}
-document.addEventListener('visibilitychange',()=>{if(TAPE){if(!document.hidden&&!au.paused&&!TAPE.min)awake(true);spot()}});
-const media=on=>{if('mediaSession'in navigator)for(const[k,d]of[['nexttrack',1],['previoustrack',-1]])try{navigator.mediaSession.setActionHandler(k,on?()=>tapeStep(d):null)}catch{}};
-const tapeKey=e=>{if(e.key==='Escape')hideTape();else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();tapePress()}};
-$('tape').onclick=e=>{const id=e.target.closest('button')?.id;if(!id)return;if(id==='tx')hideTape();else if(id==='tclose')closeTape();else if(id==='tp')tapePress();else if(id==='tm')au.currentTime=Math.max(0,au.currentTime-15);else if(id==='tf')au.currentTime=Math.min(total(),au.currentTime+15);else if(id==='tprev')tapeStep(-1);else if(id==='tnext')tapeStep(1);else if(id==='tz'||id==='tagain')tapeAt(0)};
-$('tape').addEventListener('input',e=>{if(e.target.id==='tk'){TAPE.grab=true;au.currentTime=+e.target.value;$('t0').textContent=clock(+e.target.value)}});$('tape').addEventListener('change',()=>{if(TAPE)TAPE.grab=false});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(REC||SND&&!au.paused))awake(true);if(SND)spot()});
+
+// ---- The picture: the story's first, then its second once the reading reaches that verse, going by the length of the words.
+const cuts={};async function cutOf(x,p){const k=x.b.id+'.'+x.c+'@'+p.at;if(k in cuts)return;cuts[k]=1;try{const d=DATA[x.b.id]??=await textOf(x.b.id),v=+p.at.split(':')[1],l=d.c[x.c-1],head=(d.t?.[x.c]||'').length+24,len=a=>a.filter(Boolean).join(' ').length;cuts[k]=(head+len(l.slice(0,v-1)))/(head+len(l))}catch{delete cuts[k]}}
+function tapeArt(){const on=LV?.view==='play'&&SND,x=on||LV,s=storyOf(x),l=picsOf(s),u=on&&total()>1?au.currentTime/total():0;let i=0;l.forEach((p,j)=>{if(!j||!p.at)return;const c=+p.at.split(':')[0];if(x.c>c)i=j;else if(x.c===c){cutOf(x,p);const f=cuts[x.b.id+'.'+x.c+'@'+p.at];if(f<1&&u>=f)i=j}});
+  const p=l[i]||null,open=p&&ready&&!S.left(s).length;return{s,p,open,src:p?(open?p.src:small(p,false)):'',shut:!!p&&!open,scene:p?null:sceneArt(s)}}
+function drawArt(l){const h=l.body.querySelector('.tart');if(!h)return;const a=tapeArt(),n=$('tl0');if(n&&!SND?.bad)n.textContent=!SND?.over&&a.shut?(FAM.edit?'Log this story to see its picture':'The picture opens once the story is logged'):'';if(a.scene){if(h.dataset.a===a.scene.id)return;const first=!h.children.length,e=document.createElement('div');h.dataset.a=a.scene.id;moving='';e.className='tpic scn';e.innerHTML=a.scene.svg;if(first)e.style.transition='none';h.append(e);e.offsetWidth;e.classList.add('on');return void setTimeout(()=>{while(h.children.length>1&&h.firstChild!==e)h.firstChild.remove()},1900)}
+  if(!a.src||a.src===h.dataset.a)return;h.dataset.a=a.src;const e=document.createElement('div'),m=new Image();e.className='tpic'+(a.shut?' shut':'');m.alt='';m.src=a.src;e.append(m);
+  m.onload=()=>{if(h.dataset.a!==a.src||!h.isConnected)return;const first=!h.children.length;h.append(e);if(first)e.style.transition='none';e.offsetWidth;e.classList.add('on');
+    if(LV.view==='play'&&SND&&!SND.over)a.open?move('tape',e,a.p.id,first?900:2000,()=>au.paused&&!SND?.wait):moving='';
+    setTimeout(()=>{while(h.children.length>1&&h.firstChild!==e)h.firstChild.remove()},1900)};m.onerror=()=>{if(h.dataset.a===a.src)h.dataset.a=''}}
+
+// ---- The panel. play: the player. offer: a book that is not all recorded, with its price. rec: while it records. books: the books of a section.
+const POP='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><rect x="11.500" y="11.500" width="6.500" height="5" rx="1.200" fill="currentColor"/></svg>',DOCK='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>';
+function openListen(o){if(fly||tapeUp())return;if(SND&&!SND.over&&o.b===SND.b&&o.c===SND.c)return dock();opening=true;
+  if(o.k!=null)LV={view:'books',k:o.k,b:null,c:1};
+  else{const x={b:o.b,c:o.c};if(takeOf(o.b,o.c)){const s=spotAt(o.b);playFrom(o.b,x,s&&s.c===o.c&&s.t>5?s.t:0)}else LV={view:REC?.b===o.b?'rec':'offer',b:o.b,c:o.c,k:o.b.s}}
+  const l=raiseListen();fillListen(l);fitL(l);lead(l);glIn(l.card,l.veil);l.ttl.focus({preventScroll:true});if(LV.view==='offer')prime()}
+function raiseListen(){const l=layer('listen','listen');STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);opening=false;l.body.addEventListener('click',tapListen);l.rgt.addEventListener('click',()=>popOut());l.body.addEventListener('input',e=>{if(e.target.id==='tk'){SND.grab=true;au.currentTime=+e.target.value;$('t0').textContent=clock(+e.target.value)}});l.body.addEventListener('change',()=>{if(SND)SND.grab=false});return l}
+function paintListen(){const l=topmost('listen');if(l)fillListen(l);paintPill();paintPlay()}
+const barOf=(a,b)=>Math.max(0,Math.min(100,b>0?a*100/b:0)).toFixed(2)+'%';
+function fillListen(l){if(SND&&LV.view==='play'){LV.b=SND.b;LV.c=SND.c;LV.k=SND.b.s}if(LV.view==='play'&&!SND)LV.view='offer';if(LV.view==='offer'&&REC?.b===LV.b)LV.view='rec';if(LV.view==='rec'&&REC?.b!==LV.b)LV.view='offer';
+  const v=LV.view,b=LV.b,key=v+(b?.id||LV.k);l.card.classList.toggle('list',v==='books');l.hd.classList.toggle('over',v!=='books');
+  if(l.vk!==key){const art=l.body.querySelector('.tart');l.vk=key;l.body.scrollTop=0;l.body.innerHTML=v==='books'?'<div id="lb"></div>':`<div class="tin ${v}"><div class="tart" aria-hidden="true"></div><div class="tb0" id="lx"></div></div>`;if(art&&v!=='books')l.body.querySelector('.tart').replaceWith(art);l.lx=''}
+  l.rgt.innerHTML=SND||REC?`<button class="rd" id="po">${POP}<span class="sr">Pop out</span></button>`:'';
+  if(v==='books')return fillBooks(l);named(l,v==='play'?'Listening':v==='rec'?'Recording '+b.name:'Listen to '+b.name);
+  if(v==='play'){const T=SND,s=storyOf(T),run=!au.paused&&!T.bad;
+    if(l.lx!=='p'){l.lx='p';$('lx').innerHTML=`<p class="note num" id="tw"></p><h1 id="tt" aria-live="polite"></h1><p class="note" id="tl0"></p><div id="tc"><input id="tk" type="range" min="0" max="1" step="0.1" value="0" aria-label="Place in this chapter"><div class="row note num"><span id="t0">0:00</span><span id="t1"></span></div><div class="tctl"><button id="tprev" aria-label="Chapter before">${SKIP}</button><button id="tm" aria-label="Back 15 seconds">−15</button><button id="tp" data-anchor></button><button id="tf" aria-label="Forward 15 seconds">+15</button><button id="tnext" aria-label="Next chapter" class="mir">${SKIP}</button></div><div class="row lrow"><span class="spd"><button data-pace="-1">−</button><button class="lk num" id="ts" data-pace="0"></button><button data-pace="1">+</button></span><button class="lk" data-l="books" id="lbk">${I('list')}Books</button>${FAM.edit?`<button class="lk" data-l="voice" id="lvo">${I('tune')}Voice</button>`:''}</div></div><div id="tdone" hidden><button class="go" data-l="again">Start over</button><button class="go q" data-l="close">Close</button></div>`;paintPace()}
+    $('tc').hidden=T.over;$('tdone').hidden=!T.over;l.body.firstChild.classList.toggle('done',T.over);$('tw').textContent=T.over?'':`${chName(T)} of ${T.b.n}`;const t=T.over?'Recordings have ended':s.t;if($('tt').textContent!==t)$('tt').textContent=t;$('tp').innerHTML=T.wait?'<i class="spin"></i>':run?PAUSE:PLAY;$('tp').setAttribute('aria-label',T.wait?'Loading':run?'Pause':'Play');$('tnext').disabled=!nextTo(1);
+    if(T.bad)$('tl0').textContent='That one could not load. Check your connection, then press Play.';window.Film?.hold?.(T.over||au.paused&&!T.wait);
+    if(!T.over&&'mediaSession'in navigator&&typeof MediaMetadata!=='undefined'){const a=tapeArt();navigator.mediaSession.metadata=new MediaMetadata({title:s.t,artist:chName(T)+', ASV',album:'Bible Shelf',artwork:[a.open?{src:a.p.src,sizes:'800x860',type:'image/webp'}:{src:'icon.png',sizes:'180x180',type:'image/png'}]})}}
+  if(v==='rec'){const R=REC,h=`<h1>Recording ${esc(b.name)}</h1><p class="note num" id="rw"></p><div class="rbar"><i id="ri"></i></div><p class="note">Keep Bible Shelf open. You can pop this out and use the rest of it.</p>${taped(b).length?`<button class="go" data-l="some">${I('head')}Play what is ready</button>`:''}<button class="lk" data-l="stop"${R.stop?' disabled':''}>${R.stop?'Stopping after this part':'Stop recording'}</button>`;if(l.lx!==h){l.lx=h;$('lx').innerHTML=h}$('rw').textContent=sayRec();$('ri').style.width=barOf(R.did,R.sum)}
+  if(v==='offer'){const h=offerHtml(b);if(l.lx!==h){l.lx=h;$('lx').innerHTML=h}}
+  drawArt(l);tick()}
+const sayRec=()=>{const R=REC,e=(Date.now()-R.t0)/1000,m=R.did>3000?Math.ceil(e/R.did*(R.sum-R.did)/60):0;return`${R.done} of ${pl(R.list.length,'chapter')}${m?`, about ${pl(m,'minute')} left`:''}`};
+function tick(){const T=SND;if(!T)return;const n=total(),on=!T.over&&!T.wait&&n>1&&au.src!==HUSH;if($('tk')&&on){$('tk').max=n;if(!T.grab)$('tk').value=au.currentTime;$('t0').textContent=clock(Math.min(au.currentTime,n));$('t1').textContent=clock(n);const l=topmost('listen');if(l&&PN===l)drawArt(l)}
+  if(!$('pill').hidden)$('mb').style.width=on?barOf(au.currentTime,n):'0';if(on&&Math.abs(au.currentTime-(T.saved||0))>5)spot()}
+function fillBooks(l){const k=LV.k,s=spotAt(k),q=lane(k);named(l,'Listen to '+SECT[k][0]);
+  const h=(q.length?`<button class="go" data-l="keep">${I('head')}<span>${s?'Keep listening from '+esc(chName(s)):'Play from '+esc(chName(q[0]))}</span></button>`:'')+'<div class="grp">'+B.filter(b=>b.s===k).map(b=>{const n=taped(b).length,on=REC?.b===b,all_=n===b.n;return`<button class="li ch" data-bk="${b.id}"${!FAM.edit&&!n?' disabled':''}><span>${esc(b.name)}<span class="note num" style="display:block">${on?'Recording, '+sayRec():all_?'All recorded':FAM.edit?(n?`${n} of ${b.n} recorded, the rest about ${cash(costOf(b,lacking(b)))}`:LEN?'Record it for about '+cash(costOf(b,lacking(b))):pl(b.n,'chapter')):n?`${n} of ${b.n} recorded`:'Not recorded yet'}</span></span>${n?EAR(all_?2:1):''}</button>`}).join('')+'</div>';
+  if(l.lx!==h){l.lx=h;$('lb').innerHTML=h}}
+function tapListen(e){const x=e.target.closest('button'),id=x?.id,d=x?.dataset.l;if(!x)return;const b=LV.b;
+  if(x.dataset.bk){const y=BY[x.dataset.bk],s=spotAt(y),q=taped(y);if(REC?.b===y)LV={view:'rec',b:y,c:1,k:y.s};else if(q.length===y.n||!FAM.edit){if(SND&&!SND.over&&SND.b===y){LV={view:'play',b:y,c:SND.c,k:y.s};return paintListen()}const z=s||q[0];return playFrom(y,z,z.t||0)}else LV={view:'offer',b:y,c:lacking(y)[0],k:y.s};paintListen();if(LV.view==='offer')prime();return}
+  if(id==='tp')press();else if(id==='tm')au.currentTime=Math.max(0,au.currentTime-15);else if(id==='tf')au.currentTime=Math.min(total(),au.currentTime+15);else if(id==='tprev')step(-1);else if(id==='tnext')step(1);
+  else if(d==='again')press();else if(d==='close')shutP();else if(d==='voice')pickVoice(b);else if(d==='books'){LV={...LV,view:'books',own:true};holdStill(true);paintListen()}
+  else if(d==='keep'){const s=spotAt(LV.k),z=s||lane(LV.k)[0];if(SND&&!SND.over&&SND.b===z.b&&SND.c===z.c){LV={view:'play',b:z.b,c:z.c,k:z.b.s};return paintListen()}playFrom(LV.k,z,z.t||0)}else if(d==='some'){const q=taped(b),s=spotAt(b);playFrom(b,s||q.find(y=>y.c>=LV.c)||q[0],s?.t||0)}
+  else if(d==='rec')askRecord(b,LV.list?.length?LV.list:lacking(b));else if(d==='stop')ask({h:'Stop recording '+b.name+'?',p:'Finished chapters are saved, and you will not pay for them again.',b:[['Stop',()=>{if(REC){REC.stop=true;paintListen()}}]],cancel:'Keep recording'})}
+
+// ---- The price of a book, and what is left at ElevenLabs. Credits as dollars, at its listed rate of 8 cents per 1,000 characters.
+const rateOf=()=>voice?.rates?.[voice.id]||1,costOf=(b,list)=>LEN?Math.ceil(list.reduce((n,c)=>n+LEN[b.id][c-1],0)*rateOf()):0,TOPUP='https://elevenlabs.io/app/subscription/api';
+async function plan(key){const o={at:Date.now(),left:null,reset:0};await Promise.all([xi('/v1/user/subscription',key).then(x=>x.json()).then(j=>{if(j.character_limit!=null)o.left=Math.max(0,j.character_limit-(j.character_count||0));o.reset=j.next_character_count_reset_unix||0}).catch(()=>{}),
+    voice?.rates?.[voice.id]?0:xi('/v1/voices/'+voice.id,key).then(x=>x.json()).then(j=>+j.sharing?.rate||1).catch(()=>xi('/v1/shared-voices?page_size=100&search='+encodeURIComponent('Veda Sky'),key).then(x=>x.json()).then(j=>+j.voices?.find(v=>v.voice_id===voice.id)?.rate||1).catch(()=>0)).then(n=>{if(n){voice={...voice,rates:{...voice.rates,[voice.id]:n}};FAM.setVoice(voice).catch(()=>{})}})]);return PLAN=o}
+// With a key already saved, the balance shows before anyone presses anything.
+async function prime(){if(!FAM.edit||PLAN&&Date.now()-PLAN.at<60000)return;try{LEN??=await fetch('asv/len.json').then(r=>r.ok?r.json():null);voice??=await FAM.voice()||{...VEDA,names:{}};paintListen();const k=await FAM.key();if(k)await plan(k)}catch{}paintListen()}
+function offerHtml(b){const n=taped(b).length,list=LV.list?.length?LV.list:lacking(b),cost=costOf(b,list),short=PLAN?.left!=null&&PLAN.left<cost,some=n?`<button class="lk" data-l="some">${n===b.n?'Play '+esc(b.name):`Play the ${pl(n,'recorded chapter')}`}</button>`:'';
+  if(!list.length)return`<h1>${esc(b.name)} is recorded</h1><p class="note">It plays free for the whole family now.</p><button class="go" data-l="some">${I('head')}Play ${esc(b.name)}</button>`;
+  if(!FAM.edit)return`<h1>${esc(b.name)}</h1><p class="note">${n?`${n} of ${b.n} chapters are recorded.`:'Not recorded yet.'} Someone who can log can record the whole book.</p>${some}`;
+  return`<h1>${esc(b.name)}</h1><p class="note num">${LV.list?`All ${pl(b.n,'chapter')}, in a new voice`:n?`${n} of ${b.n} chapters recorded`:`${pl(b.n,'chapter')}, none recorded yet`}</p><div class="cost"><span>${LV.list||!n?'Record the whole book':`Record the other ${list.length}`}</span><b class="num">${cost?'about '+cash(cost):'Getting the price'}</b></div><button class="cost" data-l="voice"><span>Read by</span><span class="vn">${esc(voice?.name||VEDA.name)}${I('tune')}</span></button>${PLAN?.left!=null?`<div class="cost${short?' low':''}"><span>Left on your plan</span><span class="num">${cash(PLAN.left,true)}${short?`, about ${cash(cost-PLAN.left)} short`:''}</span></div>`:''}<button class="go" data-l="rec"${doing||!cost||REC?' disabled':''}>${REC?`${esc(REC.b.name)} is recording now`:doing?esc(doing):`Record ${esc(b.name)}`}</button><p class="note">${REC?'One book at a time.':`One price, then it plays free for the family. It takes about ${pl(Math.max(1,Math.round(cost/rateOf()/12000)),'minute')} with the app open.`}</p>${some}`}
+// Nothing is spent until this is pressed at the price it shows. A new price, once the plan answers, has to be pressed again.
+function askRecord(b,list){const shown=costOf(b,list);withKey(async key=>{work('Checking your plan');await plan(key);work('');const cost=costOf(b,list);if(cost!==shown)return toast('This voice costs more. Check the price, then press Record.');
+    if(PLAN.left!=null&&PLAN.left<cost)return topUp(`Top up to record ${b.name}`,`It costs about ${cash(cost)} and your ElevenLabs plan has ${cash(PLAN.left,true)} left, so you are about ${cash(cost-PLAN.left)} short. Nothing was charged.`,'I topped up, record it',()=>record(b,list,key));record(b,list,key)})}
+const web=()=>WIDGET?knock('topup'):void window.open(TOPUP,'_blank','noopener');
+function topUp(h,p,again,go){const r=PLAN?.reset?` Or wait: your plan refills ${fmt(iso(new Date(PLAN.reset*1000)),{month:'long',day:'numeric'})}.`:'';ask({h,p:p+r,x:'<p class="note" style="margin-top:12px">At elevenlabs.io, open Subscription, then ElevenAPI, then Add credits.</p>',b:[['Open ElevenLabs to top up',web],[again,go]],cancel:'Not now'})}
+
+// ---- Recording a book: three chapters at a time, each saved as soon as it is whole. A finished piece is kept on the phone too,
+// so a dropped connection or a stop never pays twice.
+async function record(b,list,key){if(REC||!list.length)return;const v={...voice},R=REC={b,list,v,key,done:0,did:0,sum:1,t0:Date.now(),stop:false,err:null};LV={view:'rec',b,c:LV?.b===b?LV.c:list[0],k:b.s};awake(true);try{localStorage.setItem('shelf-rec',b.id)}catch{}paintListen();
+  try{const first=LV.c,order=[...list.filter(c=>c>=first),...list.filter(c=>c<first)],jobs=[];for(const c of order)jobs.push({c,ps:pieces(await spoken(b,c))});R.sum=jobs.reduce((n,j)=>n+j.ps.reduce((m,p)=>m+p.length,0),0);let line=Promise.resolve();
+    const one=async()=>{while(jobs.length&&!R.stop&&!R.err){const j=jobs.shift();try{const u=await readOut(R,j);if(!u)return;line=line.catch(()=>{}).then(()=>store(R,j,u));await line;R.done++;paintListen()}catch(e){R.err??=e}}};
+    await Promise.all([one(),one(),one()])}catch(e){R.err??=e}
+  if(REC!==R)return;REC=null;PLAN=null;awake(!!SND&&!au.paused);const n=R.done;if(LV?.b===b)LV.list=null;showEars();
+  if(R.err)return stopped(R);try{localStorage.removeItem('shelf-rec')}catch{}paintListen();if(R.stop)return toast(n?`Stopped. ${pl(n,'chapter')} of ${b.name} ${n===1?'is':'are'} saved.`:'Stopped.');
+  if(!tapeUp())toast(b.name+' is recorded.','Listen',()=>openListen({b,c:1}))}
+// Waits out a busy line, a lost connection or the app being put away, and tries again. Anything else stops the recording.
+async function patient(R,f){for(let n=0;;n++){try{return await f()}catch(e){const s=(e.status||'')+' '+e.message;if(R.stop||n>=7||/quota|payment/i.test(s)||[400,401,402,403,404,422].includes(e.code)||e.code==='readonly')throw e;await nap(Math.min(20000,1500*(n+1)*(n+1)));while(document.hidden||navigator.onLine===false){if(R.stop)throw e;await nap(1000)}}}}
+async function readOut(R,j){const bits=[],{b,v}=R;for(let i=0;i<j.ps.length;i++){if(R.stop||R.err)return null;const id=`/piece/${v.id}/${b.id}/${pad(j.c)}/${i}-${j.ps[i].length}`;let bit=null,box=null;try{box=await caches.open(STORE);const h=await box.match(id);if(h)bit=await h.arrayBuffer()}catch{}
+    if(!bit){const send=ctx=>xi(`/v1/text-to-speech/${v.id}?output_format=mp3_44100_64`,R.key,{method:'POST',body:JSON.stringify({text:j.ps[i],model_id:MODEL,voice_settings:HOW,...ctx})}),ctx={...(i?{previous_text:j.ps[i-1].slice(-400)}:{}),...(j.ps[i+1]?{next_text:j.ps[i+1].slice(0,300)}:{})};
+      bit=await patient(R,async()=>{let x;try{x=await send(ctx)}catch(e){if(e.code!==400&&e.code!==422||!Object.keys(ctx).length)throw e;x=await send({})}return x.arrayBuffer()});try{await box?.put(id,new Response(bit.slice(0)))}catch{}}
+    bits.push(new Uint8Array(bit));R.did+=j.ps[i].length;paintListen()}
+  const u=new Uint8Array(bits.reduce((m,x)=>m+x.length,0));let at=0;for(const x of bits){u.set(x,at);at+=x.length}return whole(u).u}
+async function store(R,j,u){const{b,v}=R,path=`audio/${b.id}/${pad(j.c)}.${v.id}.mp3`;await patient(R,()=>FAM.putBytes(path,u,`Recording ${b.name} ${j.c}`));const l=((made[b.id]??={})[j.c]??=[]);if(!l.includes(v.id))l.push(v.id);showEars();
+  try{const box=await caches.open(STORE);await box.put('/'+path,new Response(new Blob([u],{type:'audio/mpeg'})));for(let i=0;i<j.ps.length;i++)await box.delete(`/piece/${v.id}/${b.id}/${pad(j.c)}/${i}-${j.ps[i].length}`)}catch{}}
+async function stopped(R){const{b,err:e}=R,s=(e.status||'')+' '+e.message,n=R.done,kept_=`${n?`${pl(n,'chapter')} of ${b.name} ${n===1?'is':'are'} saved. `:''}You will not pay twice for anything that finished.`,go=async()=>{let k=null;try{k=await FAM.key()}catch{}k?record(b,lacking(b).length?lacking(b):R.list,k):askRecord(b,lacking(b))},again=['Keep going',go];if(!tapeUp()||LV?.b===b)LV={view:'offer',b,c:LV?.b===b?LV.c:1,k:b.s};paintListen();
+  if(/quota|credits|payment/i.test(s)||e.code===402){await plan(R.key).catch(()=>{});paintListen();return topUp('ElevenLabs ran out of credits',kept_+' Top up and it picks up where it stopped.','I topped up, keep going',go)}
+  if(e.code===401&&!/permission/i.test(s)){await FAM.setKey(null).catch(()=>{});return ask({h:'ElevenLabs did not accept the key',p:'It may have been replaced. '+kept_,b:[['Connect it again',()=>askRecord(b,lacking(b))]]})}
+  const v=e.code===404||/voice/i.test(s);ask({h:'The recording stopped',p:(v?`ElevenLabs would not use ${voiceName(R.v.id)}: ${e.message} Try adding the voice to My Voices at elevenlabs.io, or pick another. `:e.code>=0&&typeof e.code==='number'?e.message.replace(/[^.!?]$/,'$&.')+' ':FAM.why(e)+' ')+kept_,b:v?[['Pick another voice',()=>pickVoice(b)],again]:[again]})}
+// A book that was cut off by closing the app is offered again.
+function resumeRec(){let id='';try{id=localStorage.getItem('shelf-rec')||'';localStorage.removeItem('shelf-rec')}catch{}const b=BY[id];if(!b||!FAM.edit||REC||!lacking(b).length)return;toast(`${b.name}: ${taped(b).length} of ${b.n} chapters recorded.`,'Keep going',()=>openListen({b,c:lacking(b)[0]}))}
+
+// ---- Popped out: the gold player. It leaves the panel from the play button and lands where it was last put.
+const PW=236,PH=60;let pos=null,fly=0;
+const room=()=>{const b=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||0;return{l:8,r:innerWidth-PW-8,t:clockH()+8,b:innerHeight-PH-14-b}},home=()=>({x:innerWidth-PW-14,y:innerHeight-PH-(document.querySelector('nav')?.offsetHeight||76)-16}),clampP=()=>{const r=room();pos??=home();pos={x:Math.max(r.l,Math.min(r.r,pos.x)),y:Math.max(r.t,Math.min(r.b,pos.y))}},putP=()=>{$('pill').style.transform=`translate(${pos.x.toFixed(1)}px,${pos.y.toFixed(1)}px)`;document.body.classList.toggle('low',pos.y>innerHeight*.72)};
+function paintPill(){const e=$('pill'),on=(SND&&!SND.over||REC)&&!tapeUp()&&!opening;document.body.classList.toggle('mini',!!on);if(!on){if(!fly)e.hidden=true;return}if(e.hidden){clampP();putP();e.hidden=false}
+  const T=SND,run=T&&!au.paused&&!T.bad,h=T?T.wait?'<i class="spin"></i>':run?PAUSE:PLAY:I('mic'),t=T?storyOf(T).t:'Recording '+REC.b.name;if($('mp').dataset.h!==h){$('mp').dataset.h=h;$('mp').innerHTML=h}$('mp').disabled=!T;$('mp').setAttribute('aria-label',T?run?'Pause':'Play':t);if($('mn').textContent!==t)$('mn').textContent=t;if(!T)$('mb').style.width=barOf(REC.did,REC.sum);else tick()}
+const ease=Array.from({length:37},(_,i)=>i===36?1:1-(1+13*i/60)*Math.exp(-13*i/60)),lim=x=>Math.max(0,Math.min(1,x));
+// p runs from 0, the panel, to 1, the player. back: the other way.
+function flight(l,a,back,done){const e=$('pill'),c=l.card,q=c.getBoundingClientRect(),u=PN===l?cardUnder(l):PN?.card?PN:null,ms=600,f=g=>ease.map(p=>g(back?1-p:p)),run=(x,g)=>x.animate(f(g),{duration:ms,fill:'both'});e.hidden=false;fly=1;
+  const dx=a.x+a.width/2-pos.x-PH/2,dy=a.y+a.height/2-pos.y-PH/2,s0=a.width/PH;c.style.transformOrigin=`${pos.x+PW/2-q.x}px ${pos.y+PH/2-q.y}px`;e.classList.add('fly');
+  const A=[run(e,p=>({transform:`translate(${pos.x+dx*(1-p)}px,${pos.y+dy*(1-p)-Math.sin(Math.PI*p)*20}px) scale(${s0+(1-s0)*p})`})),run(e.firstElementChild,p=>({clipPath:`inset(0 ${((PW-PH)*(1-lim((p-.15)/.85))).toFixed(1)}px 0 0 round 30px)`})),...[...e.querySelectorAll('.fade')].map(x=>run(x,p=>({opacity:lim((p-.6)/.35)}))),
+    run(c,p=>({transform:`scale(${1-.6*p})`,opacity:lim(1-p*1.6)})),run(l.veil,p=>({opacity:1-p})),...(u?[run(u.card,p=>({transform:mixT(sink(u,l.rest),p)}))]:[])];
+  setTimeout(()=>{fly=0;e.classList.remove('fly');done();for(const x of A)x.cancel();c.style.transformOrigin='';paintPill()},ms)}
+const mixT=(t,p)=>{const m=/translateY\((.+?)px\) scale\((.+?)\)/.exec(t);return`translateY(${(m[1]*(1-p)).toFixed(1)}px) scale(${(+m[2]+(1-m[2])*p).toFixed(4)})`};
+function popOut(quiet){const l=PN;if(l?.k!=='listen'||fly)return;if(!SND&&!REC)return shutP();const b=l.body.querySelector('[data-anchor]')||l.rgt.firstChild||l.ttl,a=b.getBoundingClientRect(),under=cardUnder(l);STK.pop();holdStill(true);clampP();l.lay.classList.add('off');l.lay.inert=true;gone.push(l);crown(STK.at(-1));if(under){under.ra?.cancel();under.card.style.transform='';lead(under)}
+  const end=()=>{gone=gone.filter(x=>x!==l);l.lay.remove();if(!STK.some(x=>x.card)&&!gone.length)$('panel').hidden=true};putP();paintPill();calmPic(700);
+  if(quiet||still())end();else{b.style.visibility='hidden';const h={x:a.x,y:a.y,width:Math.max(44,a.width),height:Math.max(44,a.height)};flight(l,h,false,end)}
+  if(PN)fill(PN,true);else paint(true);$('mp').focus({preventScroll:true})}
+function dock(){if(fly||tapeUp()||!SND&&!REC)return;LV=SND?{view:'play',b:SND.b,c:SND.c,k:SND.b.s}:{view:'rec',b:REC.b,c:1,k:REC.b.s};fly=1;const l=raiseListen();fillListen(l);fitL(l);lead(l);glOf(l.card).veil=l.veil;glOf(l.card).move?.(l.card.offsetHeight);const b=l.body.querySelector('[data-anchor]')||l.rgt.firstChild,a=b.getBoundingClientRect();calmPic(700);
+  if(still()){fly=0;paintPill();return}b.style.visibility='hidden';flight(l,{x:a.x,y:a.y,width:Math.max(44,a.width),height:Math.max(44,a.height)},true,()=>{b.style.visibility='';$('pill').hidden=true;glOf(l.card).move?.(l.card.offsetHeight)});$('tp')?.focus({preventScroll:true})}
+// Closed with a swipe: the sound stops. A book that is still recording goes on, in the floating player.
+// What played behind the price of another book, or behind the list, goes on.
+function closeListen(){if(LV.view==='play'||LV.own)endSnd();holdStill(true);if(REC||SND){clampP();putP();paintPill();if(!still())$('pill').animate([{opacity:0,transform:`translate(${pos.x}px,${innerHeight}px)`},{opacity:1,transform:`translate(${pos.x}px,${pos.y}px)`}],{duration:420,easing:'cubic-bezier(.2,.9,.3,1)'})}else paintPill();paintPlay()}
+// The player goes where it is dragged. Flicked or dropped off the bottom, it closes.
+{const e=$('pill');let d=null;e.addEventListener('pointerdown',v=>{if(fly||v.button)return;d={id:v.pointerId,x:v.clientX,y:v.clientY,px:pos.x,py:pos.y,on:false,log:[]}});
+  addEventListener('pointermove',v=>{if(!d||v.pointerId!==d.id)return;const x=v.clientX-d.x,y=v.clientY-d.y;if(!d.on){if(Math.hypot(x,y)<7)return;d.on=true;try{e.setPointerCapture(d.id)}catch{}e.classList.add('held')}d.log.push([performance.now(),v.clientY]);if(d.log.length>5)d.log.shift();const r=room();pos={x:Math.max(r.l,Math.min(r.r,d.px+x)),y:Math.max(r.t,d.py+y)};putP()});
+  const up=v=>{if(!d||v.pointerId!==d.id)return;const q=d;d=null;if(!q.on)return;e.classList.remove('held');e.dataset.moved=performance.now();const a=q.log[0],b=q.log.at(-1),s=performance.now()-b[0]>90||b[0]-a[0]<8?0:(b[1]-a[1])/(b[0]-a[0]),r=room(),off=s>1.1||pos.y>r.b+34,from={...pos};
+    if(off&&SND){const t=e.animate([{transform:`translate(${pos.x}px,${pos.y}px)`},{transform:`translate(${pos.x}px,${innerHeight+20}px)`}],{duration:still()?0:240,easing:'ease-in',fill:'forwards'});t.onfinish=()=>{endSnd();pos=null;t.cancel();e.hidden=true;paintListen()};return}
+    clampP();putP();if(!still()&&(from.x!==pos.x||from.y!==pos.y))e.animate([{transform:`translate(${from.x}px,${from.y}px)`},{transform:`translate(${pos.x}px,${pos.y}px)`}],{duration:380,easing:'cubic-bezier(.2,1.2,.4,1)'});if(off&&REC)toast(REC.b.name+' is still recording.')};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  e.addEventListener('click',v=>{if(performance.now()-(+e.dataset.moved||-1e4)<250||fly)return;const b=v.target.closest('button');if(b?.id==='mp')press();else dock()});addEventListener('resize',()=>{if(!e.hidden&&!fly){clampP();putP()}})}
 $('date').max=today();
 $('go').onclick=()=>{if(!pick.size&&!wrote())bookId='';location.hash=pick.size||wrote()?'write':'read'};$('ron').onclick=()=>location.hash='write';
 // Clear takes back everything picked for tonight, and stays on the list.
@@ -1607,11 +1634,11 @@ $('facts').onclick=e=>{if(e.target.closest('#edit'))openNight(today())};
 $('again').onclick=()=>{$('again').hidden=true;sync()};
 $('date').onchange=e=>setDay(e.target.value);
 for(const f of['notes','prayer'])$(f).oninput=()=>{(text[day]??={notes:val('notes'),prayer:val('prayer')})[f]=$(f).value;if(!wrote())delete text[day];keep();paintBar();if(pane()?.k==='write'){const o=logSay();$('log').disabled=o.off;$('log').textContent=o.go}};
-const tapProgress=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e,w);return light()}const u=e.target.closest('[data-un]');if(u){const[k,i]=u.dataset.un.split(' ');return openShow([picsOf(KEY[k])[i]])}const x=e.target.closest('[data-listen]');if(x)return openTape(x.dataset.listen);const g=e.target.closest('[data-go]');if(g){goVerse=g.dataset.at||'';location.hash=g.dataset.go}};$('v-progress').onclick=tapProgress;$('panel').addEventListener('click',tapProgress);
+const tapProgress=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e,w);return light()}const u=e.target.closest('[data-un]');if(u){const[k,i]=u.dataset.un.split(' ');return openShow([picsOf(KEY[k])[i]])}const x=e.target.closest('[data-listen]');if(x)return openListen({k:+x.dataset.listen});const g=e.target.closest('[data-go]');if(g){goVerse=g.dataset.at||'';location.hash=g.dataset.go}};$('v-progress').onclick=tapProgress;$('panel').addEventListener('click',tapProgress);
 $('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
 $('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
 $('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
-$('panel').addEventListener('toggle',e=>{if(e.target.matches('.ol')){outline=e.target.open;fitP(true)}},true);$('v-timeline').onclick=e=>{if(e.target.closest('#tlb'))shutP();if(e.target.closest('#om'))tapSound()};
+$('panel').addEventListener('toggle',e=>{if(e.target.matches('.ol')){outline=e.target.open;fitP(true)}},true);$('v-timeline').onclick=e=>{if(e.target.closest('#tlb'))shutP();};
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return void flush();$('date').max=today();if(follow&&day!==today()&&!pick.size&&!wrote())setDay(today());else paint()});addEventListener('pagehide',()=>flush());
 try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-\d\d-\d\d$/.test(x)&&x<=today();
@@ -1620,6 +1647,10 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:20,at:'2026-12-30',items:[
+    {t:'Listen, all in one place',p:'Open a section or a chapter and tap Listen. Pop the player out and it floats over the app while you look around. Swipe it down to close.',go:'section-0'},
+    {t:'Whole books now',p:'A book is recorded all at once, for one price, instead of a story at a time. What is already recorded still plays.'},
+    {t:'A simpler Tonight',p:'What you just finished, what is up next, the section you are in and the finish date. Tap Up next to read it.',go:'tonight'}]},
   {n:19,at:'2026-12-30',items:[
     {t:'God in the Camp, a film',p:'A father walks you through the camp at sunset, up to the gate and on to the altar. Two of the four acts are ready, and new ones show up here as they are made.',go:'film'}]},
   {n:18,at:'2026-12-30',items:[
@@ -1682,8 +1713,8 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='f1bed47e6ca5';let newer='',asked=Date.now();
-const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!globalThis.speechSynthesis?.speaking&&!TAPE&&!P0&&!phone&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
+const BUILD='dcf73dc33c63';let newer='',asked=Date.now();
+const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!SND&&!REC&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkNewer()});addEventListener('hashchange',()=>setTimeout(refresh,400));
@@ -1753,6 +1784,6 @@ $('v-family').onclick=async e=>{
   if(id==='script')toast(await copyText(LOADER())?'Script copied. Paste it into Scriptable.':'Could not copy');
   if(id==='leave')toast('Reading stays on GitHub. Unsaved changes here are lost.','Disconnect',()=>FAM.leave())};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-globalThis.__t={mark:i=>mark1(i),LOADER,au,get P0(){return P0},B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
+globalThis.__t={mark:i=>mark1(i),LOADER,au,get P0(){return SND},get REC(){return REC},B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
 }
 </script></body></html>

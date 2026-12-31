@@ -178,6 +178,7 @@ async function openApp(link) {
     if (what === "again") { await view.loadHTML(page("<p>Opening Bible Shelf</p>"), "about:blank"); return load(); }
     // Only the app itself gets an answer.
     if (await view.evaluateJavaScript("location.origin+location.pathname") !== site) return;
+    if (what === "topup") return void Safari.open("https://elevenlabs.io/app/subscription/api");
     if (what === "key" && openLink(link).k) {
       const key = Keychain.contains("elevenlabs_api_key") ? Keychain.get("elevenlabs_api_key") : "";
       await view.evaluateJavaScript("window.shelfWants='';window.shelfKey&&window.shelfKey(" + JSON.stringify(key) + ");0");
