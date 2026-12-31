@@ -1012,7 +1012,7 @@ function paint(fields){S=stats();if(ready)prune();paintBar();clearTimeout(flT);i
 const OVER={timeline:['timeline.html','Kings and prophets, a timeline from Joshua to the birth of Jesus','section-1','Kings and prophets'],tabernacle:['tabernacle.html','A walk into the tabernacle','section-0','The tabernacle'],journeys:['journeys/index.html','A map of the journeys from Abram to Egypt','section-0','Event map'],film:['film.html','God in the Camp, a film','section-0','God in the Camp']};
 // The page itself loads once the slide is done, so nothing heavy runs while it moves.
 function paintTimeline(){const l=PN,e=$('v-timeline');if(l?.k!=='over'||e.dataset.h===l.h&&e.firstChild)return;const[src,name,,short]=OVER[l.h];e.dataset.h=l.h;e.innerHTML=`<div class="obar">${RD('back','Back','id="tlb"')}<span>${short}</span></div>`;
-  setTimeout(()=>{if(PN!==l||e.querySelector('iframe'))return;const f=document.createElement('iframe');f.title=name;f.src=src;e.append(f)},routed&&!still()?520:0)}
+  setTimeout(()=>{if(PN!==l||e.querySelector('iframe'))return;const f=document.createElement('iframe');f.title=name;f.src=src+'?v='+BUILD;e.append(f)},routed&&!still()?520:0)}
 let reveal=null,live=false;   // live: the family link has been read, so it is known what this phone may see
 function showFloor(h){const same=floor===h;floor=h;for(const x of['tonight','progress','journal'])$('v-'+x).hidden=x!==h;$('scene').hidden=h!=='tonight';document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   if(!same){if(h!=='tonight'&&!TX())holdStill();scrollTo(0,0)}}
@@ -1282,7 +1282,7 @@ function whole(u){const BR=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320],
     const len=Math.floor(144000*br/sr)+(u[i+2]>>1&1);if(i+len>u.length)break;
     const g=i+4+(u[i+1]&1?0:2)+(u[i+3]>>6===3?17:32),tag=String.fromCharCode(...u.subarray(g,g+4));
     if(tag!=='Info'&&tag!=='Xing'){keep.push(u.subarray(i,i+len));n+=len;sec+=1152/sr}i+=len}
-  if(!keep.length)return{u,sec:0};const o=new Uint8Array(n);let at=0;for(const k of keep){o.set(k,at);at+=k.length}return{u:o,sec}}
+  if(!keep.length)return{u,sec:0};const o=new Uint8Array(n),f=new Uint32Array(keep.length+1);let at=0;keep.forEach((k,i)=>{o.set(k,at);f[i]=at;at+=k.length});f[keep.length]=at;return{u:o,sec,at:f,step:sec/keep.length}}
 // The sheet that asks before anything is spent.
 function ask({h,p,b,x='',cancel='Cancel'}){askOff();$('ask').innerHTML=`<div class="veil"></div><div class="card" role="dialog" aria-modal="true" aria-labelledby="ah"><div class="nhd"><button class="grab" data-i="x" aria-label="Close"></button></div><h2 id="ah">${esc(h)}</h2>${p?`<p class="note">${esc(p)}</p>`:''}${x}${b.map((y,i)=>`<button class="go${i?' q':''}" data-i="${i}" ${y[2]?'disabled':''}>${esc(y[0])}</button>`).join('')}<button class="lk" data-i="x">${esc(cancel)}</button></div>`;$('ask').hidden=false;glIn($('ask').lastChild,$('ask').firstChild);
   $('ask').onclick=e=>{const k=e.target.closest('[data-i]')?.dataset.i;if(k===undefined&&!e.target.matches('#ask,.veil'))return;if(k!==undefined&&k!=='x'){const f=b[k][1],v=$('ak')?.value;askOff();f(v)}else askOff()};$('ask').querySelector('.go')?.focus({preventScroll:true})}
@@ -1477,27 +1477,32 @@ const SKIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14L8.500 
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 
 // ---- What plays: one chapter after another, through the book, or through the section when it was opened from a wheel.
-const prep=async x=>{const b=await sound(`bsb/${x.b.id}/${pad(x.c)}.${takeOf(x.b,x.c)}.mp3`),w=whole(new Uint8Array(await b.arrayBuffer()));return{sec:w.sec,url:URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}))}},idOf=x=>x.b.id+x.c;
+const prep=async x=>{const b=await sound(`bsb/${x.b.id}/${pad(x.c)}.${takeOf(x.b,x.c)}.mp3`),w=whole(new Uint8Array(await b.arrayBuffer()));return{...w,url:URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}))}},idOf=x=>x.b.id+x.c;
 function playFrom(k,x,t=0){if(SND)endSnd();film().catch(()=>{});SND={k:typeof k==='number'?k:null,b:x.b,c:x.c};LV={view:'play',b:x.b,c:x.c,k:x.b.s};media(true);tapeAt(x,t)}
+// The clock of the chapter. Back to where it was left, the chapter is cut there and played from that point: Safari does not know how long
+// a recording is until it has played, and ignores a jump before that. So what plays may start partway, at SND.base.
+const nowS=()=>(SND?.base||0)+au.currentTime;
+function cutAt(x){const T=SND,d=T.d,i=Math.max(0,Math.min(d.at.length-2,Math.ceil(x/d.step)));if(T.url)URL.revokeObjectURL(T.url);T.want=null;T.base=i*d.step;au.src=T.url=URL.createObjectURL(new Blob([d.u.subarray(d.at[i])],{type:'audio/mpeg'}))}
+function seekTo(x,held){const T=SND;if(!T)return;const r=x-(T.base||0);if(r>=0){T.want=null;au.currentTime=r}else if(held)T.want=x;else{const on=!au.paused;cutAt(x);if(on)au.play().catch(()=>{})}}
 // The next chapter is unpacked while this one plays, and started in the same breath as this one ends.
-async function tapeAt(x,t=0){const T=SND,n=T.next?.id===idOf(x)?T.next:{id:idOf(x),p:prep(x)},me=T.me={};T.b=x.b;T.c=x.c;T.sec=0;T.over=T.bad=false;T.wait=!n.done;if(T.url)URL.revokeObjectURL(T.url);T.url='';const mine=()=>SND===T&&T.me===me;
-  const start=d=>{T.wait=false;T.url=d.url;T.sec=d.sec;au.src=d.url;const p=au.play();if(t>1)au.currentTime=Math.min(t,d.sec-1);awake(true);return p};
+async function tapeAt(x,t=0){const T=SND,n=T.next?.id===idOf(x)?T.next:{id:idOf(x),p:prep(x)},me=T.me={};T.b=x.b;T.c=x.c;T.sec=T.base=0;T.want=null;T.over=T.bad=false;T.wait=!n.done;if(T.url)URL.revokeObjectURL(T.url);T.url='';const mine=()=>SND===T&&T.me===me;
+  const start=d=>{T.wait=false;T.d=d;T.url=d.url;T.sec=d.sec;if(t>1&&d.at)cutAt(Math.min(t,d.sec-1));else au.src=d.url;const p=au.play();awake(true);return p};
   try{if(n.done){paintListen();await start(n.done)}else{au.src=HUSH;au.play().catch(()=>{});paintListen();const d=await n.p;if(!mine())return URL.revokeObjectURL(d.url);await start(d)}}
   catch(e){if(!mine())return;if(e.name==='NotAllowedError')return paintListen();if(e.name==='AbortError')return;T.wait=false;T.bad=true;au.pause();return paintListen()}
   if(!mine())return;paintListen();spot();T.next=null;const y=nextTo(1);if(y){const m=T.next={id:idOf(y),p:prep(y)};m.p.then(d=>m.done=d,()=>{if(T.next===m)T.next=null})}}
 const beside_=(T,d)=>{const q=lane(laneOf(T)),i=q.findIndex(x=>x.b===T.b&&x.c===T.c);return q[i+d]},nextTo=d=>beside_(SND,d);
-function spot(){const T=SND;if(!T||T.over)return;T.saved=au.currentTime;const o=JSON.stringify({b:T.b.id,c:T.c,t:Math.floor(T.wait?0:au.currentTime)});try{localStorage.setItem(spotKey(T.b),o);localStorage.setItem(spotKey(T.b.s),o)}catch{}}
+function spot(){const T=SND;if(!T||T.over)return;T.saved=nowS();const o=JSON.stringify({b:T.b.id,c:T.c,t:Math.floor(T.wait?0:T.saved)});try{localStorage.setItem(spotKey(T.b),o);localStorage.setItem(spotKey(T.b.s),o)}catch{}}
 function endSnd(){const T=SND;if(!T)return;if(!T.over)spot();SND=null;au.pause();au.removeAttribute('src');for(const u of[T.url,T.next?.done?.url])if(u)URL.revokeObjectURL(u);awake(!!REC);media(false);openPace(false)}
 au.onended=()=>{const T=SND;if(!T||au.src===HUSH)return;const y=nextTo(1);if(y)return void tapeAt(y);T.over=true;try{localStorage.removeItem(spotKey(T.b));localStorage.removeItem(spotKey(T.b.s))}catch{}if(!tapeUp())endSnd();else awake(!!REC);paintListen()};
 au.onpause=()=>paintListen();au.onplay=()=>{try{window.Tape.talk?.()}catch{}paintListen()};
 // What the event map needs to read its passages aloud: the words, a chapter's recording, and the start of every word in it. One voice at a time.
 window.Tape={talk:null,seen:null,got:c=>!!takeOf(BY.GEN,c),who:c=>voiceName(takeOf(BY.GEN,c)),pace:()=>pace,text:()=>textOf('GEN'),guess:(w,s)=>guess(w,s),
-  times:async c=>{const b=BY.GEN,v=takeOf(b,c);return v?timesFor(b,c,v):null},take:c=>{const b=BY.GEN;return takeOf(b,c)?prep({b,c}):Promise.reject(Error('gone'))},
-  drop:u=>{if(u!==SND?.url)URL.revokeObjectURL(u)},hush:()=>{if(SND){endSnd();paintListen()}}};
+  times:async c=>{const b=BY.GEN,v=takeOf(b,c);return v?timesFor(b,c,v):null},take:async c=>{const v=takeOf(BY.GEN,c);if(!v)throw Error('gone');const d=whole(new Uint8Array(await(await sound(`bsb/GEN/${pad(c)}.${v}.mp3`)).arrayBuffer()));if(!d.at)throw Error('gone');return d},
+  hush:()=>{if(SND){endSnd();paintListen()}}};
 au.ontimeupdate=()=>tick();
 const press=()=>{const T=SND;if(!T)return;if(T.over)return void tapeAt(lane(laneOf(T))[0]||T);if(T.bad)return void tapeAt(T,T.saved||0);if(T.wait)return;au.paused?au.play().catch(()=>{}):au.pause()};
-const step=d=>{const T=SND;if(!T)return;const y=nextTo(d);if(d<0&&(au.currentTime>5||!y))return void tapeAt(T);if(y)tapeAt(y)};
-if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>au.currentTime-=15],['seekforward',()=>au.currentTime+=15]])navigator.mediaSession.setActionHandler(k,f)}catch{}
+const step=d=>{const T=SND;if(!T)return;const y=nextTo(d);if(d<0&&(nowS()>5||!y))return void tapeAt(T);if(y)tapeAt(y)};
+if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>seekTo(Math.max(0,nowS()-15))],['seekforward',()=>seekTo(Math.min(total(),nowS()+15))]])navigator.mediaSession.setActionHandler(k,f)}catch{}
 const media=on=>{if('mediaSession'in navigator)for(const[k,d]of[['nexttrack',1],['previoustrack',-1]])try{navigator.mediaSession.setActionHandler(k,on?()=>step(d):null)}catch{}};
 // Keep the screen on while it plays or records, so the phone does not stop it halfway.
 let lamp=null;async function awake(on){try{if(on){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{await lamp?.release?.();lamp=null}}catch{lamp=null}}
@@ -1505,7 +1510,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(REC||SND
 
 // ---- The picture: the story's first, then its second once the reading reaches that verse, going by the length of the words.
 const cuts={};async function cutOf(x,p){const k=x.b.id+'.'+x.c+'@'+p.at;if(k in cuts)return;cuts[k]=1;try{const d=DATA[x.b.id]??=await textOf(x.b.id),v=+p.at.split(':')[1],l=d.c[x.c-1],head=(d.t?.[x.c]||'').length+24,len=a=>a.filter(Boolean).join(' ').length;cuts[k]=(head+len(l.slice(0,v-1)))/(head+len(l))}catch{delete cuts[k]}}
-function tapeArt(){const on=LV?.view==='play'&&SND,x=on||LV,s=storyOf(x),l=picsOf(s),u=on&&total()>1?au.currentTime/total():0;let i=0;l.forEach((p,j)=>{if(!j||!p.at)return;const c=+p.at.split(':')[0];if(x.c>c)i=j;else if(x.c===c){cutOf(x,p);const f=cuts[x.b.id+'.'+x.c+'@'+p.at];if(f<1&&u>=f)i=j}});
+function tapeArt(){const on=LV?.view==='play'&&SND,x=on||LV,s=storyOf(x),l=picsOf(s),u=on&&total()>1?nowS()/total():0;let i=0;l.forEach((p,j)=>{if(!j||!p.at)return;const c=+p.at.split(':')[0];if(x.c>c)i=j;else if(x.c===c){cutOf(x,p);const f=cuts[x.b.id+'.'+x.c+'@'+p.at];if(f<1&&u>=f)i=j}});
   const p=l[i]||null,open=p&&ready&&!S.left(s).length;return{s,p,open,src:p?(open?p.src:small(p,false)):'',shut:!!p&&!open,scene:p?null:sceneArt(s)}}
 function drawArt(l){const h=l.body.querySelector('.tart');if(!h)return;const a=tapeArt(),n=$('tl0');if(n&&!SND?.bad)n.textContent=!SND?.over&&a.shut&&!WORDS?(FAM.edit?'Log this story to see its picture':'The picture opens once the story is logged'):'';if(a.scene){if(h.dataset.a===a.scene.id)return;const first=!h.children.length,e=document.createElement('div');h.dataset.a=a.scene.id;moving='';e.className='tpic scn';if(WORDS)e.style.background=a.scene.bg;else e.innerHTML=a.scene.svg;if(first)e.style.transition='none';h.append(e);e.offsetWidth;e.classList.add('on');return void setTimeout(()=>{while(h.children.length>1&&h.firstChild!==e)h.firstChild.remove()},1900)}
   if(!a.src||a.src===h.dataset.a)return;h.dataset.a=a.src;const e=document.createElement('div'),m=new Image();e.className='tpic'+(a.shut?' shut':hi(a.p));m.alt='';m.src=a.src;e.append(m);
@@ -1519,7 +1524,7 @@ function openListen(o){if(fly||tapeUp())return;if(SND&&!SND.over&&o.b===SND.b&&o
   if(o.k!=null)LV={view:'books',k:o.k,b:null,c:1};
   else{const x={b:o.b,c:o.c};if(takeOf(o.b,o.c)){const s=spotAt(o.b);playFrom(o.b,x,s&&s.c===o.c&&s.t>5?s.t:0)}else LV={view:REC?.b===o.b?'rec':'offer',b:o.b,c:o.c,k:o.b.s}}
   const l=raiseListen();fillListen(l);fitL(l);lead(l);glIn(l.card,l.veil);l.ttl.focus({preventScroll:true});if(LV.view==='offer')prime()}
-function raiseListen(){const l=layer('listen','listen');STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);opening=false;l.body.addEventListener('click',tapListen);l.rgt.addEventListener('click',()=>popOut());l.body.addEventListener('input',e=>{if(e.target.id==='tk'){SND.grab=true;au.currentTime=+e.target.value;$('t0').textContent=clock(+e.target.value)}});l.body.addEventListener('change',()=>{if(SND)SND.grab=false});return l}
+function raiseListen(){const l=layer('listen','listen');STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);opening=false;l.body.addEventListener('click',tapListen);l.rgt.addEventListener('click',()=>popOut());l.body.addEventListener('input',e=>{if(e.target.id==='tk'){SND.grab=true;seekTo(+e.target.value,true);$('t0').textContent=clock(+e.target.value)}});l.body.addEventListener('change',()=>{if(!SND)return;SND.grab=false;if(SND.want!=null)seekTo(SND.want)});return l}
 function paintListen(){const l=topmost('listen');if(l)fillListen(l);paintPill();paintPlay()}
 const barOf=(a,b)=>Math.max(0,Math.min(100,b>0?a*100/b:0)).toFixed(2)+'%';
 function fillListen(l){if(SND&&LV.view==='play'){LV.b=SND.b;LV.c=SND.c;LV.k=SND.b.s}if(LV.view==='play'&&!SND)LV.view='offer';if(LV.view==='offer'&&REC?.b===LV.b)LV.view='rec';if(LV.view==='rec'&&REC?.b!==LV.b)LV.view='offer';
@@ -1536,14 +1541,14 @@ function fillListen(l){if(SND&&LV.view==='play'){LV.b=SND.b;LV.c=SND.c;LV.k=SND.
   if(v==='offer'){const h=offerHtml(b);if(l.lx!==h){l.lx=h;$('lx').innerHTML=h}}
   drawArt(l);fillWords(l);tick()}
 const sayRec=()=>{const R=REC,e=(Date.now()-R.t0)/1000,m=R.did>3000?Math.ceil(e/R.did*(R.sum-R.did)/60):0;return`${R.done} of ${pl(R.list.length,'chapter')}${m?`, about ${pl(m,'minute')} left`:''}`};
-function tick(){const T=SND;if(!T)return;const n=total(),on=!T.over&&!T.wait&&n>1&&au.src!==HUSH;if($('tk')&&on){$('tk').max=n;if(!T.grab)$('tk').value=au.currentTime;$('t0').textContent=clock(Math.min(au.currentTime,n));$('t1').textContent=clock(n);const l=topmost('listen');if(l&&PN===l)drawArt(l);trail()}
-  if(!$('pill').hidden)$('mb').style.width=on?barOf(au.currentTime,n):'0';if(on&&Math.abs(au.currentTime-(T.saved||0))>5)spot()}
+function tick(){const T=SND;if(!T)return;const n=total(),on=!T.over&&!T.wait&&n>1&&au.src!==HUSH;if($('tk')&&on){$('tk').max=n;if(!T.grab)$('tk').value=nowS();if(!T.grab||T.want==null)$('t0').textContent=clock(Math.min(nowS(),n));$('t1').textContent=clock(n);const l=topmost('listen');if(l&&PN===l)drawArt(l);trail()}
+  if(!$('pill').hidden)$('mb').style.width=on?barOf(nowS(),n):'0';if(on&&Math.abs(nowS()-(T.saved||0))>5)spot()}
 function fillBooks(l){const k=LV.k,s=spotAt(k),q=lane(k);named(l,'Listen to '+SECT[k][0]);
   const h=(q.length?`<button class="go" data-l="keep">${I('head')}<span>${s?'Keep listening from '+esc(chName(s)):'Play from '+esc(chName(q[0]))}</span></button>`:'')+'<div class="grp">'+B.filter(b=>b.s===k).map(b=>{const n=taped(b).length,on=REC?.b===b,all_=n===b.n;return`<button class="li ch" data-bk="${b.id}"${!FAM.edit&&!n?' disabled':''}><span>${esc(b.name)}<span class="note num" style="display:block">${on?'Recording, '+sayRec():all_?'All recorded':FAM.edit?(n?`${n} of ${b.n} recorded, the rest about ${cash(costOf(b,lacking(b)))}`:LEN?'Record it for about '+cash(costOf(b,lacking(b))):pl(b.n,'chapter')):n?`${n} of ${b.n} recorded`:'Not recorded yet'}</span></span>${n?EAR(all_?2:1):''}</button>`}).join('')+'</div>';
   if(l.lx!==h){l.lx=h;$('lb').innerHTML=h}}
 function tapListen(e){const x=e.target.closest('button'),id=x?.id,d=x?.dataset.l;if(!x)return;const b=LV.b;
   if(x.dataset.bk){const y=BY[x.dataset.bk],s=spotAt(y),q=taped(y);if(REC?.b===y)LV={view:'rec',b:y,c:1,k:y.s};else if(q.length===y.n||!FAM.edit){if(SND&&!SND.over&&SND.b===y){LV={view:'play',b:y,c:SND.c,k:y.s};return paintListen()}const z=s||q[0];return playFrom(y,z,z.t||0)}else LV={view:'offer',b:y,c:lacking(y)[0],k:y.s};paintListen();if(LV.view==='offer')prime();return}
-  if(id==='tp')press();else if(id==='tm')au.currentTime=Math.max(0,au.currentTime-15);else if(id==='tf')au.currentTime=Math.min(total(),au.currentTime+15);else if(id==='tprev')step(-1);else if(id==='tnext')step(1);
+  if(id==='tp')press();else if(id==='tm')seekTo(Math.max(0,nowS()-15));else if(id==='tf')seekTo(Math.min(total(),nowS()+15));else if(id==='tprev')step(-1);else if(id==='tnext')step(1);
   else if(d==='again')press();else if(d==='close')shutP();else if(d==='voice')pickVoice(b);else if(d==='books'){LV={...LV,view:'books',own:true};holdStill(true);paintListen()}
   else if(d==='keep'){const s=spotAt(LV.k),z=s||lane(LV.k)[0];if(SND&&!SND.over&&SND.b===z.b&&SND.c===z.c){LV={view:'play',b:z.b,c:z.c,k:z.b.s};return paintListen()}playFrom(LV.k,z,z.t||0)}else if(d==='some'){const q=taped(b),s=spotAt(b);playFrom(b,s||q.find(y=>y.c>=LV.c)||q[0],s?.t||0)}
   else if(d==='rec')askRecord(b,LV.list?.length?LV.list:lacking(b));else if(d==='stop')ask({h:'Stop recording '+b.name+'?',p:'Finished chapters are saved, and you will not pay for them again.',b:[['Stop',()=>{if(REC){REC.stop=true;paintListen()}}]],cancel:'Keep recording'})}
@@ -1646,7 +1651,7 @@ function paintSeg(l){let g=l.hd.querySelector('.seg');if(LV.view!=='play'||!SND|
 function fillWords(l){const on=wordy(),t=l.body.querySelector('.tin');l.card.classList.toggle('wordy',on);paintSeg(l);if(!on){$('wd')?.remove();WD=null;quiet(false);return}
   let e=$('wd');if(!e){e=document.createElement('div');e.id='wd';WD=null;quiet(false);e.className='wds';e.setAttribute('role','list');e.setAttribute('aria-label','The words of this chapter');t.querySelector('.tart').after(e);
     const hands=()=>{if(!WD)return;WD.free=performance.now();WD.to=null;e.classList.add('free')};e.addEventListener('touchmove',hands,{passive:true});e.addEventListener('wheel',hands,{passive:true});
-    e.onclick=v=>{const x=v.target.closest('.ln');if(!WD||!x)return;const k=+x.dataset.k;WD.free=0;e.classList.remove('free');au.currentTime=Math.max(0,(WD.s[WD.L[k].at]||0)-.05);if(au.paused)au.play().catch(()=>{});trail()}}
+    e.onclick=v=>{const x=v.target.closest('.ln');if(!WD||!x)return;const k=+x.dataset.k;WD.free=0;e.classList.remove('free');seekTo(Math.max(0,(WD.s[WD.L[k].at]||0)-.05));if(au.paused)au.play().catch(()=>{});trail()}}
   const v=takeOf(SND.b,SND.c),key=timeKey(SND.b,SND.c,v)+(timed.has(timeKey(SND.b,SND.c,v))?'t':'');
   if(WD?.key!==key){const me=WD={key,L:[],s:[],i:-1,k:-1,free:0,to:null,raf:0,w:[],exact:false};e.classList.add('out');Promise.all([linesOf(SND.b,SND.c),timesFor(SND.b,SND.c,v)]).then(([o,s])=>{if(WD!==me||!e.isConnected)return;me.L=o.lines;me.n=o.n;me.exact=!!s&&s.length===o.n;me.s=me.exact?s:[];me.toks=o.lines.flatMap(x=>x.w);
       e.innerHTML=o.lines.map((x,k)=>`<p class="ln ${x.k}" role="listitem" data-k="${k}">${x.v?`<sup>${x.v}</sup>`:''}${x.w.map(y=>`<span class="w">${esc(y)}</span>`).join(' ')}</p>`).join('');me.ln=[...e.children];me.w=[...e.querySelectorAll('.w')];e.classList.toggle('est',!me.exact);e.scrollTop=0;e.classList.remove('out');stepW(true);trail()}).catch(()=>{if(WD===me)e.innerHTML='<p class="ln cur">The words could not load. Check your connection.</p>',e.classList.remove('out')})}
@@ -1655,7 +1660,7 @@ function fillWords(l){const on=wordy(),t=l.body.querySelector('.tin');l.card.cla
 const onWords=()=>wordy()&&WD?.w.length&&topmost('listen')&&!document.hidden;
 function trail(){if(!WD||WD.raf||!onWords())return;const me=WD,f=()=>{me.raf=0;if(WD!==me||!onWords())return;stepW();if(!au.paused||me.to)me.raf=requestAnimationFrame(f)};me.raf=requestAnimationFrame(f);if(!au.paused&&!quietT)quietSoon()}
 function stepW(jump){const me=WD,e=$('wd');if(!me||!e||!me.w.length)return;if(!me.s.length&&total()>1){me.s=guess(me.toks,total())}if(!me.s.length)return;
-  const t=SND.wait||au.src===HUSH?0:au.currentTime+.1;let i=me.i;if(i>=0&&me.s[i]>t)i=-1;while(i+1<me.s.length&&me.s[i+1]<=t)i++;i=Math.max(0,i);
+  const t=SND.wait||au.src===HUSH?0:nowS()+.1;let i=me.i;if(i>=0&&me.s[i]>t)i=-1;while(i+1<me.s.length&&me.s[i+1]<=t)i++;i=Math.max(0,i);
   if(i!==me.i||jump){let k=me.k;if(k<0||me.L[k].at>i)k=0;while(k+1<me.L.length&&me.L[k+1].at<=i)k++;if(k!==me.k)setLine(k,jump||me.k<0||Math.abs(k-me.k)>2);const a=me.L[k].at,z=a+me.L[k].w.length;
     for(let n=a;n<z;n++){const x=me.w[n],on=n<=i;if(on!==x.classList.contains('on')){if(on){const d=n<i?0:Math.max(.1,Math.min(.8,((me.s[n+1]??me.s[n]+.4)-me.s[n])*.9/pace));x.style.transitionDuration=d.toFixed(2)+'s'}x.classList.toggle('on',on)}}me.i=i}
   if(me.free&&performance.now()-me.free>3500){me.free=0;e.classList.remove('free');goLine(me.k)}
@@ -1791,7 +1796,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='4948fca489e7';let newer='',asked=Date.now();
+const BUILD='35c80eaf7c57';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!SND&&!REC&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
@@ -1862,6 +1867,6 @@ $('v-family').onclick=async e=>{
   if(id==='script')toast(await copyText(LOADER())?'Script copied. Paste it into Scriptable.':'Could not copy');
   if(id==='leave')toast('Reading stays on GitHub. Unsaved changes here are lost.','Disconnect',()=>FAM.leave())};
 if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-globalThis.__t={mark:i=>mark1(i),LOADER,au,get P0(){return SND},get REC(){return REC},get WD(){return WD},B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
+globalThis.__t={now:()=>nowS(),seek:x=>seekTo(x),mark:i=>mark1(i),LOADER,au,get P0(){return SND},get REC(){return REC},get WD(){return WD},B,ST,SCENES,sceneOf,TOTAL,SUM,stats,clean,set(n){nights=n;S=stats()}};
 }
 </script></body></html>

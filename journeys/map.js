@@ -642,13 +642,13 @@ const VO=(()=>{
   const HUSH='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=',vo=new Audio();vo.preload='auto';
   const keep=(k,v)=>{try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}},kept=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
   const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'),ref=i=>STEPS[i].r.replace('Genesis ','');
-  let want=kept('journey-veda')!=='0',live=false,busy=false,wait=false,me=null,held=false,drag=false,L=null,vt=0,k=0,G=null,loop=0,last=0,lift=0,stride=0,rate=1,primed=false,seen='',shown=0,saved=0,odd=0,lamp=null,sayT=0,slow=0,vk=-1,url='';
+  let want=kept('journey-veda')!=='0',live=false,busy=false,wait=false,me=null,held=false,drag=false,L=null,vt=0,k=0,G=null,loop=0,last=0,lift=0,stride=0,rate=1,primed=false,seen='',shown=0,saved=0,odd=0,lamp=null,sayT=0,slow=0,vk=-1,url='',base=0,len=0,over=false,tries=0;const pos=()=>base+vo.currentTime;
   const can=()=>!!TAPE&&TAPE.got(RANGE[cur][0][0]),on=()=>want&&can(),name=()=>TAPE&&TAPE.who(RANGE[cur][0][0])||'Veda';
   /* the chapters: three are kept unpacked, so the next event starts at once */
   const tapes=new Map(),times={};
   function tape(c){let t=tapes.get(c);if(t){tapes.delete(c);tapes.set(c,t);return t}
-    t=TAPE.take(c).then(d=>{t.url=d.url;return d});t.catch(()=>{if(tapes.get(c)===t)tapes.delete(c)});tapes.set(c,t);
-    for(const[q,o]of[...tapes]){if(tapes.size<=3)break;if(q===c||o.url&&o.url===url)continue;tapes.delete(q);o.then(d=>TAPE.drop(d.url),()=>{})}return t}
+    t=TAPE.take(c);t.catch(()=>{if(tapes.get(c)===t)tapes.delete(c)});tapes.set(c,t);
+    for(const[q,o]of[...tapes]){if(tapes.size<=3)break;if(q!==c)tapes.delete(q)}return t}
   const starts=c=>times[c]??=TAPE.times(c).catch(()=>null).then(w=>{if(!w)delete times[c];return w});
   const text=async()=>G??=(await TAPE.text()).c;
   async function wordsOf(c,full){const B=chapterOf(await text(),c),w=await starts(c);if(w&&w.length===B.n)return w;return full?TAPE.guess(['Genesis,','chapter',c+'.',...B.w.flat()],(await tape(c)).sec):null}
@@ -681,12 +681,11 @@ const VO=(()=>{
   const light_=async v=>{try{if(v){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{const l=lamp;lamp=null;await l?.release?.()}}catch(e){lamp=null}};
   const save=()=>{if(L&&vt>4&&vt<L.sec-4)keep('journey-spot',JSON.stringify({r:STEPS[cur].r,t:Math.round(vt)}));else keep('journey-spot',null)};
   /* ---- the sound ---- */
-  const once=(ev,ms)=>new Promise(ok=>{const f=()=>{clearTimeout(t);vo.removeEventListener(ev,f);ok()},t=setTimeout(f,ms);vo.addEventListener(ev,f)});
-  function prime(){TAPE.hush();rate=TAPE.pace();if(!primed){vo.src=HUSH;url='';vo.play().then(()=>primed=true,()=>{})}} // iPhones only let a sound start later if this one started with the tap
-  async function cue(p,x){const my=me,d=await tape(p.c);if(me!==my)return false;
-    if(url!==d.url){vo.muted=true;vo.src=url=d.url;const r=once('loadedmetadata',9000);vo.play().catch(()=>{});await r;if(me!==my)return false}
-    if(Math.abs(vo.currentTime-x)>.04){const r=once('seeked',3000);vo.currentTime=x;await r;if(me!==my)return false}
-    vo.preservesPitch=true;vo.defaultPlaybackRate=vo.playbackRate=rate;vo.muted=false;await vo.play();primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
+  function prime(){TAPE.hush();rate=TAPE.pace();if(!primed){vo.src=HUSH;vo.play().then(()=>primed=true,()=>{})}} // iPhones only let a sound start later if this one started with the tap
+  // Only the verses wanted, cut out of the chapter and played from their start. Safari does not know how long a chapter is until it has played for a while, so asking it to jump to a verse does nothing.
+  async function cue(p,x){const my=me,d=await tape(p.c);if(me!==my)return false;const n=d.at.length-1,i=clamp(Math.floor(x/d.step),0,n-1),j=clamp(Math.ceil(p.z/d.step),i+1,n),old=url;
+    over=false;base=i*d.step;len=(j-i)*d.step;url=URL.createObjectURL(new Blob([d.u.subarray(d.at[i],d.at[j])],{type:'audio/mpeg'}));vo.src=url;if(old)URL.revokeObjectURL(old);
+    vo.preservesPitch=true;vo.defaultPlaybackRate=vo.playbackRate=rate;await vo.play();primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
   const failed=(e,c)=>{if(e?.name==='AbortError')return;halt();if(e?.name!=='NotAllowedError')say(TAPE.got(c)?`${name()}’s reading of Genesis ${c} could not load. Check the connection and try again.`:`Genesis ${c} is not recorded yet.`)};
   async function speak(t=vt){
     halt();const my=me={};live=busy=true;prime();ico();backTo();let c=RANGE[cur][0][0];const spin=setTimeout(()=>{if(me===my&&busy){wait=true;ico()}},450);
@@ -702,8 +701,8 @@ const VO=(()=>{
   const frame_=n=>{loop=requestAnimationFrame(frame_);beat(n)};
   function beat(n){
     if(!live||busy)return;const dt=clamp((n-last)/1000,0,.3);last=n;
-    if(k<L.parts.length){const p=L.parts[k],x=p.at+clamp(vo.currentTime-p.a,0,p.z-p.a);if(!vo.paused)vt+=dt*rate;const e=x-vt;vt=Math.abs(e)>.3?x:vt+e*.12;
-      if(vo.currentTime>=p.z-.02||vo.ended){vo.pause();k++;const q=L.parts[k],my=me;
+    if(k<L.parts.length){const p=L.parts[k],x=p.at+clamp(pos()-p.a,0,p.z-p.a);if(!vo.paused)vt+=dt*rate;const e=x-vt;vt=Math.abs(e)>.3?x:vt+e*.12;
+      if(pos()>=p.z-.02||over){vo.pause();k++;const q=L.parts[k],my=me;
         if(q){vt=q.at;busy=true;cue(q,q.a).then(ok=>{if(ok){busy=wait=false;last=performance.now();ico()}},e=>{if(me===my)failed(e,q.c)});const m=L.parts[k+1]?.c;if(m)tape(m).catch(()=>{})}else vt=L.sec}}
     else vt+=dt*rate; // she has finished, and the last of them are still on the road
     if(k>=L.parts.length&&(document.hidden||vt>=L.over))return done();
@@ -716,13 +715,15 @@ const VO=(()=>{
     const n=performance.now();if(n-shown>200){shown=n;dial();const v=vk;label();if(v!==vk)again()}if(n-saved>5000){saved=n;save()}}
   function done(){T=2;cancelAnimationFrame(loop);vt=L.sec;dial();sheet(calm());again();keep('journey-spot',null);
     if(onward&&cur<STEPS.length-1){busy=true;if(document.hidden)go(cur+1);else hold=setTimeout(()=>go(cur+1),700)}else{halt();vt=L.sec}}
-  function stop(){me=null;held=false;cancelAnimationFrame(loop);if(!vo.paused)vo.pause();if(live){save();light_(false);dial()}live=busy=wait=false}
+  function stop(){me=null;held=false;tries=0;cancelAnimationFrame(loop);if(!vo.paused)vo.pause();if(live){save();light_(false);dial()}live=busy=wait=false}
   function press(){say('');if(live)return halt();
     if(L&&L.i===cur&&vt>0&&vt>=L.sec-.3){if(onward){live=true;return go(cur===STEPS.length-1?0:cur+1)}vt=0}speak(vt)}
   /* the screen of a locked phone, or the buttons on the headphones */
   function media(){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:STEPS[cur].t,artist:STEPS[cur].r.split(';')[0],album:'Event map'});for(const[a,f]of[['play',()=>live||speak(vt)],['pause',()=>live&&halt()],['nexttrack',()=>go(cur+1)],['previoustrack',()=>go(cur-1)]])m.setActionHandler(a,f)}catch(e){}}
   vo.addEventListener('timeupdate',()=>{if(document.hidden)beat(performance.now())});
-  vo.addEventListener('pause',()=>{if(live&&!busy&&!vo.ended&&L&&k<L.parts.length&&vo.currentTime<L.parts[k].z-.1)halt()}); // a phone call, or the headphones were pulled out
+  vo.addEventListener('pause',()=>{if(live&&!busy&&!over&&L&&k<L.parts.length&&vo.currentTime<len-.4)halt()});
+  // the sound ran out: where it should have, or too soon, and then it is taken up again from there
+  vo.addEventListener('ended',()=>{if(!url||vo.src!==url)return;if(vo.currentTime>=len-.6){over=true;if(document.hidden)beat(performance.now())}else if(live&&!busy&&tries++<4){const p=L.parts[k],my=me;busy=true;cue(p,pos()).then(ok=>{if(ok){busy=false;last=performance.now()}},e=>{if(me===my)failed(e,p.c)})}}); // a phone call, or the headphones were pulled out
   document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden){light_(true);last=performance.now()}});
   $('sl').addEventListener('change',()=>{if(drag){drag=false;speak(vt)}});
   $('onw').onclick=()=>{onward=!onward;keep('journey-on',onward?'1':'0');paint();if(onward&&live&&L){const n=RANGE[cur+1]?.[0][0];if(n&&TAPE.got(n))tape(n).catch(()=>{})}};
@@ -733,11 +734,11 @@ const VO=(()=>{
   async function quote(refs,word){const my=me={};prime();const g=await text();
     for(let i=0;i<refs.length;i++){const{c,n}=wordAt(g,refs[i]),B=chapterOf(g,c),v=B.v.indexOf(n),end=B.v[v+1]??B.n,w=await wordsOf(c,true);if(me!==my)return false;
       const p={c,a:Math.max(0,w[n]-.13),z:end<B.n?w[end]-.16:w[end-1]+1};if(!await cue(p,p.a))return false;
-      await new Promise(ok=>{const f=()=>{if(me!==my)return ok();const t=vo.currentTime;let q=n;while(q+1<end&&w[q+1]<=t+.05)q++;word(i,q-n);if(t>=p.z-.02||vo.ended){vo.pause();return ok()}requestAnimationFrame(f)};f()});if(me!==my)return false;
+      await new Promise(ok=>{const f=()=>{if(me!==my)return ok();const t=pos();let q=n;while(q+1<end&&w[q+1]<=t+.05)q++;word(i,q-n);if(t>=p.z-.02||over){vo.pause();return ok()}requestAnimationFrame(f)};f()});if(me!==my)return false;
       if(i<refs.length-1){await new Promise(r=>setTimeout(r,650));if(me!==my)return false}}
     me=null;return true}
-  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;for(const t of tapes.values())t.then(d=>TAPE.drop(d.url),()=>{});tapes.clear()})}
-  return{get on(){return on()},get live(){return live},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
+  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;tapes.clear()})}
+  return{get on(){return on()},get live(){return live},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
     scrub(v){if(!L)return dial();const was=live;halt();drag=drag||was;closePop();setPlay(false);scrub_(v*L.sec)},
     hush(){if(live){halt();held=true}},stop_(){me=null;if(!vo.paused)vo.pause()},back(){if(held){held=false;speak(vt)}},
