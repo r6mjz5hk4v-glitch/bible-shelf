@@ -53,10 +53,16 @@ STEPS.forEach((s,i)=>{
 let cur=0,T=2,spot=null,playing=false,raf=0,hold=0,moved=false,low=false,openPlace=null,hops=8,lastN=0,running=false,pinned=false,dur=3000;
 let vw=0,vh=0,H=0,dpr=1,U=1,hT=0,hR=0,chrome=0,cam={x:38.5*COS,y:-33.4,s:30},hits=[];
 const off={};
-const wide=()=>innerWidth>=820;
+// Sideways, the panel can fold to a small player that floats over the whole map: 'fold' is the choice, slim() is whether it shows.
+let fold=false,berth=[.5,1],inset={l:0,r:0,b:0};try{fold=localStorage.getItem('journey-fold')==='1';const b=JSON.parse(localStorage.getItem('journey-bar')||'null');if(b&&b.every(v=>v>=0&&v<=1))berth=b}catch(e){}
+const flat=()=>innerWidth>innerHeight&&innerWidth>=560,slim=()=>fold&&flat();
+const wide=()=>innerWidth>=820||slim();
+const barAt=()=>{const w=$('card').offsetWidth,h=$('card').offsetHeight,x0=inset.l+10,y0=10,x1=Math.max(x0,vw-inset.r-10-w),y1=Math.max(y0,H-inset.b-10-h);let x=lerp(x0,x1,berth[0]),y=lerp(y0,y1,berth[1]);const bx=inset.l+66;if(inset.on&&x<bx&&y<62){if(x1>=bx&&bx-x<62-y)x=bx;else y=Math.min(y1,62)}return{w,h,x0,y0,x1,y1,x,y}}; // never under the app's back arrow
+// The part of the map the floating player leaves free, which is where the pieces are framed: [top, height].
+const band=()=>{if(!slim())return[0,H];const b=barAt(),up=b.y+b.h,down=H-b.y;return b.y+b.h/2>H*.6?[0,b.y+6]:b.y+b.h/2<H*.4?[up-6,H-up+6]:[0,H]};
 let own=null,full=0; // own: the height someone dragged the panel to, or null for automatic
 const most=()=>Math.max(60,Math.min(full,H-chrome-130)),txtH=rest=>low?$('body').offsetTop:own!==null?Math.min(own,most()):rest||pinned?hR:hT;
-const viewH=rest=>wide()?H:H-txtH(rest)-chrome+10;
+const viewH=rest=>slim()?band()[1]:wide()?H:H-txtH(rest)-chrome+10;
 function clampCam(c,h=vh){
   const min=Math.max(vw/((TER[1]-TER[0])*COS),h/(TER[3]-TER[2]));c.s=clamp(c.s,min,760);
   const hw=vw/2/c.s,hh=h/2/c.s;c.x=clamp(c.x,TER[0]*COS+hw,TER[1]*COS-hw);c.y=clamp(c.y,-TER[3]+hh,-TER[2]-hh);return c;
@@ -158,6 +164,7 @@ function frame(pts,i,T,h,max,min=.3){
     pt=Math.max(pts.length>1?112:78,...near.map(G=>G.h+(pts.length>1&&b-a>.05?57:14)));pb=30+Math.max(0,...near.map(G=>yard(i,G.place,T).reduce((a,r)=>a+r.h,0)));
     s=Math.min(max,(vw-2*Math.min(side,vw*.34))/Math.max(b-a,min),Math.max(70,h-pt-pb)/Math.max(d-c,min*.7));
   }
+  if(slim()){const[t,n]=band();return clampCam({x:(a+b)/2,y:(c+d)/2-(pt-pb)/2/s+(H/2-t-n/2)/s,s},H)}
   return clampCam({x:(a+b)/2,y:(c+d)/2-(pt-pb)/2/s,s},h);
 }
 let V=null; // the three shots of a step: where it starts, the whole road, where it ends
@@ -252,7 +259,7 @@ function card(){
   const s=STEPS[cur];$('h').textContent=s.t;$('ref').innerHTML=esc(s.r)+(s.st?`<span id="st"> · ${esc(s.st)}</span>`:'')+'<span id="now" aria-hidden="true"></span>';$('bg').hidden=!s.bg;$('body').textContent=s.x;
   const line=(id,l,v)=>{$(id).hidden=!v;$(id).innerHTML=v?`<b>${l}</b> ${esc(v)}`:''};
   line('trip','The trip',trip());line('stay',s.kl||'The stay',s.k);line('ages','Ages',s.o);
-  $('txt').scrollTop=0;$('n').textContent=(cur+1)+' of '+STEPS.length;$('list').setAttribute('aria-label',`Scene ${cur+1} of ${STEPS.length}. Pick a scene`);$('prev').disabled=!cur;$('next').disabled=cur===STEPS.length-1;gauge();
+  $('txt').scrollTop=0;$('n').textContent=(cur+1)+' of '+STEPS.length;$('tl').textContent=`${cur+1} of ${STEPS.length} · ${s.t}`;$('tl').setAttribute('aria-label',`Event ${cur+1} of ${STEPS.length}, ${s.t}. Pick an event`);$('list').setAttribute('aria-label',`Scene ${cur+1} of ${STEPS.length}. Pick a scene`);$('prev').disabled=!cur;$('next').disabled=cur===STEPS.length-1;gauge();
 }
 function gauge(){ // how tall the panel is while they travel, and once they stop
   if(wide()){$('txt').style.height='';return}
@@ -774,14 +781,30 @@ const CLIP=(()=>{
    e.addEventListener('touchend',()=>{const r=e.querySelector('.reel');y0=null;if(!r)return;r.style.transition='';if(d>90){r.style.transform='translateY(110%)';close()}else r.style.transform=''})}
   return{at:spot_,sign:sign_,show,close,get open(){return open_},hush(){if(open_)VO.stop_()}}
 })();
+/* ---------- the floating player, when the phone is held sideways ---------- */
+function dress(){const on=slim();document.documentElement.classList.toggle('slim',on);if(!on)$('card').style.transform='';try{if(parent!==window&&parent.mapFull){inset=parent.mapFull(on);inset.on=on;document.documentElement.style.setProperty('--il',inset.l+'px')}}catch(e){}}
+function moor(){if(!slim())return;const b=barAt();$('card').style.transform=`translate3d(${b.x}px,${b.y}px,0)`;document.documentElement.classList.toggle('up',b.y<70)}
+function refit(){V=plan(cur);if(running||VO.live)return;if(!moved&&!spot)fly(camAt(T),null,true);else again()}
+function tuck(on){fold=on;try{localStorage.setItem('journey-fold',on?'1':'0')}catch(e){}closePop();const c={...cam};size();if(!moved&&!spot&&!running)cam=clampCam(c);refit();if(!still.matches)$('card').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});$(on?'untuck':'tuck').focus({preventScroll:true})}
+$('tuck').onclick=()=>tuck(true);$('untuck').onclick=()=>tuck(false);$('tl').onclick=()=>$('list').onclick();
+{ // drag it by anything but its slider; a tap is still a tap
+  const c=$('card');let p=null;
+  c.addEventListener('pointerdown',e=>{if(!slim()||e.button||e.target.closest('#sl'))return;const b=barAt();p={id:e.pointerId,x:e.clientX,y:e.clientY,b,on:false}});
+  addEventListener('pointermove',e=>{if(!p||e.pointerId!==p.id)return;const dx=e.clientX-p.x,dy=e.clientY-p.y,b=p.b;if(!p.on){if(Math.hypot(dx,dy)<8)return;p.on=true;try{c.setPointerCapture(p.id)}catch(x){}c.classList.add('held')}
+    berth=[b.x1>b.x0?clamp((b.x+dx-b.x0)/(b.x1-b.x0),0,1):.5,b.y1>b.y0?clamp((b.y+dy-b.y0)/(b.y1-b.y0),0,1):1];moor()});
+  const end=e=>{if(!p||e.pointerId!==p.id)return;const on=p.on;p=null;if(!on)return;c.classList.remove('held');const eat=x=>{x.stopPropagation();x.preventDefault()};c.addEventListener('click',eat,{capture:true,once:true});setTimeout(()=>c.removeEventListener('click',eat,true),60);
+    try{localStorage.setItem('journey-bar',JSON.stringify(berth.map(v=>+v.toFixed(3))))}catch(x){}refit()};
+  addEventListener('pointerup',end);addEventListener('pointercancel',end);
+}
 /* ---------- fit the screen, then begin ---------- */
 let began=false;
 function size(){
+  dress();
   const a=$('app').getBoundingClientRect(),m=$('map').getBoundingClientRect(),z=$('probe').offsetHeight/20||1; // the reader's own text size
   document.documentElement.style.setProperty('--k',Math.min(1,1.14/z));U=clamp(z,1,1.14);
   vw=m.width;H=a.height;dpr=Math.min(3,devicePixelRatio||1);
   const w=Math.round(vw*dpr),h=Math.round(H*dpr);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-  if(!ter)return;$('card').classList.add('snap');gauge();sheet(calm());vh=viewH(calm());V=plan(cur);dur=length(cur);tail=STEPS[cur].end||1500;dial();if(began&&!moved&&!running&&!VO.live&&T>0&&!spot)cam={...camAt(T)};requestAnimationFrame(()=>$('card').classList.remove('snap'));again();
+  moor();if(!ter)return;$('card').classList.add('snap');gauge();sheet(calm());vh=wide()?H:viewH(calm());V=plan(cur);dur=length(cur);tail=STEPS[cur].end||1500;dial();if(began&&!moved&&!running&&!VO.live&&T>0&&!spot)cam={...camAt(T)};requestAnimationFrame(()=>$('card').classList.remove('snap'));again();
 }
 setPlay(false);try{const h=parseInt(localStorage.getItem('journey-panel'));if(h>=0)own=h}catch(e){}
 try{const r=localStorage.getItem('journey-at'),o=localStorage.getItem('journey-step');cur=r?Math.max(0,STEPS.findIndex(s=>s.r===r),STEPS.findIndex(s=>s.r.split(':')[0]===r.split(':')[0])):o?clamp(+o+(+o>=7?1:0),0,STEPS.length-1):0}catch(e){}

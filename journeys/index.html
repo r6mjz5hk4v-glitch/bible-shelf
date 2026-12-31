@@ -84,6 +84,15 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .reel>.x{position:absolute;float:none;top:10px;right:10px;margin:0;background:#1a1a1dcc}
 @media(orientation:landscape) and (max-height:560px){.reel{width:min(100%,780px);display:grid;grid-template-columns:auto minmax(0,1fr)}.shot{height:min(calc(100vh - 24px),380px);width:auto;margin:0}}
 @media(min-width:820px){#map{right:380px}#card{left:auto;width:380px;top:0;border-radius:0;padding:18px 6px 14px;box-shadow:none}#grip{display:none}#hd{grid-template-columns:1fr auto;align-items:center;padding-bottom:12px}#hd>span:last-child,#list{margin-top:0}#txt{flex:1;overflow-y:auto}#txt h1{font-size:32px}#fit{top:auto;bottom:14px;right:394px}#bg{top:auto;bottom:14px;left:auto;right:394px}#fit{bottom:66px}#yr{top:auto;bottom:20px;right:530px}#trip,#stay,#ages{margin-top:14px;font-size:16px}#wait{inset:0}}
+/* Held sideways the panel folds to its player, a small bar that floats and goes where it is dragged. */
+#tuck,#ctl #untuck,#ctl #tl{display:none}#tuck{color:var(--sun)}@media(orientation:landscape) and (min-width:560px){#tuck{display:grid}}
+.slim #map{right:0}.slim #card{left:0;top:0;right:auto;bottom:auto;width:min(660px,calc(100% - 20px));height:66px;padding:0 6px 0 11px;border-radius:24px;flex-direction:row;align-items:center;box-shadow:0 8px 30px #000b;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.slim #card,.slim #card *{touch-action:none}.slim #card.held{cursor:grabbing;box-shadow:0 14px 40px #000d}
+.slim #hd,.slim #txt,.slim #bg{display:none}.slim #pop{left:calc(70px + var(--il,0px))}.slim #ctl{flex:1;min-width:0;display:flex;gap:5px;padding:0}
+.slim #ctl #prev,.slim #ctl #next{width:42px;height:42px;flex:none}.slim #ctl #play{order:1;width:50px;height:50px;flex:none}.slim #ctl #next{order:2}
+.slim #ctl .chip{order:4;width:58px;flex:none;height:50px}.slim #ctl #untuck{display:grid;order:5;width:42px;height:50px;flex:none;color:var(--sun)}.slim #ctl #untuck svg{fill:none;width:21px;height:21px}
+.slim #bar{order:3;flex:1;min-width:0;height:auto;margin:0 4px 0 8px;gap:0 8px;grid-template-columns:minmax(0,1fr)}.slim .voiced #bar{grid-template-columns:minmax(0,1fr) auto auto}
+.slim #ctl #tl{display:block;border-radius:6px;text-align:left;font-size:calc(13.500px*var(--k));font-weight:600;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.slim #t0,.slim #t1{min-width:0;font-size:calc(12.500px*var(--k))}.slim #t1:not(:empty)::before{content:"/ "}.slim #bar{column-gap:4px}.slim #sl{grid-column:1/-1;height:28px;order:9}
+.slim #fit{top:-52px;bottom:auto;right:0}.slim #yr{top:-46px;bottom:auto;right:auto;left:0}.slim #say{left:0;right:0}.slim.up #fit{top:auto;bottom:-52px}.slim.up #yr{top:auto;bottom:-46px}.slim.up #say{top:auto;bottom:-12px;transform:translateY(100%)}
 </style>
 <section id="card" aria-label="Story">
   <button class="fab" id="fit" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.500"/><path d="M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4"/></svg><span>Recenter</span></button>
@@ -92,24 +101,25 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
   <div id="hd">
     <button id="list"><span id="n"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.500 6 6.500 11 1.500"/></svg></button>
     <button id="grip" aria-label="Hide the text, or drag to resize it" aria-expanded="true"><i></i></button>
-    <span><button class="ic" id="who" aria-label="People so far" title="People"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.200 3.200 0 1 0 0-6.400A3.200 3.200 0 0 0 9 11zM3 19c.4-3.300 2.800-5 6-5s5.600 1.700 6 5M16 5a3 3 0 0 1 0 5.800M17.500 14.200c2 .6 3.200 2.200 3.500 4.800"/></svg></button><button class="ic" id="info" aria-label="About this map" title="About this map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.200v4.800M12 7.900v.01"/></svg></button></span>
+    <span><button class="ic" id="who" aria-label="People so far" title="People"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3.200 3.200 0 1 0 0-6.400A3.200 3.200 0 0 0 9 11zM3 19c.4-3.300 2.800-5 6-5s5.600 1.700 6 5M16 5a3 3 0 0 1 0 5.800M17.500 14.200c2 .6 3.200 2.200 3.500 4.800"/></svg></button><button class="ic" id="info" aria-label="About this map" title="About this map"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.200v4.800M12 7.900v.01"/></svg></button><button class="ic" id="tuck" aria-label="Fold to just the player" title="Fold to just the player"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg></button></span>
   </div>
   <div id="txt" aria-live="polite"><div id="in"><h1 id="h"></h1><p id="ref"></p><p id="body"></p><p id="trip"></p><div id="rest"><p id="stay"></p><p id="ages"></p></div></div></div>
   <p id="say" role="status" hidden></p>
   <div id="ctl">
-    <div id="bar"><span id="t0"></span><input id="sl" type="range" min="0" max="1000" value="0" aria-label="Move through this event"><span id="t1"></span></div>
+    <div id="bar"><button id="tl"></button><span id="t0"></span><input id="sl" type="range" min="0" max="1000" value="0" aria-label="Move through this event"><span id="t1"></span></div>
     <button class="chip" id="onw"></button>
     <button id="prev" aria-label="Previous event"><svg viewBox="0 0 24 24"><path d="M15.500 4 7 12l8.500 8 1.800-1.800L11 12l6.300-6.200z"/></svg></button>
     <button id="play" aria-label="Play"></button>
     <button id="next" aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8-1.800-1.800L13 12 6.700 5.800z"/></svg></button>
     <button class="chip" id="veda" hidden></button>
+    <button id="untuck" aria-label="Show the story again"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6l-6 6 6 6M11 6l-6 6 6 6"/></svg></button>
   </div>
 </section>
 </div>
-<script src="data.js?v=35c80eaf7c57"></script>
-<script src="when.js?v=35c80eaf7c57"></script>
-<script src="scenery.js?v=35c80eaf7c57"></script>
-<script src="sprites.js?v=35c80eaf7c57"></script>
-<script src="pieces.js?v=35c80eaf7c57"></script>
-<script src="map.js?v=35c80eaf7c57"></script>
+<script src="data.js?v=0be7f24acff7"></script>
+<script src="when.js?v=0be7f24acff7"></script>
+<script src="scenery.js?v=0be7f24acff7"></script>
+<script src="sprites.js?v=0be7f24acff7"></script>
+<script src="pieces.js?v=0be7f24acff7"></script>
+<script src="map.js?v=0be7f24acff7"></script>
 </body></html>
