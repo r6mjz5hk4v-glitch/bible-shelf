@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<style>:root{--e-t:env(safe-area-inset-top,0px);--e-r:env(safe-area-inset-right,0px);--e-b:env(safe-area-inset-bottom,0px);--e-l:env(safe-area-inset-left,0px);--e-x:0px}</style>
+<script>/* Inside Bible Shelf this page has the whole screen. The app says how much of each edge the phone covers (e-t, e-r, e-b, e-l) and how much room its floating X takes (e-x). */
+window.edge=()=>{try{if(parent===window||!parent.edges)return null;const e=parent.edges(),s=document.documentElement.style;for(const k in e)s.setProperty('--e-'+k,e[k]+'px');return e}catch(x){return null}};edge();addEventListener('resize',edge)</script>
 <title>Walk into the tabernacle</title>
 <style>
 /* Same night, same colors as Bible Shelf. One picture, the whole screen; words sit on the navy fade at the bottom. */
@@ -41,6 +44,7 @@ body{margin:0;color:var(--ink);font:16px/1.45 Inter,-apple-system,"SF Pro Text",
 #way{height:560vh}
 #wait{position:fixed;inset:0;display:grid;place-items:center;background:var(--deep);color:var(--soft);transition:opacity .6s}
 </style>
+<style>#far{top:calc(12px + var(--e-t))}#say{padding-bottom:max(30px,calc(10px + var(--e-b)))}</style>
 <canvas id="c" aria-label="A walk toward the tabernacle at dusk"></canvas>
 <div id="fade" aria-hidden="true"></div>
 <div id="far"><b id="ft"></b><span id="to">to the altar</span><i id="who"></i><i id="dbg" hidden></i></div>

@@ -18,7 +18,7 @@ const WHEN={
 '15':[['15:1',,2]],
 '16':[['16:6 so harshly that','16:7 spring along the',.45],['16:7 spring along the',1.5,.57],['16:14 Therefore the well','16:15 and Abram gave',1]],
 '17':[['17:1',,2]],
-'18':[['18:1',4,.38],['18:22 And the two men','18:23 Will You really',1]],
+'18':[['18:1',4,.18],['18:10 Then the LORD said',2.6,.42],['18:22 And the two men','18:23 Will You really',1]],
 '19':[['19:16 And they led','19:17 Run for your',.15],['19:22 Hurry','19:24',.43],['19:24 the LORD rained','19:26 and she became',.76],['19:30 Lot and his','19:30 they lived in',1]],
 '20':[['20:1 Now Abraham','20:1 and settled between','@kadesh'],['20:1 and settled between','20:2 So Abimelech',1]],
 '21:1–8, 22–34':[['21:22 At that time','21:23 that you will',1]],

@@ -25,7 +25,9 @@ const iNew=STEPS.findIndex(s=>s.n===1),iUp=STEPS.findIndex(s=>s.up),iFire=STEPS.
 const stepOf=r=>STEPS.findIndex(s=>s.r.startsWith('Genesis '+r));
 const GROWN={ish:stepOf('21:9'),isa:stepOf('24:1'),jac:stepOf('27'),esa:stepOf('27'),jos:stepOf('37:1'),ben:stepOf('43')};
 const nameOf=(w,i)=>i<iNew&&w==='abr'?'Abram':i<iNew&&w==='sar'?'Sarai':w==='bro'&&STEPS[i].r==='Genesis 42'?'Ten brothers':PEOPLE[w][1];
-const kindOf=(w,i,T)=>w==='jos'&&(i>iUp||(i===iUp&&T>.9))?'rook':PEOPLE[w][2];
+// Genesis 18: three men, all alike, until the text says which one is speaking (18:10). Then it is the Lord and the two angels.
+const veiled=(i,T)=>!!STEPS[i].reveal&&T<(STEPS[i].reveal[0]+STEPS[i].reveal[1])/2,flash=(s,w,T)=>{const r=s.up===w?[.62,1.18]:s.reveal&&w==='lrd'?s.reveal:null;return r?Math.sin(Math.PI*clamp((T-r[0])/(r[1]-r[0]),0,1)):0};
+const kindOf=(w,i,T)=>w==='lrd'&&veiled(i,T)?'bishop':w==='jos'&&(i>iUp||(i===iUp&&T>.9))?'rook':PEOPLE[w][2];
 const sizeOf=(w,i)=>w in GROWN&&i<GROWN[w]?.8:1; // children are smaller pieces
 const J=[],co=k=>PLACES[k].slice(0,2).join();let pos={},seen=[],stones=[],marks=[];
 STEPS.forEach((s,i)=>{
@@ -61,7 +63,9 @@ const barAt=()=>{const w=$('card').offsetWidth,h=$('card').offsetHeight,x0=inset
 // The part of the map the floating player leaves free, which is where the pieces are framed: [top, height].
 const band=()=>{if(!slim())return[0,H];const b=barAt(),up=b.y+b.h,down=H-b.y;return b.y+b.h/2>H*.6?[0,b.y+6]:b.y+b.h/2<H*.4?[up-6,H-up+6]:[0,H]};
 let own=null,full=0; // own: the height someone dragged the panel to, or null for automatic
-const most=()=>Math.max(60,Math.min(full,H-chrome-130)),txtH=rest=>low?$('body').offsetTop:own!==null?Math.min(own,most()):rest||pinned?hR:hT;
+// What the phone's clock covers at the top: pieces and names keep below it.
+const roof=()=>slim()?0:inset.t||0;
+const most=()=>Math.max(60,Math.min(full,H-chrome-roof()-130)),txtH=rest=>low?$('body').offsetTop:own!==null?Math.min(own,most()):rest||pinned?hR:hT;
 const viewH=rest=>slim()?band()[1]:wide()?H:H-txtH(rest)-chrome+10;
 function clampCam(c,h=vh){
   const min=Math.max(vw/((TER[1]-TER[0])*COS),h/(TER[3]-TER[2]));c.s=clamp(c.s,min,760);
@@ -78,10 +82,10 @@ function where(w,i,T){
 const prog=(m,t)=>ease(clamp((t-m.a)/(m.b-m.a),0,1));
 function pointAt(m,u){const x=clamp(u,0,1)*m.len;let i=1;while(i<m.d.length-1&&m.d[i]<x)i++;const k=(x-m.d[i-1])/((m.d[i]-m.d[i-1])||1);return[m.pts[i-1][0]+(m.pts[i][0]-m.pts[i-1][0])*k,m.pts[i-1][1]+(m.pts[i][1]-m.pts[i-1][1])*k]}
 /* ---------- the chess pieces: 3D renders, all on one sheet ---------- */
-let sheetPic=null;const PU=60,CU=13.4; // sheet pixels per unit, and screen pixels per unit at full size
-const RISE={king:3.55,kingb:3.44,queen:3.11,bishop:2.81,knight:2.44,rook:2.36,pawn:2.19,trio:2.3,duo:2.62}; // how tall each stands, in units
-function spr(c,name,x,y,u,rot){const q=SPR[name];if(!q||!sheetPic)return;const[a,b,w,h,ax,ay]=q,z=u/PU;
-  if(rot){c.save();c.translate(x,y);c.rotate(rot);c.drawImage(sheetPic,a,b,w,h,-ax*z,-ay*z,w*z,h*z);c.restore()}else c.drawImage(sheetPic,a,b,w,h,x-ax*z,y-ay*z,w*z,h*z)}
+let sheetPic=null,lordPic=null;const PU=60,CU=13.4; // sheet pixels per unit, and screen pixels per unit at full size
+const RISE={lord:3.86,king:3.55,kingb:3.44,queen:3.11,bishop:2.81,knight:2.44,rook:2.36,pawn:2.19,trio:2.3,duo:2.62}; // how tall each stands, in units
+function spr(c,name,x,y,u,rot){const q=SPR[name];if(!q||!sheetPic)return;const[a,b,w,h,ax,ay,own]=q,z=u/PU,pic=own?lordPic:sheetPic;
+  if(rot){c.save();c.translate(x,y);c.rotate(rot);c.drawImage(pic,a,b,w,h,-ax*z,-ay*z,w*z,h*z);c.restore()}else c.drawImage(pic,a,b,w,h,x-ax*z,y-ay*z,w*z,h*z)}
 const THREE=[[-.78,-.34,.86],[.78,-.34,.86],[0,.12,.92]];
 const TWO=[[-.66,-.12,.92],[.66,.08,.92]];
 function man(c,kind,col,x,y,u,rot){if(kind==='duo'){for(const[a,b,z]of TWO)spr(c,'u_bishop_'+col,x+a*u,y+b*u,u*z,rot);return}if(kind==='trio')for(const[a,b,z]of THREE)spr(c,'u_pawn_'+col,x+a*u,y+b*u,u*z,rot);else spr(c,'u_'+kind+'_'+col,x,y,u,rot)}
@@ -104,22 +108,22 @@ function crowd(i,T,k,live){
   for(const w in PEOPLE){if(!(w in j.start)||(s.hide&&words(s.hide).includes(w))||(s.only&&!words(s.only).includes(w)))continue;
     if(s.born&&w in s.born&&T<s.born[w])continue;
     const td=s.die&&s.die[w],q=td===undefined?0:clamp((T-td)/(s.dw||.4),0,1);if(q>=1)continue;
-    const fell=words(s.fall).includes(w)?clamp((T-(s.fallAt||.76))/.16,0,1):0,sunk=s.sink&&w in s.sink?ease(clamp((T-s.sink[w])/.16,0,1)):0,name=nameOf(w,i);
+    const fell=words(s.fall).includes(w)?clamp((T-(s.fallAt||.76))/.16,0,1):0,sunk=s.sink&&w in s.sink?ease(clamp((T-s.sink[w])/.16,0,1)):0,veil=(w==='lrd'||w==='ang')&&veiled(i,T),mute=veil&&w==='lrd',name=veil?'Three visitors':nameOf(w,i);
     const o=where(w,i,T),key=o.p.map(v=>v.toFixed(3)).join();
     if(!m.has(key))m.set(key,{p:o.p,place:o.place,m:o.m,u:o.u,who:[]});
-    m.get(key).who.push({w,name,kind:kindOf(w,i,T),k:sizeOf(w,i),host:j.host.has(w),q,fell,sunk,gone:s.leave&&w in s.leave?sm(T,s.leave[w],s.leave[w]+.12):0,tw:g.measureText(name).width+12*U});
+    m.get(key).who.push({w,name,kind:kindOf(w,i,T),k:mute?.92:sizeOf(w,i),veil,mute,host:j.host.has(w),q,fell,sunk,gone:s.leave&&w in s.leave?sm(T,s.leave[w],s.leave[w]+.12):0,tw:mute?0:g.measureText(name).width+12*U});
   }
   for(const G of m.values()){
     if(s.group){const R=G.who.filter(o=>o.kind==='rook');if(R.length===4)R.forEach((o,q)=>{o.mute=q>0;if(!q){o.name='The four kings';o.tw=g.measureText(o.name).width+12*U}})}
     const fam=G.who.filter(o=>!o.host),hos=G.who.filter(o=>o.host),a=fam.length&&row(fam,u),b=hos.length&&row(hos,u),n=G.who.length;G.who=[...fam,...hos];if(s.order){const L=words(s.order);G.who.sort((a,b)=>L.indexOf(a.w)-L.indexOf(b.w))}
     // side by side only while the row stays close to the real spot; past that they gather on one pinned platform
     const full=(a?a.w:0)+(b?b.w:0)+(a&&b?16:0),room=Math.min(vw-24,340,.6*k),id=G.who.map(o=>o.w).join();
-    let hud=((s.tight||G.who.some(o=>o.mute))&&n>2)||(s.tight&&k<140)||full>room*(live&&MODE.get(id)?.93:1.04);if(live)MODE.set(id,hud);G.hud=hud?1:0;G.ps=ps;
+    let hud=((s.tight||G.who.some(o=>o.mute&&!o.veil))&&n>2)||(s.tight&&k<140)||full>room*(live&&MODE.get(id)?.93:1.04);if(live)MODE.set(id,hud);G.hud=hud?1:0;G.ps=ps;
     if(!hud){
       const put=(r,l,dx)=>l.forEach((o,q)=>{o.dx=r.at[q].dx+dx;o.dy=0;o.tx=o.dx;o.ty=-r.top-6-r.at[q].lv*(TH()+2.500)});
       for(const o of G.who)o.low=o.sunk*RISE[o.kind]*o.k*u*.33;
       if(a&&b){put(a,fam,-full/2+a.w/2);put(b,hos,full/2-b.w/2)}else put(a||b,G.who,0);
-      for(const o of G.who)o.ty+=o.low;
+      for(const o of G.who)o.ty+=o.low;const one=G.who.find(o=>o.veil&&o.mute),two=G.who.find(o=>o.veil&&!o.mute);if(one&&two){const i=G.who.indexOf(two),near=G.who[i-2];two.tx=Math.max((one.dx+2*two.dx)/3,near?near.tx+(near.tw+two.tw)/2+4:-1e9);two.pin=-.66*u*two.k} // one name over all three
       G.w=full;G.pw=full;G.h=Math.max(...G.who.map(o=>-o.ty))+TH();G.tag=null;
     }else{
       const pw=2.12*u,sp=n>1?clamp((Math.min(room,vw-40)*.8-pw)/(n-1),pw*.44,pw*(s.tight?.56:.95)):0,lift=13*ps,nt=G.who.filter(o=>!o.mute).length,cols=nt>5?2:1,rows=Math.ceil(nt/cols),mw=Math.max(...G.who.filter(o=>!o.mute).map(o=>o.tw)),top=Math.max(...G.who.map(o=>RISE[o.kind]*o.k*u))+lift+8;
@@ -162,10 +166,10 @@ function frame(pts,i,T,h,max,min=.3){
   for(let n=0;n<3;n++){ // how tall a group stands depends on the zoom, so settle on both together
     const near=crowd(i,T,s).filter(G=>G.place&&pts.some(p=>Math.hypot(p[0]-G.p[0],p[1]-G.p[1])<.01)),side=Math.max(34,...near.map(G=>G.w/2+6));
     pt=Math.max(pts.length>1?112:78,...near.map(G=>G.h+(pts.length>1&&b-a>.05?57:14)));pb=30+Math.max(0,...near.map(G=>yard(i,G.place,T).reduce((a,r)=>a+r.h,0)));
-    s=Math.min(max,(vw-2*Math.min(side,vw*.34))/Math.max(b-a,min),Math.max(70,h-pt-pb)/Math.max(d-c,min*.7));
+    s=Math.min(max,(vw-2*Math.min(side,vw*.34))/Math.max(b-a,min),Math.max(70,h-roof()-pt-pb)/Math.max(d-c,min*.7));
   }
   if(slim()){const[t,n]=band();return clampCam({x:(a+b)/2,y:(c+d)/2-(pt-pb)/2/s+(H/2-t-n/2)/s,s},H)}
-  return clampCam({x:(a+b)/2,y:(c+d)/2-(pt-pb)/2/s,s},h);
+  return clampCam({x:(a+b)/2,y:(c+d)/2-(pt-pb+roof())/2/s,s},h);
 }
 let V=null; // the three shots of a step: where it starts, the whole road, where it ends
 const spots=s=>Array.isArray(s.v)?s.v:words(s.v),l0=s=>spots(s).map(at);
@@ -183,12 +187,12 @@ function follow(t){ // starts close, pulls back to show the road, dives in at ea
   const{A,M,B,stops}=V,h=vh,P=J[cur].cam.map(w=>where(w,cur,t).p);
   let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const[x,y]of P){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}
   let w=sm(t,0,.24)*(1-sm(t,.66,.97));for(const[x,y]of stops)w*=1-.86*sm(t,x-.13,x-.01)*(1-sm(t,y+.01,y+.13));
-  const spread=Math.min((vw-110)/Math.max(b-a,.01),(h-150)/Math.max(d-c,.01)),keys=[[0,A.s],...stops.map(([x,y,z])=>[(x+y)/2,z]),[1,B.s]];
+  const spread=Math.min((vw-110)/Math.max(b-a,.01),(h-roof()-150)/Math.max(d-c,.01)),keys=[[0,A.s],...stops.map(([x,y,z])=>[(x+y)/2,z]),[1,B.s]];
   let kn=0;while(kn<keys.length-2&&t>keys[kn+1][0])kn++;const[[t0,s0],[t1,s1]]=[keys[kn],keys[kn+1]],near=Math.min(Math.exp(lerp(Math.log(s0),Math.log(s1),sm(t,lerp(t0,t1,.25),lerp(t0,t1,.75)))),Math.max(spread,M.s));
   const s=Math.exp(lerp(Math.log(near),Math.log(Math.min(M.s,near)),w)),x=(a+b)/2,y=(c+d)/2;
   // near the ends, line up exactly with the opening and closing shots
   const lift=lerp((y-A.y)*A.s,(y-B.y)*B.s,sm(t,.3,.7)),e0=1-sm(t,0,.12),e1=sm(t,.9,1);
-  let q={x:x+(M.x-x)*w*M.s/s,y:y-(1-w)*clamp(lift,-90,90)/s+(M.y-y)*w*M.s/s,s};
+  let q={x:x+(M.x-x)*w*M.s/s,y:y-(1-w)*clamp(lift,-90-roof()/2,90+roof()/2)/s+(M.y-y)*w*M.s/s,s};
   const mix=(o,v)=>{q={x:lerp(q.x,o.x,v),y:lerp(q.y,o.y,v),s:Math.exp(lerp(Math.log(q.s),Math.log(o.s),v))}};mix(A,e0);mix(B,e1);
   return clampCam(q,h);
 }
@@ -315,7 +319,7 @@ function light(w){ // follow one person's whole road so far
 /* ---------- popovers ---------- */
 function closePop(){$('pop').hidden=true;openPlace=null;VO.back()}
 function tall(){const p=$('pop');if(!wide()){p.style.bottom='12px';p.style.maxHeight=Math.max(240,H-36)+'px'}}
-function pop(html){$('pop').dataset.k='';$('pop').innerHTML='<button class="x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('pop').style.bottom=wide()?'':(H-vh+12)+'px';$('pop').style.maxHeight=Math.max(190,vh-28)+'px';$('pop').hidden=false;$('pop').scrollTop=0;$('pop').querySelector('.x').onclick=()=>{closePop();draw()}}
+function pop(html){$('pop').dataset.k='';$('pop').innerHTML='<button class="x" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>'+html;$('pop').style.bottom=wide()?'':(H-vh+12)+'px';$('pop').style.maxHeight=Math.max(190,vh-28-(slim()?0:roof()+(inset.x||0)-6))+'px';$('pop').hidden=false;$('pop').scrollTop=0;$('pop').querySelector('.x').onclick=()=>{closePop();draw()}}
 function markPop(n){const m=marks[n];openPlace=null;
   pop(`<h3>${esc(m.title)}</h3><p><b>Built by</b> ${esc(m.by||m.name)}</p><p><b>When</b> ${esc(m.when)} ${esc(m.year)}.</p><p><b>${esc(m.ref)}</b> ${esc(m.why)}</p><p class="fine">Ages come from Genesis. Years count back from Solomon’s temple (1 Kings 6:1, Exodus 12:40). Other counts land up to about 200 years later.</p>`);draw()}
 function placePop(k){
@@ -337,7 +341,7 @@ $('who').onclick=()=>{
   $('cast').querySelectorAll('canvas').forEach(c=>man(c.getContext('2d'),kindOf(c.dataset.p,cur,2),+c.dataset.g?'dead':hue(c.dataset.p),51,136,['trio','duo'].includes(PEOPLE[c.dataset.p][2])?27:33));
   $('cast').onclick=e=>{const b=e.target.closest('button');if(b)light(b.dataset.w)}};
 $('info').onclick=()=>pop(`<h3>About this map</h3>
-<p><b>The pieces.</b> When people are together and you zoom out, they gather on one platform, and its pin marks the exact spot. Kings and queens are the patriarchs and their wives. A king with a plain ball on his crown rules somewhere else. Each has one color. When someone dies, the piece goes gray and falls behind a headstone. God is never a piece; when he speaks or appears, the place glows. The two angels of Genesis 18 and 19 are the white pieces. Tap a piece, or use the people button above the title, to see one person’s whole path.</p>
+<p><b>The pieces.</b> When people are together and you zoom out, they gather on one platform, and its pin marks the exact spot. Kings and queens are the patriarchs and their wives. A king with a plain ball on his crown rules somewhere else. Each has one color. When someone dies, the piece goes gray and falls behind a headstone. When God speaks or appears, the place glows. Genesis 18 is the one time He has a piece: He comes to Abraham as one of three men, so all three start alike in white, and when the text names Him (18:10) He becomes the tall one with the flame. The other two are the angels who go on to Sodom. Tap a piece, or use the people button above the title, to see one person’s whole path.</p>
 <p><b>Getting around.</b> The gold button plays the event you are in, and the slider runs through it, forward or back. The arrows change events, and the number above the title lists all of them. “Play on” goes from event to event to the end. Tap it to stop after each one.</p>${VO.can()?`<p><b>${esc(VO.name())}.</b> She reads the verses of each event, and the pieces move when the words do. Turn her off for a quick, silent run.</p>`:''}
 <p><b>The text panel.</b> Slide the handle above the title up or down to set its height. Tap it to hide the text or bring it back.</p>
 <p><b>The four kings.</b> Genesis 14 plays out in six steps. Tap Background on each one for the history, with a label for how sure each note is. Gold beads are tribute, crossed swords mark a people the kings beat, and the black pools are tar. The south end of the Dead Sea is drained for these steps because Genesis 14:3 says the valley is “the Salt Sea.”</p>
@@ -503,14 +507,15 @@ function platform(x,y,rx,z,a){
 function settle(gs){
   const used=[],hit=r=>used.some(b=>r[0]<b[0]+b[2]&&b[0]<r[0]+r[2]&&r[1]<b[1]+b[3]&&b[1]<r[1]+r[3]);
   for(const G of gs)used.push(G.hud?[G.x-G.pw/2,G.y-G.tag.top+8,G.pw,G.tag.top-4]:[G.x-G.w/2,G.y-G.h,G.w,G.h]);
+  if(inset.x)used.push([inset.l,0,62,roof()+56]); // the app's X
   for(const G of gs.slice().sort((a,b)=>(b.m?1:0)-(a.m?1:0)||b.who.length-a.who.length)){G.shift=[0,0];if(!G.hud)continue;
     const t=G.tag,mid=(G.h+G.tag.top)/2-14*G.ps-6;
-    for(const c of[[0,0],[G.pw/2+t.w/2+5,mid],[-G.pw/2-t.w/2-5,mid],[G.pw/2+t.w/2+5,mid*.4],[-G.pw/2-t.w/2-5,mid*.4]]){const r=[G.x+c[0]-t.w/2,G.y+c[1]-G.h,t.w,t.h];if(r[0]<4||r[0]+r[2]>vw-4||r[1]<2||hit(r))continue;G.shift=c;break}
+    for(const c of[[0,0],[G.pw/2+t.w/2+5,mid],[-G.pw/2-t.w/2-5,mid],[G.pw/2+t.w/2+5,mid*.4],[-G.pw/2-t.w/2-5,mid*.4]]){const r=[G.x+c[0]-t.w/2,G.y+c[1]-G.h,t.w,t.h];if(r[0]<4||r[0]+r[2]>vw-4||r[1]<2+roof()*.78||hit(r))continue;G.shift=c;break}
     used.push([G.x+G.shift[0]-t.w/2,G.y+G.shift[1]-G.h,t.w,t.h]);for(const o of G.who){o.tx+=G.shift[0];o.ty+=G.shift[1]}}
 }
 /* ---------- drawing ---------- */
 const boxes=[];
-const free=(x,y,w,h)=>x>=4&&y>=4&&x+w<=vw-4&&y+h<=vh-14&&!boxes.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h);
+const free=(x,y,w,h)=>x>=4&&y>=4+roof()&&x+w<=vw-4&&y+h<=vh-14&&!boxes.some(b=>x<b[0]+b[2]&&b[0]<x+w&&y<b[1]+b[3]&&b[1]<y+h);
 function halo(s,x,y,fill='#2a1a0c',h='#fff3dce6',w=3.6){g.lineWidth=w;g.strokeStyle=h;g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=fill;g.fillText(s,x,y)}
 const REGION=[['Mediterranean Sea',32.6,33.4,17,14,130],['Persian Gulf',49.6,28.6,14,14,90],['Red Sea',35.0,27.0,14,20,200],['Mesopotamia',43.1,34.9,17,18,110],['Arabian Desert',41.5,30.2,16,18,110],['Canaan',34.98,32.75,17,75,330],['Sinai',33.7,29.45,15,50,400],['Philistines',34.5,31.72,14,170,900],['Dead Sea',35.47,31.5,13,190,900],['Sea of Galilee',35.59,32.81,13,190,900],['Gilead',36.05,32.62,15,110,900],['Edom',35.72,30.6,15,110,900],['Moab',35.85,31.3,15,130,900],['Valley of Siddim',35.432,31.303,14,240,900],['Euphrates',40.3,35.0,13,30,300],['Tigris',43.4,35.6,13,30,300],['Nile',31.05,28.9,13,40,400],['Jordan River',35.62,32.5,13,260,900]];
 const CITY=[['Damascus',36.3,33.51,45],['Babylon',44.42,32.54,22],['Nineveh',43.15,36.36,28]];
@@ -530,7 +535,8 @@ function draw(n=performance.now()){
   vh=wide()?H:Math.min(H,$('card').getBoundingClientRect().top-$('app').getBoundingClientRect().top+18);
   g.setTransform(dpr,0,0,dpr,0,0);g.save();g.beginPath();g.rect(0,0,vw,vh);g.clip();
   const fire=land(),k=cam.s,j=J[cur],s=STEPS[cur],still_=T>=2;scenery(k,fire);
-  boxes.length=0;hits=[];
+  boxes.length=0;hits=[];if(inset.x)boxes.push([inset.l,0,66,roof()+58]); // the app's X
+ 
   const gs=crowd(cur,T,k,true).map(G=>{[G.x,G.y]=S(G.p);if(s.nudge&&G.place==='tamar')G.x+=s.nudge;return G});
   settle(gs);tar();const nt=night();dark(nt,gs);if(nt>0||(s.sink&&k>230))later();
   if(spot)for(let i=0;i<=cur;i++)for(const m of J[i].moves)if(m.who.includes(spot))strand(m,i<cur?m.len:prog(m,Math.min(1,T))*m.len,PEOPLE[spot][0]);
@@ -582,16 +588,16 @@ function draw(n=performance.now()){
     const h=off[G.who[0].w].hd;if(h>.02&&G.disc)platform(G.x,G.y,lerp(8,G.disc,h),G.ps,h);
   }
   const P=[];for(const G of gs)for(const o of G.who)P.push({G,o,a:off[o.w]});P.sort((x,y)=>x.G.y+x.a.dy-y.G.y-y.a.dy||x.a.dx-y.a.dx);
-  for(const{G,o,a}of P)if(s.up===o.w){const pro=Math.sin(Math.PI*clamp((T-.62)/.56,0,1)),x=G.x+a.dx,y=G.y+a.dy;
+  for(const{G,o,a}of P)if(flash(s,o.w,T)>0){const pro=flash(s,o.w,T),x=G.x+a.dx,y=G.y+a.dy;
     if(pro>0){const r=g.createRadialGradient(x,y-24,0,x,y-24,60);r.addColorStop(0,`rgba(255,240,180,${pro})`);r.addColorStop(1,'rgba(255,220,120,0)');g.fillStyle=r;g.fillRect(x-60,y-84,120,120)}
   }
   const tags=[],film=CLIP.at(gs);
   P.forEach(({G,o,a})=>{
     const x=G.x+a.dx,y=G.y+a.dy;if(x<-80||x>vw+80||y<-20||y>vh+90)return;
     const walk=G.m!==undefined,q=G.who.indexOf(o),up=walk&&!still.matches?Math.abs(Math.sin(pace_()+q*.6))*lerp(6,2.200,a.hd)*lift():0,dim=spot&&o.w!==spot;
-    const low=o.low||0,u=CU*G.ps*o.k,pro=s.up===o.w?Math.sin(Math.PI*clamp((T-.62)/.56,0,1)):0; // a flash when the pawn is promoted
+    const low=o.low||0,u=CU*G.ps*o.k,pro=flash(s,o.w,T); // a flash when the pawn is promoted
     const al=(dim?.28:1)*(1-sm(o.q,.3,.75))*(1-o.gone),z=u*(1+pro*.22),lay=sm(o.fell,.6,.95);
-    if(al>0&&o.w==='ang'){const r=46*z/CU,f=g.createRadialGradient(x,y-20*z/CU,0,x,y-20*z/CU,r);f.addColorStop(0,`rgba(255,248,222,${.6*al})`);f.addColorStop(.5,`rgba(255,238,190,${.24*al})`);f.addColorStop(1,'rgba(255,232,170,0)');g.fillStyle=f;g.fillRect(x-r,y-20*z/CU-r,2*r,2*r)}
+    if(al>0&&(o.w==='ang'||o.w==='lrd')){const lord=o.kind==='lord',r=(lord?64:46)*z/CU,cy=y-(lord?34:20)*z/CU,f=g.createRadialGradient(x,cy,0,x,cy,r);f.addColorStop(0,`rgba(255,${lord?'240,196':'248,222'},${(lord?.85:.6)*al})`);f.addColorStop(.5,`rgba(255,${lord?'222,150':'238,190'},${(lord?.36:.24)*al})`);f.addColorStop(1,'rgba(255,232,170,0)');g.fillStyle=f;g.fillRect(x-r,cy-r,2*r,2*r)}
     if(al>0){
       g.globalAlpha=al*(1-lay)*(1-a.hd*.72)*(1-sm(o.q,0,.3))*(1-o.sunk);shade(o.kind,x+up*.5,y+up*.25,z);
       const tip=o.q?ease(clamp(o.q/.6,0,1))*1.3:ease(o.fell)*1.4,gr=clamp(Math.max(o.q*3,o.fell*1.6),0,1);
@@ -600,15 +606,16 @@ function draw(n=performance.now()){
       if(lay>0){g.globalAlpha=al*lay;spr(g,'f_'+(o.kind==='trio'?'pawn':o.kind),x-6,y,z)}
     }
     hits.unshift([x,y-RISE[o.kind]*u*.5,'*'+o.w,Math.max(13,u),RISE[o.kind]*u*.5+6]);
-    const ta=(dim?.3:1)*(1-sm(o.q,.1,.5))*(1-o.gone);if(ta>0&&!o.mute)tags.push({x:G.x+a.tx,y:G.y+a.ty,px:x,b:y+low-up-RISE[o.kind]*u,o,al:ta,hd:a.hd,gray:o.fell>.4});
+    const ta=(dim?.3:1)*(1-sm(o.q,.1,.5))*(1-o.gone);if(ta>0&&!o.mute)tags.push({G,x:G.x+a.tx,y:G.y+a.ty,px:x+(o.pin||0),b:y+low-up-RISE[o.kind]*u,o,al:ta,hd:a.hd,gray:o.fell>.4});
     g.globalAlpha=1;
   });
   tar(true);clash();banner();
   // one name tag per piece: on a slim pole when they stand apart, stacked when they huddle
   g.font=TAGF();g.textAlign='center';g.textBaseline='middle';
   for(const t of tags)if(t.px>0&&t.px<vw)t.x=clamp(t.x,t.o.tw/2+4,vw-t.o.tw/2-4); // a tag stays on the screen as long as its piece does
+  if(inset.x){const zx=inset.l+64,zy=roof()+58,by=new Map();for(const t of tags)if(t.y-TH()<zy&&t.y>roof()&&t.x-t.o.tw/2<zx)by.set(t.G,Math.max(by.get(t.G)||0,zx-t.x+t.o.tw/2));for(const t of tags)if(by.has(t.G))t.x+=by.get(t.G)} // a whole stack steps aside for the app's X
   for(const t of tags)if(t.b-t.y>3&&t.hd<.6){g.globalAlpha=t.al*(1-t.hd/.6);g.strokeStyle='#1b140dcc';g.lineWidth=1.200;g.beginPath();g.moveTo(t.x,t.y-2);g.lineTo(t.px,t.b+1);g.stroke()}
-  for(const t of tags){const w=t.o.tw,h=TH(),x=t.x-w/2,y=t.y-h;g.globalAlpha=t.al;g.shadowColor='#1b120a80';g.shadowBlur=5;g.shadowOffsetY=1.500;const pale=t.o.w==='ang';g.fillStyle=t.gray?'#3b3c3f':pale?'#fbf5e4':tagHue(t.o.w);g.beginPath();g.roundRect(x,y,w,h,3.500);g.fill();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
+  for(const t of tags){const w=t.o.tw,h=TH(),x=t.x-w/2,y=t.y-h;g.globalAlpha=t.al;g.shadowColor='#1b120a80';g.shadowBlur=5;g.shadowOffsetY=1.500;const pale=t.o.w==='ang'||t.o.w==='lrd';g.fillStyle=t.gray?'#3b3c3f':pale?'#fbf5e4':tagHue(t.o.w);g.beginPath();g.roundRect(x,y,w,h,3.500);g.fill();g.shadowColor='transparent';g.shadowBlur=0;g.shadowOffsetY=0;
     g.strokeStyle=pale?'#8a6a34':'#f3e3c08c';g.lineWidth=1;g.stroke();g.fillStyle=pale?'#3a2812':'#fdf6e6';g.fillText(t.o.name,t.x,y+h/2+.6)}
   g.globalAlpha=1;film&&CLIP.sign(film);
   // place names
@@ -782,7 +789,7 @@ const CLIP=(()=>{
   return{at:spot_,sign:sign_,show,close,get open(){return open_},hush(){if(open_)VO.stop_()}}
 })();
 /* ---------- the floating player, when the phone is held sideways ---------- */
-function dress(){const on=slim();document.documentElement.classList.toggle('slim',on);if(!on)$('card').style.transform='';try{if(parent!==window&&parent.mapFull){inset=parent.mapFull(on);inset.on=on;document.documentElement.style.setProperty('--il',inset.l+'px')}}catch(e){}}
+function dress(){const on=slim();document.documentElement.classList.toggle('slim',on);if(!on)$('card').style.transform='';try{const e=edge();if(e){inset=e;inset.on=true;document.documentElement.style.setProperty('--il',inset.l+'px')}}catch(e){}}
 function moor(){if(!slim())return;const b=barAt();$('card').style.transform=`translate3d(${b.x}px,${b.y}px,0)`;document.documentElement.classList.toggle('up',b.y<70)}
 function refit(){V=plan(cur);if(running||VO.live)return;if(!moved&&!spot)fly(camAt(T),null,true);else again()}
 function tuck(on){fold=on;try{localStorage.setItem('journey-fold',on?'1':'0')}catch(e){}closePop();const c={...cam};size();if(!moved&&!spot&&!running)cam=clampCam(c);refit();if(!still.matches)$('card').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});$(on?'untuck':'tuck').focus({preventScroll:true})}
@@ -809,9 +816,9 @@ function size(){
 setPlay(false);try{const h=parseInt(localStorage.getItem('journey-panel'));if(h>=0)own=h}catch(e){}
 try{const r=localStorage.getItem('journey-at'),o=localStorage.getItem('journey-step');cur=r?Math.max(0,STEPS.findIndex(s=>s.r===r),STEPS.findIndex(s=>s.r.split(':')[0]===r.split(':')[0])):o?clamp(+o+(+o>=7?1:0),0,STEPS.length-1):0}catch(e){}
 card();const ro=new ResizeObserver(size);ro.observe($('app'));
-Promise.all([load('terrain.jpg'),load('pieces.webp')]).then(([a,b])=>{ter=a;sheetPic=b;$('wait').hidden=true;T=cur?2:0;size();began=true;VO.begin();cam=cur?{...V.B}:clampCam({x:38.2*COS,y:-33.2,s:1});warm();
+Promise.all([load('terrain.jpg'),load('pieces.webp'),load('lord.webp')]).then(([a,b,c])=>{ter=a;sheetPic=b;lordPic=c;$('wait').hidden=true;T=cur?2:0;size();began=true;VO.begin();cam=cur?{...V.B}:clampCam({x:38.2*COS,y:-33.2,s:1});warm();
   if(cur)draw();else{draw();setTimeout(()=>{if(cur===0&&!moved&&T<1&&!VO.live)go(0)},700)}
   document.fonts&&document.fonts.ready.then(()=>{for(const k in off)delete off[k];again()});return load('burnt.webp')}).then(b=>{burnt=b;again();return load('vale.webp')}).then(b=>{vale=b;again()})
 .catch(()=>{if(!ter)$('wait').textContent='The map picture didn’t load. Close this and open it again.'});
-window.__map={at:(x,y,s)=>{moved=true;cam=clampCam({x:x*COS,y:-y,s});draw();setTimeout(draw,700);backTo()},go,J,hits:()=>hits,state:()=>({cur,T,cam,vh,hT,hR,moved,V}),plan:i=>{const c=cur,q=V;cur=i;V=plan(i);dur=length(i);tail=STEPS[i].end||1500;const o={dur,tail};cur=c;V=q;return o},VO,CLIP,light};
+window.__map={scene:t=>crowd(cur,t,cam.s).flatMap(G=>G.who.map(o=>[o.w,o.kind,o.mute?'':o.name,G.place||''])),at:(x,y,s)=>{moved=true;cam=clampCam({x:x*COS,y:-y,s});draw();setTimeout(draw,700);backTo()},go,J,hits:()=>hits,state:()=>({cur,T,cam,vh,hT,hR,moved,V}),plan:i=>{const c=cur,q=V;cur=i;V=plan(i);dur=length(i);tail=STEPS[i].end||1500;const o={dur,tail};cur=c;V=q;return o},VO,CLIP,light};
 }

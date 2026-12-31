@@ -2,10 +2,13 @@
 <html lang="en"><head><meta charset="utf-8">
 <title>Event map</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{--e-t:env(safe-area-inset-top,0px);--e-r:env(safe-area-inset-right,0px);--e-b:env(safe-area-inset-bottom,0px);--e-l:env(safe-area-inset-left,0px);--e-x:0px}</style>
+<script>/* Inside Bible Shelf this page has the whole screen. The app says how much of each edge the phone covers (e-t, e-r, e-b, e-l) and how much room its floating X takes (e-x). */
+window.edge=()=>{try{if(parent===window||!parent.edges)return null;const e=parent.edges(),s=document.documentElement.style;for(const k in e)s.setProperty('--e-'+k,e[k]+'px');return e}catch(x){return null}};edge();addEventListener('resize',edge)</script>
 <style>@font-face{font-family:"Source Serif 4";src:url(../serif.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Source Serif 4";src:url(../serif-600.woff2) format("woff2");font-weight:600;font-display:swap}@font-face{font-family:"Source Serif 4";src:url(../serif-italic.woff2) format("woff2");font-style:italic;font-weight:400;font-display:swap}</style>
 <style>
 /* Bible Shelf's black look. One gold button per screen: play. */
-:root{color-scheme:dark;--page:#0c0c0e;--bg:#1a1a1d;--deep:#1a1a1d;--btn:#2a2a2f;--row:#26262a;--glass:#1a1a1de0;--ink:#f6f2ea;--soft:#b9b4aa;--line:#2c2c31;--sun:#f3c883;--on:#1c1407;--k:1;--t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);--serif:"Source Serif 4",Georgia,serif}
+:root{color-scheme:dark;--page:#0c0c0e;--bg:#1a1a1d;--deep:#1a1a1d;--btn:#2a2a2f;--row:#26262a;--glass:#1a1a1de0;--ink:#f6f2ea;--soft:#b9b4aa;--line:#2c2c31;--sun:#f3c883;--on:#1c1407;--k:1;--t:var(--e-t);--b:var(--e-b);--serif:"Source Serif 4",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--page);color:var(--ink);font:calc(16px*var(--k))/1.38 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
@@ -81,13 +84,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .shot{position:relative;aspect-ratio:800/860;width:min(100%,calc(54vh*.93));margin:auto;overflow:hidden;background:#000;-webkit-mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.shot img,.shot video{position:absolute;inset:0;width:100%;height:100%;}.shot video{opacity:0;transition:opacity .4s}.shot video.on{opacity:1}.shot i{position:absolute;inset:0;background:#000;opacity:0;transition:opacity 1.6s}.dusk .shot i{opacity:.64}
 .cap{padding:16px 18px 20px}.cap h2{margin:0;font-size:calc(21px*var(--k));line-height:1.2;letter-spacing:-.01em}.cap .rf{color:var(--sun);font-size:calc(14.500px*var(--k));margin-top:2px}#cv p{margin-top:10px;font:400 calc(18px*var(--k))/1.42 var(--serif)}#cv sup{font:600 11px/1 sans-serif;color:var(--sun);margin-right:4px;vertical-align:5px}.told #cv p span{opacity:.42;transition:opacity .25s}.told #cv p span.on{opacity:1}
 #cr{position:absolute;right:12px;bottom:12px;height:44px;padding:0 18px;border-radius:22px;background:#1a1a1dd9;font-weight:600}
+#clip{padding:calc(var(--e-t) + var(--e-x) + 12px) 12px calc(var(--e-b) + 12px)}
 .reel>.x{position:absolute;float:none;top:10px;right:10px;margin:0;background:#1a1a1dcc}
-@media(orientation:landscape) and (max-height:560px){.reel{width:min(100%,780px);display:grid;grid-template-columns:auto minmax(0,1fr)}.shot{height:min(calc(100vh - 24px),380px);width:auto;margin:0}}
-@media(min-width:820px){#map{right:380px}#card{left:auto;width:380px;top:0;border-radius:0;padding:18px 6px 14px;box-shadow:none}#grip{display:none}#hd{grid-template-columns:1fr auto;align-items:center;padding-bottom:12px}#hd>span:last-child,#list{margin-top:0}#txt{flex:1;overflow-y:auto}#txt h1{font-size:32px}#fit{top:auto;bottom:14px;right:394px}#bg{top:auto;bottom:14px;left:auto;right:394px}#fit{bottom:66px}#yr{top:auto;bottom:20px;right:530px}#trip,#stay,#ages{margin-top:14px;font-size:16px}#wait{inset:0}}
+@media(orientation:landscape) and (max-height:560px){#clip{padding:12px calc(12px + var(--e-r)) 12px calc(12px + var(--e-l) + var(--e-x))}.reel{width:min(100%,780px);display:grid;grid-template-columns:auto minmax(0,1fr)}.shot{height:min(calc(100vh - 24px),380px);width:auto;margin:0}}
+@media(min-width:820px){#map{right:calc(380px + var(--e-r))}#card{left:auto;width:calc(380px + var(--e-r));top:0;border-radius:0;padding:calc(18px + var(--e-t)) calc(6px + var(--e-r)) max(14px,var(--e-b));box-shadow:none}#pop{left:calc(12px + var(--e-l));right:calc(392px + var(--e-r))}#grip{display:none}#hd{grid-template-columns:1fr auto;align-items:center;padding-bottom:12px}#hd>span:last-child,#list{margin-top:0}#txt{flex:1;overflow-y:auto}#txt h1{font-size:32px}#fit{top:auto;bottom:calc(66px + var(--e-b));right:calc(394px + var(--e-r))}#bg{top:auto;bottom:calc(14px + var(--e-b));left:auto;right:calc(394px + var(--e-r))}#yr{top:auto;bottom:calc(20px + var(--e-b));right:calc(530px + var(--e-r))}#trip,#stay,#ages{margin-top:14px;font-size:16px}#wait{inset:0}}
 /* Held sideways the panel folds to its player, a small bar that floats and goes where it is dragged. */
 #tuck,#ctl #untuck,#ctl #tl{display:none}#tuck{color:var(--sun)}@media(orientation:landscape) and (min-width:560px){#tuck{display:grid}}
 .slim #map{right:0}.slim #card{left:0;top:0;right:auto;bottom:auto;width:min(660px,calc(100% - 20px));height:66px;padding:0 6px 0 11px;border-radius:24px;flex-direction:row;align-items:center;box-shadow:0 8px 30px #000b;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.slim #card,.slim #card *{touch-action:none}.slim #card.held{cursor:grabbing;box-shadow:0 14px 40px #000d}
-.slim #hd,.slim #txt,.slim #bg{display:none}.slim #pop{left:calc(70px + var(--il,0px))}.slim #ctl{flex:1;min-width:0;display:flex;gap:5px;padding:0}
+.slim #hd,.slim #txt,.slim #bg{display:none}.slim #pop{left:calc(70px + var(--il,0px));right:12px}.reel .cap h2{padding-right:42px}.slim #ctl{flex:1;min-width:0;display:flex;gap:5px;padding:0}
 .slim #ctl #prev,.slim #ctl #next{width:42px;height:42px;flex:none}.slim #ctl #play{order:1;width:50px;height:50px;flex:none}.slim #ctl #next{order:2}
 .slim #ctl .chip{order:4;width:58px;flex:none;height:50px}.slim #ctl #untuck{display:grid;order:5;width:42px;height:50px;flex:none;color:var(--sun)}.slim #ctl #untuck svg{fill:none;width:21px;height:21px}
 .slim #bar{order:3;flex:1;min-width:0;height:auto;margin:0 4px 0 8px;gap:0 8px;grid-template-columns:minmax(0,1fr)}.slim .voiced #bar{grid-template-columns:minmax(0,1fr) auto auto}
@@ -116,10 +120,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
   </div>
 </section>
 </div>
-<script src="data.js?v=052e885493fb"></script>
-<script src="when.js?v=052e885493fb"></script>
-<script src="scenery.js?v=052e885493fb"></script>
-<script src="sprites.js?v=052e885493fb"></script>
-<script src="pieces.js?v=052e885493fb"></script>
-<script src="map.js?v=052e885493fb"></script>
+<script src="data.js?v=f0e839080f1d"></script>
+<script src="when.js?v=f0e839080f1d"></script>
+<script src="scenery.js?v=f0e839080f1d"></script>
+<script src="sprites.js?v=f0e839080f1d"></script>
+<script src="pieces.js?v=f0e839080f1d"></script>
+<script src="map.js?v=f0e839080f1d"></script>
 </body></html>
