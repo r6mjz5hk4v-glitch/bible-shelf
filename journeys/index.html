@@ -90,12 +90,16 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 @media(min-width:820px){#map{right:calc(380px + var(--e-r))}#card{left:auto;width:calc(380px + var(--e-r));top:0;border-radius:0;padding:calc(18px + var(--e-t)) calc(6px + var(--e-r)) max(14px,var(--e-b));box-shadow:none}#pop{left:calc(12px + var(--e-l));right:calc(392px + var(--e-r))}#grip{display:none}#hd{grid-template-columns:1fr auto;align-items:center;padding-bottom:12px}#hd>span:last-child,#list{margin-top:0}#txt{flex:1;overflow-y:auto}#txt h1{font-size:32px}#fit{top:auto;bottom:calc(66px + var(--e-b));right:calc(394px + var(--e-r))}#bg{top:auto;bottom:calc(14px + var(--e-b));left:auto;right:calc(394px + var(--e-r))}#yr{top:auto;bottom:calc(20px + var(--e-b));right:calc(530px + var(--e-r))}#trip,#stay,#ages{margin-top:14px;font-size:16px}#wait{inset:0}}
 /* Held sideways the panel folds to its player, a small bar that floats and goes where it is dragged. */
 #tuck,#ctl #untuck,#ctl #tl{display:none}#tuck{color:var(--sun)}@media(orientation:landscape) and (min-width:560px){#tuck{display:grid}}
-.slim #map{right:0}.slim #card{left:0;top:0;right:auto;bottom:auto;width:min(660px,calc(100% - 20px));height:66px;padding:0 6px 0 11px;border-radius:24px;flex-direction:row;align-items:center;box-shadow:0 8px 30px #000b;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.slim #card,.slim #card *{touch-action:none}.slim #card.held{cursor:grabbing;box-shadow:0 14px 40px #000d}
-.slim #hd,.slim #txt,.slim #bg{display:none}.slim #pop{left:calc(70px + var(--il,0px));right:12px}.reel .cap h2{padding-right:42px}.slim #ctl{flex:1;min-width:0;display:flex;gap:5px;padding:0}
-.slim #ctl #prev,.slim #ctl #next{width:42px;height:42px;flex:none}.slim #ctl #play{order:1;width:50px;height:50px;flex:none}.slim #ctl #next{order:2}
-.slim #ctl .chip{order:4;width:58px;flex:none;height:50px}.slim #ctl #untuck{display:grid;order:5;width:42px;height:50px;flex:none;color:var(--sun)}.slim #ctl #untuck svg{fill:none;width:21px;height:21px}
-.slim #bar{order:3;flex:1;min-width:0;height:auto;margin:0 4px 0 8px;gap:0 8px;grid-template-columns:minmax(0,1fr)}.slim .voiced #bar{grid-template-columns:minmax(0,1fr) auto auto}
-.slim #ctl #tl{display:block;border-radius:6px;text-align:left;font-size:calc(13.500px*var(--k));font-weight:600;line-height:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.slim #t0,.slim #t1{min-width:0;font-size:calc(12.500px*var(--k))}.slim #t1:not(:empty)::before{content:"/ "}.slim #bar{column-gap:4px}.slim #sl{grid-column:1/-1;height:28px;order:9}
+.slim #map{right:0}.slim #card{left:0;top:0;right:auto;bottom:auto;width:auto;height:66px;padding:0 5px 0 9px;border-radius:33px;flex-direction:row;align-items:center;background:linear-gradient(165deg,#ffffff30,#ffffff0d 34%,#ffffff05 64%,#ffffff1f),#14141833;-webkit-backdrop-filter:blur(9px) saturate(1.7) brightness(.7);backdrop-filter:blur(9px) saturate(1.7) brightness(.7);box-shadow:inset 0 0 0 .5px #ffffff40,inset 0 1.5px 1px -.5px #ffffff8c,inset 0 -1.5px 1px -.5px #ffffff40,0 10px 30px #0008;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.slim #card,.slim #card *{touch-action:none}.slim #card.held{cursor:grabbing}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.slim #card{background:#1a1a1de6}}
+.slim #hd,.slim #txt,.slim #bg{display:none}.slim #pop{left:calc(70px + var(--il,0px));right:12px}.reel .cap h2{padding-right:42px}
+/* Small on purpose: back, 15 seconds back, play, 15 seconds on, next, and the way back to the whole panel. The ring around play is how far the event has come. */
+.slim #ctl{display:flex;gap:0;padding:0}.slim #bar{display:contents}.slim #sl,.slim #t0,.slim #t1,.slim #ctl .chip{display:none}
+.slim #ctl button:not(:where(#tl)){width:46px;height:54px;flex:none;border-radius:27px;color:#fff;background:none}#bk,#fw{display:none!important}.slim .voiced #bk,.slim .voiced #fw{display:grid!important;font-size:calc(15.500px*var(--k));font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #0009}.slim #prev svg,.slim #next svg,.slim #untuck svg{filter:drop-shadow(0 1px 2px #0009)}
+.slim #ctl #bk{order:1}.slim #ctl #play{background:none;order:2;width:58px;height:58px;margin:0 3px;border-radius:50%;color:var(--sun)}.slim #ctl #fw{order:3}.slim #ctl #next{order:4}.slim #ctl #untuck{display:grid;order:5;width:42px;color:var(--sun)}.slim #ctl #untuck svg{fill:none;width:21px;height:21px}.slim #ctl .spin{border-color:#ffffff40;border-top-color:var(--sun)}
+#ctl .rg{display:none}.slim #ctl .rg{display:block;position:absolute;inset:0;width:58px;height:58px;fill:none;stroke-width:3.500;stroke-linecap:round}.rg circle{stroke:#ffffff3d}.rg #rp{stroke:var(--sun)}
+/* Which event it is shows for a moment when it changes. Tapped, it opens the list. */
+.slim #ctl #tl{display:block;position:absolute;left:50%;top:-44px;height:34px;padding:0 15px;border-radius:17px;background:#141418b8;box-shadow:inset 0 0 0 .5px #ffffff33;font-size:calc(14px*var(--k));font-weight:600;white-space:nowrap;max-width:calc(100vw - 150px);overflow:hidden;text-overflow:ellipsis;transform:translateX(calc(-50% + var(--tx,0px)));opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.slim.named #ctl #tl{opacity:1;visibility:visible}.slim #card:has(#fit:not([hidden]),#yr:not([hidden])) #tl{top:-94px}.slim.up #ctl #tl{top:auto;bottom:-44px}.slim.up #card:has(#fit:not([hidden]),#yr:not([hidden])) #tl{top:auto;bottom:-94px}
 .slim #fit{top:-52px;bottom:auto;right:0}.slim #yr{top:-46px;bottom:auto;right:auto;left:0}.slim #say{left:0;right:0}.slim.up #fit{top:auto;bottom:-52px}.slim.up #yr{top:auto;bottom:-46px}.slim.up #say{top:auto;bottom:-12px;transform:translateY(100%)}
 </style>
 <section id="card" aria-label="Story">
@@ -112,6 +116,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
   <div id="ctl">
     <div id="bar"><button id="tl"></button><span id="t0"></span><input id="sl" type="range" min="0" max="1000" value="0" aria-label="Move through this event"><span id="t1"></span></div>
     <button class="chip" id="onw"></button>
+    <button id="bk" aria-label="Back 15 seconds">−15</button>
+    <button id="fw" aria-label="On 15 seconds">+15</button>
     <button id="prev" aria-label="Previous event"><svg viewBox="0 0 24 24"><path d="M15.500 4 7 12l8.500 8 1.800-1.800L11 12l6.300-6.200z"/></svg></button>
     <button id="play" aria-label="Play"></button>
     <button id="next" aria-label="Next event"><svg viewBox="0 0 24 24"><path d="M8.500 4 17 12l-8.500 8-1.800-1.800L13 12 6.700 5.800z"/></svg></button>
@@ -120,10 +126,10 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
   </div>
 </section>
 </div>
-<script src="data.js?v=5fba671eb828"></script>
-<script src="when.js?v=5fba671eb828"></script>
-<script src="scenery.js?v=5fba671eb828"></script>
-<script src="sprites.js?v=5fba671eb828"></script>
-<script src="pieces.js?v=5fba671eb828"></script>
-<script src="map.js?v=5fba671eb828"></script>
+<script src="data.js?v=67fdda854c7a"></script>
+<script src="when.js?v=67fdda854c7a"></script>
+<script src="scenery.js?v=67fdda854c7a"></script>
+<script src="sprites.js?v=67fdda854c7a"></script>
+<script src="pieces.js?v=67fdda854c7a"></script>
+<script src="map.js?v=67fdda854c7a"></script>
 </body></html>

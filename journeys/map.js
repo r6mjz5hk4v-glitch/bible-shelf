@@ -214,7 +214,7 @@ function fly(to,done,fast){
 let tail=1500; // settling in, after the trip
 function length(i){const s=STEPS[i],L=Math.max(0,...J[i].moves.map(m=>m.len));return s.ms||(!L?(s.die||s.l||s.up?3000:1500):i===iFire?9200:3600+Math.min(5200,L*430)+(V&&V.stops&&V.stops.length?1900:0))}
 const toT=v=>{const t=v*(dur+tail);return t<dur?t/dur:Math.min(2,1+(t-dur)/tail)},toV=t=>(t<1?t*dur:dur+(t-1)*tail)/(dur+tail);
-const dial=()=>{if(VO.on)return VO.dial();$('sl').value=Math.round(toV(T)*1000)};
+const dial=()=>{if(VO.on)return VO.dial();const v=toV(T);$('sl').value=Math.round(v*1000);ring(v)};
 const calm=()=>T>=1||pinned||!!STEPS[cur].gold; // is the panel showing all its text?
 const camAt=t=>J[cur].moves.length&&!STEPS[cur].fix&&t<1?follow(t):V.B;
 const blend=(a,b,k)=>({x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k),s:Math.exp(lerp(Math.log(a.s),Math.log(b.s),k))});
@@ -232,7 +232,7 @@ function go(i,anim=true,read=VO.on&&VO.live){
   halt();{const n=clamp(i,0,STEPS.length-1);from=n!==cur&&marks.some(m=>m.i===cur&&T>m.t0)?cur:-1;leftAt=performance.now();cur=n}moved=pinned=false;$('fit').hidden=true;closePop();
   if(spot&&!(spot in J[cur].start))spot=null;
   try{localStorage.setItem('journey-at',STEPS[cur].r)}catch(e){}
-  card();V=plan(cur);dur=length(cur);tail=STEPS[cur].end||1500;warm();VO.lay();
+  card();named();V=plan(cur);dur=length(cur);tail=STEPS[cur].end||1500;warm();VO.lay();
   if(read){T=0;dial();sheet(!!STEPS[cur].gold);VO.speak(0);return}
   if(!anim||still.matches){T=2;dial();sheet(true);for(const w in off)delete off[w];fly(V.B,ended,true);return}
   T=0;dial();sheet(!!STEPS[cur].gold);hops=Math.round(dur/360);running=true;ico();fly(V.A||V.B,()=>start(0));
@@ -296,7 +296,9 @@ for(const el of[$('grip'),$('h'),$('ref')]){let y0=null,x0=0,h0=0,on=false,want=
 $('grip').addEventListener('keydown',e=>{const d=e.key==='ArrowUp'?40:e.key==='ArrowDown'?-40:0;if(d&&!wide()){e.preventDefault();resize($('txt').offsetHeight+d);settleOn()}});
 /* ---------- buttons ---------- */
 const ICO={p:'<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg>'};
-function ico(){const v=VO.on?VO.live:playing||running,h=VO.on&&VO.wait?'<i class="spin"></i>':v?ICO.s:ICO.p,b=$('play');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}b.setAttribute('aria-label',v?'Pause':VO.on?VO.name()+' reads '+STEPS[cur].r:T>=2?onward?'Play on from the next event':'Play this event again':'Play')}
+// Around the small player's play button: how far the event has come.
+const RING='<svg class="rg" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.500"/><circle id="rp" cx="29" cy="29" r="26.500" transform="rotate(-90 29 29)"/></svg>';let come=0;function ring(p=come){come=clamp(p,0,1);const e=$('rp');if(e){e.style.strokeDasharray=(come*166.504).toFixed(1)+' 170';e.style.opacity=come>.002?1:0}}
+function ico(){const v=VO.on?VO.live:playing||running,h=VO.on&&VO.wait?'<i class="spin"></i>':v?ICO.s:ICO.p,b=$('play');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h+RING;ring()}b.setAttribute('aria-label',v?'Pause':VO.on?VO.name()+' reads '+STEPS[cur].r:T>=2?onward?'Play on from the next event':'Play this event again':'Play')}
 function setPlay(v){playing=v;clearTimeout(hold);ico()}
 $('play').onclick=()=>{if(VO.on)return VO.press();if(playing||running){setPlay(false);if(running)halt()}else{setPlay(true);if(T<2)resume();else go(!onward?cur:cur===STEPS.length-1?0:cur+1)}};
 $('prev').onclick=()=>turn(cur-1);$('next').onclick=()=>turn(cur+1);
@@ -683,7 +685,7 @@ const VO=(()=>{
     return{i,parts,verses,P,sec:at_,over:Math.max(at_,P.at(-1)[1])}}
   const clock=t=>{let v=0;slow=1;for(const[a,b,x,y,n]of L.P){if(t<a)break;if(t<b&&!still.matches){slow=n/(b-a);return lerp(x,y,(t-a)/(b-a))}v=y}return v};
   /* ---- what shows ---- */
-  function dial(){const s=L?L.sec:0,t=Math.min(vt,s),v=s?Math.round(t/s*1000):0,a=s?mmss(t):'',b=s?mmss(s):'';$('sl').disabled=!s;if(+$('sl').value!==v)$('sl').value=v;if($('t0').textContent!==a)$('t0').textContent=a;if($('t1').textContent!==b)$('t1').textContent=b}
+  function dial(){const s=L?L.sec:0,t=Math.min(vt,s),v=s?Math.round(t/s*1000):0,a=s?mmss(t):'',b=s?mmss(s):'';$('sl').disabled=!s;if(+$('sl').value!==v)$('sl').value=v;ring(s?t/s:0);if($('t0').textContent!==a)$('t0').textContent=a;if($('t1').textContent!==b)$('t1').textContent=b}
   function label(){let x='';vk=-1;if(L&&vt>0&&L.verses.length>1){while(vk+1<L.verses.length&&L.verses[vk+1][0]<=vt+.12)vk++;vk=Math.max(0,vk);const[,c,v]=L.verses[vk];x=RANGE[cur].some(q=>q[0]!==c)?` · now ${c}:${v}`:` · verse ${v}`}
     const e=$('now');if(e&&seen!==x){e.textContent=seen=x;const s=$('st');if(s)s.hidden=!!x}else if(e&&!e.textContent)e.textContent=x}
   const verse=()=>L&&vk>=0&&vt>0?L.verses[vk].slice(1).join(':'):'';
@@ -692,16 +694,18 @@ const VO=(()=>{
     chip($('onw'),ONW[onward?0:1],onward?'Play on':'This event',onward,onward?'Playing on from event to event. Tap to stop after each one':'Stopping after this event. Tap to play on to the end');
     $('veda').hidden=!v;if(v){const n=name();chip($('veda'),SPK[want?0:1],want?n:n+' off',want,want?n+' reads the passage. Tap for a quick, silent run':n+' is off. Tap to have the passage read')}
     $('card').classList.toggle('voiced',on());$('sl').setAttribute('aria-label',on()?'Move through the reading of this event':'Move through this event');if(!on()){$('sl').disabled=false;$('t0').textContent=$('t1').textContent=''}ico();dialAll()}
-  const dialAll=()=>on()?dial():($('sl').value=Math.round(toV(T)*1000));
+  const dialAll=()=>{if(on())return dial();const v=toV(T);$('sl').value=Math.round(v*1000);ring(v)};
   function say(x){const e=$('say');clearTimeout(sayT);e.textContent=x;e.hidden=!x;if(x)sayT=setTimeout(()=>e.hidden=true,7000)}
   const light_=async v=>{try{if(v){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{const l=lamp;lamp=null;await l?.release?.()}}catch(e){lamp=null}};
   const save=()=>{if(L&&vt>4&&vt<L.sec-4)keep('journey-spot',JSON.stringify({r:STEPS[cur].r,t:Math.round(vt)}));else keep('journey-spot',null)};
   /* ---- the sound ---- */
   function prime(){TAPE.hush();rate=TAPE.pace();if(!primed){vo.src=HUSH;vo.play().then(()=>primed=true,()=>{})}} // iPhones only let a sound start later if this one started with the tap
   // Only the verses wanted, cut out of the chapter and played from their start. Safari does not know how long a chapter is until it has played for a while, so asking it to jump to a verse does nothing.
-  async function cue(p,x){const my=me,d=await tape(p.c);if(me!==my)return false;const n=d.at.length-1,i=clamp(Math.floor(x/d.step),0,n-1),j=clamp(Math.ceil(p.z/d.step),i+1,n),old=url;
-    over=false;base=i*d.step;len=(j-i)*d.step;url=URL.createObjectURL(new Blob([d.u.subarray(d.at[i],d.at[j])],{type:'audio/mpeg'}));vo.src=url;if(old)URL.revokeObjectURL(old);
-    vo.preservesPitch=true;vo.defaultPlaybackRate=vo.playbackRate=rate;await vo.play();primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
+  async function cue(p,x){const my=me,d=await tape(p.c);if(me!==my)return false;const n=d.at.length-1,i=clamp(Math.floor(x/d.step),0,n-1),j=clamp(Math.ceil(p.z/d.step),i+1,n);
+    over=false;base=i*d.step;len=(j-i)*d.step;const cut=new Blob([d.u.subarray(d.at[i],d.at[j])],{type:'audio/mpeg'});
+    // Skipping quickly, the player now and then refuses a sound that is fine. Asked again a moment later, it plays it.
+    for(let n=0;;n++)try{const was=url;url=URL.createObjectURL(cut);vo.src=url;if(was)URL.revokeObjectURL(was);vo.preservesPitch=true;vo.defaultPlaybackRate=vo.playbackRate=rate;await vo.play();break}catch(e){if(me!==my)return false;if(n>2||e?.name==='AbortError'||e?.name==='NotAllowedError')throw e;await new Promise(r=>setTimeout(r,90*(n+1)));if(me!==my)return false}
+    primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
   const failed=(e,c)=>{if(e?.name==='AbortError')return;halt();if(e?.name!=='NotAllowedError')say(TAPE.got(c)?`${name()}’s reading of Genesis ${c} could not load. Check the connection and try again.`:`Genesis ${c} is not recorded yet.`)};
   async function speak(t=vt){
     halt();const my=me={};live=busy=true;prime();ico();backTo();let c=RANGE[cur][0][0];const spin=setTimeout(()=>{if(me===my&&busy){wait=true;ico()}},450);
@@ -756,6 +760,7 @@ const VO=(()=>{
   if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;tapes.clear()})}
   return{get on(){return on()},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
+    nudge(d){if(!L||L.i!==cur)return;const t=clamp(vt+d,0,Math.max(0,L.sec-.4));if(live)speak(t);else{closePop();setPlay(false);scrub_(t)}},
     scrub(v){if(!L)return dial();const was=live;halt();drag=drag||was;closePop();setPlay(false);scrub_(v*L.sec)},
     hush(){if(live){halt();held=true}},stop_(){me=null;if(!vo.paused)vo.pause()},back(){if(held){held=false;speak(vt)}},
     begin(){paint();if(!on())return;const i=cur;make(i,false).then(l=>{if(cur!==i||L||!l)return;L=l;let o=null;try{o=JSON.parse(kept('journey-spot')||'null')}catch(e){}
@@ -792,9 +797,11 @@ const CLIP=(()=>{
 })();
 /* ---------- the floating player, when the phone is held sideways ---------- */
 function dress(){const on=slim();document.documentElement.classList.toggle('slim',on);if(!on)$('card').style.transform='';try{const e=edge();if(e){inset=e;inset.on=true;document.documentElement.style.setProperty('--il',inset.l+'px')}}catch(e){}}
-function moor(){if(!slim())return;const b=barAt();$('card').style.transform=`translate3d(${b.x}px,${b.y}px,0)`;document.documentElement.classList.toggle('up',b.y<70)}
+function moor(){if(!slim())return;const b=barAt(),t=$('tl').offsetWidth/2+10,c=b.x+b.w/2;$('card').style.transform=`translate3d(${b.x}px,${b.y}px,0)`;$('card').style.setProperty('--tx',Math.round(clamp(c,inset.l+t,Math.max(inset.l+t,vw-inset.r-t))-c)+'px');document.documentElement.classList.toggle('up',b.y<112)}
+let nameT=0;function named(){clearTimeout(nameT);if(!slim())return;moor();document.documentElement.classList.add('named');nameT=setTimeout(()=>document.documentElement.classList.remove('named'),3600)}
+$('bk').onclick=()=>VO.nudge(-15);$('fw').onclick=()=>VO.nudge(15);
 function refit(){V=plan(cur);if(running||VO.live)return;if(!moved&&!spot)fly(camAt(T),null,true);else again()}
-function tuck(on){fold=on;try{localStorage.setItem('journey-fold',on?'1':'0')}catch(e){}closePop();const c={...cam};size();if(!moved&&!spot&&!running)cam=clampCam(c);refit();if(!still.matches)$('card').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});$(on?'untuck':'tuck').focus({preventScroll:true})}
+function tuck(on){fold=on;try{localStorage.setItem('journey-fold',on?'1':'0')}catch(e){}closePop();const c={...cam};size();if(on)named();if(!moved&&!spot&&!running)cam=clampCam(c);refit();if(!still.matches)$('card').animate([{opacity:0},{opacity:1}],{duration:260,easing:'ease-out'});$(on?'untuck':'tuck').focus({preventScroll:true})}
 $('tuck').onclick=()=>tuck(true);$('untuck').onclick=()=>tuck(false);$('tl').onclick=()=>$('list').onclick();
 { // drag it by anything but its slider; a tap is still a tap
   const c=$('card');let p=null;
