@@ -1349,7 +1349,9 @@ function ask({h,p,b,x='',cancel='Cancel'}){askOff();$('ask').innerHTML=`<div cla
 const cash=(n,down)=>{const c=Math.max(down?0:1,Math[down?'floor':'ceil'](n*.008));return c<100?c+'¢':'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
 async function xi(path,key,o={}){let r;try{r=await fetch(XI+path,{...o,headers:{'xi-api-key':key,...(o.body&&!(o.body instanceof FormData)?{'Content-Type':'application/json'}:{})}})}catch{throw Object.assign(Error('No connection to ElevenLabs.'),{code:0})}
   if(r.ok)return r;let d={};try{d=(await r.json()).detail||{}}catch{}throw Object.assign(Error(typeof d==='string'?d:d.message||'ElevenLabs said '+r.status),{code:r.status,status:d.status||d.code||''})}
-const spoken=async(b,c)=>{const d=await textOf(b.id);return(b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`)+'\n\n'+(d.t?.[c]?d.t[c]+'\n\n':'')+d.c[c-1].filter(Boolean).join(' ').replace(/\n/g,' ')};
+// Her first recordings open with the name of the chapter. It is no longer recorded, and where it was, it is skipped.
+const opening_=(b,c)=>b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`;
+const spoken=async(b,c)=>{const d=await textOf(b.id);return(d.t?.[c]?d.t[c]+'\n\n':'')+d.c[c-1].filter(Boolean).join(' ').replace(/\n/g,' ')};
 function pieces(t,n=1000){const o=[];let s=t.trim();while(s.length>n){const c=s.slice(0,n);let e=Math.max(...['. ','? ','! '].map(x=>c.lastIndexOf(x)));if(e<n/3)e=Math.max(c.lastIndexOf('; '),c.lastIndexOf(': '));if(e<n/3)e=c.lastIndexOf(' ');if(e<1)e=n-1;o.push(s.slice(0,e+1).trim());s=s.slice(e+1).trim()}if(s)o.push(s);return o}
 async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return toast(FAM.why(e))}if(k)return then(k);
   const save=async v=>{v=(v||'').trim();if(!v)return withKey(then);work('Checking the key');
@@ -1537,26 +1539,32 @@ const SKIP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5v14L8.500 
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 
 // ---- What plays: one chapter after another, through the book, or through the section when it was opened from a wheel.
-const prep=async x=>{const b=await sound(`bsb/${x.b.id}/${pad(x.c)}.${takeOf(x.b,x.c)}.mp3`),w=whole(new Uint8Array(await b.arrayBuffer()));return{...w,url:URL.createObjectURL(new Blob([w.u],{type:'audio/mpeg'}))}},idOf=x=>x.b.id+x.c;
+// a0: where the chapter itself starts, past "Genesis, chapter 15." url: from there, after a short breath, for when it follows another.
+const unpack=async x=>{const v=takeOf(x.b,x.c),[b,w]=await Promise.all([sound(`bsb/${x.b.id}/${pad(x.c)}.${v}.mp3`),timesFor(x.b,x.c,v)]),d=whole(new Uint8Array(await b.arrayBuffer())),s=w?.[toks(opening_(x.b,x.c)).length];return{...d,a0:d.at&&s>.2?Math.max(0,s-.13):0}},
+  prep=async x=>{const d=await unpack(x),i=d.at?Math.ceil(d.a0/d.step):0,q=d.at?Nod.quiet(d.u,.6):null;return{...d,b0:q?i*d.step-q.s:0,url:URL.createObjectURL(new Blob(q?[q.u,d.u.subarray(d.at[i])]:[d.u],{type:'audio/mpeg'}))}},idOf=x=>x.b.id+x.c;
 function playFrom(k,x,t=0){if(SND)endSnd();film().catch(()=>{});SND={k:typeof k==='number'?k:null,b:x.b,c:x.c};LV={view:'play',b:x.b,c:x.c,k:x.b.s};media(true);tapeAt(x,t)}
 // The clock of the chapter. Back to where it was left, the chapter is cut there and played from that point: Safari does not know how long
 // a recording is until it has played, and ignores a jump before that. So what plays may start partway, at SND.base.
-const nowS=()=>(SND?.base||0)+au.currentTime;
+const nowS=()=>Math.max(0,(SND?.base||0)+au.currentTime);
 function cutAt(x){const T=SND,d=T.d;T.reel=null;Nod.soon();const i=Math.max(0,Math.min(d.at.length-2,Math.ceil(x/d.step)));if(T.url)URL.revokeObjectURL(T.url);T.want=null;T.base=i*d.step;au.src=T.url=URL.createObjectURL(new Blob([d.u.subarray(d.at[i])],{type:'audio/mpeg'}))}
-function seekTo(x,held){const T=SND;if(!T)return;
+function seekTo(x,held){const T=SND;if(!T)return;x=Math.max(x,T.d?.a0||0);
   if(T.reel){if(held)return void(T.want=x);if(document.hidden)x=Nod.within(x);else{const on=!au.paused;cutAt(x);if(on)au.play().catch(()=>{});return}}
   const r=x-(T.base||0);if(r>=0){T.want=null;au.currentTime=r}else if(held)T.want=x;else{const on=!au.paused;cutAt(x);if(on)au.play().catch(()=>{})}}
-// The next chapter is unpacked while this one plays, and started in the same breath as this one ends.
-async function tapeAt(x,t=0){if(document.hidden&&SND.reel&&Nod.jump(x))return;const T=SND,n=T.next?.id===idOf(x)?T.next:{id:idOf(x),p:prep(x)},me=T.me={};T.b=x.b;T.c=x.c;T.sec=T.base=0;T.want=null;T.over=T.bad=false;T.reel=null;T.wait=!n.done;if(T.url)URL.revokeObjectURL(T.url);T.url='';const mine=()=>SND===T&&T.me===me;
-  const start=d=>{T.wait=false;T.d=d;T.url=d.url;T.sec=d.sec;if(t>1&&d.at)cutAt(Math.min(t,d.sec-1));else au.src=d.url;const p=au.play();awake(true);return p};
-  try{if(n.done){paintListen();await start(n.done)}else{au.src=HUSH;au.play().catch(()=>{});paintListen();const d=await n.p;if(!mine())return URL.revokeObjectURL(d.url);await start(d)}}
+// Back 15 seconds carries over into the chapter before. Pressed again while that one is still coming, it goes back further.
+function back15(){const T=SND;if(!T)return;if(T.wait){if(T.tail<0)T.tail-=15;return}if(T.over)return void tapeAt(T,-15);const z=T.d?.a0||0,x=nowS()-15-z,y=x<-.5?nextTo(-1):null;if(!y)return seekTo(z+Math.max(0,x));
+  if(document.hidden&&T.reel){if(!Nod.jump(y,x))seekTo(z);return}tapeAt(y,x,{still:au.paused})}
+// The next chapter is unpacked while this one plays, and started in the same breath as this one ends. The one before is kept too.
+// t: seconds in, or below zero, counted from its end. flow: it follows the one before by itself. still: paused, and it stays so.
+async function tapeAt(x,t=0,{flow,still}={}){if(document.hidden&&SND.reel&&Nod.jump(x))return;const T=SND,id=idOf(x),old=T.d&&!T.wait?{id:idOf(T),d:T.d}:T.prev,n=T.next?.id===id?T.next:old?.id===id&&old.d.at&&!flow?{id,done:{...old.d,url:''}}:{id,p:prep(x)},me=T.me={};T.prev=old;T.tail=t<0?t:null;T.b=x.b;T.c=x.c;T.sec=T.base=0;T.want=null;T.over=T.bad=false;T.reel=null;T.wait=!n.done;if(T.url)URL.revokeObjectURL(T.url);T.url='';const mine=()=>SND===T&&T.me===me;
+  const start=d=>{T.wait=false;T.d=d;T.url=d.url;T.sec=d.sec;const s=T.tail<0?d.sec+T.tail:t>1?Math.min(t,d.sec-1):0;T.tail=null;if(d.at&&!flow)cutAt(Math.max(s,d.a0));else{T.base=d.b0;au.src=d.url}if(still)return;const p=au.play();awake(true);return p};
+  try{if(n.done){paintListen();await start(n.done)}else{if(still)au.pause();else{au.src=HUSH;au.play().catch(()=>{})}paintListen();const d=await n.p;if(!mine())return URL.revokeObjectURL(d.url);await start(d)}}
   catch(e){if(!mine())return;if(e.name==='NotAllowedError')return paintListen();if(e.name==='AbortError'||e.name==='NotSupportedError'&&T.url&&(T.odd||0)<8)return;T.wait=false;T.bad=true;au.pause();return paintListen()}
   if(!mine())return;paintListen();spot();ahead(T);Nod.soon()}
 function ahead(T){T.next=null;const y=nextTo(1);if(y){const m=T.next={id:idOf(y),p:prep(y)};m.p.then(d=>m.done=d,()=>{if(T.next===m)T.next=null})}}
 const beside_=(T,d)=>{const q=lane(laneOf(T)),i=q.findIndex(x=>x.b===T.b&&x.c===T.c);return q[i+d]},nextTo=d=>beside_(SND,d);
 function spot(){const T=SND;if(!T||T.over)return;T.saved=nowS();const o=JSON.stringify({b:T.b.id,c:T.c,t:Math.floor(T.wait?0:T.saved)});try{localStorage.setItem(spotKey(T.b),o);localStorage.setItem(spotKey(T.b.s),o)}catch{}}
 function endSnd(){const T=SND;if(!T)return;if(!T.over)spot();SND=null;au.pause();au.removeAttribute('src');for(const u of[T.url,T.next?.done?.url])if(u)URL.revokeObjectURL(u);awake(!!REC);media(false);openPace(false)}
-au.onended=()=>{const T=SND;if(!T||au.src===HUSH)return;if(T.reel){Nod.roll();if(!SND)return;T.reel=null}const y=nextTo(1);if(Nod.closing())return Nod.night(au,{next:y||T});if(y)return void tapeAt(y);T.over=true;Nod.off();try{localStorage.removeItem(spotKey(T.b));localStorage.removeItem(spotKey(T.b.s))}catch{}if(!tapeUp())endSnd();else awake(!!REC);paintListen()};
+au.onended=()=>{const T=SND;if(!T||au.src===HUSH)return;if(T.reel){Nod.roll();if(!SND)return;T.reel=null}const y=nextTo(1);if(Nod.closing())return Nod.night(au,{next:y||T});if(y)return void tapeAt(y,0,{flow:true});T.over=true;Nod.off();try{localStorage.removeItem(spotKey(T.b));localStorage.removeItem(spotKey(T.b.s))}catch{}if(!tapeUp())endSnd();else awake(!!REC);paintListen()};
 // Now and then the iPhone's player refuses a sound that is fine. Asked again a moment later, it takes it.
 au.onerror=()=>{const T=SND;if(!T||T.wait||!T.url||au.src===HUSH||au.currentTime>.05||(T.odd=(T.odd||0)+1)>8)return;const u=T.url;setTimeout(()=>{if(SND!==T||T.url!==u||!au.error)return;const on=!au.paused;au.src=u;if(on)au.play().catch(()=>{})},90*T.odd)};
 au.addEventListener('playing',()=>{if(SND)SND.odd=0});
@@ -1567,8 +1575,8 @@ window.Tape={talk:null,seen:null,got:c=>!!takeOf(BY.GEN,c),who:c=>voiceName(take
   hush:()=>{if(SND){endSnd();paintListen()}}};
 au.ontimeupdate=()=>{Nod.roll();tick();Nod.hear()};
 const press=()=>{const T=SND;if(!T)return;if(T.over)return void tapeAt(lane(laneOf(T))[0]||T);if(T.bad)return void tapeAt(T,T.saved||0);if(T.wait)return;au.paused?au.play().catch(()=>{}):au.pause()};
-const step=d=>{const T=SND;if(!T)return;const y=nextTo(d);if(d<0&&(nowS()>5||!y))return void tapeAt(T);if(y)tapeAt(y)};
-if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',()=>seekTo(Math.max(0,nowS()-15))],['seekforward',()=>seekTo(Math.min(total(),nowS()+15))]])navigator.mediaSession.setActionHandler(k,f)}catch{}
+const step=d=>{const T=SND;if(!T)return;const y=nextTo(d);if(d<0&&(nowS()-(T.d?.a0||0)>5||!y))return void tapeAt(T);if(y)tapeAt(y)};
+if('mediaSession'in navigator)try{for(const[k,f]of[['play',()=>au.play()],['pause',()=>au.pause()],['seekbackward',back15],['seekforward',()=>seekTo(Math.min(total(),nowS()+15))]])navigator.mediaSession.setActionHandler(k,f)}catch{}
 const media=on=>{if('mediaSession'in navigator)for(const[k,d]of[['nexttrack',1],['previoustrack',-1]])try{navigator.mediaSession.setActionHandler(k,on?()=>step(d):null)}catch{}};
 // Keep the screen on while it plays or records, so the phone does not stop it halfway.
 let lamp=null;async function awake(on){try{if(on){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{await lamp?.release?.();lamp=null}}catch{lamp=null}}
@@ -1590,7 +1598,7 @@ function openListen(o){if(fly||tapeUp())return;if(SND&&!SND.over&&o.b===SND.b&&o
   if(o.k!=null)LV={view:'books',k:o.k,b:null,c:1};
   else{const x={b:o.b,c:o.c};if(takeOf(o.b,o.c)){const s=spotAt(o.b);playFrom(o.b,x,s&&s.c===o.c&&s.t>5?s.t:0)}else LV={view:REC?.b===o.b?'rec':'offer',b:o.b,c:o.c,k:o.b.s}}
   const l=raiseListen();fillListen(l);fitL(l);lead(l);glIn(l.card,l.veil);l.ttl.focus({preventScroll:true});if(LV.view==='offer')prime()}
-function raiseListen(){const l=layer('listen','listen');STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);opening=false;l.body.addEventListener('click',tapListen);l.rgt.addEventListener('click',()=>popOut());l.body.addEventListener('input',e=>{if(e.target.id==='tk'){SND.grab=true;seekTo(+e.target.value,true);$('t0').textContent=clock(+e.target.value)}});l.body.addEventListener('change',()=>{if(!SND)return;SND.grab=false;if(SND.want!=null)seekTo(SND.want)});return l}
+function raiseListen(){const l=layer('listen','listen');STK.push(l);$('panel').hidden=false;$('panel').append(l.lay);crown(l);opening=false;l.body.addEventListener('click',tapListen);l.rgt.addEventListener('click',()=>popOut());l.body.addEventListener('input',e=>{if(e.target.id==='tk'){SND.grab=true;seekTo(+e.target.value,true);$('t0').textContent=clock(Math.max(0,+e.target.value-(SND.d?.a0||0)))}});l.body.addEventListener('change',()=>{if(!SND)return;SND.grab=false;if(SND.want!=null)seekTo(SND.want)});return l}
 function paintListen(){const l=topmost('listen');if(l)fillListen(l);paintPill();paintPlay()}
 const barOf=(a,b)=>Math.max(0,Math.min(100,b>0?a*100/b:0)).toFixed(2)+'%';
 function fillListen(l){if(SND&&LV.view==='play'){LV.b=SND.b;LV.c=SND.c;LV.k=SND.b.s}if(LV.view==='play'&&!SND)LV.view='offer';if(LV.view==='offer'&&REC?.b===LV.b)LV.view='rec';if(LV.view==='rec'&&REC?.b!==LV.b)LV.view='offer';
@@ -1607,14 +1615,14 @@ function fillListen(l){if(SND&&LV.view==='play'){LV.b=SND.b;LV.c=SND.c;LV.k=SND.
   if(v==='offer'){const h=offerHtml(b);if(l.lx!==h){l.lx=h;$('lx').innerHTML=h}}
   drawArt(l);fillWords(l);Nod.show();tick()}
 const sayRec=()=>{const R=REC,e=(Date.now()-R.t0)/1000,m=R.did>3000?Math.ceil(e/R.did*(R.sum-R.did)/60):0;return`${R.done} of ${pl(R.list.length,'chapter')}${m?`, about ${pl(m,'minute')} left`:''}`};
-function tick(){const T=SND;if(!T)return;const n=total(),on=!T.over&&!T.wait&&n>1&&au.src!==HUSH;if($('tk')&&on){$('tk').max=n;if(!T.grab)$('tk').value=nowS();if(!T.grab||T.want==null)$('t0').textContent=clock(Math.min(nowS(),n));$('t1').textContent=clock(n);const l=topmost('listen');if(l&&PN===l)drawArt(l);trail()}
+function tick(){const T=SND;if(!T)return;const n=total(),on=!T.over&&!T.wait&&n>1&&au.src!==HUSH;if($('tk')&&on){const z=T.d?.a0||0;$('tk').min=z;$('tk').max=n;if(!T.grab)$('tk').value=nowS();if(!T.grab||T.want==null)$('t0').textContent=clock(Math.max(0,Math.min(nowS(),n)-z));$('t1').textContent=clock(n-z);const l=topmost('listen');if(l&&PN===l)drawArt(l);trail()}
   if(!$('pill').hidden)come(on?barOf(nowS(),n):'0');if(on&&Math.abs(nowS()-(T.saved||0))>5)spot()}
 function fillBooks(l){const k=LV.k,s=spotAt(k),q=lane(k);named(l,'Listen to '+SECT[k][0]);
   const h=(q.length?`<button class="go" data-l="keep">${I('head')}<span>${s?'Keep listening from '+esc(chName(s)):'Play from '+esc(chName(q[0]))}</span></button>`:'')+'<div class="grp">'+B.filter(b=>b.s===k).map(b=>{const n=taped(b).length,on=REC?.b===b,all_=n===b.n;return`<button class="li ch" data-bk="${b.id}"${!FAM.edit&&!n?' disabled':''}><span>${esc(b.name)}<span class="note num" style="display:block">${on?'Recording, '+sayRec():all_?'All recorded':FAM.edit?(n?`${n} of ${b.n} recorded, the rest about ${cash(costOf(b,lacking(b)))}`:LEN?'Record it for about '+cash(costOf(b,lacking(b))):pl(b.n,'chapter')):n?`${n} of ${b.n} recorded`:'Not recorded yet'}</span></span>${n?EAR(all_?2:1):''}</button>`}).join('')+'</div>';
   if(l.lx!==h){l.lx=h;$('lb').innerHTML=h}}
 function tapListen(e){const x=e.target.closest('button'),id=x?.id,d=x?.dataset.l;if(!x)return;const b=LV.b;
   if(x.dataset.bk){const y=BY[x.dataset.bk],s=spotAt(y),q=taped(y);if(REC?.b===y)LV={view:'rec',b:y,c:1,k:y.s};else if(q.length===y.n||!FAM.edit){if(SND&&!SND.over&&SND.b===y){LV={view:'play',b:y,c:SND.c,k:y.s};return paintListen()}const z=s||q[0];return playFrom(y,z,z.t||0)}else LV={view:'offer',b:y,c:lacking(y)[0],k:y.s};paintListen();if(LV.view==='offer')prime();return}
-  if(id==='tp')press();else if(id==='tm')seekTo(Math.max(0,nowS()-15));else if(id==='tf')seekTo(Math.min(total(),nowS()+15));else if(id==='tprev')step(-1);else if(id==='tnext')step(1);
+  if(id==='tp')press();else if(id==='tm')back15();else if(id==='tf')seekTo(Math.min(total(),nowS()+15));else if(id==='tprev')step(-1);else if(id==='tnext')step(1);
   else if(d==='again')press();else if(d==='close')shutP();else if(d==='voice')pickVoice(b);else if(d==='books'){LV={...LV,view:'books',own:true};holdStill(true);paintListen()}
   else if(d==='keep'){const s=spotAt(LV.k),z=s||lane(LV.k)[0];if(SND&&!SND.over&&SND.b===z.b&&SND.c===z.c){LV={view:'play',b:z.b,c:z.c,k:z.b.s};return paintListen()}playFrom(LV.k,z,z.t||0)}else if(d==='some'){const q=taped(b),s=spotAt(b);playFrom(b,s||q.find(y=>y.c>=LV.c)||q[0],s?.t||0)}
   else if(d==='rec')askRecord(b,LV.list?.length?LV.list:lacking(b));else if(d==='stop')ask({h:'Stop recording '+b.name+'?',p:'Finished chapters are saved, and you will not pay for them again.',b:[['Stop',()=>{if(REC){REC.stop=true;paintListen()}}]],cancel:'Keep recording'})}
@@ -1651,7 +1659,7 @@ async function readOut(R,j){const bits=[],{b,v}=R;let words=[],at0=0;for(let i=0
       const o=await patient(R,async()=>{let x;try{x=await send(ctx)}catch(e){if(e.code!==400&&e.code!==422||!Object.keys(ctx).length)throw e;x=await send({})}return x.json()}),a=o.alignment;got={a:o.audio_base64,w:a?startsOf(j.ps[i],a.characters||[],a.character_start_times_seconds||[]):null};try{await box?.put(id,new Response(JSON.stringify(got),{headers:{'Content-Type':'application/json'}}))}catch{}}
     const one=whole(got?Uint8Array.from(atob(got.a),x=>x.charCodeAt(0)):new Uint8Array(bit));words=words&&got?.w?words.concat(got.w.map(t=>Math.round((t+at0)*100)/100)):null;at0+=one.sec;bits.push(one.u);R.did+=j.ps[i].length;paintListen()}
   const u=new Uint8Array(bits.reduce((m,x)=>m+x.length,0));let at=0;for(const x of bits){u.set(x,at);at+=x.length}return{u,w:words}}
-async function store(R,j,{u,w}){const{b,v}=R,path=`bsb/${b.id}/${pad(j.c)}.${v.id}.mp3`;if(w)await saveTimes(b,j.c,v.id,w);await patient(R,()=>FAM.putBytes(path,u,`Recording ${b.name} ${j.c}`));const l=((made[b.id]??={})[j.c]??=[]);if(!l.includes(v.id))l.push(v.id);showEars();
+async function store(R,j,{u,w}){const{b,v}=R;if(w)w=[...toks(opening_(b,j.c)).map(()=>0),...w];const path=`bsb/${b.id}/${pad(j.c)}.${v.id}.mp3`;if(w)await saveTimes(b,j.c,v.id,w);await patient(R,()=>FAM.putBytes(path,u,`Recording ${b.name} ${j.c}`));const l=((made[b.id]??={})[j.c]??=[]);if(!l.includes(v.id))l.push(v.id);showEars();
   try{const box=await caches.open(STORE);await box.put('/'+path,new Response(new Blob([u],{type:'audio/mpeg'})));for(let i=0;i<j.ps.length;i++)await box.delete(`/piece/bsb/${v.id}/${b.id}/${pad(j.c)}/${i}-${j.ps[i].length}`)}catch{}}
 async function stopped(R){const{b,err:e}=R,s=(e.status||'')+' '+e.message,n=R.done,kept_=`${n?`${pl(n,'chapter')} of ${b.name} ${n===1?'is':'are'} saved. `:''}You will not pay twice for anything that finished.`,go=async()=>{let k=null;try{k=await FAM.key()}catch{}k?record(b,lacking(b).length?lacking(b):R.list,k):askRecord(b,lacking(b))},again=['Keep going',go];if(!tapeUp()||LV?.b===b)LV={view:'offer',b,c:LV?.b===b?LV.c:1,k:b.s};paintListen();
   if(/quota|credits|payment/i.test(s)||e.code===402){await plan(R.key).catch(()=>{});paintListen();return topUp('ElevenLabs ran out of credits',kept_+' Top up and it picks up where it stopped.','I topped up, keep going',go)}
@@ -1705,7 +1713,7 @@ async function saveTimes(b,c,v,w){await patient(REC||{},()=>FAM.putBytes(timePat
 async function timesFor(b,c,v){if(!timed.has(timeKey(b,c,v)))return null;try{const j=JSON.parse(await(await sound(timePath(b,c,v))).text());return Array.isArray(j.w)?j.w:null}catch{return null}}
 // Phrases: they break where the voice does, at a stop or a comma, and are never long.
 async function linesOf(b,c){const d=await textOf(b.id),out=[];let n=0;const add=(t,v,k='')=>{const w=toks(t);let from=0,len=0,rest=w.reduce((a,x)=>a+x.length+1,0),first=true;w.forEach((x,i)=>{len+=x.length+1;rest-=x.length+1;const end=/[.;:?!][^\w]*$/.test(x),com=/[,—][^\w]*$/.test(x);if(i===w.length-1||rest>12&&(end&&len>=16||com&&len>=30||len>=64)){out.push({v:first?v:0,k,at:n+from,w:w.slice(from,i+1)});from=i+1;len=0;first=false}});n+=w.length};
-  add(b.id==='PSA'?`Psalm ${c}.`:`${b.name}, chapter ${c}.`,0,'hd');if(d.t?.[c])add(d.t[c],0,'hd');d.c[c-1].forEach((t,i)=>t&&add(t,i+1));return{lines:out,n}}
+  add(opening_(b,c),0,'hd');if(d.t?.[c])add(d.t[c],0,'hd');d.c[c-1].forEach((t,i)=>t&&add(t,i+1));return{lines:out,n}}
 
 // The colours of the picture, far out of focus, behind the words. Made small once, so nothing has to blur while the words move.
 function haze(m){const a=document.createElement('canvas'),b=document.createElement('canvas');a.width=9;a.height=10;b.width=72;b.height=80;const x=a.getContext('2d'),y=b.getContext('2d');x.drawImage(m,0,0,9,10);y.imageSmoothingQuality='high';y.drawImage(a,-8,-8,88,96);y.fillStyle='#0a0a0c8c';y.fillRect(0,0,72,80);return b}
@@ -1762,15 +1770,15 @@ const Nod=(()=>{const LINE='Sleep timer is up. <break time="1.0s" /> Here is a v
   const quiet=(h,s)=>{const br=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320][h[2]>>4],sr=[44100,48000,32000][h[2]>>2&3],n=Math.floor(144000*br/sr),k=Math.max(1,Math.round(s*sr/1152)),o=new Uint8Array(n*k);for(let i=0;i<k;i++)o.set([255,251,h[2]&253,h[3]],i*n);return{u:o,s:k*1152/sr}};
   function stitch(cuts,tail,stop){const bits=[],segs=[];let t=0;for(const q of cuts){const d=q.d,n=d.at.length-1,i=Math.max(0,Math.min(n-1,Math.ceil(q.from/d.step-.001))),j=Math.max(i+1,Math.min(n,Math.floor(q.to/d.step)));bits.push(d.u.subarray(d.at[i],d.at[j]));segs.push({...q,f0:t,base:i*d.step-t});t+=(j-i)*d.step;segs.at(-1).f1=t;if(q.gap){const g=quiet(d.u,q.gap);bits.push(g.u);t+=g.s}}
     const end=segs.at(-1).f1;if(tail)bits.push(calm(tail));else if(stop)bits.push(quiet(cuts[0].d.u,3).u);return{url:URL.createObjectURL(new Blob(bits,{type:'audio/mpeg'})),segs,end,n:0}}
-  const soon=(ms=500)=>{clearTimeout(bt);if(mode&&SND)bt=setTimeout(bake,ms)},GAP=.35;
+  const soon=(ms=500)=>{clearTimeout(bt);if(mode&&SND)bt=setTimeout(bake,ms)},GAP=.6;
   async function bake(){const T=SND,my=bk={},R0=T?.reel;if(!mode||!T||T.over||T.bad){if(!heart){pend=false;show()}return}if(document.hidden)return;if(T.wait||!T.d?.at)return soon(600);
     if(R0&&!R0.off&&(!R0.stop||R0.sign||!bid?.u)){pend=false;return show()}
     pend=true;show();const ok=()=>bk===my&&SND===T&&!!mode,b0=T.b,c0=T.c,ends=mode==='end',E=nowS()+left/1000*pace,got=new Map();
-    const raw=y=>{const k=idOf(y);if(!got.has(k)){const p=T.next?.id===k?T.next.p:sound(`bsb/${y.b.id}/${pad(y.c)}.${takeOf(y.b,y.c)}.mp3`).then(async b=>whole(new Uint8Array(await b.arrayBuffer())));p.catch(()=>{});got.set(k,p)}return got.get(k)};
+    const raw=y=>{const k=idOf(y);if(!got.has(k)){const p=T.next?.id===k?T.next.p:unpack(y);p.catch(()=>{});got.set(k,p)}return got.get(k)};
     try{const cuts=[];let x={b:T.b,c:T.c},d=T.d,t=0,stop=false;
-      for(;;){if(ends||E-t<d.sec){const s=ends?null:await starts_(x,d.sec),q=s?.find(v=>v>Math.max(E-t,0)+.25);cuts.push({x,d,from:0,to:q==null?d.sec:q-.17,next:q==null});stop=true;break}
-        const y=beside_({k:T.k,...x},1);cuts.push({x,d,from:0,to:d.sec,next:true,gap:y?GAP:0});t+=d.sec+GAP;if(!y)break;let z=y;for(let i=0;i<3&&z;i++){raw(z);z=beside_({k:T.k,...z},1)}
-        try{d=await raw(y)}catch{break}if(!ok())return;if(!d.at)break;x=y}
+      for(;;){if(ends||E-t<d.sec){const s=ends?null:await starts_(x,d.sec),q=s?.find(v=>v>Math.max(E-t,0)+.25);cuts.push({x,d,from:d.a0||0,to:q==null?d.sec:q-.17,next:q==null});stop=true;break}
+        const y=beside_({k:T.k,...x},1);cuts.push({x,d,from:d.a0||0,to:d.sec,next:true,gap:y?GAP:0});t+=d.sec+GAP;if(!y)break;let z=y;for(let i=0;i<3&&z;i++){raw(z);z=beside_({k:T.k,...z},1)}
+        try{d=await raw(y)}catch{break}if(!ok())return;if(!d.at)break;t-=d.a0||0;x=y}
       await Promise.race([gp,nap(25000)]);if(!ok())return;
       if(document.hidden)return;if(T.b!==b0||T.c!==c0||T.wait||!ends&&Math.abs(nowS()+left/1000*pace-E)>1.5)return soon(300);
       const now=nowS();if(cuts.length===1&&now>cuts[0].to-.15){if(!ends)return soon(20);cuts[0].to=Math.min(T.d.sec,now+.15)}cuts[0].from=now;
@@ -1782,12 +1790,12 @@ const Nod=(()=>{const LINE='Sleep timer is up. <break time="1.0s" /> Here is a v
   // The timer is off again, so what plays must not stop where it was going to.
   function undo(){const T=SND;if(!T?.reel)return;const on=!au.paused;cutAt(nowS());if(on)au.play().catch(()=>{});ahead(T)}
   // Which chapter of the night it is in now. Woken after hours, it goes straight to the right one.
-  function roll(){const T=SND,R=T?.reel;if(!R)return;const t=au.currentTime,was=R.n;while(R.segs[R.n+1]?.f0<=t)R.n++;if(R.n!==was){const s=R.segs[R.n];T.b=s.x.b;T.c=s.x.c;T.d=s.d;T.sec=s.d.sec;T.base=s.base;T.want=null;T.me={};if(T.next?.done)URL.revokeObjectURL(T.next.done.url);T.next=null;paintListen();spot()}
+  function roll(){const T=SND,R=T?.reel;if(!R)return;const t=au.currentTime,was=R.n;while(R.segs[R.n+1]?.f0<=t)R.n++;if(R.n!==was){const s=R.segs[R.n];T.prev={id:idOf(T),d:T.d};T.b=s.x.b;T.c=s.x.c;T.d=s.d;T.sec=s.d.sec;T.base=s.base;T.want=null;T.me={};if(T.next?.done)URL.revokeObjectURL(T.next.done.url);T.next=null;paintListen();spot()}
     if(R.off)beat(0,null,Infinity,'off');else sync((R.due-t)/pace);   // off: another time was picked, and the night is being joined again
     if(R.stop&&(t>=R.end-.03||au.ended))night(au,{on:true})}
   function sync(s){if(!mode||mode==='end')return;const m=mins(),was=left>0;left=Math.max(0,s*1000);if(mins()!==m||was&&left<=0)show()}
   // On the lock screen, a chapter that is already in the night is jumped to, not started.
-  const jump=x=>{const R=SND?.reel,i=R?R.segs.findIndex(s=>s.x.b===x.b&&s.x.c===x.c):-1;if(i<0)return false;R.n=Math.min(R.n,Math.max(0,i-1));au.currentTime=R.segs[i].f0+.02;if(!i)T_back();return true},T_back=()=>{const T=SND,s=T.reel.segs[0];T.reel.n=0;T.b=s.x.b;T.c=s.x.c;T.d=s.d;T.sec=s.d.sec;T.base=s.base;paintListen()};
+  const jump=(x,t=0)=>{const R=SND?.reel,i=R?R.segs.findIndex(s=>s.x.b===x.b&&s.x.c===x.c):-1;if(i<0)return false;R.n=Math.min(R.n,Math.max(0,i-1));au.currentTime=Math.max(R.segs[i].f0+.02,t<0?R.segs[i].f1+t:0);if(!i)T_back();return true},T_back=()=>{const T=SND,s=T.reel.segs[0];T.reel.n=0;T.b=s.x.b;T.c=s.x.c;T.d=s.d;T.sec=s.d.sec;T.base=s.base;paintListen()};
   const within=x=>{const s=SND.reel.segs[SND.reel.n];return Math.max(s.base+s.f0+.02,Math.min(x,s.to-.6))};
   // The verses of the chapter that is playing, in seconds.
   async function starts_(x,sec){const v=takeOf(x.b,x.c);try{const[o,s]=await Promise.all([linesOf(x.b,x.c),timesFor(x.b,x.c,v)]),w=s?.length===o.n?s:guess(o.lines.flatMap(q=>q.w),sec);return o.lines.filter(q=>q.v>1).map(q=>w[q.at])}catch{return null}}
@@ -1827,7 +1835,7 @@ const Nod=(()=>{const LINE='Sleep timer is up. <break time="1.0s" /> Here is a v
     const c=$('ask').querySelector('.card');c.addEventListener('click',e=>{const x=e.target.closest('[data-nod]');if(x){set(x.dataset.nod==='end'?'end':+x.dataset.nod);askOff()}});
     $('nh').onclick=()=>{if(!bid?.url)return;if(!au.paused)au.pause();try{window.Tape.talk?.()}catch{}const a=new Audio(bid.url);a.play().catch(()=>{});$('nh').disabled=true;a.onended=()=>{if($('nh'))$('nh').disabled=false};const t=setInterval(()=>{if($('ask').hidden){a.pause();clearInterval(t)}else if(a.ended)clearInterval(t)},300)};if($('nr'))$('nr').onclick=()=>withKey(make)}
   window.Tape.sleep={on,open:()=>open(true),beat,rest,closing,night,face,say:spoken_,tell:f=>told=f,beats:f=>heart=f,stitch,sync,ends:()=>mode==='end',left:()=>left/1000,sign:()=>bid?.u||null,ready:()=>Promise.race([gp,nap(25000)]),wait:v=>{pend=v;show()},waits:()=>!!mode&&pend};au.addEventListener('pause',rest);
-  return{set,off,show,hear,roll,soon,jump,within,closing,night,wake,on,get state(){return{mode,left,goal,at,bid:bid?.id||'',making,why,pend,reel:SND?.reel?{n:SND.reel.n,end:SND.reel.end,due:SND.reel.due,stop:SND.reel.stop,sign:SND.reel.sign,segs:SND.reel.segs.map(s=>[s.x.b.id,s.x.c,+s.f0.toFixed(2),+s.f1.toFixed(2),+s.to.toFixed(2),!!s.next])}:null}},skip:ms=>{left=ms;const R=SND?.reel;if(R)R.off=true;kick()}}})();
+  return{quiet,set,off,show,hear,roll,soon,jump,within,closing,night,wake,on,get state(){return{mode,left,goal,at,bid:bid?.id||'',making,why,pend,reel:SND?.reel?{n:SND.reel.n,end:SND.reel.end,due:SND.reel.due,stop:SND.reel.stop,sign:SND.reel.sign,segs:SND.reel.segs.map(s=>[s.x.b.id,s.x.c,+s.f0.toFixed(2),+s.f1.toFixed(2),+s.to.toFixed(2),!!s.next])}:null}},skip:ms=>{left=ms;const R=SND?.reel;if(R)R.off=true;kick()}}})();
 // ---- The story board. The app came with a list of stories, each a first chapter and a name. The family can rename them and move where
 // they start. What they change lies over that list (see restack), so nothing they have read is touched: the log keeps chapters, not stories.
 const holds=(b,c)=>b.st.find(s=>s.cs.includes(c)),nameless=(b,a,z)=>(b.id==='PSA'?'Psalm':b.name)+' '+a+(z>a?'–'+z:'');
@@ -2313,7 +2321,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='6d7c05e762d0';let newer='',asked=Date.now();
+const BUILD='8c6492c405c2';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!SND&&!REC&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
