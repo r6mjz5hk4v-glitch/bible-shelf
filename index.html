@@ -150,7 +150,7 @@ main{padding-top:calc(18px + var(--t));overflow-x:clip}#v-tonight{margin-top:cal
 </style>
 
 <section id="v-journal" hidden><div class="top"><h1>Journal</h1><button class="lk" id="copy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-copy"/></svg>Copy all</button></div>
-<input id="find" type="search" placeholder="Search journal and prayers" aria-label="Search the journal"><div class="seg" id="fl"></div><div id="jlist" style="margin-top:16px"></div></section>
+<input id="find" type="search" placeholder="Search journal, prayers and notes" aria-label="Search the journal, prayers and notes"><div class="seg" id="fl"></div><div id="jlist" style="margin-top:16px"></div></section>
 </main>
 
 <style>
@@ -726,7 +726,7 @@ const signs=(id,c)=>(SIGN[id+'.'+c]||[]).map(t=>`<p class="sign">${esc(t).replac
 // Every book or chapter that goes with a story, for the line on Tonight.
 const alongside=s=>{const o=new Map();for(const c of s.cs)for(const t of SIGN[s.b.id+'.'+c]||[])if(!t.startsWith('Chronicles leaves'))for(const m of t.matchAll(LINK)){const b=BY[m[1].slice(0,3)],ch=m[1].slice(4).replace('-','–');if(!o.has(m[1]))o.set(m[1],b.id==='PSA'?'Psalm '+ch:/\d/.test(m[2])?b.name+' '+ch:m[2])}return[...o]};
 
-let nights={},day=today(),follow=true,ready=false,db=null,lastSum='',only='all';
+let nights={},day=today(),follow=true,ready=false,db=null,lastSum='',only='notes';
 const blank=()=>({ch:{},notes:'',prayer:'',seq:[]});
 const empty=n=>!count(n)&&!n.notes.trim()&&!n.prayer.trim();
 // Older nights kept kid quotes apart and had no order: quotes join the journal text, order falls back to the Bible's.
@@ -1043,12 +1043,16 @@ function paintProgress(){
     +`<div class="rings">${SECT.map((x,k)=>{const bs=B.filter(b=>b.s===k),d=bs.filter(b=>S.got(b)===b.n).length;return`<button class="rg" data-go="section-${k}">${ring(k,108,13,mid(108,d+' of '+bs.length,'books',17))}<span><b>${x[0]}</b><span class="note num" style="display:block">${S.sect[k]} of ${SUM[k]}<span class="sr"> chapters</span></span></span></button>`}).join('')}</div>`;
 }
 const what=n=>n.seq.map(k=>KEY[k].t).join(', ');
+// Journal, prayers, and the notes the family has left on verses. Every logged night is under Journal, with or without words, so it can always be edited.
+// While searching, each tab says how many it holds, since a search only shows the tab that is open.
 function paintJournal(){
-  $('fl').innerHTML=[['all','All'],['notes','Journal'],['prayer','Prayers']].map(f=>`<button data-f="${f[0]}" aria-pressed="${only===f[0]}">${f[1]}</button>`).join('');
-  const q=$('find').value.trim().toLowerCase(),show=k=>only==='all'||only===k;
-  const list=Object.keys(nights).sort().reverse().filter(d=>{const n=nights[d];if(empty(n)||only!=='all'&&!n[only])return false;return!q||[what(n),n.notes,n.prayer].join('\n').toLowerCase().includes(q)});
-  $('copy').disabled=!Object.keys(nights).length;
-  $('jlist').innerHTML=list.map(d=>{const n=nights[d];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">${I('pen')}Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${show('notes')&&n.notes?`<p>${esc(n.notes)}</p>`:''}${show('prayer')&&n.prayer?`<p><span class="note">Prayer</span>\n${esc(n.prayer)}</p>`:''}</article>`}).join('')||`<p class="note">${q||only!=='all'?'Nothing matches.':'Your nights appear here, newest first.'}</p>`;
+  const q=$('find').value.trim().toLowerCase(),has=(...x)=>!q||x.join('\n').toLowerCase().includes(q),days=Object.keys(nights).sort().reverse().filter(d=>!empty(nights[d])),vn=notesAll().sort((x,y)=>String(y.at).localeCompare(String(x.at)));
+  const L={notes:days.filter(d=>has(what(nights[d]),nights[d].notes)),prayer:days.filter(d=>nights[d].prayer&&has(what(nights[d]),nights[d].prayer)),verse:vn.filter(n=>has(nRef(n),n.t,n.by))},list=L[only];
+  $('fl').innerHTML=[['notes','Journal'],['prayer','Prayers'],['verse','Notes']].map(([k,t])=>`<button data-f="${k}" aria-pressed="${only===k}">${t}${q?` <span class="num">${L[k].length}</span>`:''}</button>`).join('');
+  $('copy').disabled=!days.length&&!vn.length;
+  $('jlist').innerHTML=(only==='verse'?list.length?`<div class="grp">${list.map(n=>nCard(n,true)).join('')}</div>`:''
+    :list.map(d=>{const n=nights[d],t=n[only];return`<article class="night"><div class="row"><p class="note">${fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><button class="lk" data-d="${d}" aria-label="Edit ${fmt(d,long)}">${I('pen')}Edit</button></div><h3>${esc(what(n)||'No reading')}</h3>${t?`<p>${esc(t)}</p>`:''}</article>`}).join(''))
+    ||`<p class="note">${q?'Nothing matches here.':{notes:'Your nights appear here, newest first.',prayer:'The prayers you write appear here, newest first.',verse:'None yet. Open a passage and hold a verse to add one.'}[only]}</p>`;
 }
 // The floor is redrawn at once when it shows, and a moment later when panels cover it.
 let flT=0;function paintFloor(){if(floor==='tonight')paintTop();if(floor==='progress')paintProgress();if(floor==='journal')paintJournal()}
@@ -1513,7 +1517,7 @@ $('verses').addEventListener('click',e=>{const v=e.target.closest('[data-v]');if
 const notesOf=k=>{const l=notesAll();return B.filter(b=>b.s===k).map(b=>[b,l.filter(n=>n.b===b.id)]).filter(x=>x[1].length)};
 const notesRow=k=>{const n=notesOf(k).reduce((m,x)=>m+x[1].length,0);return row('note','Notes',n?pl(n,'note')+' from the family':'None yet. Hold a verse to add one',`data-go="notes-${k}"`)};
 const noteHtml=k=>{const l=notesOf(k);return`${l.map(([b,x])=>`<div class="wh"><h3>${full(b)}</h3><span class="note num">${x.length}</span></div><div class="grp">${x.map(n=>nCard(n,true)).join('')}</div>`).join('')||'<p class="note" style="margin-top:6px">None yet. Open a passage and hold a verse to add one.</p>'}`};
-FAM.noted=()=>{if(tab()==='text')paintNotes();else if(PN?.k==='section'||PN?.k==='notes')paint()};
+FAM.noted=()=>{if(floor==='journal')paintJournal();if(tab()==='text')paintNotes();else if(PN?.k==='section'||PN?.k==='notes')paint()};
 // ---- Listening. A book is recorded as a whole with ElevenLabs, for one price, or not at all. It is kept in the private log and
 // plays free for the family after that. It opens as a panel, from a section's wheel or from a chapter. Swiped down, it closes.
 // Popped out, it is the gold player that floats over the rest of the app, until it is docked again.
@@ -1849,8 +1853,8 @@ $('date').onchange=e=>setDay(e.target.value);
 for(const f of['notes','prayer'])$(f).oninput=()=>{(text[day]??={notes:val('notes'),prayer:val('prayer')})[f]=$(f).value;if(!wrote())delete text[day];keep();paintBar();if(pane()?.k==='write'){const o=logSay();$('log').disabled=o.off;$('log').textContent=o.go}};
 const tapProgress=e=>{const w=e.target.closest('.big');if(w){lit=tapRing(e,w);return light()}const u=e.target.closest('[data-un]');if(u){const[k,i]=u.dataset.un.split(' ');return openShow([picsOf(KEY[k])[i]])}const x=e.target.closest('[data-listen]');if(x)return openListen({k:+x.dataset.listen});const g=e.target.closest('[data-go]');if(g){goVerse=g.dataset.at||'';location.hash=g.dataset.go}};$('v-progress').onclick=tapProgress;$('panel').addEventListener('click',tapProgress);
 $('fl').onclick=e=>{const x=e.target.closest('[data-f]');if(x){only=x.dataset.f;paintJournal()}};$('find').oninput=paintJournal;
-$('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d)};
-$('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
+$('jlist').onclick=e=>{const x=e.target.closest('[data-d]');if(x)openNight(x.dataset.d);else tapProgress(e)};
+$('copy').onclick=async()=>{const t=Object.keys(nights).sort().filter(d=>!empty(nights[d])).map(d=>{const n=nights[d];return[fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'}),n.seq.map(k=>KEY[k].t+' ('+place(KEY[k])+')').join(', '),n.notes,n.prayer&&'Prayer: '+n.prayer].filter(Boolean).join('\n')}).concat(notesAll().map((n,i)=>(i?'':'Notes on verses\n\n')+nRef(n)+'\n'+n.t+'\n'+nWhen(n))).join('\n\n');try{await navigator.clipboard.writeText(t);toast('Copied')}catch{toast('This phone blocked the copy. Try again.')}};
 $('panel').addEventListener('toggle',e=>{if(e.target.matches('.ol')){outline=e.target.open;fitP(true)}},true);$('v-timeline').onclick=e=>{if(e.target.closest('#tlb'))shutP();};
 addEventListener('hashchange',route);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return void flush();$('date').max=today();if(follow&&day!==today()&&!pick.size&&!wrote())setDay(today());else paint()});addEventListener('pagehide',()=>flush());
@@ -1944,7 +1948,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='31fdcb1ff9c3';let newer='',asked=Date.now();
+const BUILD='d139fcddf204';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!SND&&!REC&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('news').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
