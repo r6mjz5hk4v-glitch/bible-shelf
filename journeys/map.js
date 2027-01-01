@@ -671,7 +671,7 @@ const VO=(()=>{
   const text=async()=>G??=(await TAPE.text()).c;
   async function wordsOf(c,full){const B=chapterOf(await text(),c),w=await starts(c);if(w&&w.length===B.n)return w;return full?TAPE.guess(['Genesis,','chapter',c+'.',...B.w.flat()],(await tape(c)).sec):null}
   /* one event: the stretches of sound it is made of, where its verses start, and what the clock T does meanwhile */
-  async function make(i,full){
+  async function make(i,full,D={dur,tail}){
     const g=await text(),W={},parts=[],verses=[],[from,to]=HALVES[ref(i)]||[];let at_=0;
     for(const[c]of RANGE[i]){W[c]=await wordsOf(c,full);if(!W[c])return null}
     for(const[c,a,z]of RANGE[i]){const B=chapterOf(g,c),w=W[c],n0=from?wordAt(g,from).n:B.v[a-1],n1=to?wordAt(g,to).n:z&&z<B.v.length?B.v[z]:B.n;
@@ -679,7 +679,7 @@ const VO=(()=>{
       for(let v=a;v<=(z||B.v.length);v++)verses.push([at_+Math.max(0,w[B.v[v-1]]-s),c,v]);at_+=e-s}
     const tOf=x=>{const o=wordAt(g,x),p=parts.find(p=>p.c===o.c&&o.n>=p.n0&&o.n<p.n1);return p.at+Math.max(0,W[o.c][o.n]-p.a)};
     const clockAt=p=>{const m=J[i].moves[0],q=at(p);let d=1e9,n=0;m.pts.forEach((r,x)=>{const e=Math.hypot(r[0]-q[0],r[1]-q[1]);if(e<d-1e-6){d=e;n=x}});const u=m.d[n]/m.len;return m.a+(m.b-m.a)*(u<.5?Math.sqrt(u/2):1-Math.sqrt(2*(1-u))/2)};
-    const own_=(a,b)=>((Math.min(1,b)-Math.min(1,a))*dur+(Math.max(1,b)-Math.max(1,a))*tail)/1000,P=[];let t=0,T0=0;
+    const own_=(a,b)=>((Math.min(1,b)-Math.min(1,a))*D.dur+(Math.max(1,b)-Math.max(1,a))*D.tail)/1000,P=[];let t=0,T0=0;
     for(const[a,b,v]of WHEN[ref(i)]){const T1=typeof v==='string'?clockAt(v.slice(1)):v,s=Math.max(t,tOf(a)),n=own_(T0,T1),e=b===undefined?s+n:typeof b==='number'?s+b:Math.max(tOf(b),s+n/1.7);P.push([s,e,T0,T1,n]);t=e;T0=T1}
     if(T0<2)P.push([t,t+own_(T0,2),T0,2,own_(T0,2)]);
     return{i,parts,verses,P,sec:at_,over:Math.max(at_,P.at(-1)[1])}}
@@ -708,6 +708,8 @@ const VO=(()=>{
     primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
   const failed=(e,c)=>{if(e?.name==='AbortError')return;halt();if(e?.name!=='NotAllowedError')say(TAPE.got(c)?`${name()}’s reading of Genesis ${c} could not load. Check the connection and try again.`:`Genesis ${c} is not recorded yet.`)};
   async function speak(t=vt){
+    // The next event of a night that is one recording: the sound is there already.
+    if(ride){L=ride.l;k=ride.k;vt=L.parts[k].at;T=clock(vt);seen='';dial();label();sheet(calm());moved=false;spot=null;backTo();lift=0;ico();media();cancelAnimationFrame(loop);loop=requestAnimationFrame(frame_);return}
     halt();const my=me={};live=busy=true;prime();ico();backTo();let c=RANGE[cur][0][0];const spin=setTimeout(()=>{if(me===my&&busy){wait=true;ico()}},450);
     try{
       if(!L||L.i!==cur){const l=await make(cur,true);if(me!==my)return;L=l}
@@ -716,22 +718,51 @@ const VO=(()=>{
       const got=tape(c),there=document.hidden?0:new Promise(ok=>fly({...camAt(T)},ok));await Promise.all([got,there]);if(me!==my)return;
       if(!await cue(p,p.a+t-p.at))return;
       heard=true;busy=wait=false;lift=0;last=performance.now();ico();light_(true);media();cancelAnimationFrame(loop);loop=requestAnimationFrame(frame_);
-      const n=L.parts[k+1]?.c||(onward&&RANGE[cur+1]?.[0][0]);if(n&&TAPE.got(n))tape(n).catch(()=>{});
+      const n=L.parts[k+1]?.c||(onward&&RANGE[cur+1]?.[0][0]);if(n&&TAPE.got(n))tape(n).catch(()=>{});if(Z?.on())soon();
     }catch(e){if(me===my)failed(e,c)}finally{clearTimeout(spin)}}
   const frame_=n=>{loop=requestAnimationFrame(frame_);beat(n)};
   function beat(n){
-    if(!live||busy)return;const dt=clamp((n-last)/1000,0,.3);last=n;
+    if(!live||busy)return;const dt=clamp((n-last)/1000,0,.3);last=n;if(R&&!follow())return;
     if(k<L.parts.length){const p=L.parts[k],x=p.at+clamp(pos()-p.a,0,p.z-p.a);if(!vo.paused)vt+=dt*rate;const e=x-vt;vt=Math.abs(e)>.3?x:vt+e*.12;
-      if(pos()>=p.z-.02||over){vo.pause();k++;const q=L.parts[k],my=me;
+      if(R){if(pos()>=p.z-.02&&R.segs[R.n+1]?.i!==cur){k=L.parts.length;vt=L.sec}}else if(pos()>=p.z-.02||over){vo.pause();k++;const q=L.parts[k],my=me;
         if(q){vt=q.at;busy=true;cue(q,q.a).then(ok=>{if(ok){busy=wait=false;last=performance.now();ico()}},e=>{if(me===my)failed(e,q.c)});const m=L.parts[k+1]?.c;if(m)tape(m).catch(()=>{})}else vt=L.sec}}
     else vt+=dt*rate; // she has finished, and the last of them are still on the road
+    if(R)return show(dt);
     if(Z?.beat(vt,L.verses.map(q=>q[0]),L.sec,'map'+cur))return bed();
     if(k>=L.parts.length&&(document.hidden||vt>=L.over))return Z?.closing()?bed():done();
     show(dt)}
-  // The sleep timer is up, and the app says good night with the player that was reading.
-  function bed(){halt();cancelAnimationFrame(loop);Z.night(vo);if(vt>=L.sec-.3){vt=L.sec;T=2;keep('journey-spot',null)}dial();sheet(calm());again()}
-  const Z=TAPE&&TAPE.sleep||null,moon=()=>{const e=$('moon');e.hidden=!Z||!on();if(!Z)return;let f=Z.face();if(f.startsWith('<svg'))f='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg>';if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=f}e.classList.toggle('lit',Z.on());e.setAttribute('aria-label',Z.say())};
-  if(Z){$('moon').onclick=()=>Z.open();Z.tell(moon)}
+  // The sleep timer is up, and the app says good night with the player that was reading. on: it is in what plays already.
+  function bed(on){soft=!!on;halt();soft=false;cancelAnimationFrame(loop);Z.night(vo,{on:!!on});if(vt>=L.sec-.3){vt=L.sec;T=2;keep('journey-spot',null)}dial();sheet(calm());again()}
+  /* ---- the sleep timer: what is left of the night as one recording, event after event, since a locked phone can start nothing new.
+     R.segs: {i: event, l: what it is made of, k: which stretch, f0: where that starts in the recording, base} */
+  let R=null,rk=null,rt=0,soft=false,ride=null;
+  const lens=i=>{if(i===cur)return{dur,tail};const c=cur,q=V;cur=i;V=plan(i);const o={dur:length(i),tail:STEPS[i].end||1500};cur=c;V=q;return o};
+  const soon=(ms=400)=>{clearTimeout(rt);if(Z?.on())rt=setTimeout(reel,ms)};
+  async function reel(){const my=rk={},run=me;if(!Z?.on()||!live)return;if(document.hidden)return;if(busy||!L||L.i!==cur||k>=L.parts.length)return soon(700);
+    if(R&&!R.off&&(!R.stop||R.sign||!Z.sign()))return Z.wait(false);
+    Z.wait(true);const ok=()=>rk===my&&me===run&&live&&Z.on(),ends=Z.ends(),E=vt+Z.left()*rate;
+    try{const cuts=[];let i=cur,l=L,t=0,gaps=0,stop=false;
+      for(;;){const last=ends||E-t<l.sec,v=last&&!ends?l.verses.find(q=>q[0]>Math.max(E-t,0)+.25):null,z=v?v[0]-.17:l.sec;
+        for(let n=i===cur?k:0;n<l.parts.length;n++){const q=l.parts[n],e=Math.min(q.z,q.a+z-q.at);if(e<=q.a+.05)break;const d=await tape(q.c);if(!ok())return;cuts.push({i,l,k:n,d,from:q.a,to:e})}
+        if(last){stop=true;break}
+        const nx=i+1;if(!onward||nx>=STEPS.length||!RANGE[nx].every(q=>TAPE.got(q[0])))break;
+        const g=clamp(l.over-l.sec,0,14)+.7;let m=null;try{m=await make(nx,true,lens(nx))}catch(e){}if(!ok())return;if(!m)break;cuts.at(-1).gap=g;t+=l.sec+g;l=m;i=nx}
+      await Z.ready();if(!ok()||document.hidden)return;if(busy||Math.abs(vt+Z.left()*rate-E)>1.5&&!ends)return soon(300);
+      while(cuts.length&&cuts[0].i===cur&&cuts[0].k<k)cuts.shift();if(!cuts.length||cuts[0].i!==cur)return soon(300);
+      const x=pos();if(cuts.length===1&&x>cuts[0].to-.15){if(!ends)return soon(20);cuts[0].to=x+.15}
+      busy=true;cuts[0].from=x;const r=Z.stitch(cuts,stop?Z.sign():null,stop),was=url;r.stop=stop;r.sign=stop&&!!Z.sign();r.due=E-vt;over=false;url=r.url;if(was)URL.revokeObjectURL(was);
+      for(let n=0;;n++)try{vo.src=url;vo.defaultPlaybackRate=vo.playbackRate=rate;await vo.play();break}catch(e){if(me!==run)return;if(n>7||e?.name==='AbortError'||e?.name==='NotAllowedError'){busy=false;R=null;rk=null;return}await new Promise(r=>setTimeout(r,90*(n+1)));if(me!==run)return}
+      if(me!==run)return;R=r;base=r.segs[0].base;len=1e9;busy=false;last_();
+    }catch(e){}finally{if(rk===my)Z.wait(false)}}
+  const last_=()=>{last=performance.now()};
+  // Where the night is now. False: it moved to another event, or it is over.
+  function follow(){const t=vo.currentTime,was=R.n;while(R.segs[R.n+1]?.f0<=t)R.n++;const s=R.segs[R.n];
+    if(R.n!==was){if(s.i!==cur){ride=s;go(s.i,true,true);ride=null}else{k=s.k;vt=L.parts[k].at}base=s.base}
+    if(R.off)Z.beat(0,null,Infinity,'off');else Z.sync((R.due-t)/rate);
+    if(t>=R.end-.03||vo.ended){const q=L.parts[s.k];if(R.stop){vt=q.at+s.to-q.a;bed(true);return false}R=null;k=L.parts.length;vt=L.sec;over=true;if(!vo.paused)vo.pause()}
+    return true}
+  const Z=TAPE&&TAPE.sleep||null,moon=()=>{const e=$('moon');e.hidden=!Z||!on();if(!Z)return;let f=Z.face();if(f.startsWith('<svg'))f='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg>';if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=f}e.classList.toggle('lit',Z.on());e.classList.toggle('wait',live&&Z.waits());e.setAttribute('aria-label',Z.say())};
+  if(Z){$('moon').onclick=()=>Z.open();Z.tell(moon);Z.beats(()=>{if(R)R.off=true;if(Z.on())return live?soon(60):Z.wait(false);rk=null;clearTimeout(rt);if(!R)return;R=null;if(live)speak(vt)});document.addEventListener('visibilitychange',()=>{if(document.hidden||!live||!Z.on())return;if(!R)soon(150);else beat(performance.now())})}
   function show(dt){
     const was=T>=1,t=clock(vt),go_=Math.abs(t-T)>1e-7;T=t;lift+=((go_?1:0)-lift)*Math.min(1,dt*7);if(lift<.004)lift=0;stride+=dt*rate*Math.PI/.36*Math.min(1,Math.max(.45,slow*1.2))*(lift?1:0);
     if(T>=1!==was)sheet(calm());let ch=false;
@@ -740,7 +771,7 @@ const VO=(()=>{
     const n=performance.now();if(n-shown>200){shown=n;dial();const v=vk;label();if(v!==vk)again()}if(n-saved>5000){saved=n;save()}}
   function done(){T=2;cancelAnimationFrame(loop);vt=L.sec;dial();sheet(calm());again();keep('journey-spot',null);
     if(onward&&cur<STEPS.length-1){busy=true;if(document.hidden)go(cur+1);else hold=setTimeout(()=>go(cur+1),700)}else{halt();vt=L.sec}}
-  function stop(){me=null;held=false;tries=0;cancelAnimationFrame(loop);if(!vo.paused)vo.pause();if(live){save();light_(false);dial()}live=busy=wait=false}
+  function stop(){if(ride)return;me=null;held=false;tries=0;R=null;rk=null;clearTimeout(rt);cancelAnimationFrame(loop);if(!vo.paused&&!soft)vo.pause();if(live){save();light_(false);dial()}live=busy=wait=false}
   function press(){say('');if(live)return halt();
     if(L&&L.i===cur&&vt>0&&vt>=L.sec-.3){if(onward){live=true;return go(cur===STEPS.length-1?0:cur+1)}vt=0}speak(vt)}
   /* the screen of a locked phone, or the buttons on the headphones */
@@ -748,13 +779,13 @@ const VO=(()=>{
   vo.addEventListener('timeupdate',()=>{if(document.hidden)beat(performance.now())});
   vo.addEventListener('pause',()=>{Z?.rest();if(live&&!busy&&!over&&L&&k<L.parts.length&&vo.currentTime<len-.4)halt()});
   // the sound ran out: where it should have, or too soon, and then it is taken up again from there
-  vo.addEventListener('ended',()=>{if(!url||vo.src!==url)return;if(vo.currentTime>=len-.6){over=true;if(document.hidden)beat(performance.now())}else if(live&&!busy&&tries++<4){const p=L.parts[k],my=me;busy=true;cue(p,pos()).then(ok=>{if(ok){busy=false;last=performance.now()}},e=>{if(me===my)failed(e,p.c)})}}); // a phone call, or the headphones were pulled out
+  vo.addEventListener('ended',()=>{if(!url||vo.src!==url)return;if(R&&live)return beat(performance.now());if(vo.currentTime>=len-.6){over=true;if(document.hidden)beat(performance.now())}else if(live&&!busy&&tries++<4){const p=L.parts[k],my=me;busy=true;cue(p,pos()).then(ok=>{if(ok){busy=false;last=performance.now()}},e=>{if(me===my)failed(e,p.c)})}}); // a phone call, or the headphones were pulled out
   document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden){light_(true);last=performance.now()}});
   $('sl').addEventListener('change',()=>{if(drag){drag=false;speak(vt)}});
-  $('onw').onclick=()=>{onward=!onward;keep('journey-on',onward?'1':'0');paint();if(onward&&live&&L){const n=RANGE[cur+1]?.[0][0];if(n&&TAPE.got(n))tape(n).catch(()=>{})}};
+  $('onw').onclick=()=>{onward=!onward;keep('journey-on',onward?'1':'0');paint();if(R){R.off=true;soon(60)}if(onward&&live&&L){const n=RANGE[cur+1]?.[0][0];if(n&&TAPE.got(n))tape(n).catch(()=>{})}};
   $('veda').onclick=()=>{const was=live,quick=playing||running;halt();want=!want;keep('journey-veda',want?'1':'0');say('');label();paint();if(want){if(!L||L.i!==cur)lay();if(quick){setPlay(false);speak(0)}else if(vt)scrub_(vt)}else{const e=$('now');if(e)e.textContent=seen='';if($('st'))$('st').hidden=false;if(was){setPlay(true);T<2?resume():ended()}}};
   const scrub_=t=>{vt=t;T=t>=L.sec-.05?2:clock(t);sheet(calm());dial();label();glide()};
-  function lay(){vt=0;L=null;seen='';if(!on())return;dial();const i=cur;make(i,false).then(l=>{if(cur===i&&!L&&l){L=l;dial()}},()=>{})}
+  function lay(){if(ride)return;vt=0;L=null;seen='';if(!on())return;dial();const i=cur;make(i,false).then(l=>{if(cur===i&&!L&&l){L=l;dial()}},()=>{})}
   /* two verses for the film in Genesis 15, a word at a time */
   async function quote(refs,word){const my=me={};prime();const g=await text();
     for(let i=0;i<refs.length;i++){const{c,n}=wordAt(g,refs[i]),B=chapterOf(g,c),v=B.v.indexOf(n),end=B.v[v+1]??B.n,w=await wordsOf(c,true);if(me!==my)return false;
@@ -762,8 +793,8 @@ const VO=(()=>{
       await new Promise(ok=>{const f=()=>{if(me!==my)return ok();const t=pos();let q=n;while(q+1<end&&w[q+1]<=t+.05)q++;word(i,q-n);if(t>=p.z-.02||over){vo.pause();return ok()}requestAnimationFrame(f)};f()});if(me!==my)return false;
       if(i<refs.length-1){await new Promise(r=>setTimeout(r,650));if(me!==my)return false}}
     me=null;return true}
-  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;Z?.tell(null);tapes.clear()})}
-  return{get on(){return on()},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
+  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;Z?.tell(null);Z?.beats(null);tapes.clear()})}
+  return{get on(){return on()},get R(){return R&&{n:R.n,end:R.end,due:R.due,stop:R.stop,sign:R.sign,segs:R.segs.map(q=>[q.i,q.k,+q.f0.toFixed(2),+q.f1.toFixed(2),+q.to.toFixed(2)])}},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
     nudge(d){if(!L||L.i!==cur)return;const t=clamp(vt+d,0,Math.max(0,L.sec-.4));if(live)speak(t);else{closePop();setPlay(false);scrub_(t)}},
     scrub(v){if(!L)return dial();const was=live;halt();drag=drag||was;closePop();setPlay(false);scrub_(v*L.sec)},
