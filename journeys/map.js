@@ -693,7 +693,7 @@ const VO=(()=>{
   function paint(){const v=can(),chip=(e,p,l,o,a)=>{e.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg><span>${esc(l)}</span>`;e.classList.toggle('lit',o);e.setAttribute('aria-label',a)};
     chip($('onw'),ONW[onward?0:1],onward?'Play on':'This event',onward,onward?'Playing on from event to event. Tap to stop after each one':'Stopping after this event. Tap to play on to the end');
     $('veda').hidden=!v;if(v){const n=name();chip($('veda'),SPK[want?0:1],want?n:n+' off',want,want?n+' reads the passage. Tap for a quick, silent run':n+' is off. Tap to have the passage read')}
-    $('card').classList.toggle('voiced',on());$('sl').setAttribute('aria-label',on()?'Move through the reading of this event':'Move through this event');if(!on()){$('sl').disabled=false;$('t0').textContent=$('t1').textContent=''}ico();dialAll()}
+    $('card').classList.toggle('voiced',on());$('sl').setAttribute('aria-label',on()?'Move through the reading of this event':'Move through this event');if(!on()){$('sl').disabled=false;$('t0').textContent=$('t1').textContent=''}ico();dialAll();moon()}
   const dialAll=()=>{if(on())return dial();const v=toV(T);$('sl').value=Math.round(v*1000);ring(v)};
   function say(x){const e=$('say');clearTimeout(sayT);e.textContent=x;e.hidden=!x;if(x)sayT=setTimeout(()=>e.hidden=true,7000)}
   const light_=async v=>{try{if(v){if(!lamp&&!document.hidden){lamp=await navigator.wakeLock?.request('screen')||null;lamp?.addEventListener?.('release',()=>lamp=null)}}else{const l=lamp;lamp=null;await l?.release?.()}}catch(e){lamp=null}};
@@ -725,8 +725,13 @@ const VO=(()=>{
       if(pos()>=p.z-.02||over){vo.pause();k++;const q=L.parts[k],my=me;
         if(q){vt=q.at;busy=true;cue(q,q.a).then(ok=>{if(ok){busy=wait=false;last=performance.now();ico()}},e=>{if(me===my)failed(e,q.c)});const m=L.parts[k+1]?.c;if(m)tape(m).catch(()=>{})}else vt=L.sec}}
     else vt+=dt*rate; // she has finished, and the last of them are still on the road
-    if(k>=L.parts.length&&(document.hidden||vt>=L.over))return done();
+    if(Z?.beat(vt,L.verses.map(q=>q[0]),L.sec,'map'+cur))return bed();
+    if(k>=L.parts.length&&(document.hidden||vt>=L.over))return Z?.closing()?bed():done();
     show(dt)}
+  // The sleep timer is up, and the app says good night with the player that was reading.
+  function bed(){halt();cancelAnimationFrame(loop);Z.night(vo);if(vt>=L.sec-.3){vt=L.sec;T=2;keep('journey-spot',null)}dial();sheet(calm());again()}
+  const Z=TAPE&&TAPE.sleep||null,moon=()=>{const e=$('moon');e.hidden=!Z||!on();if(!Z)return;let f=Z.face();if(f.startsWith('<svg'))f='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg>';if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=f}e.classList.toggle('lit',Z.on());e.setAttribute('aria-label',Z.say())};
+  if(Z){$('moon').onclick=()=>Z.open();Z.tell(moon)}
   function show(dt){
     const was=T>=1,t=clock(vt),go_=Math.abs(t-T)>1e-7;T=t;lift+=((go_?1:0)-lift)*Math.min(1,dt*7);if(lift<.004)lift=0;stride+=dt*rate*Math.PI/.36*Math.min(1,Math.max(.45,slow*1.2))*(lift?1:0);
     if(T>=1!==was)sheet(calm());let ch=false;
@@ -741,7 +746,7 @@ const VO=(()=>{
   /* the screen of a locked phone, or the buttons on the headphones */
   function media(){const m=navigator.mediaSession;if(!m)return;try{m.metadata=new MediaMetadata({title:STEPS[cur].t,artist:STEPS[cur].r.split(';')[0],album:'Event map'});for(const[a,f]of[['play',()=>live||speak(vt)],['pause',()=>live&&halt()],['nexttrack',()=>turn(cur+1)],['previoustrack',()=>turn(cur-1)]])m.setActionHandler(a,f)}catch(e){}}
   vo.addEventListener('timeupdate',()=>{if(document.hidden)beat(performance.now())});
-  vo.addEventListener('pause',()=>{if(live&&!busy&&!over&&L&&k<L.parts.length&&vo.currentTime<len-.4)halt()});
+  vo.addEventListener('pause',()=>{Z?.rest();if(live&&!busy&&!over&&L&&k<L.parts.length&&vo.currentTime<len-.4)halt()});
   // the sound ran out: where it should have, or too soon, and then it is taken up again from there
   vo.addEventListener('ended',()=>{if(!url||vo.src!==url)return;if(vo.currentTime>=len-.6){over=true;if(document.hidden)beat(performance.now())}else if(live&&!busy&&tries++<4){const p=L.parts[k],my=me;busy=true;cue(p,pos()).then(ok=>{if(ok){busy=false;last=performance.now()}},e=>{if(me===my)failed(e,p.c)})}}); // a phone call, or the headphones were pulled out
   document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden){light_(true);last=performance.now()}});
@@ -757,7 +762,7 @@ const VO=(()=>{
       await new Promise(ok=>{const f=()=>{if(me!==my)return ok();const t=pos();let q=n;while(q+1<end&&w[q+1]<=t+.05)q++;word(i,q-n);if(t>=p.z-.02||over){vo.pause();return ok()}requestAnimationFrame(f)};f()});if(me!==my)return false;
       if(i<refs.length-1){await new Promise(r=>setTimeout(r,650));if(me!==my)return false}}
     me=null;return true}
-  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;tapes.clear()})}
+  if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;Z?.tell(null);tapes.clear()})}
   return{get on(){return on()},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
     nudge(d){if(!L||L.i!==cur)return;const t=clamp(vt+d,0,Math.max(0,L.sec-.4));if(live)speak(t);else{closePop();setPlay(false);scrub_(t)}},
