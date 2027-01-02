@@ -326,7 +326,7 @@ const FAM=window.FAM={bytes,putBytes,noted:null,storied:null,storySent:null,
   key:async()=>{if(!aes)return null;const d=(await file('keys.json')).data;return d?.eleven?(await open('eleven',d.eleven)).key:null},
   setKey:k=>small('keys.json',async d=>({...d,eleven:k?await lock('eleven',{key:k}):null}),'Listening'),
   edit:false,on:false,said:null,unpack,enter,
-  why:e=>({offline:'No connection. This is the last copy saved on this phone.',key:'GitHub no longer accepts the key. Ask for a new link.',locked:'The journal could not be unlocked with this link. Use the newest "Can log" link.',limit:'GitHub asked this page to slow down. It tries again by itself.',readonly:'This link can view but not save.'})[e?.code]||'GitHub did not answer. This page tries again by itself.',
+  why:e=>({offline:'No connection. This is the last copy saved on this phone.',key:'GitHub no longer accepts the key. Ask for a new link.',locked:'The journal could not be unlocked with this link. Use the newest Master link.',limit:'GitHub asked this page to slow down. It tries again by itself.',readonly:'This link can view but not save.'})[e?.code]||'GitHub did not answer. This page tries again by itself.',
   saved(){try{const o=JSON.parse(ls.get('shelf-key')||'null');return o?.t?o:null}catch{return null}},
   link:edit=>location.origin+location.pathname.replace(/[^/]*$/,'')+'#join='+pack(edit?{t:me.t,k:me.k}:{t:me.t}),
   leave(){for(const k of['shelf-key','shelf-copy','shelf-draft','shelf-unsaved','shelf-held','shelf-notes','shelf-notes-out','shelf-stories-out'])ls.set(k,null);history.replaceState(null,'',location.pathname);location.reload()},
@@ -1377,7 +1377,7 @@ async function withKey(then){let k=null;try{k=await FAM.key()}catch(e){return to
     work('');then(v)};
   const paste=()=>ask({h:'Paste your ElevenLabs key',p:'It is locked the same way as the journal, and only sent to ElevenLabs.',x:'<input id="ak" type="password" placeholder="sk_…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="ElevenLabs key">',b:[['Save the key',save]]});
   if(!IN)return ask({h:'Turn on listening',p:'Open Bible Shelf from the widget once and press Record there. It can use the ElevenLabs key Builder Stocks already saved on your phone. Or paste a key here.',b:[['Paste a key',paste]]});
-  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so people who can log can record. View only cannot.',b:[['Use the saved key',async()=>{work('Looking for the key');const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';knock('key');setTimeout(()=>ok(''),9000)});window.shelfWants='';work('');v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
+  ask({h:'Turn on listening',p:'Use the ElevenLabs key saved in Scriptable? It is locked the same way as the journal, so a Master link can record. A Family link cannot.',b:[['Use the saved key',async()=>{work('Looking for the key');const v=await new Promise(ok=>{window.shelfKey=x=>ok(x||'');window.shelfWants='key';knock('key');setTimeout(()=>ok(''),9000)});window.shelfWants='';work('');v?save(v):ask({h:'No saved key was found',p:'Builder Stocks keeps its key in Scriptable on the phone where you set it up. You can paste one instead.',b:[['Paste a key',paste]]})}],['Paste a key',paste]]})}
 // Voice and speed, in a panel. Speed is this phone's; the voice is the family's, for whatever is recorded next.
 function pickVoice(b){if(!b)return;const known=()=>[VEDA,...(voice&&voice.id!==CALM.id?[voice]:[]),...Object.entries(voice?.names||{}).map(([id,name])=>({id,name})),CALM];let all=[];
   const uniq=l=>l.filter((v,i,a)=>v.id&&v.name&&a.findIndex(w=>w.id===v.id)===i),redo=()=>FAM.edit&&!REC&&!lacking(b).length&&notMine(b).length;
@@ -2307,6 +2307,9 @@ try{const o=JSON.parse(localStorage.getItem('shelf-draft')||'{}'),ok=x=>/^\d{4}-
 // {n:1, at:'2027-01-05', items:[{t:'Name of it', p:'One sentence.', go:'progress', edit:true}]}
 // go: the page Show me opens (leave it out for no button). edit: only people who can log see it.
 const NEWS=[
+  {n:37,at:'2027-01-02',items:[
+    {t:'One finger for the years',p:'In Genealogies, one finger always moves the timeline. Two fingers move the chart or zoom it.',go:'ages'},
+    {t:'Master link and Family link',p:'New names for the two links you can send: Master link was Can log, and Family link was View only.',go:'family',edit:true}]},
   {n:36,at:'2027-01-02',items:[
     {t:'Read beside the chart',p:'In Genealogies, a passage opens halfway up. Drag it to any height you like, and the next one opens there too.',go:'ages'}]},
   {n:35,at:'2027-01-02',items:[
@@ -2412,7 +2415,7 @@ function showNews(all){
 
 // A phone can keep the app open for days. When someone comes back to it, see whether a newer one is out and
 // refresh, but never while they are writing, picking, reading, listening or recording.
-const BUILD='a6fba5fc6b4b';let newer='',asked=Date.now();
+const BUILD='9f94ddc5c6f4';let newer='',asked=Date.now();
 const idle=()=>!document.hidden&&!dirty.size&&!pick.size&&!Object.keys(text).length&&!doing&&au.paused&&!SND&&!REC&&$('nsheet').hidden&&!PN&&$('ask').hidden&&$('show').hidden&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)&&!document.body.classList.contains('gated');
 function refresh(){if(!newer||!idle())return;try{if(sessionStorage.getItem('shelf-tried')===newer)return;sessionStorage.setItem('shelf-tried',newer)}catch{return}location.reload()}
 async function checkNewer(){if(document.hidden||Date.now()-asked<120000)return refresh();asked=Date.now();try{const v=await fetch('version.json',{cache:'no-store'}).then(r=>r.ok?r.json():null);if(v?.build&&v.build!==BUILD)newer=v.build}catch{}refresh()}
@@ -2457,8 +2460,8 @@ function setUp(){
   /setup/.test(location.hash)?setUp():askLink();
 })();
 function paintFamily(){
-  const e=FAM.edit;$('v-family').innerHTML=`${e?`${row('pen','Story board','Rename stories, or change where they start and end','data-go="stories"')}<h3 style="margin-top:26px">Can log</h3><p class="note" style="margin:4px 0 12px">Logs reading and sees the journal and prayers. Send it only to someone you trust with both, and save a copy for yourself in Notes or Passwords: it is the only way back into the journal.</p><button class="go q" data-share="1">${I('share')}Send the Can log link</button>
-<h3 style="margin-top:28px">View only</h3><p class="note" style="margin:4px 0 12px">Sees stories, progress and badges, and can read and add verse notes. The journal and prayers stay locked.</p><button class="go q" data-share="0">${I('share')}Send the View only link</button>`:''}
+  const e=FAM.edit;$('v-family').innerHTML=`${e?`${row('pen','Story board','Rename stories, or change where they start and end','data-go="stories"')}<h3 style="margin-top:26px">Master link</h3><p class="note" style="margin:4px 0 12px">Does everything: logs reading, opens the journal and prayers, and records on your ElevenLabs account. Send it only to someone you trust with all of that, and save a copy for yourself in Notes or Passwords: it is the only way back into the journal.</p><button class="go q" data-share="1">${I('share')}Send the Master link</button>
+<h3 style="margin-top:28px">Family link</h3><p class="note" style="margin:4px 0 12px">Sees stories, progress and badges, and can read and add verse notes. The journal and prayers stay locked. Keep it in the family.</p><button class="go q" data-share="0">${I('share')}Send the Family link</button>`:''}
 <h3 style="margin-top:28px">Home Screen widget</h3><ol style="margin:6px 0 14px;padding-left:20px;color:var(--soft);font-size:15px"><li>Copy the script.</li><li>In the Scriptable app, tap +, paste it, and name it Bible Shelf.</li><li>Add a Scriptable widget to your Home Screen, hold it, tap Edit Widget, and choose Bible Shelf.</li></ol><button class="go q" id="script">${I('copy')}Copy the widget script</button>
 
 <div class="grp" style="margin-top:28px">${NEWS.length?'<button class="li ch" id="whats"><span>What\'s new</span></button>':''}${IN?'<button class="li ch" id="times"><span>Opening times</span></button>':''}<button class="li" id="leave"><span>Disconnect this phone</span></button></div><div id="tlist" class="note num" aria-live="polite" style="margin-top:10px"></div>`;
