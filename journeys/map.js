@@ -685,7 +685,9 @@ const VO=(()=>{
     return{i,parts,verses,P,sec:at_,over:Math.max(at_,P.at(-1)[1])}}
   const clock=t=>{let v=0;slow=1;for(const[a,b,x,y,n]of L.P){if(t<a)break;if(t<b&&!still.matches){slow=n/(b-a);return lerp(x,y,(t-a)/(b-a))}v=y}return v};
   /* ---- what shows ---- */
-  function dial(){const s=L?L.sec:0,t=Math.min(vt,s),v=s?Math.round(t/s*1000):0,a=s?mmss(t):'',b=s?mmss(s):'';$('sl').disabled=!s;if(+$('sl').value!==v)$('sl').value=v;ring(s?t/s:0);if($('t0').textContent!==a)$('t0').textContent=a;if($('t1').textContent!==b)$('t1').textContent=b}
+  function dial(){const s=L?L.sec:0,t=Math.min(vt,s),v=s?Math.round(t/s*1000):0,a=s?mmss(t):'',b=s?mmss(s):'';$('sl').disabled=!s;if(+$('sl').value!==v)$('sl').value=v;ring(s?t/s:0);if($('t0').textContent!==a)$('t0').textContent=a;if($('t1').textContent!==b)$('t1').textContent=b;mark()}
+  // A small moon on the line where the sleep timer will stop, when that is in this event.
+  function mark(){const e=$('zz'),s=R?.segs.at(-1),x=!Z?.on()||!L||L.i!==cur?null:R&&!R.off?R.stop&&s.i===cur?L.parts[s.k].at+s.to-L.parts[s.k].a:null:Z.ends()?L.sec:null,l=$('sl'),f=x==null||!l.offsetWidth?'':Math.round(l.offsetLeft+8+Math.min(1,x/L.sec)*(l.offsetWidth-16))+','+Math.round(l.offsetTop+l.offsetHeight/2);if(e.dataset.f===f)return;e.dataset.f=f;e.hidden=!f;if(f){const[a,b]=f.split(',');e.style.left=a+'px';e.style.top=b+'px'}}
   function label(){let x='';vk=-1;if(L&&vt>0&&L.verses.length>1){while(vk+1<L.verses.length&&L.verses[vk+1][0]<=vt+.12)vk++;vk=Math.max(0,vk);const[,c,v]=L.verses[vk];x=RANGE[cur].some(q=>q[0]!==c)?` · now ${c}:${v}`:` · verse ${v}`}
     const e=$('now');if(e&&seen!==x){e.textContent=seen=x;const s=$('st');if(s)s.hidden=!!x}else if(e&&!e.textContent)e.textContent=x}
   const verse=()=>L&&vk>=0&&vt>0?L.verses[vk].slice(1).join(':'):'';
@@ -761,7 +763,7 @@ const VO=(()=>{
     if(R.off)Z.beat(0,null,Infinity,'off');else Z.sync((R.due-t)/rate);
     if(t>=R.end-.03||vo.ended){const q=L.parts[s.k];if(R.stop){vt=q.at+s.to-q.a;bed(true);return false}R=null;k=L.parts.length;vt=L.sec;over=true;if(!vo.paused)vo.pause()}
     return true}
-  const Z=TAPE&&TAPE.sleep||null,moon=()=>{const e=$('moon');e.hidden=!Z||!on();if(!Z)return;let f=Z.face();if(f.startsWith('<svg'))f='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/></svg>';if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=f}e.classList.toggle('lit',Z.on());e.classList.toggle('wait',live&&Z.waits());e.setAttribute('aria-label',Z.say())};
+  const Z=TAPE&&TAPE.sleep||null,moon=()=>{const e=$('moon');e.hidden=!Z||!on();if(!Z)return;const q=Z.kind(),f=typeof q==='number'?`<b>${q}</b><i>min</i>`:`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path ${q?'transform="translate(-2.300 0)" ':''}d="M19.500 14.200A8 8 0 0 1 9.800 4.500a8 8 0 1 0 9.700 9.700z"/>${q?'<path d="M21 4.800v14.400"/>':''}</svg>`;if(e.dataset.f!==f){e.dataset.f=f;e.innerHTML=f}e.classList.toggle('lit',Z.on());e.classList.toggle('wait',live&&Z.waits());e.setAttribute('aria-label',Z.say())};
   if(Z){$('moon').onclick=()=>Z.open();Z.tell(moon);Z.beats(()=>{if(R)R.off=true;if(Z.on())return live?soon(60):Z.wait(false);rk=null;clearTimeout(rt);if(!R)return;R=null;if(live)speak(vt)});document.addEventListener('visibilitychange',()=>{if(document.hidden||!live||!Z.on())return;if(!R)soon(150);else beat(performance.now())})}
   function show(dt){
     const was=T>=1,t=clock(vt),go_=Math.abs(t-T)>1e-7;T=t;lift+=((go_?1:0)-lift)*Math.min(1,dt*7);if(lift<.004)lift=0;stride+=dt*rate*Math.PI/.36*Math.min(1,Math.max(.45,slow*1.2))*(lift?1:0);
