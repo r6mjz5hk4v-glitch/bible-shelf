@@ -18,7 +18,7 @@ header{flex:none;display:flex;align-items:center;gap:10px;min-height:44px;margin
 #s{flex:none;width:calc(100% - 32px);height:28px;margin:4px 16px 0;accent-color:var(--sun)}
 #ev{flex:none;display:flex;gap:7px;overflow-x:auto;padding:6px 16px 0;scrollbar-width:none}#ev::-webkit-scrollbar{display:none}
 #t{flex:none;min-height:40px;margin:7px 16px 0;font-size:14px;line-height:1.4;color:var(--soft)}#t button{color:var(--sun);font-weight:600;padding:2px 4px}
-#r{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 0 calc(10px + var(--e-b));scrollbar-width:none}#r::-webkit-scrollbar{display:none}#r.in{touch-action:pan-x pan-y}.up #r{padding-bottom:46vh}
+#r{flex:1;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:4px 0 calc(10px + var(--e-b));scrollbar-width:none}#r::-webkit-scrollbar{display:none}#r.in{touch-action:pan-x pan-y}.up #r{padding-bottom:46vh}.read #r{padding-bottom:62vh}
 /* Pinched in, the lives are wider than the screen. The names and the numbers hold still at the edges while they slide under. */
 #l{position:relative}.p,.c{display:grid;grid-template-columns:var(--nm) minmax(0,1fr) var(--ag);align-items:center;width:100%;cursor:pointer;-webkit-tap-highlight-color:transparent}.p{height:var(--rh);font-size:14px;line-height:1;color:#8f8a81;transition:color .2s}:is(.p,.c):focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
 :is(.p,.c)>span:first-child{position:sticky;left:0;z-index:3;align-self:stretch;display:flex;align-items:center;padding-left:14px;background:var(--bg);white-space:nowrap}:is(.p,.c)>span:last-child{position:sticky;right:0;z-index:3;align-self:stretch;display:flex;align-items:center;justify-content:flex-end;padding-right:14px;background:var(--bg);font-size:13px;font-variant-numeric:tabular-nums}
@@ -73,7 +73,7 @@ function bring(v,lit=true,smooth=false){if(k===1)return;const x=X(v)/100*w1*k,o=
   if(lit){const b=R.getBoundingClientRect(),on=[...L.querySelectorAll('.p.a')],see=on.filter(e=>{const r=e.getBoundingClientRect();return r.bottom>b.top+8&&r.top<b.bottom-8});if(on.length&&!see.length)o.top=on[on.length>>1].offsetTop-R.clientHeight/2}if(o.left!=null||o.top!=null)R.scrollTo(o)}
 // ---- Taps. The app shows the person, or the footnote, in a panel that leaves the chart in sight.
 const ask=id=>host?host.open(id):pick(BY[id]&&sel!==id?id:null);
-function pick(id){sel=BY[id]?id:null;document.body.classList.toggle('up',!!id);if(sel)ev=null;draw();if(sel){const p=BY[sel],b=R,top=row(p).offsetTop,see=innerHeight-Math.max(180,innerHeight*.27)-b.getBoundingClientRect().top-34-+getComputedStyle(row(p)).height.slice(0,-2)+21,o={behavior:'smooth'};if(top-b.scrollTop>see)o.top=top-see;
+function pick(id){sel=BY[id]?id:null;document.body.classList.toggle('up',!!id);document.body.classList.remove('read');if(sel)ev=null;draw();if(sel){const p=BY[sel],b=R,top=row(p).offsetTop,see=Math.min(host?.top??innerHeight,innerHeight-Math.max(180,innerHeight*.27))-b.getBoundingClientRect().top-34-+getComputedStyle(row(p)).height.slice(0,-2)+21,o={behavior:'smooth'};if(top-b.scrollTop>see)o.top=top-see;
   if(k>1){const a=X(p.b)/100*w1*k,z=X(p.b+p.a)/100*w1*k;if(z<b.scrollLeft+40||a>b.scrollLeft+w1-40)o.left=Math.min(a-16,(a+z-w1)/2)}if(o.top!=null||o.left!=null)b.scrollTo(o)}}
 document.addEventListener('click',e=>{if(slid)return;const t=e.target.closest('[data-q],[data-p],[data-go],button[data-e]');if(!t)return;const d=t.dataset;if(d.q)return ask(d.q);if(d.p)return ask(d.p);if(d.go)return host?.read(d.go,d.at);const v=D.e.find(x=>x.id===d.e);if(host&&sel)host.shut();if(ev===d.e)return go(y);go(v.z?Math.round((v.y+v.z)/2):v.y,d.e);bring(y,true,true);t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})});
 $('s').oninput=e=>{if(host&&sel)host.shut();go(+e.target.value);bring(y)};
@@ -86,8 +86,10 @@ R.addEventListener('touchmove',e=>{const t=e.touches;if(two){if(e.cancelable)e.p
 const lift=e=>{if(e.touches.length<2)two=null;if(e.touches.length)return;d=null;if(slid)setTimeout(()=>slid=false,60)};R.addEventListener('touchend',lift);R.addEventListener('touchcancel',lift);
 for(const g of['gesturestart','gesturechange'])document.addEventListener(g,e=>e.preventDefault(),{passive:false});   // the page itself never zooms
 R.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomTo(k*Math.exp(-e.deltaY*.01),under(e.clientX,e.clientY))},{passive:false});
+// A passage is open below: the lives that are lit, or the one picked, stay above it.
+function over(){document.body.classList.add('read');const on=sel?[row(BY[sel])]:[...L.querySelectorAll('.p.a')];if(!on.length)return;const see=(host?.top??innerHeight/2)-R.getBoundingClientRect().top-10,a=on[0].offsetTop-4,z=on.at(-1).offsetTop+on.at(-1).offsetHeight,t=R.scrollTop;if(z-t>see||a<t)R.scrollTo({top:Math.max(0,Math.min(a,z-see)),behavior:'smooth'})}
 // The app's address says who is picked, so Back works here as well.
-function sync(){const m=/^#who-(\w+)/.exec(parent.location.hash);if(m)pick(m[1]);else if(parent.location.hash==='#ages')pick(null)}
+function sync(){const m=/^#who-(\w+)/.exec(parent.location.hash);if(m)pick(m[1]);else if(parent.location.hash==='#ages')pick(null);else if(/^#text-/.test(parent.location.hash))over()}
 if(host){parent.addEventListener('hashchange',sync);addEventListener('pagehide',()=>parent.removeEventListener('hashchange',sync))}
 addEventListener('resize',()=>{size()});size();place();if(host)sync();
 window.__ages={get state(){return{y,sel,ev,k,left:R.scrollLeft,top:R.scrollTop,w1}},go,both,BY};
