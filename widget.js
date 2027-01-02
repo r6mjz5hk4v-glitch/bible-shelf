@@ -31,22 +31,22 @@ async function load(link) {
     r.headers = { Authorization: "Bearer " + openLink(link).t, Accept: "application/vnd.github.raw+json", "Cache-Control": "no-cache" };
     const text = await r.loadString(), code = r.response.statusCode;
     if (code !== 200) throw new Error(code === 401 ? "New link needed" : "GitHub said " + code);
-    kept = { at: Date.now(), summary: JSON.parse(text).summary || {} };
+    const all = JSON.parse(text); kept = { at: Date.now(), summary: all.summary || {}, plan: all.plan || null };
     fm.writeString(file, JSON.stringify(kept));
   } catch (e) { error = String(e.message || e); }
   if (!kept) throw new Error(error || "No reading yet");
   return { ...kept, stale: Date.now() - kept.at > 6 * 3600000, error };
 }
-// Where 12 chapters a week from the start would be today, reading in Bible order.
-function paceAt(now) {
-  const [y, m, d] = START.split("-").map(Number), days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000);
-  let g = Math.max(0, days) * WEEKLY / 7;
+// Where the plan would be today, reading in Bible order: 12 chapters a week from the start, or the pace the family has set since.
+function paceAt(now, plan) {
+  const p = plan || {}, [y, m, d] = String(p.at || p.d || START).split("-").map(Number), days = Math.round((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(y, m - 1, d)) / 86400000);
+  let g = (+p.n || 0) + Math.max(0, days) * (+p.w || WEEKLY) / 7;
   for (let k = 0; k < SECTIONS.length; k++) for (let i = 0; i < SECTIONS[k][2].length; i++) { const n = SECTIONS[k][2][i]; if (g < n || (k === 7 && i === SECTIONS[k][2].length - 1)) return { k, i, p: Math.min(1, g / n) }; g -= n; }
 }
 function facts(o) {
   const d = o.summary || {}, now = new Date(), sunday = addDays(now, -now.getDay());
   const days = {}; for (const x of d.days || []) { const [k, n] = String(x).split(" "); days[k] = +n || 0; }
-  let k = 0; const read = d.books || [], goal = paceAt(now), all = read.length === 66 && read.every(x => x >= 100);
+  let k = 0; const read = d.books || [], goal = paceAt(now, o.plan), all = read.length === 66 && read.every(x => x >= 100);
   return {
     done: d.done || "Nothing yet", next: d.next || "Creation", section: Math.min(7, d.section || 0), stale: o.stale, days, now,
     nights: Array.from({ length: 7 }, (_, i) => iso(addDays(sunday, i))).filter(x => days[x]).length,
