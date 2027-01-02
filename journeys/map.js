@@ -298,7 +298,7 @@ $('grip').addEventListener('keydown',e=>{const d=e.key==='ArrowUp'?40:e.key==='A
 const ICO={p:'<svg viewBox="0 0 24 24"><path d="M7 4.500v15l12-7.500z"/></svg>',s:'<svg viewBox="0 0 24 24"><path d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg>'};
 // Around the small player's play button: how far the event has come.
 const RING='<svg class="rg" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="26.500"/><circle id="rp" cx="29" cy="29" r="26.500" transform="rotate(-90 29 29)"/></svg>';let come=0;function ring(p=come){come=clamp(p,0,1);const e=$('rp');if(e){e.style.strokeDasharray=(come*166.504).toFixed(1)+' 170';e.style.opacity=come>.002?1:0}}
-function ico(){const v=VO.on?VO.live:playing||running,h=VO.on&&VO.wait?'<i class="spin"></i>':v?ICO.s:ICO.p,b=$('play');if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h+RING;ring()}b.setAttribute('aria-label',v?'Pause':VO.on?VO.name()+' reads '+STEPS[cur].r:T>=2?onward?'Play on from the next event':'Play this event again':'Play')}
+function ico(){const v=VO.on?VO.live:playing||running,w=VO.on&&VO.wait&&VO.way?.(),h=w?TAPE.fill:v?ICO.s:ICO.p,b=$('play');if(w){b.style.setProperty('--p',w.p.toFixed(3));clearTimeout(ico.t);ico.t=setTimeout(ico,160)}if(w?.weak){VO.tell(w.say);ico.w=true}else if(ico.w){VO.tell('');ico.w=false}if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h+RING;ring()}b.setAttribute('aria-label',v?'Pause':VO.on?VO.name()+' reads '+STEPS[cur].r:T>=2?onward?'Play on from the next event':'Play this event again':'Play')}
 function setPlay(v){playing=v;clearTimeout(hold);ico()}
 $('play').onclick=()=>{if(VO.on)return VO.press();if(playing||running){setPlay(false);if(running)halt()}else{setPlay(true);if(T<2)resume();else go(!onward?cur:cur===STEPS.length-1?0:cur+1)}};
 $('prev').onclick=()=>turn(cur-1);$('next').onclick=()=>turn(cur+1);
@@ -708,7 +708,7 @@ const VO=(()=>{
     // Skipping quickly, the player now and then refuses a sound that is fine. Asked again a moment later, it plays it.
     for(let n=0;;n++)try{const was=url;url=URL.createObjectURL(cut);vo.src=url;if(was)URL.revokeObjectURL(was);vo.preservesPitch=true;vo.defaultPlaybackRate=vo.playbackRate=rate;await vo.play();break}catch(e){if(me!==my)return false;if(n>2||e?.name==='AbortError'||e?.name==='NotAllowedError')throw e;await new Promise(r=>setTimeout(r,90*(n+1)));if(me!==my)return false}
     primed=true;if(me!==my){if(!me)vo.pause();return false}return true}
-  const failed=(e,c)=>{if(e?.name==='AbortError')return;halt();if(e?.name!=='NotAllowedError')say(TAPE.got(c)?`${name()}’s reading of Genesis ${c} could not load. Check the connection and try again.`:`Genesis ${c} is not recorded yet.`)};
+  const failed=(e,c)=>{if(e?.name==='AbortError')return;halt();if(e?.name!=='NotAllowedError')say(TAPE.got(c)?`${TAPE.why?.(e)||'That one could not load.'} Press Play to try again.`:`Genesis ${c} is not recorded yet.`)};
   async function speak(t=vt){
     // The next event of a night that is one recording: the sound is there already.
     if(ride){L=ride.l;k=ride.k;vt=L.parts[k].at;T=clock(vt);seen='';dial();label();sheet(calm());moved=false;spot=null;backTo();lift=0;ico();media();cancelAnimationFrame(loop);loop=requestAnimationFrame(frame_);return}
@@ -796,7 +796,7 @@ const VO=(()=>{
       if(i<refs.length-1){await new Promise(r=>setTimeout(r,650));if(me!==my)return false}}
     me=null;return true}
   if(TAPE){TAPE.talk=()=>{if(live)halt();else CLIP.hush()};TAPE.seen=()=>{paint();if(on()&&!L&&began)lay()};addEventListener('pagehide',()=>{stop();TAPE.talk=TAPE.seen=null;Z?.tell(null);Z?.beats(null);tapes.clear()})}
-  return{get on(){return on()},get R(){return R&&{n:R.n,end:R.end,due:R.due,stop:R.stop,sign:R.sign,segs:R.segs.map(q=>[q.i,q.k,+q.f0.toFixed(2),+q.f1.toFixed(2),+q.to.toFixed(2)])}},get live(){return live},get heard(){return heard},get wait(){return wait},get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
+  return{get on(){return on()},get R(){return R&&{n:R.n,end:R.end,due:R.due,stop:R.stop,sign:R.sign,segs:R.segs.map(q=>[q.i,q.k,+q.f0.toFixed(2),+q.f1.toFixed(2),+q.to.toFixed(2)])}},get live(){return live},get heard(){return heard},get wait(){return wait},way(){for(const[c]of RANGE[cur]){const w=TAPE.way?.(c);if(w)return w}return null},tell:say,get step(){return stride},get lift(){return lift},get vt(){return vt},get at(){return pos()},get L(){return L},get T(){return T},vo,can,name,dial,lay,speak,stop,press,quote,verse,paint,make,
     say,async words(refs){const g=await text();return refs.map(r=>{const{c}=wordAt(g,r);return chapterOf(g,c).w[r.split(':')[1]-1]})},
     nudge(d){if(!L||L.i!==cur)return;const t=clamp(vt+d,0,Math.max(0,L.sec-.4));if(live)speak(t);else{closePop();setPlay(false);scrub_(t)}},
     scrub(v){if(!L)return dial();const was=live;halt();drag=drag||was;closePop();setPlay(false);scrub_(v*L.sec)},
